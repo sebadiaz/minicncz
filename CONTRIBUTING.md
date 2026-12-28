@@ -1,0 +1,2 @@
+# Contribuer
+Une branche et une PR par lot cohérent. Ajouter les nouveaux sujets comme fichiers dédiés et maintenir l'index. Inclure exigences concernées, preuves, hypothèses, résultats reproductibles, limites et revue indépendante. Ne jamais fusionner automatiquement. Aucun fichier sensible, secret, plan tiers non licencié ni revendication de sécurité. Lancer `python3 scripts/check_repo.py`. Les questions de sécurité sont bloquantes.

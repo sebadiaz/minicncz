@@ -1,0 +1,6 @@
+id,famille,fonction,reference,source,date_consultation,statut,mode_obtention,prix,devise,unite,notes
+C001,broche-p,maintien et tournage,,,,A_ETUDIER,INDETERMINE,,,,Indexation et rotation distinctes
+C002,broche-o,fraisage,,,,A_ETUDIER,INDETERMINE,,,,Interface porte-outils
+C003,actionneur,tripode,,,,A_ETUDIER,INDETERMINE,,,,Charge et course a calculer
+C004,articulation,tripode,,,,A_ETUDIER,INDETERMINE,,,,Jeu et rigidite a verifier
+C005,bati,fermeture des efforts,,,,A_ETUDIER,INDETERMINE,,,,Comparer acier et mineral

@@ -1,0 +1,2 @@
+# ADR-001 : cinématique de MiniCNCZ
+Statut : proposée, non acceptée. Problème : unir tournage et fraisage avec mobilité indépendante de la pièce et de l'outil. Option préférée à étudier : double tripode inspiré du plateau cyclique, glissières et broche pièce indépendante. Alternatives : hybride un seul tripode ; XYZBC conventionnel ; tour avec fraisage indexé. Critères : rigidité, précision, volume, collisions, coût, sécurité, fabrication sans CNC. Décider après L1–L6. Aucun composant commandé.

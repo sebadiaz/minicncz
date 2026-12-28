@@ -1,0 +1,16 @@
+# Feuille de route
+
+| Lot | Livrable | Agents principaux | Statut |
+|---|---|---|---|
+| L0 | Dépôt, règles, dossier d'idée | architecte-systeme, documentaliste | initialisé |
+| L1 | Revue de littérature, benchmark A/B/C/D | veille-scientifique, architecte-systeme | à faire |
+| L2 | Pièces témoins et critères mesurables | ingenieur-usinage, metrologue | à faire |
+| L3 | Modèle tripode, singularités et collisions | cinematique, concepteur-cao | à faire |
+| L4 | Efforts, rigidité, jeu, dynamique, budget d'erreur | analyste-structures, metrologue | à faire |
+| L5 | Choix composants (données fabricant), coût et make/buy | verifieur-composants, fabrication, economiste-bom | à faire |
+| L6 | CAO conceptuelle des architectures, revue contradictoire | concepteur-cao, revue-independante | à faire |
+| L7 | Maquette statique Tronxy, sans broche alimentée | fabrication, securite-machine | bloqué par G1/G2 |
+| L8 | Jumeau numérique commande/FAO | commande-cnc, cinematique | après choix de topologie |
+| L9 | Prototype et validation qualifiée | securite-machine, metrologue, revue-independante | bloqué |
+
+Priorité : ne pas lancer L5 comme liste d'achat avant les charges et interfaces de L3/L4. Le choix du système porte-outil est ouvert (manuel, tourelle, automatisé).

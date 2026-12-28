@@ -1,0 +1,2 @@
+# Composants / coûts
+Remplir [inventaire.csv](inventaire.csv) par fonction et référence réellement vérifiée ; aucune commande autorisée. Pour chaque composant : source fabricant datée, performances dans la configuration, tolérances, dimensions, interface, charge admissible, prix et devise (TTC/HT), disponibilité, transport, substituts, risque. Ne pas choisir d'actionneur avant le dimensionnement. Distinguer à fabriquer, standard à acheter, à sous-traiter. Éviter les catalogues non vérifiables et les chiffres inventés.

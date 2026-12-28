@@ -1,0 +1,20 @@
+# Index thématique
+
+Ajouter une entrée par nouveau fichier ; les détails restent dans le fichier dédié.
+
+| Sujet | Fichier |
+|---|---|
+| Besoin, contraintes, métriques | [01-exigences](01-exigences.md) |
+| Comparaison et repères | [02-architectures](02-architectures.md) |
+| Hypothèses et calculs de faisabilité | [03-faisabilite](03-faisabilite.md) |
+| Métrologie et portes de validation | [04-validation](04-validation.md) |
+| Risques, arrêt, énergie, protections | [05-securite](05-securite.md) |
+| Lots et dépendances | [06-roadmap](06-roadmap.md) |
+| Bibliographie | [07-sources](07-sources.md) |
+| Routage des agents | [08-agents](08-agents.md) |
+| Formats CAO | [cad/README](../cad/README.md) |
+| Calcul/simulation | [studies/README](../studies/README.md) |
+| Composants et coûts | [bom/README](../bom/README.md) |
+| Commande et FAO | [control/README](../control/README.md) |
+| Décisions | [decisions/README](../decisions/README.md) |
+| Registre des risques | [09-registre-risques](09-registre-risques.md) |
