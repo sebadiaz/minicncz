@@ -19,3 +19,4 @@ Ajouter une entrée par nouveau fichier ; les détails restent dans le fichier d
 | Décisions | [decisions/README](../decisions/README.md) |
 | Registre des risques | [09-registre-risques](09-registre-risques.md) |
 | Fabrication petite FDM et taux d'impression | [10-impression-fdm](10-impression-fdm.md) |
+| Étude L1 : comparaison A/B/C/D | [studies/L1](../studies/L1-benchmark-architectures/README.md) |

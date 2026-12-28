@@ -3,7 +3,7 @@
 | Lot | Livrable | Agents principaux | Statut |
 |---|---|---|---|
 | L0 | Dépôt, règles, dossier d'idée | architecte-systeme, documentaliste | initialisé |
-| L1 | Revue de littérature, benchmark A/B/C/D sous contrainte petite FDM | veille-scientifique, architecte-systeme | à faire |
+| L1 | Revue de littérature, benchmark A/B/C/D sous contrainte petite FDM | veille-scientifique, architecte-systeme | en cours : [étude préliminaire](../studies/L1-benchmark-architectures/README.md) ; lecture des articles à faire |
 | L2 | Pièces témoins et critères mesurables | ingenieur-usinage, metrologue | à faire |
 | L3 | Modèle tripode, singularités et collisions | cinematique, concepteur-cao | à faire |
 | L4 | Efforts, rigidité, jeu, dynamique, budget d'erreur | analyste-structures, metrologue | à faire |
@@ -14,3 +14,5 @@
 | L9 | Prototype et validation qualifiée | securite-machine, metrologue, revue-independante | bloqué |
 
 Priorité : ne pas lancer L5 comme liste d'achat avant les charges et interfaces de L3/L4. La fabricabilité sur petite FDM doit être évaluée dès L1, et mesurée sur chaque assemblage dans L6 ; ne pas attendre la maquette. Le choix du système porte-outil est ouvert (manuel, tourelle, automatisé).
+
+Backlog ouvert par L1 (détail : [étude](../studies/L1-benchmark-architectures/README.md)) : réponse du mainteneur sur REQ-02 et les cotes des pièces témoins ; lecture des articles ; marge à la singularité du 3-PRS ; raideurs tangentielle et de rotule sourcées.

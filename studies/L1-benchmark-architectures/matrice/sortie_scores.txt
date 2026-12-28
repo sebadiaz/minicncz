@@ -1,0 +1,7 @@
+Totaux inventaire (references/pieces)
+  A=35/42  B=38/61  C=42/95  D=27/34
+Scores (min-max)
+  egal                             A=73-79  B=42-70  C=33-52  D=91-91
+  FDM x4, masse et cout x2         A=69-75  B=46-71  C=33-50  D=94-94
+  rigidite, jeu, calibration x3    A=71-75  B=39-69  C=33-49  D=94-94
+  acces x5, outils x3              A=78-86  B=39-69  C=33-65  D=75-75

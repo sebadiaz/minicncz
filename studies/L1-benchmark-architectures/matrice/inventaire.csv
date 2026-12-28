@@ -1,0 +1,9 @@
+brique,A_ref,A_pieces,B_ref,B_pieces,C_ref,C_pieces,D_ref,D_pieces
+Bati,6,10,6,10,8,16,4,8
+Axes lineaires X/Y/Z,15,15,10,10,10,10,10,10
+Tripodes,0,0,12,28,14,56,0,0
+Axe B,4,4,0,0,0,0,0,0
+Indexation C,3,3,3,3,3,3,3,3
+Module position outil,0,0,0,0,0,0,3,3
+Interfaces des 2 broches,4,4,4,4,4,4,4,4
+Boitiers et passe-cables,3,6,3,6,3,6,3,6

@@ -20,5 +20,7 @@ La rotation autour de l'axe de la fraise n'est pas en général un axe de positi
 ## D — Alternative simplifiée
 Mandrin fixe, outils de tournage rigides, module de perçage/fraisage axial et radial, C indexé. Permet de comparer les pièces témoins sans développer tout le système.
 
+Résultats préliminaires (limites d'inclinaison, mouvement parasite, accès) : [étude L1](../studies/L1-benchmark-architectures/README.md).
+
 ## Décision à produire
 Pour chaque architecture : volume accessible **avec outil et bridage**, nombre de liaisons, mobilité et singularités, rigidité directionnelle (efforts transmis aux deux côtés), jeu, calibration, collisions, masse, coûts, fabricabilité sur petite FDM (nombre et quantité de pièces imprimées, exceptions, volume, assemblage), accès aux outils, sûreté. Comparer à partir des mêmes pièces et essais. Les deux tripodes ne sont pas un choix irréversible.
