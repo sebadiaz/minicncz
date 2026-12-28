@@ -4,7 +4,7 @@
 
 Un centre de micro-usinage combinant tournage, fraisage et perçage, avec un mandrin porte-pièce motorisé et une tête porte-outil orientable. L’hypothèse originale est inspirée du plateau cyclique d’un hélicoptère : deux tripodes opposés, complétés par des glissières. Les deux modules peuvent se réorienter indépendamment. Il ne s’agit pas de reproduire un rotor d’hélicoptère ni d’un simple routeur cinq axes.
 
-Objectif : concevoir une machine reproductible sans disposer d’une CNC au départ, capable de fabriquer des pièces originales d’horlogerie décorative et de modélisme RC. Garder la Tronxy X1 pour maquettes statiques, moules et gabarits ; acheter ou faire usiner les composants de précision irréalisables à domicile.
+Objectif : concevoir une machine reproductible sans disposer d’une CNC au départ, capable de fabriquer des pièces originales d’horlogerie décorative et de modélisme RC. Concevoir pour produire **presque toutes les pièces spécifiques** avec une petite imprimante FDM de classe Tronxy X1 : pièces finales imprimées partout où la fonction et la sécurité le permettent, géométries modulaires, et moules/gabarits imprimés pour les exceptions. Réserver les achats et la sous-traitance aux composants de précision ou de sécurité réellement irréalisables ainsi.
 
 - [Exigences et usages](docs/01-exigences.md)
 - [Architectures candidates](docs/02-architectures.md)
@@ -15,6 +15,7 @@ Objectif : concevoir une machine reproductible sans disposer d’une CNC au dép
 - [Sources scientifiques et industrielles](docs/07-sources.md)
 - [Organisation Claude Code](CLAUDE.md) · [agents](docs/08-agents.md)
 - [Nomenclature et choix de composants](bom/README.md)
+- [Conception pour petite imprimante](docs/10-impression-fdm.md)
 - [Registre des décisions](decisions/README.md)
 
 ## Vérification documentaire

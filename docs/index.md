@@ -18,3 +18,4 @@ Ajouter une entrée par nouveau fichier ; les détails restent dans le fichier d
 | Commande et FAO | [control/README](../control/README.md) |
 | Décisions | [decisions/README](../decisions/README.md) |
 | Registre des risques | [09-registre-risques](09-registre-risques.md) |
+| Fabrication petite FDM et taux d'impression | [10-impression-fdm](10-impression-fdm.md) |

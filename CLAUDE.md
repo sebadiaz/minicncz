@@ -2,6 +2,7 @@
 
 - Lire [README.md](README.md), puis uniquement les fichiers pertinents de [docs/index.md](docs/index.md).
 - Nouveau sujet = **nouveau fichier dédié**, indexé. Ne jamais accumuler études, calculs, BOM ou décisions dans ce fichier.
+- Priorité de conception : quasi-totalité des pièces spécifiques fabriquées avec une petite FDM (Tronxy X1). Lire [les règles d'impression](docs/10-impression-fdm.md) avant tout dessin ; justifier chaque exception.
 - Objectif civil : horlogerie, modélisme RC, micro-usinage. Architecture ouverte : ne pas figer le double tripode avant comparaison.
 - Tout chiffre porte un statut : exigence, hypothèse, calcul, simulation, mesure ou source. Aucune valeur cible n'est une performance validée.
 - Décomposer le travail en tâches bornées. Employer les agents de [.claude/agents](.claude/agents) selon [leur matrice](docs/08-agents.md). Les travaux à risque ou dimensionnants exigent une revue indépendante.
