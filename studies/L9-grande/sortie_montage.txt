@@ -1,0 +1,5 @@
+vis : 141 controlees, 0 en defaut
+recouvrements au repos : 0 []
+demontage par translation : 72 pieces sorties, 0 coincees []
+pieces sans vis et non captives : 0 []
+VERDICT : PASS

@@ -40,12 +40,24 @@ A.domaine = domaine
 
 if __name__ == "__main__":
     pieces = A.charge()
-    pire, courses, n = {}, [], 0
+    # Les pieces d'un meme corps mobile ne bougent pas entre elles : controlees une seule fois.
+    pire, courses, n, fixes = {}, [], 0, set()
     for bp, bo, q in A.domaine():
         x, y, z = A.axes(bp, bo, q); courses.append((x, y, z)); n += 1
-        for k, v in A.interferences(pieces, A.poses(bp, bo, x, y, z)).items():
-            if v > pire.get(k, (0,))[0]:
-                pire[k] = (v, bp, bo, q.round(1).tolist())
+        Ts = A.poses(bp, bo, x, y, z)
+        objs = [(nom, c, m.transform(Ts[c][:3].tolist())) for nom, (c, _, _, m) in pieces.items()]
+        objs = [(nom, c, m, np.array(m.bounding_box())) for nom, c, m in objs]
+        lo = np.array([o[3][:3] for o in objs]); hi = np.array([o[3][3:] for o in objs])
+        touche = np.triu(np.all((lo[:, None] < hi[None]) & (lo[None] < hi[:, None]), axis=2), 1)
+        for i, j in zip(*np.nonzero(touche)):
+            a, b = objs[i], objs[j]
+            if a[1] == b[1] and (a[0], b[0]) in fixes:
+                continue
+            if a[1] == b[1]:
+                fixes.add((a[0], b[0]))
+            v = (a[2] ^ b[2]).volume()
+            if v > 1 and {a[0], b[0]} != {"piece", "fraise"} and v > pire.get((a[0], b[0]), (0,))[0]:
+                pire[(a[0], b[0])] = (v, bp, bo, q.round(1).tolist())
     c = np.array(courses)
     print(f"piece Ø{2*G.RAYON:.0f} x {G.HAUT:.0f} : {len(pieces)} solides, {n} poses")
     for i, a in enumerate("XYZ"):
@@ -53,13 +65,3 @@ if __name__ == "__main__":
     print(f"paires qui se penetrent (> 1 mm3) : {len(pire)}")
     for k, v in sorted(pire.items(), key=lambda t: -t[1][0]):
         print(f"  {k[0]:20s} {k[1]:20s} {v[0]:8.0f} mm3  Bp={v[1]} Bo={v[2]} q={v[3]}")
-    # pieces flottantes : chaque solide doit toucher (a 0,6 mm) au moins un autre
-    T = A.poses(0, 0, *A.axes(0, 0, np.array([0, 0, G.BAS+G.HAUT])))
-    objs = {n: p[3].transform(T[p[0]][:3].tolist()) for n, p in pieces.items()}
-    seuls = [(n, round(min(m.min_gap(o, 20.0) for k, o in objs.items() if k != n), 1)) for n, m in objs.items()]
-    print("solides sans contact (jeu au plus proche, mm) :", [(n, d) for n, d in seuls if d > 0.6])
-    # montage : chaque roulement d'inclinaison doit pouvoir sortir de son logement le long de y
-    for nom, sens, logement in (("roulement_bp_av", 1, "montant_avant"), ("roulement_bp_ar", -1, "montant_arriere"),
-                                ("roulement_bo_av", -1, "chariot_z"), ("roulement_bo_ar", 1, "chariot_z")):
-        v = max((pieces[nom][3].translate((0, sens*d, 0)) ^ pieces[logement][3]).volume() for d in (2, 5, 9))
-        print(f"  extraction {nom:16s} hors de {logement:16s}: {'libre' if v < 1 else f'BLOQUEE ({v:.0f} mm3)'}")

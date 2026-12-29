@@ -17,6 +17,7 @@ Les définitions sont des fichiers projet sous `.claude/agents/`, chargés autom
 | [veille-scientifique](../.claude/agents/veille-scientifique.md) | Rechercher études universitaires et références industrielles originales. |
 | [economiste-bom](../.claude/agents/economiste-bom.md) | Comparer coût total, scénarios de fabrication et disponibilité. |
 | [revue-independante](../.claude/agents/revue-independante.md) | Vérifier contradictoirement calculs, modèles et affirmations avant une décision. |
+| [verificateur-montage](../.claude/agents/verificateur-montage.md) | Vérifier montage, vis, retenue des pièces et fonction d'un assemblage CAO. |
 | [documentaliste](../.claude/agents/documentaliste.md) | Maintenir architecture documentaire, traçabilité, décisions et backlog. |
 
 ### Workflow
