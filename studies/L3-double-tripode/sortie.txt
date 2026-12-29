@@ -1,0 +1,92 @@
+== Convention : angle outil/piece demande -> obtenu ==
+OK (beta 0/30/45, gamma 0/45/90)
+
+== Emprise par piece (limite 140 mm) : plateforme d'un bloc / tige en diagonale ==
+55/55/110      plateforme 112.0  tige 106.1
+55/44/110      plateforme 112.0  tige 106.1
+70/70/150      plateforme 137.1  tige 134.4
+L1 75/120/150  plateforme 145.5  tige 134.4
+
+== Balayage a, Rb, L ==
+  a    Rb    L | singularite | rotule a 22.5 / 30 / 45 deg
+ 45  36.0   90 |    69 deg   | 23.6 / 32.0 / 49.5
+ 45  36.0  110 |    71 deg   | 23.4 / 31.6 / 48.7
+ 45  36.0  150 |    75 deg   | 23.2 / 31.2 / 47.7
+ 45  45.0   90 |    65 deg   | 23.6 / 32.0 / 49.5
+ 45  45.0  110 |    68 deg   | 23.4 / 31.6 / 48.6
+ 45  45.0  150 |    72 deg   | 23.2 / 31.2 / 47.6
+ 45  56.2   90 |    60 deg   | 23.6 / 31.9 / 49.3
+ 45  56.2  110 |    64 deg   | 23.4 / 31.6 / 48.5
+ 45  56.2  150 |    69 deg   | 23.1 / 31.1 / 47.5
+ 55  44.0   90 |    66 deg   | 23.9 / 32.5 / 50.6
+ 55  44.0  110 |    69 deg   | 23.6 / 32.0 / 49.5
+ 55  44.0  150 |    73 deg   | 23.3 / 31.5 / 48.3
+ 55  55.0   90 |    62 deg   | 23.9 / 32.5 / 50.6
+ 55  55.0  110 |    65 deg   | 23.6 / 32.0 / 49.5
+ 55  55.0  150 |    70 deg   | 23.3 / 31.5 / 48.2
+ 55  68.8   90 |    57 deg   | 23.8 / 32.3 / 50.3
+ 55  68.8  110 |    61 deg   | 23.6 / 31.9 / 49.3
+ 55  68.8  150 |    66 deg   | 23.3 / 31.4 / 48.1
+ 70  56.0   90 |    63 deg   | 24.2 / 33.2 / 52.4
+ 70  56.0  110 |    65 deg   | 23.9 / 32.6 / 50.9
+ 70  56.0  150 |    70 deg   | 23.5 / 31.9 / 49.2
+ 70  70.0   90 |    58 deg   | 24.3 / 33.2 / 52.5
+ 70  70.0  110 |    61 deg   | 24.0 / 32.6 / 50.9
+ 70  70.0  150 |    66 deg   | 23.6 / 31.9 / 49.2
+ 70  87.5   90 |    52 deg   | 24.1 / 33.0 / 52.1
+ 70  87.5  110 |    56 deg   | 23.8 / 32.4 / 50.5
+ 70  87.5  150 |    62 deg   | 23.5 / 31.8 / 49.0
+
+== Inclinaison relative beta entre bases : chaque cote va de -beta/2 a (90-beta)/2 ==
+beta= 0 : theta max par cote 45.0 deg
+beta=30 : theta max par cote 30.0 deg
+beta=45 : theta max par cote 22.5 deg
+
+== Pire fleche outil/piece (um), deux modules, F=100 N, k=10 N/um ; min..max sur le calage ==
+55/55/110 beta= 0 kt=10.0 | gamma= 0:  57.4.. 57.4 | gamma=45:  61.3.. 71.5 | gamma=90:  54.6.. 98.5
+55/55/110 beta= 0 kt= 3.0 | gamma= 0:  88.5.. 88.5 | gamma=45:  90.2..111.6 | gamma=90: 110.3..173.4
+55/55/110 beta= 0 kt= 1.0 | gamma= 0: 177.4..177.4 | gamma=45: 199.5..226.4 | gamma=90: 278.4..387.4
+55/55/110 beta=30 kt=10.0 | gamma= 0:  59.5.. 65.7 | gamma=45:  54.7.. 61.0 | gamma=90:  50.8.. 78.7
+55/55/110 beta=30 kt= 3.0 | gamma= 0:  90.8..100.6 | gamma=45:  86.6.. 93.1 | gamma=90:  94.6..126.8
+55/55/110 beta=30 kt= 1.0 | gamma= 0: 185.5..200.4 | gamma=45: 177.9..184.6 | gamma=90: 219.7..264.3
+55/55/110 beta=45 kt=10.0 | gamma= 0:  62.7.. 71.5 | gamma=45:  57.4.. 57.4 | gamma=90:  51.4.. 71.5
+55/55/110 beta=45 kt= 3.0 | gamma= 0:  92.7..111.6 | gamma=45:  88.5.. 88.5 | gamma=90:  89.8..111.6
+55/55/110 beta=45 kt= 1.0 | gamma= 0: 199.5..226.4 | gamma=45: 177.4..177.4 | gamma=90: 199.5..226.4
+55/44/110 beta= 0 kt=10.0 | gamma= 0:  62.7.. 62.7 | gamma=45:  67.8.. 82.5 | gamma=90:  65.3..120.4
+55/44/110 beta= 0 kt= 3.0 | gamma= 0: 106.2..106.2 | gamma=45: 109.6..137.6 | gamma=90: 116.2..216.9
+55/44/110 beta= 0 kt= 1.0 | gamma= 0: 230.6..230.6 | gamma=45: 240.7..295.0 | gamma=90: 303.7..492.6
+55/44/110 beta=30 kt=10.0 | gamma= 0:  65.0.. 74.4 | gamma=45:  60.0.. 67.9 | gamma=90:  55.6.. 92.5
+55/44/110 beta=30 kt= 3.0 | gamma= 0: 111.2..123.2 | gamma=45: 102.3..113.0 | gamma=90: 104.7..157.0
+55/44/110 beta=30 kt= 1.0 | gamma= 0: 230.8..262.8 | gamma=45: 227.2..242.0 | gamma=90: 256.3..341.3
+55/44/110 beta=45 kt=10.0 | gamma= 0:  68.2.. 82.5 | gamma=45:  62.7.. 62.7 | gamma=90:  53.2.. 82.5
+55/44/110 beta=45 kt= 3.0 | gamma= 0: 112.0..137.6 | gamma=45: 106.2..106.2 | gamma=90: 101.8..137.6
+55/44/110 beta=45 kt= 1.0 | gamma= 0: 240.7..295.0 | gamma=45: 230.6..230.6 | gamma=90: 240.7..295.0
+70/70/150 beta= 0 kt=10.0 | gamma= 0:  40.5.. 40.5 | gamma=45:  43.2.. 51.1 | gamma=90:  40.5.. 70.9
+70/70/150 beta= 0 kt= 3.0 | gamma= 0:  71.7.. 71.7 | gamma=45:  73.3.. 88.0 | gamma=90:  80.9..130.5
+70/70/150 beta= 0 kt= 1.0 | gamma= 0: 160.5..160.5 | gamma=45: 172.1..193.3 | gamma=90: 215.3..301.0
+70/70/150 beta=30 kt=10.0 | gamma= 0:  41.7.. 46.8 | gamma=45:  38.6.. 43.3 | gamma=90:  35.4.. 56.4
+70/70/150 beta=30 kt= 3.0 | gamma= 0:  72.6.. 80.3 | gamma=45:  70.0.. 75.0 | gamma=90:  73.1.. 98.4
+70/70/150 beta=30 kt= 1.0 | gamma= 0: 164.3..176.1 | gamma=45: 160.3..165.5 | gamma=90: 183.4..218.5
+70/70/150 beta=45 kt=10.0 | gamma= 0:  43.4.. 51.1 | gamma=45:  40.5.. 40.5 | gamma=90:  35.4.. 51.1
+70/70/150 beta=45 kt= 3.0 | gamma= 0:  73.3.. 88.0 | gamma=45:  71.7.. 71.7 | gamma=90:  70.8.. 88.0
+70/70/150 beta=45 kt= 1.0 | gamma= 0: 172.1..193.3 | gamma=45: 160.5..160.5 | gamma=90: 172.1..193.3
+
+== Courses (mm) sur les operations temoins, sans garde de collision ==
+55/55/110 beta= 0 X horizontal    : X=  28.3  Y= 50.0  actionneurs O= 117.2  P= 61.0
+55/55/110 beta= 0 X sur base outil: X=  28.3  Y= 50.0  actionneurs O= 117.2  P= 61.0
+55/55/110 beta=30 X horizontal    : X=  51.6  Y= 50.0  actionneurs O= 135.8  P= 42.3
+55/55/110 beta=30 X sur base outil: X=  44.7  Y= 50.0  actionneurs O= 113.7  P= 42.3
+55/55/110 beta=45 X horizontal    : X=  74.0  Y= 50.0  actionneurs O= 154.6  P= 42.1
+55/55/110 beta=45 X sur base outil: X=  52.3  Y= 50.0  actionneurs O= 108.1  P= 42.1
+55/44/110 beta= 0 X horizontal    : X=  28.3  Y= 50.0  actionneurs O= 114.8  P= 58.6
+55/44/110 beta= 0 X sur base outil: X=  28.3  Y= 50.0  actionneurs O= 114.8  P= 58.6
+55/44/110 beta=30 X horizontal    : X=  51.6  Y= 50.0  actionneurs O= 134.9  P= 41.4
+55/44/110 beta=30 X sur base outil: X=  44.7  Y= 50.0  actionneurs O= 112.9  P= 41.4
+55/44/110 beta=45 X horizontal    : X=  74.0  Y= 50.0  actionneurs O= 154.6  P= 42.1
+55/44/110 beta=45 X sur base outil: X=  52.3  Y= 50.0  actionneurs O= 108.1  P= 42.1
+70/70/150 beta= 0 X horizontal    : X=  28.3  Y= 50.0  actionneurs O= 128.3  P= 77.4
+70/70/150 beta= 0 X sur base outil: X=  28.3  Y= 50.0  actionneurs O= 128.3  P= 77.4
+70/70/150 beta=30 X horizontal    : X=  51.7  Y= 50.0  actionneurs O= 147.7  P= 53.7
+70/70/150 beta=30 X sur base outil: X=  44.8  Y= 50.0  actionneurs O= 125.5  P= 53.7
+70/70/150 beta=45 X horizontal    : X=  74.0  Y= 50.0  actionneurs O= 166.1  P= 53.6
+70/70/150 beta=45 X sur base outil: X=  52.3  Y= 50.0  actionneurs O= 119.6  P= 53.6

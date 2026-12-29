@@ -2,6 +2,9 @@
 
 Statut : exigence du mainteneur. La machine doit être conçue **autour de sa fabricabilité avec une petite imprimante**, et non conçue en métal puis simplement réduite en maquette plastique. La Tronxy X1 (volume nominal supposé 150 × 150 × 150 mm, à mesurer ; configuration et plateau à vérifier) est la référence d'entrée. Ne pas exiger d'autre imprimante, CNC, tour ou kit pour le premier niveau.
 
+## Cadre confirmé par le mainteneur (2026-12-29)
+Tronxy X1 standard : volume nominal 150 × 150 × 150 mm, **non vérifié physiquement** ; pièces conçues dans 140 mm par axe (indicatif). PLA pour les maquettes ; étudier les autres matériaux sans supposer plateau chauffant ni enceinte. Le PLA des maquettes ne préjuge pas du matériau d'une pièce sous charge (fluage et température à étudier). Toute exception à l'impression est justifiée par une contrainte mécanique, de précision ou de sécurité.
+
 ## Objectifs mesurables
 - Quasi-totalité des pièces spécifiques fabriquées à la maison avec la petite FDM. Cible de travail proposée pour quantifier l'ambition : ≥ 90 % des références spécifiques uniques imprimées directement, à confirmer après inventaire (non démontré, non contraignant face à la sécurité). Publier aussi le taux pondéré par le nombre réel de pièces, sans fractionnement artificiel pour améliorer cet indicateur.
 - Mesurer séparément la part imprimée directement, la part réalisée grâce à un moule/gabarit imprimé, les composants standard et les fabrications sous-traitées. Un moule imprimé produisant une pièce minérale n'est pas une pièce finale FDM.

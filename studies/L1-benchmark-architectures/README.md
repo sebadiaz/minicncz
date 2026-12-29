@@ -2,6 +2,8 @@
 
 Date : 2026-12-28. Architectures : [docs/02](../../docs/02-architectures.md). Décision concernée : [ADR-001](../../decisions/ADR-001-architecture.md), **toujours proposée**.
 
+> **Mise à jour 2026-12-29** : le mainteneur a tranché REQ-02 (le porte-pièce tourne et s'incline). A, B et D telles que décrites ne la satisfont plus ; la suite est dans [L3](../L3-double-tripode/README.md). Le texte ci-dessous reste daté du 2026-12-28.
+
 ## Verdict
 
 | Portée | Statut |

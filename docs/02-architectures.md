@@ -22,5 +22,7 @@ Mandrin fixe, outils de tournage rigides, module de perçage/fraisage axial et r
 
 Résultats préliminaires (limites d'inclinaison, mouvement parasite, accès) : [étude L1](../studies/L1-benchmark-architectures/README.md).
 
+Priorité du mainteneur (2026-12-29) : double tripode, les deux côtés inclinables ([étude L3](../studies/L3-double-tripode/README.md)).
+
 ## Décision à produire
 Pour chaque architecture : volume accessible **avec outil et bridage**, nombre de liaisons, mobilité et singularités, rigidité directionnelle (efforts transmis aux deux côtés), jeu, calibration, collisions, masse, coûts, fabricabilité sur petite FDM (nombre et quantité de pièces imprimées, exceptions, volume, assemblage), accès aux outils, sûreté. Comparer à partir des mêmes pièces et essais. Les deux tripodes ne sont pas un choix irréversible.

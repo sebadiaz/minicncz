@@ -19,4 +19,6 @@ Ajouter une entrée par nouveau fichier ; les détails restent dans le fichier d
 | Décisions | [decisions/README](../decisions/README.md) |
 | Registre des risques | [09-registre-risques](09-registre-risques.md) |
 | Fabrication petite FDM et taux d'impression | [10-impression-fdm](10-impression-fdm.md) |
+| Pièces témoins et métrologie associée | [11-pieces-temoins](11-pieces-temoins.md) |
+| Étude L3 : double tripode | [studies/L3](../studies/L3-double-tripode/README.md) |
 | Étude L1 : comparaison A/B/C/D | [studies/L1](../studies/L1-benchmark-architectures/README.md) |
