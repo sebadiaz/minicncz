@@ -1,27 +1,27 @@
 Elements finis des pieces imprimees
   support_berceau  h=6.0 faces fixees  4 (  4860 mm2), chargees  2 (  1860 mm2)
-    43557 noeuds
+    43369 noeuds
   berceau          h=6.0 faces fixees  2 (  1319 mm2), chargees  1 (  3798 mm2)
     14805 noeuds
   table_y          h=6.0 faces fixees  4 (  4860 mm2), chargees  5 ( 10472 mm2)
-    18054 noeuds
+    17992 noeuds
   chariot_z        h=6.0 faces fixees  4 (  4860 mm2), chargees  2 (  2922 mm2)
-    20101 noeuds
+    20066 noeuds
   tete             h=6.0 faces fixees  2 (  1210 mm2), chargees  1 (  7596 mm2)
     10954 noeuds
 
 Pire fleche outil/piece sous 30 N sur 127 poses, um
-  bas    : 30 N  507.0 | 10 N 169.0 | 5 N  84.5   (Bp=45 Bo=30)
-  moyen  : 30 N  279.9 | 10 N  93.3 | 5 N  46.6   (Bp=45 Bo=30)
-  haut   : 30 N  177.5 | 10 N  59.2 | 5 N  29.6   (Bp=45 Bo=30)
+  bas    : 30 N  507.2 | 10 N 169.1 | 5 N  84.5   (Bp=45 Bo=30)
+  moyen  : 30 N  280.0 | 10 N  93.3 | 5 N  46.7   (Bp=45 Bo=30)
+  haut   : 30 N  177.6 | 10 N  59.2 | 5 N  29.6   (Bp=45 Bo=30)
 
 A la pire pose (moyen, 280 um) : gain si l'element etait rigide
   tete                       70.4
-  table X + montants         40.1
-  berceau                    36.0
+  table X + montants         40.2
+  berceau                    36.1
   roulements Bo + blocage    29.9
   fixation pied colonne      29.1
-  colonne tube 80x40         14.7
+  colonne tube 80x40         14.8
   table Y                    11.6
   guidage Y + vis             9.8
   guidage X + vis             7.4
@@ -29,5 +29,5 @@ A la pire pose (moyen, 280 um) : gain si l'element etait rigide
   roulements Bp + blocage     4.4
   guidage Z + vis             3.8
   chariot Z                   3.4
-  broche outil                3.0
   broche piece                3.0
+  broche outil                3.0

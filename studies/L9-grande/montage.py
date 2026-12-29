@@ -36,7 +36,7 @@ def coupe(a, b):
 
 # vis servies en usage (ou tete deja sur son chariot) : controlees tout present, outil releve de LEVE
 EN_USAGE = ("frein", "poulie_bo")
-LEVE = 120.0
+LEVE = 40.0
 
 
 def verifie_vis(objs, leves, corps):

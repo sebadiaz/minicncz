@@ -98,6 +98,19 @@ def liste(ZP, ZO, XM, BAS):
                            ("poulie_775", (62, 0, ZO+48.5), mX, 7.4, "moteur_broche_775")):
         v(n, p, d, 3, lg, None, n, s)
     v("fraise", (-9.5, 0, ZO-45), X, 3, 6.55, None, "arbre_outil", "fraise", avant=("piece",))
+    # ecrous T8, paliers d'extremite des vis et leurs bagues
+    for k, i in enumerate((-1, 1)):
+        v(f"nx{k}", (58.5, 8*i, 30), mX, 3, 10, "ecrou_x", "table_x", avant=("montant", "berceau"))
+        v(f"ny{k}", (8*i, 86.5, 19), Y, 3, 10, "ecrou_y", "table_y", avant=("table_x", "montant", "berceau", "patin_x", "rail", "palier", "rlt", "bv_", "vis", "platine", "embase"))
+        v(f"nz{k}", (62+8*i, 111, ZO+15.5), mZ, 3, 10, "ecrou_z", "chariot_z", avant=("palier_vis_z", "rlt_z", "bv_z", "vis_z"))
+        v(f"bx{k}", (-153, 20*i, 14), mZ, 3, 10, "palier_x", "platine_x", avant=("table", "montant", "berceau"))
+        v(f"by{k}", (17.5*i, 63.5, 4), mZ, 3, 10, "palier_y", "embase_tube_150x50", avant=("table", "montant", "berceau", "patin"))
+    for k, z in enumerate((334, 344)):
+        v(f"bz{k}", (46, 145, z), mX, 4, 12, "palier_vis_z", "tube_colonne_80x40", avant=(), perce=("palier_vis_z",))
+    for n, p, d, s in (("bv_x1", (-162, -7, 30), Y, "vis_x"), ("bv_x2", (-144.5, -7, 30), Y, "vis_x"),
+                       ("bv_y1", (-7, 56, 19), X, "vis_y"), ("bv_y2", (-7, 70.2, 19), X, "vis_y"),
+                       ("bv_z1", (69, 111, 354), mX, "vis_z"), ("bv_z2", (69, 111, 338.5), mX, "vis_z")):
+        v(n, p, d, 3, 2.98, None, n, s)
     # accouplements 5/8 : un frein sur la vis, un sur l'arbre moteur
     for n, p1, p2, d, vis_, mot in (("coupleur_x", (XM-27, -9.5, 30), (XM-17, -9.5, 30), Y, "vis_x", "moteur_x"),
                                     ("coupleur_y", (-9.5, 188, 19), (-9.5, 198, 19), X, "vis_y", "moteur_y"),

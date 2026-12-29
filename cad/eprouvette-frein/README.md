@@ -15,12 +15,14 @@ Achats : 2 vis sans tête M5 (longueur ≥ 12 mm) et, pour les logements, un rou
 
 Couple tenu = masse (kg) × 9,81 × 0,1 N·m.
 
-## Critères (calcul : effort × bras de 70 mm, hypothèse)
+## Critères ([5 N retenus](../../decisions/ADR-002-effort-5N.md) ; calcul, gravité comprise)
+Besoin : 0,59 N·m. Le moteur seul devrait le tenir ; le frein sert contre le jeu des courroies.
+
 | Masse tenue à 100 mm | Couple | Conclusion |
 |---|---|---|
-| ≥ 0,7 kg | ≥ 0,7 N·m | tient 5 N de coupe avec une marge de 2 |
-| ≥ 2,2 kg | ≥ 2,1 N·m | tient 30 N de coupe, sans marge |
-| < 0,7 kg | | frein à revoir |
+| ≥ 1,2 kg | ≥ 1,2 N·m | le frein seul tient avec une marge de 2 |
+| 0,6 à 1,2 kg | 0,6 à 1,2 N·m | frein juste suffisant : compter aussi sur le moteur |
+| < 0,6 kg | < 0,6 N·m | frein à revoir |
 
 ## Logements
 Le roulement doit entrer à la main et ne pas tourner librement dans le logement. Sinon, noter le diamètre

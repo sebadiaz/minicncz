@@ -13,7 +13,7 @@ Les objectifs ci-dessous sont des hypothèses de cadrage révisables, pas des sp
 | REQ-07 | Projet reproductible | CAO native, formats ouverts, nomenclature, scripts, sources |
 | REQ-08 | Fonctionnement sûr | Analyse de risques, confinement, arrêt indépendant, contrôle qualifié |
 | REQ-09 | Taille des pièces | [Pièces témoins](11-pieces-temoins.md) Ø25 × 15 et Ø30 × 25 mm ; Ø80 reste une hypothèse d'extension ; courses à en dériver |
-| REQ-10 | Petite machine pour petits efforts (mainteneur, 2026-12-29) : petites passes, pas d'usinage lourd | [Effort de calcul](../studies/L4-petits-efforts/README.md) à confirmer (30 N proposés en tournage et fraisage) ; encombrement à minimiser |
+| REQ-10 | Petite machine pour petits efforts (mainteneur, 2026-12-29) : petites passes, pas d'usinage lourd | Effort de dimensionnement **5 N** ([ADR-002](../decisions/ADR-002-effort-5N.md)) ; encombrement à minimiser |
 | REQ-11 | Pièces non imprimées achetées chez Castorama (sans vendeur tiers) ou Amazon (tiers admis si expédié par Amazon) (mainteneur, 2026-12-29) | [Approvisionnement](../bom/approvisionnement.md) |
 
 Pièces témoins détaillées : [docs/11](11-pieces-temoins.md). Grandes plaques de châssis et cadrans : capacités séparées, pas de surdimensionnement automatique du centre de tournage.

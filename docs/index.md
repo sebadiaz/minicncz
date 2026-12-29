@@ -34,3 +34,4 @@ Ajouter une entrée par nouveau fichier ; les détails restent dans le fichier d
 | Machine à deux berceaux agrandie : simulation et vidéo | [studies/L9](../studies/L9-grande/README.md) |
 | Machine agrandie : pièces | [cad/grande](../cad/grande/README.md) |
 | Éprouvette du frein et des logements de roulements | [cad/eprouvette-frein](../cad/eprouvette-frein/README.md) |
+| Décision : effort de coupe 5 N | [ADR-002](../decisions/ADR-002-effort-5N.md) |
