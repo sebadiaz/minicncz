@@ -6,7 +6,7 @@ Elements finis des pieces imprimees
   table_y          h=6.0 faces fixees  4 (  4860 mm2), chargees  5 ( 10472 mm2)
     17992 noeuds
   chariot_z        h=6.0 faces fixees  4 (  4860 mm2), chargees  2 (  2922 mm2)
-    20066 noeuds
+    20281 noeuds
   tete             h=6.0 faces fixees  2 (  1210 mm2), chargees  1 (  7596 mm2)
     10954 noeuds
 

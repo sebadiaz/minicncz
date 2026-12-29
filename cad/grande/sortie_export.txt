@@ -10,8 +10,8 @@ tourillon_avant       36 x   43 x   36 mm     33 cm3
 cartouche_piece       40 x   40 x   60 mm     56 cm3
 poulie_c              28 x   28 x   11 mm      5 cm3
 table_y              140 x   95 x   58 mm    267 cm3
-palier_moteur_z       44 x   65 x   34 mm     34 cm3
-chariot_z            125 x   74 x  140 mm    246 cm3
+palier_moteur_z       44 x   61 x   34 mm     28 cm3
+chariot_z            125 x   78 x  140 mm    251 cm3
 poulie_bo_moteur      16 x   10 x   16 mm      2 cm3
 poulie_bo             52 x   10 x   52 mm     15 cm3
 tete                 104 x  120 x   66 mm    179 cm3
@@ -22,5 +22,8 @@ plateau_piece         50 x   50 x   18 mm     16 cm3
 poulie_c_moteur       16 x   16 x   11 mm      2 cm3
 rondelle_bo           29 x    4 x   29 mm      3 cm3
 palier_x              10 x   50 x   30 mm      8 cm3
-palier_y              46 x    7 x   29 mm      4 cm3
-palier_vis_z          34 x   52 x   22 mm     14 cm3
+palier_y              50 x    7 x   30 mm      5 cm3
+palier_vis_z          36 x   52 x   22 mm     14 cm3
+couv_x                 2 x   28 x   24 mm      1 cm3
+couv_y                28 x    2 x   20 mm      1 cm3
+couv_z                28 x   22 x    2 mm      1 cm3
