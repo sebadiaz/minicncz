@@ -1,0 +1,12 @@
+ok    scene saine
+ok    obstacle en cours de trajet
+ok    jeu de 0,5 mm sans contact
+ok    sans rotation C : rien
+ok    defaut visible seulement en tournant C
+ok    solide inclus
+ok    outil dans le brut hors coupe
+ok    meme trajet en coupe : admis
+ok    butee a 1 mm d'un extreme
+ok    butee a 3 mm : admise
+ok    signe de C inverse detecte
+VERDICT : PASS

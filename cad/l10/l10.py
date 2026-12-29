@@ -1,0 +1,173 @@
+#!/usr/bin/env python3
+# SPDX-License-Identifier: GPL-3.0-only
+"""L10 : L9 + broche porte-piece compacte (2 x 6806), mandrin a mors, porte-outil de tournage, courroies,
+enveloppes de cables. N'ecrit pas dans L9 : redefinit en memoire. mm. Cotes du commerce = HYPOTHESES.
+Parametres par variables d'environnement : L10_MANDRIN (50 ou 63), L10_PIECE (T1, T2), L10_MODE (fraisage, tournage)."""
+import os, sys
+from pathlib import Path
+import numpy as np
+sys.dont_write_bytecode = True
+sys.path.insert(0, str(Path(__file__).parents[1]/"grande"))
+import grande as G                      # noqa: E402
+from visserie import Vis                # noqa: E402
+
+M = G.M
+box, cyl, U, D, occ = M.box, M.cyl, M.U, M.D, M.occ
+Z, ZO = M.ZP, M.ZO
+D_MANDRIN = float(os.environ.get("L10_MANDRIN", "50"))
+PIECE = os.environ.get("L10_PIECE", "T2")
+MODE = os.environ.get("L10_MODE", "fraisage")
+# piece temoin dans le repere piece (origine au pivot Bp) : face d'appui des mors a -5
+MORS = -5.0
+TEMOINS = {"T1": dict(brut=(28, 32), prise=10, fini=(25, 15), alesage=6),
+           "T2": dict(brut=(32, 43), prise=12, fini=(30, 25), alesage=8)}
+T = TEMOINS[PIECE]
+BAS_BRUT = MORS - T["prise"]
+HAUT_BRUT = BAS_BRUT + T["brut"][1]
+FACE = HAUT_BRUT - 1.0                  # face finie apres 1 mm de dressage
+XMOT = 60.0                             # entraxe moteur C / broche : courroie GT2 200 mm, 60/16 dents (calcul)
+R60, R16 = 19.1, 5.1                    # rayons primitifs 60 et 16 dents GT2
+
+
+def berceau():
+    z = Z
+    arriere = [G.portee(46, 70, z, 14.5), G.portee(48, 55, z), G.portee(46, 48, z, 18)]
+    corps = U(box(-26, -46, z-88, 26, 46, z-56), box(-18, -46, z-88, 18, -34, z+18), box(-18, 34, z-88, 18, 46, z+18),
+              *arriere, box(24, -23, z-88, 84, 23, z-84), box(24, -23, z-88, 28, 23, z-60))
+    return D(corps, cyl((0, 0, z-63), "z", 7, 21.15), cyl((0, 0, z-88), "z", 7, 21.15), cyl((0, 0, z-81), "z", 18, 17),
+             cyl((XMOT, 0, z-89), "z", 6, 12), box(-18.1, -46, z-18.1, 18.1, -40, z+18.1))
+
+
+def nez():
+    """Nez de broche : flasque du mandrin + arbre Ø30 dans deux 6806 (acier ou alu : exception a l'impression)."""
+    z = Z
+    return D(U(cyl((0, 0, z-56), "z", 6, 24), cyl((0, 0, z-63), "z", 7, 15), cyl((0, 0, z-88), "z", 25, 14.5),
+               cyl((0, 0, z-88), "z", 7, 15), cyl((0, 0, z-101), "z", 13, 10)), cyl((0, 0, z-102), "z", 60, 6))
+
+
+def mandrin():
+    """Enveloppe d'un 3 mors : corps puis 3 mors serrant le brut (hypothese : corps 30, mors 15)."""
+    z = Z; r = D_MANDRIN/2; rb = T["brut"][0]/2
+    corps = D(cyl((0, 0, z-50), "z", 30, r), cyl((0, 0, z-32), "z", 13, rb+0.0))
+    mors = []
+    for a in (0, 120, 240):
+        m = box(rb, -5, z-20, r, 5, z+MORS+0)
+        occ.rotate([m], 0, 0, 0, 0, 0, 1, np.radians(a+60))
+        mors.append(m)
+    return U(corps, *mors)
+
+
+def brut():
+    rb = T["brut"][0]/2
+    return [cyl((0, 0, Z+BAS_BRUT), "z", T["brut"][1], rb)]
+
+
+def poulie(cx, z0, r, ri, h=10):
+    return D(cyl((cx, 0, z0), "z", h, r), cyl((cx, 0, z0), "z", h, ri))
+
+
+def courroie(c1, r1, c2, r2, axe, debut, large=6.0, ep=1.4):
+    """Courroie : enveloppe convexe des deux poulies, epaisseur ep, sur la largeur, le long de l'axe donne."""
+    def stade(e):
+        i = "xyz".index(axe); j, k = [a for a in range(3) if a != i]
+        a, b = np.array(c1, float), np.array(c2, float)
+        d = (b-a)/np.linalg.norm(b-a)
+        t = np.arccos((r1-r2)/np.linalg.norm(b-a))
+        n = np.zeros(3); n[j], n[k] = -d[k], d[j]
+        pts = []
+        for c, r, sens in ((a, r1+e, -1), (b, r2+e, 1)):
+            for s in (-1, 1):
+                q = c + r*(d*np.cos(t) + s*n*np.sin(t)); q[i] = debut; pts.append(q)
+        p = [occ.addPoint(*q) for q in (pts[0], pts[1], pts[3], pts[2])]
+        ca, cb = a.copy(), b.copy(); ca[i] = cb[i] = debut
+        m1 = ca - d*(r1+e); m2 = cb + d*(r2+e); m1[i] = m2[i] = debut
+        l = [occ.addCircleArc(p[0], occ.addPoint(*m1), p[1], center=False), occ.addLine(p[1], p[2]),
+             occ.addCircleArc(p[2], occ.addPoint(*m2), p[3], center=False), occ.addLine(p[3], p[0])]
+        s = occ.addPlaneSurface([occ.addCurveLoop(l)])
+        v = [0, 0, 0]; v[i] = large
+        return [o for o in occ.extrude([(2, s)], *v) if o[0] == 3]
+    return D(stade(ep), stade(0.05))
+
+
+def cable(p, axe, sens):
+    """Enveloppe de sortie de cable au dos d'un moteur : connecteur + rayon de courbure (HYPOTHESE Ø8 x 25)."""
+    i = "xyz".index(axe); q = list(p); q[i] = p[i] - (25 if sens < 0 else 0)
+    return [cyl(tuple(q), axe, 25, 4)]
+
+
+def porte_outil():
+    """Cartouche de tournage : corps Ø40, nez, barreau 8 x 8 (arete a l'axe, pointe a ZO-80) ou barre Ø4."""
+    return U(cyl((0, 0, ZO-25), "z", 60, 20), cyl((0, 0, ZO-52), "z", 27, 10))
+
+
+def barreau():
+    return [box(-8, -4, ZO-80, 0, 4, ZO-52)]
+
+
+def barre_alesage():
+    return [cyl((0, 0, ZO-80), "z", 28, 2)]
+
+
+# ---------- assemblage ----------
+RETIRES_VIS = ("plateau", "cart_piece", "bague_c0", "bague_c1", "poulie_c", "poulie_c_moteur", "piece0", "piece1",
+               "mc0", "mc1", "mc2", "mc3")
+M.berceau = berceau
+G.berceau = berceau
+vis = [v for v in G.VIS if v.nom not in RETIRES_VIS]
+for k, (i, j) in enumerate([(i, j) for i in (-1, 1) for j in (-1, 1)]):
+    vis.append(Vis(f"mc{k}", (XMOT+15.5*i, 15.5*j, Z-88), (0, 0, 1), 3, 8, "berceau", "moteur_c", None, ("*",), ()))
+vis += [Vis("poulie_c", (-19.1, 0, Z-96), (1, 0, 0), 3, 9.6, None, "poulie_c", "nez", (), ()),
+        Vis("poulie_c_moteur", (XMOT, R16, Z-96), (0, -1, 0), 3, 2.6, None, "poulie_c_moteur", "moteur_c", (), ()),
+        Vis("frein_c", (0, -46, Z-72), (0, 1, 0), 5, 31, None, "berceau", "nez", ("poulie",), ())]
+for k, a in enumerate((0, 120, 240)):
+    x, y = 19*np.cos(np.radians(a)), 19*np.sin(np.radians(a))
+    vis.append(Vis(f"mandrin{k}", (round(x, 3), round(y, 3), Z-56), (0, 0, 1), 3, 10, "nez", "mandrin", None, ("*",), ()))
+G.VIS[:] = vis
+_l9 = M.pieces
+RETIRES = ("piece", "plateau_piece", "arbre_c", "bague_c0", "bague_c1", "cartouche_piece", "roulement_c0",
+           "roulement_c1", "poulie_c", "poulie_c_moteur", "moteur_c", "H_")
+OUTIL_FRAISE = ("cartouche_outil", "arbre_outil", "fraise", "bague_o0", "bague_o1", "poulie_broche",
+                "roulement_o0", "roulement_o1", "H_cart_outil")
+
+
+def pieces(tetes=True, mode=None):
+    mode = mode or MODE
+    P = {n: p for n, p in _l9(tetes=False).items() if n not in RETIRES}
+    neuf = {
+        "berceau": ("berceau", "pla", berceau),
+        "nez": ("C", "acier", nez), "mandrin": ("C", "acier", mandrin), "brut": ("C", "laiton", brut),
+        "roulement_c0": ("berceau", "acier", lambda: M.anneau((0, 0, Z-88), "z", 7, 20.95, 15.1)),
+        "roulement_c1": ("berceau", "acier", lambda: M.anneau((0, 0, Z-63), "z", 7, 20.95, 15.1)),
+        "poulie_c": ("C", "alu", lambda: poulie(0, Z-101, R60, 10.05)),
+        "moteur_c": ("berceau", "moteur", lambda: M.nema((XMOT, 0, Z-88), "z", -1)),
+        "poulie_c_moteur": ("berceau", "alu", lambda: poulie(XMOT, Z-101, R16, 2.55)),
+        "courroie_c": ("berceau", "caoutchouc", lambda: courroie((0, 0, 0), R60, (XMOT, 0, 0), R16, "z", Z-99)),
+        "courroie_bp": ("X", "caoutchouc", lambda: courroie((0, 0, Z), 26, (0, 0, Z-80), 8, "y", -80)),
+        "courroie_bo": ("Z", "caoutchouc", lambda: courroie((0, 0, ZO), 26, (0, 0, ZO+70), 8, "y", 39)),
+        "cable_c": ("berceau", "cable", lambda: cable((XMOT, 0, Z-48), "z", 1)),
+        "cable_x": ("bati", "cable", lambda: cable((G.XM+40, 0, 30), "x", 1)),
+        "cable_bp": ("X", "cable", lambda: cable((0, -128, Z-80), "y", -1)),
+        "cable_bo": ("Z", "cable", lambda: cable((0, 96, ZO+70), "y", 1)),
+    }
+    if mode == "tournage":
+        for n in OUTIL_FRAISE:
+            P.pop(n, None)
+        neuf["porte_outil"] = ("tete", "alu", porte_outil)
+        neuf["barreau"] = ("tete", "acier", barreau)
+    if mode == "alesage":
+        for n in OUTIL_FRAISE:
+            P.pop(n, None)
+        neuf["porte_outil"] = ("tete", "alu", porte_outil)
+        neuf["barre"] = ("tete", "acier", barre_alesage)
+    for n, (c, m, f) in neuf.items():
+        P[n] = (c, m, G.percee(n, f))
+    if tetes:
+        for v in G.VIS:
+            if v.a and v.a in P:
+                d = np.array(v.d, float); axe = "xyz"[int(np.argmax(np.abs(d)))]
+                q = np.array(v.p, float) - (d*v.m if d.sum() > 0 else 0)
+                P["H_"+v.nom] = (P[v.a][0], "acier", lambda q=q, axe=axe, v=v: [cyl(tuple(q), axe, v.m, 0.9*v.m)])
+    return P
+
+
+M.pieces = pieces
