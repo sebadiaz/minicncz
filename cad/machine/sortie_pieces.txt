@@ -1,0 +1,39 @@
+chape        x12   30 x  24 x  24 mm   11 cm3
+plateforme   x 2   88 x  78 x  14 mm   61 cm3
+tete_outil   x 1   59 x  54 x  55 mm   45 cm3
+tete_piece   x 1   95 x  76 x  50 mm   67 cm3
+noeud_P0bas  x 1  118 x  82 x  86 mm   96 cm3
+noeud_P0haut x 1   97 x  45 x  67 mm   64 cm3
+noeud_P1bas  x 1  118 x  72 x  68 mm   72 cm3
+noeud_P1haut x 1   97 x  65 x  96 mm   74 cm3
+noeud_P2bas  x 1  118 x  72 x  67 mm   72 cm3
+noeud_P2haut x 1   97 x  40 x  34 mm   53 cm3
+noeud_P3bas  x 1  118 x  72 x  66 mm   72 cm3
+noeud_P3haut x 1   97 x  86 x 103 mm   87 cm3
+noeud_P4bas  x 1  118 x  82 x  67 mm   72 cm3
+noeud_P4haut x 1   97 x  41 x  68 mm   64 cm3
+noeud_P5bas  x 1  118 x  81 x  85 mm   95 cm3
+noeud_P5haut x 1  118 x  79 x  80 mm   83 cm3
+noeud_O0bas  x 1  118 x  87 x  82 mm   93 cm3
+noeud_O0haut x 1  108 x  74 x 129 mm  101 cm3
+noeud_O1bas  x 1  118 x  82 x  88 mm   97 cm3
+noeud_O1haut x 1   97 x  72 x  90 mm   74 cm3
+noeud_O2bas  x 1  118 x  72 x  67 mm   72 cm3
+noeud_O2haut x 1   97 x  45 x  67 mm   64 cm3
+noeud_O3bas  x 1  118 x  72 x  68 mm   72 cm3
+noeud_O3haut x 1   97 x  45 x 101 mm   74 cm3
+noeud_O4bas  x 1  118 x  98 x  85 mm   95 cm3
+noeud_O4haut x 1   99 x  63 x  61 mm   64 cm3
+noeud_O5bas  x 1  118 x  84 x  94 mm  101 cm3
+noeud_O5haut x 1   97 x  40 x  34 mm   53 cm3
+chariot_0    x 2   25 x  48 x 100 mm   32 cm3
+chariot_1    x 2   25 x  48 x 100 mm   32 cm3
+chariot_2    x 2   30 x  55 x 100 mm   37 cm3
+chariot_3    x 2   20 x  48 x 100 mm   30 cm3
+chariot_4    x 2   20 x  48 x 100 mm   30 cm3
+chariot_5    x 2   30 x  55 x 100 mm   37 cm3
+total imprime (plein) : 2626 cm3, 52 pieces, 34 references
+chape, raideur (N/um) : {'bas': np.float64(3.1), 'moyen': np.float64(4.9), 'haut': np.float64(6.8)}
+chariots, PLA moyen (N/um) : [np.float64(27.5), np.float64(27.6), np.float64(18.5), np.float64(24.9), np.float64(25.1), np.float64(18.5)]
+nacelle_outil, raideur au point de coupe, PLA moyen (N/um) : 2.75
+nacelle_piece, raideur au point de coupe, PLA moyen (N/um) : 1.15

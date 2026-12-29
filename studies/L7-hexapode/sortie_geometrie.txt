@@ -1,0 +1,7 @@
+5500 geometries faisables sur 6000 (accessibilite, place des glissieres, course <= 140 mm)
+a=56 Rb=73 L=99 ap=15 ab=47 | smin=0.603 tiges>=33 embouts bas/haut 9/37 deg course=131
+a=55 Rb=81 L=100 ap=16 ab=48 | smin=0.579 tiges>=35 embouts bas/haut 9/37 deg course=136
+a=57 Rb=82 L=106 ap=15 ab=47 | smin=0.578 tiges>=35 embouts bas/haut 9/36 deg course=135
+a=58 Rb=77 L=107 ap=16 ab=47 | smin=0.572 tiges>=36 embouts bas/haut 8/36 deg course=131
+a=58 Rb=84 L=105 ap=16 ab=47 | smin=0.567 tiges>=37 embouts bas/haut 9/36 deg course=137
+retenue a=57 Rb=78 L=105 ap=18 ab=48 | smin=0.559 tiges>=33 embout bas 8.5 deg course=131

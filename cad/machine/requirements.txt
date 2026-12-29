@@ -1,0 +1,8 @@
+numpy==2.5.3
+scipy
+trimesh
+manifold3d
+python-fcl
+pillow
+gmsh==5.0.0
+# solveur : CalculiX 2.21 (paquet systeme calculix-ccx)

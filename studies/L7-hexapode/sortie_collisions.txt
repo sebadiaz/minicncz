@@ -1,0 +1,5 @@
+glissieres q : 80 a 214 mm ; embout chariot 8.0 deg ; rotation chape 67.9 deg
+paires a moins de 2 mm : 3
+  O:chariot        O:tige           d_min  1.1  poses 49  gamma [0, 15, 30, 45, 60, 75, 90]
+  P:chariot        P:tige           d_min  1.6  poses 48  gamma [0, 15, 30, 45, 60, 75, 90]
+  P:moteurC        P:piedH          d_min  1.5  poses  1  gamma [15]

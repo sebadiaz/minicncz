@@ -1,0 +1,14 @@
+52 tubes sans contact sur 63 poses
+tous les tubes : 181.0 um
+ 48 tubes : 181.5 um
+ 42 tubes : 182.6 um
+ 36 tubes : 184.1 um
+ 30 tubes : 186.6 um
+ 24 tubes : 190.8 um
+ 18 tubes : 200.4 um
+ 14 tubes : 221.9 um
+ 15 tubes : 217.4 um
+ 16 tubes : 213.7 um
+ 17 tubes : 212.3 um
+ 18 tubes : 211.0 um
+18 tubes retenus : 211.0 um, longueur 5.8 m, le plus long 579 mm
