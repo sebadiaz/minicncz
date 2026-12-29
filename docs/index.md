@@ -29,3 +29,5 @@ Ajouter une entrée par nouveau fichier ; les détails restent dans le fichier d
 | Étude L1 : comparaison A/B/C/D | [studies/L1](../studies/L1-benchmark-architectures/README.md) |
 | Machine 2 × 6 tiges : simulation d'ensemble | [studies/L7](../studies/L7-hexapode/README.md) |
 | Machine 2 × 6 tiges : pièces dessinées | [cad/machine](../cad/machine/README.md) |
+| Machine compacte à deux berceaux : simulation et vidéo | [studies/L8](../studies/L8-compacte/README.md) |
+| Machine compacte : pièces dessinées | [cad/compacte](../cad/compacte/README.md) |

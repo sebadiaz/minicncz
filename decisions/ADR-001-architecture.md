@@ -6,3 +6,5 @@ Statut : proposée, non acceptée. Problème : unir tournage et fraisage avec mo
 2026-12-29, mainteneur : le porte-pièce doit tourner et s'incliner indépendamment de la tête (REQ-02). Double tripode étudié en priorité, mécanismes de même mobilité non exclus : [étude L3](../studies/L3-double-tripode/README.md). Les architectures A, B et D telles que décrites ne satisfont plus REQ-02 et servent de comparateurs. Statut inchangé : proposée.
 
 2026-12-29, mainteneur : accepte 12 moteurs pour deux plateformes à six tiges. Cette architecture devient l'option étudiée en priorité ([L7](../studies/L7-hexapode/README.md), simulation non mesurée). La raideur simulée ne satisfait pas la tolérance cible, même sous 5 N ; revue indépendante FAIL. Statut inchangé : proposée.
+
+2026-12-29 (suite) : le mainteneur demande une machine simple et petite. Variante à deux berceaux étudiée ([L8](../studies/L8-compacte/README.md)) ; plus raide que L7 en simulation. Statut inchangé : proposée.

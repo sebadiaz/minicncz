@@ -4,3 +4,5 @@ Dossier réservé aux modèles natifs paramétriques et exports STEP/STL/DXF. Au
 Premier modèle : [jambe d'essai](jambe-essai/README.md), éprouvette de mesure, non validée.
 
 [Machine à 2 × 6 tiges](machine/README.md) : première géométrie d'ensemble, simulée, non validée.
+
+[Machine compacte à deux berceaux](compacte/README.md) : version simple et petite, simulée, non validée.
