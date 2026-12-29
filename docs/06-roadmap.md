@@ -16,3 +16,5 @@
 Priorité : ne pas lancer L5 comme liste d'achat avant les charges et interfaces de L3/L4. La fabricabilité sur petite FDM doit être évaluée dès L1, et mesurée sur chaque assemblage dans L6 ; ne pas attendre la maquette. Le choix du système porte-outil est ouvert (manuel, tourelle, automatisé).
 
 Backlog ouvert par L1 (détail : [étude](../studies/L1-benchmark-architectures/README.md)) : cotes restantes des pièces témoins ; L3 : collisions, passage broche/mandrin, β, partage des avances ; lecture des articles ; marge à la singularité du 3-PRS ; raideurs tangentielle et de rotule sourcées.
+
+Ouvert après REQ-11 : carte de commande pour 9 axes, broche compacte, rails, jeu des rotules du commerce.

@@ -21,5 +21,6 @@ Ajouter une entrée par nouveau fichier ; les détails restent dans le fichier d
 | Fabrication petite FDM et taux d'impression | [10-impression-fdm](10-impression-fdm.md) |
 | Pièces témoins et métrologie associée | [11-pieces-temoins](11-pieces-temoins.md) |
 | Étude L3 : double tripode | [studies/L3](../studies/L3-double-tripode/README.md) |
+| Sources d'achat autorisées et repérages | [bom/approvisionnement](../bom/approvisionnement.md) |
 | Étude L4 : petits efforts | [studies/L4](../studies/L4-petits-efforts/README.md) |
 | Étude L1 : comparaison A/B/C/D | [studies/L1](../studies/L1-benchmark-architectures/README.md) |

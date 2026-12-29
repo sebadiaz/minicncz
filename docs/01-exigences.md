@@ -14,6 +14,7 @@ Les objectifs ci-dessous sont des hypothèses de cadrage révisables, pas des sp
 | REQ-08 | Fonctionnement sûr | Analyse de risques, confinement, arrêt indépendant, contrôle qualifié |
 | REQ-09 | Taille des pièces | [Pièces témoins](11-pieces-temoins.md) Ø25 × 15 et Ø30 × 25 mm ; Ø80 reste une hypothèse d'extension ; courses à en dériver |
 | REQ-10 | Petite machine pour petits efforts (mainteneur, 2026-12-29) : petites passes, pas d'usinage lourd | [Effort de calcul](../studies/L4-petits-efforts/README.md) à confirmer (30 N proposés en tournage et fraisage) ; encombrement à minimiser |
+| REQ-11 | Pièces non imprimées achetées chez Castorama ou Amazon (mainteneur, 2026-12-29) | [Approvisionnement](../bom/approvisionnement.md) |
 
 Pièces témoins détaillées : [docs/11](11-pieces-temoins.md). Grandes plaques de châssis et cadrans : capacités séparées, pas de surdimensionnement automatique du centre de tournage.
 
