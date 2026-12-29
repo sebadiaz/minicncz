@@ -43,6 +43,37 @@ fe10 = dict(fe9, berceau=(R.fem("berceau_l10", ber10, R.cyl_r(15, lambda c: abs(
                                 (0, 0, Z-72)), (0, 0, Z-72)))
 
 
+# --- variantes geometriques (rigidite seule : NI collisions NI montage verifies) ---
+print("Elements finis : variantes")
+
+
+def support_ep():                     # montants : largeur x +-35 -> +-50
+    a, b, o = M.montant(-1), M.montant(1), M.table_x()
+    ex = [M.box(x0, y0, 43, x1, y1, Z-25) for x0, x1 in ((-50, -34), (34, 50)) for y0, y1 in ((-70, -48), (48, 70))]
+    return M.occ.fuse(o, a+b+ex)[0]
+
+
+def berceau_ep():                     # bras du berceau : largeur x +-18 -> +-26
+    o, a = l10.berceau(), M.tourillon_avant()
+    ex = [M.box(x0, y0, Z-60, x1, y1, Z+18) for x0, x1 in ((-26, -18), (18, 26)) for y0, y1 in ((-46, -34), (34, 46))]
+    return M.occ.fuse(o, a+ex)[0]
+
+
+def tete_col():                       # collier O40 autour du roulement avant Bo
+    return M.occ.fuse(M.tete(), [M.cyl((0, 34, ZO), "y", 13.5, 20)])[0]
+
+
+def portees_tete(ty, bb, c):
+    return R.cyl_r(15, lambda c: 45 < c[1] < 57)(ty, bb, c) or R.cyl_r(M.R_AR_TETE, lambda c: 80 < c[1] < 95)(ty, bb, c)
+
+
+EP = dict(
+    support_berceau=(R.fem("support_ep", support_ep, R.plan(2, 23.0), R.cyl_r(21.15, lambda c: c[2] > Z-20), (0, 0, Z)), (0, 0, Z)),
+    berceau=(R.fem("berceau_l10_ep", berceau_ep, R.cyl_r(15, lambda c: abs(c[1]) > 47), R.cyl_r(21.15), (0, 0, Z-72)), (0, 0, Z-72)),
+    tete=(R.fem("tete_col", tete_col, portees_tete, R.cyl_r(20.15, lambda c: abs(c[1]) < 10), (0, 0, ZO+5)), (0, 0, ZO+5)))
+IMPRIMEES = ("table X + montants", "berceau", "table Y", "chariot Z", "tete")
+
+
 def saut(v):
     return np.array([[0, -v[2], v[1]], [v[2], 0, -v[0]], [-v[1], v[0], 0]])
 
@@ -71,7 +102,7 @@ def rotule(a, pivot, P, kr):
 def chaine(v, n, mode, e, p):
     """v : variante ; p : point usine, repere piece."""
     x, y, z, bp, bo, c = e
-    fe = fe10 if v["l10"] else fe9
+    fe = dict(fe10 if v["l10"] else fe9, **v.get("fem", {}))
     el = [el for el in R.chaine(fe, n, bp, bo, A.Rz(c) @ p) if not el[0].startswith("broche")]
     q = A.Rz(c) @ p
     P = np.array([x, 0, Z]) + A.Ry(bp) @ q
@@ -91,6 +122,9 @@ def chaine(v, n, mode, e, p):
         kc = dict(bas=4e6, moyen=1.2e7, haut=3e7)[n]
     else:
         kc = dict(bas=30e3, moyen=61e3, haut=120e3)[n]*(v["rapport"]/1.75)**2
+        ea = dict(bas=5e3, moyen=7.5e3, haut=1e4)[n]                       # N
+        rp = 19.1 if v["rapport"] > 2 else 14.0                            # rayon de la poulie menee, mm
+        kc = 1/(1/kc + 1/(2*ea/57.0*rp**2))
     w = np.cross(a, P-o)
     el.append(("axe C", np.outer(w, w)/kc))
     # --- outil ---
@@ -99,12 +133,15 @@ def chaine(v, n, mode, e, p):
         s = paliers(ot, at, (21, -31), kb, P) + console(at, 29, 52, 12)
         s = s + (np.eye(3)-np.outer(at, at))*30**3/(3*210e3*np.pi*6**4/64)
         el.append(("broche outil", s))
+        kr = dict(bas=3e6, moyen=1e7, haut=3e7)[n]
+        el.append(("porte-outil dans la tete", rotule(at, ot+at*25, P, kr)))
     else:
         kr = dict(bas=3e6, moyen=1e7, haut=3e7)[n]                 # cartouche serree dans la tete
         el.append(("porte-outil dans la tete", rotule(at, ot+at*25, P, kr)))
         if mode == "alesage":
-            el.append(("barre d'alesage Ø4, 28 mm", (np.eye(3)-np.outer(at, at))*28**3/(3*210e3*np.pi*4**4/64)))
-    return el
+            d, E = v.get("barre", (4, 600e3))
+            el.append(("barre d'alesage", (np.eye(3)-np.outer(at, at))*28**3/(3*E*np.pi*d**4/64)))
+    return [(nm, c*v.get("echelle", {}).get(nm, 1.0)) for nm, c in el]
 
 
 def normale(mode, nom, p):
@@ -130,6 +167,17 @@ VARIANTES = {
     "L10 C 60/16": dict(l10=True, rapport=3.75, C="moteur"),
     "L10 C 60/16 + frein indexe": dict(l10=True, rapport=3.75, C="frein"),
 }
+V = VARIANTES["L10 C 60/16 + frein indexe"]
+COL = {"colonne tube 80x40": 0.2}       # tube 80x80x3 : rapport d'inertie approche (calcul grossier)
+PLEIN = {k: 2.0 for k in IMPRIMEES}
+VARIANTES.update({
+    "V2 montants + bras de berceau epaissis (EF)": dict(V, fem={k: EP[k] for k in ("support_berceau", "berceau")}),
+    "V3 barre d'alesage carbure O5 (T2 seul)": dict(V, barre=(5, 600e3)),
+    "V4 = V2 + V3": dict(V, fem={k: EP[k] for k in ("support_berceau", "berceau")}, barre=(5, 600e3)),
+    "S1 scenario : PLA a module effectif moitie (remplissage)": dict(V, echelle=PLEIN),
+    "S2 scenario : pieces imprimees 10 fois plus raides (metal), V3": dict(V, barre=(5, 600e3), echelle={k: 0.1 for k in IMPRIMEES}),
+    "X1 ecartee : tete a collier (heurte la poulie Bo)": dict(V, fem={"tete": EP["tete"]}),
+})
 
 
 def evalue(v, n):
@@ -140,8 +188,8 @@ def evalue(v, n):
         nq = A.Ry(e[3]) @ A.Rz(e[5]) @ normale(mode, nom, p)
         dn = F*1000*np.linalg.norm(C.T @ nq)
         k = (mode, nom.split()[0])
-        if d > pire.get(k, (0, 0))[0]:
-            pire[k] = (d, max(dn, pire.get(k, (0, 0))[1]))
+        prec = pire.get(k, (0, 0))
+        pire[k] = (max(d, prec[0]), max(dn, prec[1]))
     return pire
 
 
@@ -154,13 +202,18 @@ for nom, v in VARIANTES.items():
         print(f"  {k[0]:9s} {k[1]:11s}" + " | ".join(f"{n} {res[n][k][0]:6.1f} ({res[n][k][1]:5.1f})" for n in NIVEAUX))
     pire = {n: max(res[n].values())[0] for n in NIVEAUX}
     print(f"  PIRE (norme) : bas {pire['bas']:.1f} / moyen {pire['moyen']:.1f} / haut {pire['haut']:.1f}"
-          f" -> C8 (<= 15 um, moyen) : {'PASS' if pire['moyen'] <= 15 else 'FAIL'}")
+          f" -> C8 (<= 15 um, moyen) : "
+          + ("sans verdict (scenario ou variante ecartee)" if nom[0] in "SX" else 'PASS' if pire['moyen'] <= 15 else 'FAIL'))
 
 v = VARIANTES["L10 C 60/16 + frein indexe"]
-pm = max(POSES, key=lambda t: np.linalg.eigvalsh(sum(c for _, c in chaine(v, "moyen", t[0], t[2], t[3])))[-1])
-el = chaine(v, "moyen", pm[0], pm[2], pm[3])
-ref = np.linalg.eigvalsh(sum(c for _, c in el))[-1]
-print(f"\nSensibilite a la pire pose ({pm[0]}, {pm[1]}), {ref*F*1000:.1f} um : gain si l'element etait rigide")
-for nom, g in sorted(((nm, (ref-np.linalg.eigvalsh(sum(c for m, c in el if m != nm))[-1])*F*1000) for nm, _ in el),
-                     key=lambda t: -t[1]):
-    print(f"  {nom:30s}{g:6.1f}")
+
+
+def pire_moyen(echelle):
+    return max(a for a, _ in evalue(dict(v, echelle=echelle), "moyen").values())
+
+
+ref = pire_moyen({})
+noms = sorted({m for mode, _, e, p in POSES for m, _ in chaine(v, "moyen", mode, e, p)})
+print(f"\nSensibilite sur la pire de toutes les poses ({ref:.1f} um), un element a la fois, souplesse x0 / x1/3 / x3")
+for nom, g in sorted(((m, [pire_moyen({m: f}) for f in (0, 1/3, 3)]) for m in noms), key=lambda t: t[1][0]):
+    print(f"  {nom:30s}{g[0]:7.1f}{g[1]:7.1f}{g[2]:7.1f}")

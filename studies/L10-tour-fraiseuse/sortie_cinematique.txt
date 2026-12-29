@@ -1,0 +1,1 @@
+direct/inverse : 4.26e-14 mm ; contre assemblage.poses : 6.39e-14 mm (500 tirages)

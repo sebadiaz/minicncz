@@ -28,6 +28,12 @@ def recule(e, d=GARDE):
     return r
 
 
+def tours(e, angle=360.0):
+    """Meme position, la broche piece tourne (les mors et les vis ne sont pas de revolution)."""
+    f = e.copy(); f[5] = angle
+    return [f, e]
+
+
 def operation(nom, travail):
     """approche, travail, retrait : la coupe (contact outil/brut) n'est autorisee que sur ces trois segments."""
     s = [(f"{nom}: approche", True, recule(travail[0]))]
@@ -38,11 +44,15 @@ def operation(nom, travail):
 def gamme(mode):
     bas_outil = max(BAS + 3, l10.MORS + 3)       # 3 mm au-dessus des mors (HYPOTHESE)
     if mode == "tournage":
-        return [("dressage", operation("dressage", [etape((-RB-1, 0, FACE)), etape((-RA, 0, FACE))])),
-                ("chariotage", operation("chariotage", [etape((-RF, 0, FACE+1)), etape((-RF, 0, bas_outil))]))]
+        d0, d1 = etape((-RB-1, 0, FACE)), etape((-RA, 0, FACE))
+        h0, h1 = etape((-RF, 0, FACE+1)), etape((-RF, 0, bas_outil))
+        dehors = etape((-RB-1, 0, bas_outil))               # degagement radial avant de remonter
+        return [("dressage", operation("dressage", [d0, *tours(d0), d1, *tours(d1)])),
+                ("chariotage", operation("chariotage", [h0, h1, *tours(h1), dehors]))]
     if mode == "alesage":
         fond = FACE - 12                        # barre Ø4 : porte-a-faux limite
-        return [("alesage", operation("alesage", [etape((-(RA-2), 0, FACE+1)), etape((-(RA-2), 0, fond))]))]
+        a0, a1 = etape((-(RA-2), 0, FACE+1)), etape((-(RA-2), 0, fond))
+        return [("alesage", operation("alesage", [a0, a1, *tours(a1), a0]))]     # ressort par le meme chemin
     h = FACE - 9
     ops = []
     for c in (0.0, 180.0):

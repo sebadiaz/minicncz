@@ -21,3 +21,8 @@ entrée datée qui dit pourquoi ; jamais pour faire passer une variante. Statuts
 
 Rappels : 5 N est une hypothèse de dimensionnement ([ADR-002](../../decisions/ADR-002-effort-5N.md)), pas une capacité
 mesurée. C8 à 15 µm est une proposition du coordinateur, à confirmer par le métrologue et le mainteneur.
+
+## Entrée du 2026-12-29 (après revue métrologique)
+C8 reste **inchangé** et jugé comme écrit. La revue note qu'il n'est pas dérivé : ±0,05 sur un diamètre ne laisse que
+±25 µm au rayon. Un budget **par cote** remplacera C8 quand le mainteneur aura précisé la portée de ±0,05 (diamètre,
+position, longueur) et si la correction par passes d'essai est admise. Ce changement ne peut que durcir ou détailler.

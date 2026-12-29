@@ -24,7 +24,9 @@ if __name__ == "__main__":
     N.pieces_mat = {n: p[1] for n, p in P.items()}
     T = C.A.poses(0, 0, 0, 0, N.LEVE)
     leves = {n: m.transform(T[P[n][0]][:3].tolist()) for n, m in objs.items()}
-    e = N.verifie_vis(objs, leves, {n: p[0] for n, p in P.items()})
+    # les courroies sont posees APRES toutes les vis ; leur pose et leur tension ne sont pas verifiees (pas de tendeur)
+    sans = lambda d: {n: m for n, m in d.items() if not n.startswith("courroie_")}
+    e = N.verifie_vis(sans(objs), sans(leves), {n: p[0] for n, p in P.items()})
     print(f"vis en defaut : {len(e)}")
     for n, pb in e:
         print(f"  {n}: {' ; '.join(pb)}")

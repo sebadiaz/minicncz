@@ -33,7 +33,8 @@ CONTACTS = [
     ("roulement_bp", "montant_", "logement"), ("roulement_bp", "berceau", "portee"), ("roulement_bp", "tourillon_avant", "portee"),
     ("roulement_bo", "chariot_z", "logement"), ("roulement_bo", "tete", "portee"), ("poulie_bp", "tourillon_avant", "calage"),
     ("poulie_bo", "tete", "calage"), ("rondelle_bo", "roulement_bo", "arret axial"), ("rondelle_bo", "tete", "appui"),
-    ("courroie_c", "poulie_c", "courroie"), ("courroie_bp", "poulie_bp", "courroie"), ("courroie_bo", "poulie_bo", "courroie"),
+    ("courroie_c", "poulie_c", "courroie"),
+    ("roulement_c", "poulie_c", "bossage sur bague interieure"), ("roulement_bo_av", "poulie_bo", "bossage sur bague interieure"), ("courroie_bp", "poulie_bp", "courroie"), ("courroie_bo", "poulie_bo", "courroie"),
     ("cable_c", "moteur_c", "sortie de cable"), ("cable_x", "moteur_x", "sortie"), ("cable_bp", "moteur_bp", "sortie"),
     ("cable_bo", "moteur_bo", "sortie"), ("porte_outil", "barreau", "outil serre"), ("porte_outil", "barre", "outil serre"),
     ("porte_outil", "tete", "logement"), ("cartouche_outil", "tete", "logement"),
@@ -65,6 +66,7 @@ def charge(mode, tetes=True):
     out = {}
     for nom, (c, m, v, f) in brut.items():
         man = mf.Manifold(mf.Mesh(v, f))
+        man = man.simplify(0.005)
         assert man.volume() > 0, nom
         out[nom] = (c, m, man)
     return out
@@ -106,8 +108,15 @@ class Controle:
         def obj(n):
             if n not in objs:
                 objs[n] = self.p[n][2].transform(Ts[self.p[n][0]][:3].tolist())
-                boites[n] = np.array(objs[n].bounding_box())
             return objs[n]
+
+        def boite(n):                                  # boite englobante des 8 coins : majore, ne coupe pas le maillage
+            if n not in boites:
+                b = np.array(self.p[n][2].bounding_box())
+                coins = np.array([[b[3*i], b[3*j+1], b[3*k+2], 1] for i in (0, 1) for j in (0, 1) for k in (0, 1)])
+                v = (coins @ Ts[self.p[n][0]].T)[:, :3]
+                boites[n] = np.r_[v.min(0), v.max(0)]
+            return boites[n]
         for a, b in self.paires:
             r = self.marge.get((a, b))
             if r is not None and r > 2*delta:
@@ -121,11 +130,12 @@ class Controle:
             if rel in self.memo:                               # meme position relative : meme resultat
                 g, v = self.memo[rel]
             else:
-                oa, ob = obj(a), obj(b)
-                g = ecart_boites(boites[a], boites[b])
+                g = ecart_boites(boite(a), boite(b))
+                v = 0.0
                 if g <= s + 4:
-                    g = oa.min_gap(ob, s + 4)
-                v = (oa ^ ob).volume() if g < 1e-3 else 0.0
+                    g = obj(a).min_gap(obj(b), s + 4)
+                    if g < 1e-3:
+                        v = (obj(a) ^ obj(b)).volume()
                 self.memo[rel] = g, v
             self.marge[a, b] = 1e9 if ca == cb else g - s
             if g < s and not en_coupe and not (ca == cb and v <= 1.0):   # meme corps : seule la penetration compte

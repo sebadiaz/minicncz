@@ -41,7 +41,7 @@ def berceau():
 def nez():
     """Nez de broche : flasque du mandrin + arbre Ø30 dans deux 6806 (acier ou alu : exception a l'impression)."""
     z = Z
-    return D(U(cyl((0, 0, z-56), "z", 6, 24), cyl((0, 0, z-63), "z", 7, 15), cyl((0, 0, z-88), "z", 25, 14.5),
+    return D(U(cyl((0, 0, z-55), "z", 5, 24), cyl((0, 0, z-56), "z", 1, 16), cyl((0, 0, z-63), "z", 7, 15), cyl((0, 0, z-88), "z", 25, 14.5),
                cyl((0, 0, z-88), "z", 7, 15), cyl((0, 0, z-101), "z", 13, 10)), cyl((0, 0, z-102), "z", 60, 6))
 
 
@@ -118,10 +118,10 @@ for k, (i, j) in enumerate([(i, j) for i in (-1, 1) for j in (-1, 1)]):
     vis.append(Vis(f"mc{k}", (XMOT+15.5*i, 15.5*j, Z-88), (0, 0, 1), 3, 8, "berceau", "moteur_c", None, ("*",), ()))
 vis += [Vis("poulie_c", (-19.1, 0, Z-96), (1, 0, 0), 3, 9.6, None, "poulie_c", "nez", (), ()),
         Vis("poulie_c_moteur", (XMOT, R16, Z-96), (0, -1, 0), 3, 2.6, None, "poulie_c_moteur", "moteur_c", (), ()),
-        Vis("frein_c", (0, -46, Z-72), (0, 1, 0), 5, 31, None, "berceau", "nez", ("poulie",), ())]
+        Vis("frein_c", (-26, 0, Z-72), (1, 0, 0), 5, 11.6, None, "berceau", "nez", (), ())]
 for k, a in enumerate((0, 120, 240)):
     x, y = 19*np.cos(np.radians(a)), 19*np.sin(np.radians(a))
-    vis.append(Vis(f"mandrin{k}", (round(x, 3), round(y, 3), Z-53), (0, 0, 1), 3, 8, "nez", "mandrin", None, ("*",), ("nez",)))
+    vis.append(Vis(f"mandrin{k}", (round(x, 3), round(y, 3), Z-51.8), (0, 0, 1), 3, 8, "nez", "mandrin", None, ("*",), ("nez",)))
 for k, zz in enumerate((ZO-48, ZO-41)):
     vis.append(Vis(f"barreau{k}", (-4, -10, zz), (0, 1, 0), 3, 6, None, "porte_outil", "barreau", ("piece", "brut", "mandrin"), ()))
 G.VIS[:] = vis
@@ -150,7 +150,7 @@ def pieces(tetes=True, mode=None):
         "cable_c": ("berceau", "cable", lambda: cable((XMOT, 0, Z-44), "z", 1)),
         "cable_x": ("bati", "cable", lambda: cable((G.XM+40, 0, 30), "x", 1)),
         "cable_bp": ("X", "cable", lambda: cable((0, -128, Z-80), "y", -1)),
-        "cable_bo": ("Z", "cable", lambda: cable((0, 96, ZO+70), "y", 1)),
+        "cable_bo": ("Z", "cable", lambda: cable((21, 86, ZO+70), "x", 1)),     # sortie laterale : moteur a orienter ainsi
     }
     if mode == "tournage":
         for n in OUTIL_FRAISE:
@@ -164,6 +164,17 @@ def pieces(tetes=True, mode=None):
         neuf["barre"] = ("tete", "acier", barre_alesage)
     for n, (c, m, f) in neuf.items():
         P[n] = (c, m, G.percee(n, f))
+
+    # corrections de frottements herites de L9, trouves par controle.py
+    def evide(n, outil):
+        c, m, f = P[n]
+        P[n] = (c, m, lambda: D(f(), outil()))
+    evide("table_y", lambda: cyl((0, 90, 19), "y", 76, 5.2))           # la vis Y frottait sous la table (y 160..165)
+    evide("montant_arriere", lambda: cyl((0, 55, Z), "y", 1.2, 16.5))  # le tourillon frottait l'epaulement
+    evide("montant_arriere", lambda: cyl((0, 55, Z), "y", 16, 15.7))   # et 0,15 mm sur sa longueur
+    evide("chariot_z", lambda: cyl((0, 60, ZO), "y", 20, 15.7))        # 0,15 mm autour du tourillon de tete
+    P["poulie_bo"] = ("tete", P["poulie_bo"][1], G.percee("poulie_bo", lambda: U(
+        M.anneau((0, 37, ZO), "y", 9, 26, 15.1), M.anneau((0, 46, ZO), "y", 1.5, 16.5, 15.1))))   # bague interieure seule
     if tetes:
         for v in G.VIS:
             if v.a and v.a in P:
