@@ -64,7 +64,7 @@ def liste(ZP, ZO, XM, BAS):
           avant=("table", "patin", "montant", "berceau", "rail_x", "vis"))
     for k, i in enumerate((-1, 1)):
         for s, y in (("montant_avant", -59), ("montant_arriere", 59)):
-            v(f"{s}{k}", (25*i, y, 33), Z, 4, 40, "table_x", s, avant=("*",))
+            v(f"{s}{k}", (25*i, y, 37), Z, 4, 36, "table_x", s, avant=("*",), perce=("table_x",))   # tete noyee
         v(f"colonne{k}", (25*i, 107, 50), Y, 4, 14, "table_y", "tube_colonne_80x40",
           avant=("table_x", "montant", "berceau", "chariot", "patin_z", "rail_z", "vis", "palier", "moteur"))
         v(f"smx{k}", (145, 24*i, 14), mZ, 3, 10, "support_moteur_x", "platine_x", avant=("table", "patin", "vis"))
