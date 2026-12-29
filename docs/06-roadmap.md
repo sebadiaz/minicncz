@@ -20,3 +20,5 @@ Backlog ouvert par L1 (détail : [étude](../studies/L1-benchmark-architectures/
 Ouvert après REQ-11 : carte de commande pour 9 axes, broche compacte, rails, jeu des rotules du commerce.
 
 Encombrement ([première vérification](../studies/L5-encombrement/README.md), non relue) : tête porte-pièce courte à concevoir ; broche 500 W écartée pour ce montage.
+
+Prochaine mesure : [jambe d'essai](../cad/jambe-essai/README.md) (raideur latérale et jeu), NOT RUN.

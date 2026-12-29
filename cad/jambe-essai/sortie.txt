@@ -1,0 +1,4 @@
+pied: 84 x 54 x 28 mm, 94 cm3 plein
+tete: 46 x 42 x 20 mm, 25 cm3 plein
+interferences avec tiges, ecrous, rondelles : aucune
+tiges M8 : 2 x 55 mm (couper a 55)
