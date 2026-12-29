@@ -28,6 +28,8 @@ def section(cote, ep):
 
 ACIER = dict(E=200e3, G=77e3)
 CP = dict(E=8e3, G=2e3)                      # contreplaque
+PLA = dict(E=2.5e3, G=0.93e3)                # bras imprimes des noeuds
+BRAS = dict(A=24*24, I=24**4/12, J=0.14*24**4)
 TUBE20, TUBE30 = section(20, 1.5), section(30, 2.0)
 PLATEAU = dict(A=18*40, I=18*40**3/12*0.5 + 40*18**3/12*0.5, J=0.25*40*18**3)
 
@@ -102,7 +104,7 @@ def module(m, T0, R0, p, R, kr, opt):
         nb = m.noeud(w(c+[0, 0, 15])); m.poutre(n0, nb, ACIER, opt["colonne"]); m.poutre(nb, nc, ACIER, opt["colonne"]); m.poutre(nc, n1, ACIER, opt["colonne"])
         bout = c*(1+DEBORD/np.linalg.norm(c))
         e0, e1_ = m.noeud(w(bout+[0, 0, 15])), m.noeud(w(bout+[0, 0, COL_L-15]))
-        m.poutre(nb, e0, ACIER, TUBE20); m.poutre(n1, e1_, ACIER, TUBE20)
+        m.poutre(nb, e0, PLA, BRAS); m.poutre(n1, e1_, PLA, BRAS)
         chariot = m.noeud(w(c+[0, 0, q[i]]))
         e1, e2, e3 = R0 @ [np.cos(t), np.sin(t), 0], R0 @ [-np.sin(t), np.cos(t), 0], R0[:, 2]
         Q = np.array([e1, e2, e3])
@@ -234,6 +236,8 @@ if __name__ == "__main__":
     for quoi in ("tige", "vis", "rail", "rail_rot", "broche"):
         kr = dict(base); kr[quoi] *= 1e3
         print(f"  {quoi:9s} : {ref-balaie(kr):5.1f} um gagnes sur {ref:.1f}")
+    vis = [balaie(dict(base, vis=v)) for v in (2e3, 5e2)]
+    print(f"\nSensibilite a la vis et a son support : 2 N/um -> {vis[0]:.0f} um ; 0,5 N/um -> {vis[1]:.0f} um")
     print(f"  nacelles  : {ref-balaie(dict(base, nacelles=None)):5.1f} um gagnes")
     for nom in ("ACIER", "CP"):
         mat = globals()[nom]; old = dict(mat)

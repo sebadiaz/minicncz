@@ -25,4 +25,4 @@ Prochaine mesure : [jambe d'essai](../cad/jambe-essai/README.md) (raideur latér
 
 Après simulation ([L6](../studies/L6-simulation/README.md), non relue) : essai de jambe suspendu ; comparer tripodes et six tiges (collisions, rotules, commande) avant toute pièce.
 
-12 moteurs acceptés par le mainteneur ([L7](../studies/L7-hexapode/README.md), 2026-12-29) : géométrie, collisions, cage et pièces simulées ; flèche 0,33 mm sous 30 N, cible non atteinte. Ouvert : raideur (chaîne de tige, bâti) ou réduction des efforts ; nœuds de cage ; azimuts et trajectoires ; vitesse de broche pièce ; carte à 13 axes ; cotes des composants.
+12 moteurs acceptés par le mainteneur ([L7](../studies/L7-hexapode/README.md), 2026-12-29) : revue indépendante FAIL (cage et nœuds en interférence) ; flèche simulée 0,42 mm sous 30 N, 0,07 mm sous 5 N, cible non atteinte. Ouvert : raideur (chaîne de tige, bâti) ou réduction des efforts ; nœuds de cage ; azimuts et trajectoires ; vitesse de broche pièce ; carte à 13 axes ; cotes des composants.

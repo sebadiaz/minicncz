@@ -73,7 +73,7 @@ def chape():
     corps = union([box(-22, -12, -12, -10.5, 12, 12), box(-11.5, 5.5, -12, 0, 12, 12), box(-11.5, -12, -12, 0, -5.5, 12),
                    cyl([0, 5.5, 0], [0, 12, 0], 8), cyl([0, -12, 0], [0, -5.5, 0], 8)])
     return moins(corps, [cyl([-25, 0, 0], [-9, 0, 0], 2.65), cyl([0, -14, 0], [0, 14, 0], 3.1),
-                         cyl([-10.5, 0, 0], [-7, 0, 0], 4.8)])
+                         cyl([-15.5, 0, 0], [-10.5, 0, 0], 4.8)])
 
 
 def plateforme():
@@ -103,18 +103,20 @@ def chariot(i, b, u):
     bossage = [cyl(p0, p1, 11.0)]
     m = c - 9.0*b
     bossage.append(box(FACE_PATIN+4, m[1]-13, -20, max(m[0]+3, FACE_PATIN+8), m[1]+13, 20))
-    oreille = box(FACE_PATIN, min(12*s, 34*s), -12, FACE_PATIN+12, max(12*s, 34*s), 12)
+    oreille = box(FACE_PATIN, min(12*s, 34*s), -12, FACE_PATIN+16, max(12*s, 34*s), 12)
     corps = union([base, oreille, *bossage])
     trous = [cyl(c+4*b, c-20*b, 3.1)]                                   # boulon M6
     trous.append(cyl(c+30*b, c-4.6*b, 11.5))                            # degagement de la tete d'embout
     # fente laterale pour l'ecrou M6 du boulon d'embout (10,2 x 5,3 sur plats)
     q = np.cross(b, [0, 0, 1.0]); q /= np.linalg.norm(q); r = np.cross(b, q)
-    fente = box(0, 0, 0, 5.3, 10.2, 22)
+    fente = box(0, 0, 0, 5.3, 10.2, 34)
     o = c - 12.0*b - 5.1*q - 6.0*r
     occ.affineTransform([fente], [b[0], q[0], r[0], o[0], b[1], q[1], r[1], o[1], b[2], q[2], r[2], o[2]])
     trous.append(fente)
     vis = np.array([VIS[0], VIS[1]*s, 0])
     trous.append(cyl(vis+[0, 0, -60], vis+[0, 0, 60], 5.3))             # ecrou T8 (corps Ø10,2)
+    for dx, dy in ((8.0, 0.0), (0.0, -8.0*s)):                           # bride de l'ecrou T8 (cotes a verifier)
+        trous.append(cyl(vis+[dx, dy, -20], vis+[dx, dy, 20], 1.7))
     for z in (-35, -15, 15, 35):
         for y in (-10, 10):
             trous.append(cyl([FACE_PATIN-1, y, z], [FACE_PATIN+9, y, z], 1.7))

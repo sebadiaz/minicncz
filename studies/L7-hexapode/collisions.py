@@ -73,6 +73,7 @@ def module(nom, T0, W, p, R, col_l):
         v = Q.T @ [pieces.VIS[0], pieces.VIS[1]*pieces.cote_vis(i), 0]
         ajoute(f"chariot{i}", cyl(c+v+[0, 0, q[i]+12], c+v+[0, 0, q[i]+17], 11), np.eye(4))
         ajoute(f"vis{i}", cyl(c+v, c+v+[0, 0, col_l], 4), np.eye(4))
+        ajoute(f"moteurZ{i}", trimesh.creation.box((42, 42, 40), T(np.eye(3), [0, 0, -20])), T(Q.T, c+v))
         ajoute(f"colonne{i}", trimesh.creation.box((30, 30, col_l), T(np.eye(3), [0, 0, col_l/2])), T(Q.T, c))
         m = 0 if nom == "P:" else 1
         if NOEUDS:
@@ -85,9 +86,12 @@ def module(nom, T0, W, p, R, col_l):
 
 def lies(a, b):
     """Paires en contact par construction."""
-    if "T:" in (a[:2], b[:2]):                       # tube de cage : seuls ses noeuds le touchent
-        autre = b if a[:2] == "T:" else a
-        return autre[2:].startswith(("pied", "tube"))
+    if "T:" in (a[:2], b[:2]):                       # un tube ne touche que ses deux noeuds
+        if a[:2] == b[:2]:
+            return False
+        tube, autre = (a, b) if a[:2] == "T:" else (b, a)
+        bouts = mc.DESSIN["entretoises"][int(tube[6:])]
+        return autre in {f"{'PO'[m]}:pied{'BH'[h]}{i}" for m, i, h in bouts}
     if a[:2] != b[:2]:
         return False
     x, y = a[2:], b[2:]
@@ -98,7 +102,9 @@ def lies(a, b):
         return True
     if t == {"plat", "chape"}:
         return True
-    if t <= {"colonne", "piedB", "piedH", "vis", "socle"}:
+    if t <= {"colonne", "piedB", "piedH", "vis", "moteurZ"} and meme:
+        return True
+    if "socle" in t and t <= {"colonne", "piedB", "vis", "socle"}:
         return True
     if meme and (t <= {"chariot", "colonne", "vis", "oeilB"} or t <= {"tige", "oeilB", "oeilH"} or t <= {"chape", "oeilH", "tige"}):
         return True

@@ -1,7 +1,7 @@
 # Machine à 2 × 6 tiges — pièces (2026-12-29)
 
-**Ne pas acheter ni imprimer pour l'instant.** Voir [l'étude L7](../../studies/L7-hexapode/README.md) :
-la flèche simulée dépasse largement la cible, et les cotes des composants du commerce ne sont pas vérifiées.
+**Revue FAIL : ne pas acheter ni imprimer.** Pièces fixes qui se traversent (cage, nœuds, moteurs). Voir [l'étude L7](../../studies/L7-hexapode/README.md) :
+la flèche simulée dépasse la cible, et les cotes des composants du commerce ne sont pas vérifiées.
 
 ![assemblage](apercu.png)
 

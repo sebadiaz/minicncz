@@ -1,14 +1,32 @@
 # L7 — Machine à deux plateformes à six tiges (simulation d'ensemble)
 
-Date : 2026-12-29. Décision d'entrée : le mainteneur accepte 12 moteurs d'axes. **Revue indépendante : à faire.**
+Date : 2026-12-29. Décision d'entrée : le mainteneur accepte 12 moteurs d'axes.
+**Revue indépendante : FAIL** (2026-12-29). **Rien n'est imprimable ni achetable en l'état.**
 Statut de tous les chiffres : **simulation ou calcul** sur hypothèses ; aucune mesure.
 
 ## Réponse courte
-- La géométrie permet 0 à 90° entre axes, sans contact sur les 63 poses testées (jeu minimal 1,1 mm).
-- Les pièces sont dessinées : [cad/machine](../../cad/machine/README.md).
-- **La raideur ne permet pas la cible ±0,05 mm sous 30 N** : flèche 0,33 mm (0,24 à 0,53 selon hypothèses),
-  0,11 mm sous 10 N. Même avec chapes et chariots en aluminium : 0,25 mm sous 30 N, 0,04 mm sous 5 N.
-  Jeux, qui s'ajoutent, non comptés.
+- Les pièces **mobiles** ne se heurtent pas sur les 63 poses testées (jeu tige–chariot 1,1 mm), de 0 à 90°,
+  **à profondeur de coupe fixe et un seul azimut**.
+- Les pièces **fixes** se traversent : tubes de la cage entre eux et dans les nœuds, nœuds voisins entre eux,
+  moteurs d'axes dans les socles. La cage et les nœuds sont à refaire.
+- **Raideur insuffisante pour ±0,05 mm** : flèche 0,42 mm sous 30 N (0,33 à 0,61), 0,14 mm sous 10 N,
+  0,07 mm sous 5 N. Chapes et chariots en aluminium : 0,056 mm sous 5 N. Jeux non comptés, et la cage
+  calculée est celle qui se traverse.
+
+## Constats de revue non corrigés
+1. Cage et nœuds : interférences ; tubes impossibles à enfiler dans des douilles borgnes entre nœuds fixes.
+2. Moteurs d'axes : pas de logement dans les socles ; vis sans coupleur ni butée axiale.
+3. Accès aux vis de semelle gêné par les bras ; une vis moteur tombe dans la paroi du manchon (`noeud_P0bas`).
+4. Aucune avance en profondeur simulée : avec 10 mm de recul d'outil, des poses sortent déjà de la course.
+   La course verticale demandée (±25) n'est donc pas tenue.
+5. Appuis (trois pieds encastrés) et guidage en roulis des chariots favorables ; avec des appuis simples ou un roulis
+   dix fois plus souple, la revue trouve environ 25 à 35 % de flèche en plus (sur le modèle précédent).
+6. Chape : raideur publiée prise dans une direction que la tige ne charge pas ; face arrière supposée encastrée.
+7. Convergence de maillage et trajectoires entre poses : non vérifiées.
+
+Corrigés depuis : contrôle de collision des tubes, nœuds et moteurs ; fente de l'écrou M6 ; lamage de la vis de pivot ;
+perçages de l'écrou T8 ; bras de nœud modélisés en PLA au lieu d'acier. Corrections non relues.
+La cinématique des tiges a été confirmée par la revue avec un calcul indépendant.
 
 ## Géométrie retenue
 Rayon de plateforme 57, rayon des glissières 78, tiges 105, demi-écarts angulaires 18° / 48°, colonnes à 126 mm de l'axe,
@@ -18,23 +36,20 @@ Course utile des glissières 134 mm (cotes 80 à 214). Recherche aléatoire puis
 Décalages de pièce simulés : ±15 mm (x), ±10 mm (y). Module outil recentré de 7 mm.
 
 ## Assemblage (`collisions.py`)
-Inclinaisons γ = 0 à 90° par pas de 15° avec neuf décalages. Une seule direction d'inclinaison relative (un azimut) :
-les autres azimuts de la pièce s'obtiennent par sa rotation, **hypothèse non simulée**. Trajectoires entre poses non vérifiées.
-Embout côté chariot : 8,0° au plus. Rotation de la chape sur son pivot : jusqu'à 68°.
+Inclinaisons γ = 0 à 90° par pas de 15° avec neuf décalages (`sortie_collisions.txt`). Les autres azimuts
+s'obtiendraient par rotation de la pièce : **hypothèse non simulée**. Embout côté chariot : 8,0° au plus.
+Rotation de la chape sur son pivot : jusqu'à 68°.
 
 ## Bâti (`entretoises.py`)
-Les deux plateaux hauts prévus au départ se traversaient. Remplacés par une cage de 18 tubes 20×20 reliant des bras
-de 45 mm en pied et tête de colonne ; chaque tube retenu ne touche rien sur les 63 poses et fait au moins 35° avec
-ses voisins. Sélection gloutonne : pas un optimum. Le module outil n'est porté que par cette cage.
+Les deux plateaux hauts prévus au départ se traversaient. La cage de 18 tubes qui les remplace évite les pièces
+mobiles, mais **pas elle-même** : la sélection ignorait les contacts entre tubes et avec les nœuds. À refaire.
 
 ## Raideur (`machine.py`, `sortie_machine.txt`)
-Poutres pour colonnes, tubes et socles ; barres pour les tiges ; chape, chariot et plateforme + tête par éléments
-finis (CalculiX, PLA 1,6 / 2,5 / 3,5 GPa). Hypothèses N/µm (moyen) : embout 20, pivot de chape 10, vis 10, patins 50, broche 10.
-Contributions (flèche supprimée si l'élément était rigide) : chaîne de tige 139 µm, cage acier 106, socles 70,
-plateformes et têtes 37, vis 26. Les gains ne s'additionnent pas.
-
-**Optimisme du modèle** : nœuds imprimés de la cage, vis d'assemblage, liaisons aux colonnes et collages
-plateforme–tête supposés parfaits. Les nœuds n'ont pas été calculés. La réalité sera plus molle.
+Poutres pour colonnes, tubes, bras et socles ; barres pour les tiges ; chape, chariot et plateforme + tête par
+éléments finis (CalculiX, PLA 1,6 / 2,5 / 3,5 GPa). Hypothèses N/µm (moyen) : embout 20, pivot de chape 10, vis 10,
+patins 50, broche 10. Sensibilité : vis et support à 2 N/µm → 0,52 mm ; à 0,5 N/µm → 0,92 mm sous 30 N.
+Contributions (flèche supprimée si l'élément était rigide) : cage acier et bras 170 µm, chaîne de tige 141,
+socles 124, plateformes et têtes 37, vis 26. Les gains ne s'additionnent pas.
 
 ## Actionneurs (`efforts_moteurs.py`)
 Sous 30 N (sans le poids) : 58 N au plus dans une tige, 0,21 N·m par vis (rendement 0,3 supposé) ; 2,5 µm par micro-pas.
@@ -45,6 +60,6 @@ commande à 13 axes (aucune carte conforme à REQ-11 trouvée) ; vitesse de broc
 ne donne qu'environ 600 tr/min, hypothèse : lent pour tourner) ; capotage, arrêt d'urgence, fins de course ([sécurité](../../docs/05-securite.md)).
 
 ## Reproduire
-Dépendances : [requirements](../../cad/machine/requirements.txt). `geometrie.py` (≈ 4 min), `entretoises.py` (≈ 9 min, écrit
+Dépendances : [requirements](../../cad/machine/requirements.txt). La sélection de `entretoises.py` utilise le modèle sans pièces imprimées. `geometrie.py` (≈ 4 min), `entretoises.py` (≈ 9 min, écrit
 `entretoises.json`), `../../cad/machine/pieces.py` (écrit `pieces_raideurs.json`), `machine.py`, `collisions.py`,
 `efforts_moteurs.py`. Au premier passage, lancer `pieces.py` avant `entretoises.py`, puis de nouveau après.
