@@ -33,3 +33,4 @@ Ajouter une entrée par nouveau fichier ; les détails restent dans le fichier d
 | Machine compacte : pièces dessinées | [cad/compacte](../cad/compacte/README.md) |
 | Machine à deux berceaux agrandie : simulation et vidéo | [studies/L9](../studies/L9-grande/README.md) |
 | Machine agrandie : pièces | [cad/grande](../cad/grande/README.md) |
+| Éprouvette du frein et des logements de roulements | [cad/eprouvette-frein](../cad/eprouvette-frein/README.md) |

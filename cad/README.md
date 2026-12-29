@@ -8,3 +8,5 @@ Premier modèle : [jambe d'essai](jambe-essai/README.md), éprouvette de mesure,
 [Machine compacte à deux berceaux](compacte/README.md) : version simple et petite, simulée, non validée.
 
 [Version agrandie](grande/README.md) (pièce Ø60 × 40) : remplace la géométrie compacte, non relue.
+
+[Éprouvette de frein](eprouvette-frein/README.md) : premier essai réel proposé (sans moteur).

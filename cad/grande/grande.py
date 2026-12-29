@@ -80,13 +80,14 @@ def table_y():
 
 
 def plateau():
-    """Porte-piece : la piece est vissee par dessous (2 M3), le moyeu se pince sur le nez de broche (M4)."""
+    """Porte-piece : la piece est vissee par dessous (2 M3), le moyeu est arrete sur le nez de broche par une vis pointeau M3."""
     z = M.ZP
     return D(U(cyl((0, 0, z+BAS-6), "z", 6, 25), cyl((0, 0, z-26), "z", 12.5, 14.5)), cyl((0, 0, z-26), "z", 12.5, 9.55))
 
 
 M.montant, M.berceau, M.tourillon_avant, M.chariot_z, M.tete = montant, berceau, tourillon_avant, chariot_z, tete
 M.table_x, M.table_y = table_x, table_y
+M.DZ_PATIN, M.R_AR_BO, M.R_AR_TETE = (-28, 35), 18.65, 12.5      # lus par raideur.py
 VIS = visserie.liste(M.ZP, M.ZO, XM, BAS)
 
 

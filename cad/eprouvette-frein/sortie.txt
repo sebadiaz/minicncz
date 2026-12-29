@@ -1,0 +1,4 @@
+palier_frein        70 x   22 x   50 mm     62 cm3
+arbre_levier       124 x   29 x   32 mm     33 cm3
+logement_6806       50 x   50 x    9 mm      6 cm3
+logement_6805       45 x   45 x    9 mm      5 cm3

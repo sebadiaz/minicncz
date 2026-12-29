@@ -91,10 +91,14 @@ def pieces_fem():
                 and 34.9 < c[2] < 64)
     out["table_y"] = (fem("table_y", M.table_y, plan(2, 13.0), fourreau, (0, 135, 50)), (0, 135, 50))
     def chariot():
-        o = M.chariot_z(); patins = [M.box(sx-13.5, 102, zo+dz-22.5, sx+13.5, 103, zo+dz+22.5) for sx in (-25, 25) for dz in (-24, 40)]
+        o = M.chariot_z(); patins = [M.box(sx-13.5, 102, zo+dz-22.5, sx+13.5, 103, zo+dz+22.5) for sx in (-25, 25) for dz in getattr(M, "DZ_PATIN", (-24, 40))]
         return occ.fuse(o, patins)[0]
-    out["chariot_z"] = (fem("chariot_z", chariot, plan(1, 103.0), cyl_r(21.15, lambda c: c[1] < 96), (0, 70, zo)), (0, 70, zo))
-    out["tete"] = (fem("tete", M.tete, cyl_r(15, lambda c: c[1] > 45), cyl_r(20.15), (0, 0, zo+5)), (0, 0, zo+5))
+    out["chariot_z"] = (fem("chariot_z", chariot, plan(1, 103.0), lambda ty, bb, c: cyl_r(21.15, lambda c: c[1] < 56)(ty, bb, c) or
+                            cyl_r(getattr(M, "R_AR_BO", 21.15), lambda c: 80 < c[1] < 96)(ty, bb, c), (0, 70, zo)), (0, 70, zo))
+    def portees(ty, bb, c):
+        return (cyl_r(15, lambda c: 45 < c[1] < 57)(ty, bb, c)
+                or cyl_r(getattr(M, "R_AR_TETE", 15), lambda c: 80 < c[1] < 95)(ty, bb, c))
+    out["tete"] = (fem("tete", M.tete, portees, cyl_r(20.15), (0, 0, zo+5)), (0, 0, zo+5))
     return out
 
 
@@ -173,7 +177,7 @@ def chaine(fe, niveau, bp, bo, q):
     haut = Y+[0, 135, zo+z+5]
     add("colonne tube 80x40", poutre(pied, haut, Et, Gt, 1.84e5, 5.6e5, 4.3e5, 670, (0, 1, 0)), haut)
     cz = np.array([0, y+107, zo+z+5])
-    axe("guidage Z + vis", [np.array([sx, y+107, zo+z+dz]) for sx in (-25, 25) for dz in (-24, 40)], 2,
+    axe("guidage Z + vis", [np.array([sx, y+107, zo+z+dz]) for sx in (-25, 25) for dz in getattr(M, "DZ_PATIN", (-24, 40))], 2,
         np.array([62, y+111, zo+z]), cz)
     C6, ref = fe["chariot_z"]; add("chariot Z", C6*e, Z+ref)
     pt = Z+[0, 0, zo]

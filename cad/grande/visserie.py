@@ -101,7 +101,7 @@ def liste(ZP, ZO, XM, BAS):
     # accouplements 5/8 : un frein sur la vis, un sur l'arbre moteur
     for n, p1, p2, d, vis_, mot in (("coupleur_x", (XM-27, -9.5, 30), (XM-17, -9.5, 30), Y, "vis_x", "moteur_x"),
                                     ("coupleur_y", (-9.5, 188, 19), (-9.5, 198, 19), X, "vis_y", "moteur_y"),
-                                    ("coupleur_z", (52.5, 111, 157), (52.5, 111, 147), X, "vis_z", "moteur_z")):
+                                    ("coupleur_z", (71.5, 111, 157), (71.5, 111, 147), mX, "vis_z", "moteur_z")):
         v(n+"_v", p1, d, 3, 5.45, None, n, vis_)
         v(n+"_m", p2, d, 3, 6.95, None, n, mot)
     return L

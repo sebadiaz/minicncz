@@ -30,7 +30,7 @@ def scenario():
     scene("Perçage oblique à 45°", 120, lambda u, t: cle(45, 0, TOP, 10-13*np.sin(np.pi*u), s=t*900))
     scene("La tête et la pièce s’inclinent séparément", 160,
           lambda u, t: cle(45+30*np.sin(2*np.pi*u), -30*np.sin(2*np.pi*u), TOP, 12, s=t*900))
-    scene("Simulation : flèche 0,05 mm sous 5 N, 0,28 mm sous 30 N (rien n’est encore mesuré)", 110,
+    scene("Simulation : flèche calculée seulement si les freins tiennent, rien de mesuré", 110,
           lambda u, t: cle(0, 0, TOP, 30))
     return images
 

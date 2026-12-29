@@ -34,10 +34,22 @@ def coupe(a, b):
     return (a ^ b).volume()
 
 
-def verifie_vis(objs):
+# vis servies en usage (ou tete deja sur son chariot) : controlees tout present, outil releve de LEVE
+EN_USAGE = ("frein", "poulie_bo")
+LEVE = 120.0
+
+
+def verifie_vis(objs, leves, corps):
     erreurs = []
+    reference = objs
     for v in V.VIS:
         p, d, m = np.array(v.p, float), np.array(v.d, float), v.m
+        usage = v.nom.startswith(EN_USAGE) and v.nom != "poulie_bo_moteur"
+        objs = leves if usage else reference
+        if usage and corps[v.b] in ("Z", "tete"):
+            p = p + (0, 0, LEVE)
+        if usage:
+            v = v._replace(avant=("H_",))
         autres = {n: o for n, o in objs.items() if not n.startswith("H_")
                   and (n in (v.a, v.b) if "*" in v.avant else not n.startswith(v.avant) or n in (v.a, v.b))}
         pb = []
@@ -49,6 +61,11 @@ def verifie_vis(objs):
             sous = cylindre(p, d, 0.8, 0.9*m, 0.5*m+0.2)
             if coupe(sous, objs[v.a]) < 0.5*sous.volume():
                 pb.append(f"pas d'appui de tete dans {v.a}")
+        else:                                                     # vis sans tete : la cle doit aussi passer
+            outil = cylindre(p-45*d, d, 45, 0.45*m)
+            g = [n for n, o in autres.items() if coupe(outil, o) > 2]
+            if g:
+                pb.append(f"cle bloquee par {g[:3]}")
         noyau = cylindre(p+0.1*d, d, v.L-0.2, 0.40*m)
         g = [n for n, o in autres.items() if coupe(noyau, o) > 2]
         if g:
@@ -104,12 +121,12 @@ if __name__ == "__main__":
     pieces_mat = {n: p[1] for n, p in pieces.items()}
     # pose de reference du modele (chariots a zero) ; les tetes de vis sont retirees
     objs = {n: p[3] for n, p in pieces.items() if not n.startswith("H_")}
-    e = verifie_vis(objs)
+    T = A.poses(0, 0, 0, 0, LEVE)                # outil releve : on ne demonte pas fraise dans la piece
+    leves = {n: m.transform(T[pieces[n][0]][:3].tolist()) for n, m in objs.items()}
+    e = verifie_vis(objs, leves, {n: p[0] for n, p in pieces.items()})
     print(f"vis : {len(V.VIS)} controlees, {len(e)} en defaut")
     for n, pb in e:
         print(f"  {n}: {' ; '.join(pb)}")
-    T = A.poses(0, 0, 0, 0, 120.0)               # outil releve : on ne demonte pas fraise dans la piece
-    leves = {n: m.transform(T[pieces[n][0]][:3].tolist()) for n, m in objs.items()}
     repos = [(a, b, round(coupe(leves[a], leves[b]))) for a in leves for b in leves if a < b and coupe(leves[a], leves[b]) > 1]
     print(f"recouvrements au repos : {len(repos)} {repos}")
     coinces, ordre = demontage(leves)
