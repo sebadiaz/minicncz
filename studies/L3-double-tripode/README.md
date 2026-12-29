@@ -4,6 +4,8 @@ Date : 2026-12-29. Priorité d'étude du mainteneur : [REQ-02](../../docs/01-exi
 
 **Statut : calculs cinématiques sur géométries supposées. Collisions, encombrement des broches, tranchage, sécurité : NOT RUN. Rien n'est un plan.**
 
+> **Suite** : le mainteneur vise une petite machine à petits efforts ; les flèches ci-dessous, calculées à 100 N, sont reprises à efforts réduits dans [L4](../L4-petits-efforts/README.md).
+
 ## Modèle
 
 Deux 3-PRS face à face (pièce P, outil O), mandrin indépendant C sur P, glissières X/Y sur O (choix d'étude). a : rayon des rotules de plateforme ; Rb : rayon des glissières de base ; L : longueur de tige ; h = 100 mm du plan des rotules au point de coupe, de chaque côté. γ : angle entre axe pièce et axe outil (0° axial, 90° radial). β : inclinaison **fixe** entre les deux bases. Les deux tripodes se partagent également γ − β.

@@ -6,7 +6,7 @@
 | L1 | Revue de littérature, benchmark A/B/C/D sous contrainte petite FDM | veille-scientifique, architecte-systeme | en cours : [étude préliminaire](../studies/L1-benchmark-architectures/README.md) ; lecture des articles à faire |
 | L2 | Pièces témoins et critères mesurables | ingenieur-usinage, metrologue | en cours : [témoins](11-pieces-temoins.md), cotes à compléter |
 | L3 | Modèle tripode, singularités et collisions | cinematique, concepteur-cao | en cours : [première passe](../studies/L3-double-tripode/README.md), sans collisions |
-| L4 | Efforts, rigidité, jeu, dynamique, budget d'erreur | analyste-structures, metrologue | à faire |
+| L4 | Efforts, rigidité, jeu, dynamique, budget d'erreur | analyste-structures, metrologue | en cours : [efforts en petites passes](../studies/L4-petits-efforts/README.md) ; raideurs à mesurer |
 | L5 | Nomenclature détaillée, taux de pièces imprimables, coût et make/buy | verifieur-composants, fabrication, economiste-bom | à faire |
 | L6 | CAO modulaire compatible Tronxy, audit d'imprimabilité et revue contradictoire | concepteur-cao, revue-independante | à faire |
 | L7 | Maquette statique Tronxy, sans broche alimentée | fabrication, securite-machine | bloqué par G1/G2 |
