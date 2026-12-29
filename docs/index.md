@@ -31,3 +31,5 @@ Ajouter une entrée par nouveau fichier ; les détails restent dans le fichier d
 | Machine 2 × 6 tiges : pièces dessinées | [cad/machine](../cad/machine/README.md) |
 | Machine compacte à deux berceaux : simulation et vidéo | [studies/L8](../studies/L8-compacte/README.md) |
 | Machine compacte : pièces dessinées | [cad/compacte](../cad/compacte/README.md) |
+| Machine à deux berceaux agrandie : simulation et vidéo | [studies/L9](../studies/L9-grande/README.md) |
+| Machine agrandie : pièces | [cad/grande](../cad/grande/README.md) |

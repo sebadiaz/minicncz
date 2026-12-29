@@ -1,0 +1,2 @@
+930 images ; paires qui se penetrent (une image sur deux controlee) : 0
+video : /home/user/minicncz/studies/L9-grande/machine-grande.mp4

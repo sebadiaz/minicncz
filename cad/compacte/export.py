@@ -9,7 +9,7 @@ import trimesh
 sys.dont_write_bytecode = True
 import modele as M  # noqa: E402
 
-ICI = Path(__file__).parent
+ICI = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(__file__).parent
 (ICI/"stl").mkdir(exist_ok=True)
 for nom, (_, mat, forme) in M.pieces().items():
     if mat != "pla":

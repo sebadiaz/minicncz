@@ -1,6 +1,10 @@
 # L8 — Machine compacte à deux berceaux (6 axes)
 
-Date : 2026-12-29. **Revue indépendante : en attente. Ne rien acheter ni imprimer.**
+Date : 2026-12-29. **Revue indépendante : FAIL. Ne rien acheter ni imprimer.**
+Géométrie remplacée par [L9](../L9-grande/README.md). Constats : roulements de tête emprisonnés ; aucun blocage réel
+des inclinaisons (la flèche annoncée le suppose) ; poulie du moteur C absente ; poulies lisses ; tourillon avant
+invissable ; arbres, cartouches et pièce non retenus ; vis sans paliers ; courses non garanties hors des poses simulées.
+Les interférences nulles sur les trajectoires sont confirmées. Une erreur de faces (table Y) est corrigée ci-dessous.
 Statut de tous les chiffres : **simulation ou calcul** sur hypothèses ; aucune mesure.
 
 [Vidéo de la simulation](machine.mp4) · [pièces](../../cad/compacte/README.md)
@@ -16,9 +20,9 @@ Statut de tous les chiffres : **simulation ou calcul** sur hypothèses ; aucune 
 - **Interférences** (`assemblage.py`) : aucune paire de solides ne se pénètre de plus de 1 mm³ sur 429 poses,
   seule la fraise contre la pièce étant exclue. Visserie, courroies, accouplements et câbles non modélisés.
 - **Courses** : X ±55, Y ±8, Z −23 à +15 mm.
-- **Flèche** (`raideur.py`, `sortie_raideur.txt`), pire pose : 30 N → 0,23 mm (0,15 à 0,42) ;
-  10 N → 0,077 mm ; 5 N → 0,039 mm (0,024 à 0,070). Jeux non comptés.
-- **Contributions** à 30 N : tête 77 µm, table X et montants 30, blocage et roulements de tête 30, pied de colonne 23.
+- **Flèche** (`raideur.py`, `sortie_raideur.txt`), pire pose : 30 N → 0,24 mm (0,15 à 0,44) ;
+  10 N → 0,080 mm ; 5 N → 0,040 mm (0,026 à 0,072). Jeux non comptés.
+- **Contributions** : voir `sortie_raideur.txt`.
 - Convergence de maillage de la tête : 85,0 → 84,7 µm (`sortie_convergence.txt`).
 
 Comparaison avec [L7](../L7-hexapode/README.md) (12 moteurs) : 0,42 mm sous 30 N. Les deux modèles partagent les

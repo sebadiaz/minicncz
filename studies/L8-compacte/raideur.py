@@ -61,7 +61,9 @@ def fem(nom, forme, fixe, charge, ref, h=MAILLE):
         lg = [l.split() for l in bloc.splitlines()[1:] if l.strip()][:2]
         U = {int(l[0]): np.array(l[1:4], float) for l in lg}
         C[:, k] = np.r_[U[r], U[r+1]] / (1.0 if k < 3 else 1000.0)
-    assert np.allclose(C, C.T, rtol=0.05, atol=1e-8), (nom, "non symetrique")
+    d = np.sqrt(np.abs(np.diag(C)))                     # ecart de reciprocite, rapporte aux termes diagonaux
+    asym = np.max(np.abs(C-C.T)/np.outer(d, d))
+    assert asym < 0.02, (nom, "non symetrique", asym, C)
     return (C+C.T)/2
 
 
@@ -85,12 +87,13 @@ def pieces_fem():
     out["berceau"] = (fem("berceau", berceau, cyl_r(15, lambda c: abs(c[1]) > 47), cyl_r(20.15), (0, 0, z-60)), (0, 0, z-60))
 
     def fourreau(ty, bb, c):                     # faces interieures du fourreau de colonne
-        return ty == "Plane" and bb[2] > 34.9 and abs(c[0]) <= 40.2 and 114.8 <= c[1] <= 155.2 and c[2] < 66
+        return (ty == "Plane" and bb[0] > -40.3 and bb[3] < 40.3 and bb[1] > 114.7 and bb[4] < 155.3
+                and 34.9 < c[2] < 64)
     out["table_y"] = (fem("table_y", M.table_y, plan(2, 13.0), fourreau, (0, 135, 50)), (0, 135, 50))
     def chariot():
         o = M.chariot_z(); patins = [M.box(sx-13.5, 102, zo+dz-22.5, sx+13.5, 103, zo+dz+22.5) for sx in (-25, 25) for dz in (-24, 40)]
         return occ.fuse(o, patins)[0]
-    out["chariot_z"] = (fem("chariot_z", chariot, plan(1, 103.0), cyl_r(21.15), (0, 70, zo)), (0, 70, zo))
+    out["chariot_z"] = (fem("chariot_z", chariot, plan(1, 103.0), cyl_r(21.15, lambda c: c[1] < 96), (0, 70, zo)), (0, 70, zo))
     out["tete"] = (fem("tete", M.tete, cyl_r(15, lambda c: c[1] > 45), cyl_r(20.15), (0, 0, zo+5)), (0, 0, zo+5))
     return out
 
