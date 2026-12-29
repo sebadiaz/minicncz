@@ -53,10 +53,10 @@ def chariot_z():
     """Tete enfilee par l'avant : roulement avant 6806 en portee avant, roulement arriere 6805 en portee arriere."""
     z = M.ZO
     corps = U(box(-50, 92, z-47, 66, 102, z+93), box(-28, 48, z-28, 28, 92, z+28),
-              box(-24, 52, z+47, 24, 56, z+93), box(-24, 56, z+91, 24, 92, z+93), box(47, 102, z-12, 75, 122, z+12))
+              box(-24, 52, z+47, 24, 56, z+93), box(-24, 56, z+91, 24, 92, z+93), box(47, 102, z-12, 75, 126, z+12))
     return D(corps, portee(47, 55, z, 21.15), portee(55, 60, z, 16.5), portee(60, 80, z, 14.65),
-             portee(80, 85, z, 16.5), portee(85, 103, z, 18.65), cyl((62, 111, z+12), "z", 83, 11.3),
-             cyl((62, 111, z-13), "z", 26, 5.2), box(-21.3, 91, z+48.7, 21.3, 103, z+91), cyl((0, 51, z+70), "y", 6, 12))
+             portee(80, 85, z, 16.5), portee(85, 103, z, 18.65),
+             cyl((62, 115, z-13), "z", 26, 5.2), box(-21.3, 91, z+48.7, 21.3, 103, z+91), cyl((0, 51, z+70), "y", 6, 12))
 
 
 def tete():
@@ -137,26 +137,31 @@ def ecrou(axe, base, face, sens):
 
 
 def transmissions(P):
-    """Vis T8 pas de 2 (irreversible sous le poids), ecrous, palier 688 a l'extremite libre, deux bagues."""
+    """Vis T8 avance 2 mm, un filet (HYPOTHESE : a acheter ainsi, les T8 courantes avancent de 8 mm), ecrous,
+    palier 688 (8 x 16 x 5, HYPOTHESE) serre par un couvercle a l'extremite libre, deux bagues."""
     z, zo = M.ZP, M.ZO
-    bx, by, bz = (0, 0, 30), (0, 0, 19), (62, 111, 0)
-    P["vis_x"] = ("bati", "acier", lambda: [cyl((-XM, 0, 30), "x", 2*XM-22, 4)])
-    P["vis_y"] = ("bati", "acier", lambda: [cyl((0, 53, 19), "y", 140, 4)])
+    bx, by, bz = (0, 0, 30), (0, 0, 19), (62, 115, 0)
+    P["vis_x"] = ("bati", "acier", lambda: [cyl((-XM-2, 0, 30), "x", 2*XM-20, 4)])
+    P["vis_y"] = ("bati", "acier", lambda: [cyl((0, 50, 19), "y", 143, 4)])
+    P["vis_z"] = ("Y", "acier", lambda: [cyl((62, 115, 152), "z", 210, 4)])
     P["ecrou_x"] = ("X", "laiton", ecrou("x", bx, 55, 1))
     P["ecrou_y"] = ("Y", "laiton", ecrou("y", by, 90, -1))
-    P["ecrou_z"] = ("Z", "laiton", ecrou("z", bz, zo+12, 1))
+    P["ecrou_z"] = ("Z", "laiton", ecrou("z", bz, zo-12, -1))          # sous le bossage : le poids comprime
     P["rlt_x"] = ("bati", "acier", lambda: M.anneau((-158, 0, 30), "x", 5, 7.95, 4.05))
     P["rlt_y"] = ("bati", "acier", lambda: M.anneau((0, 60, 19), "y", 5, 7.95, 4.05))
-    P["rlt_z"] = ("Y", "acier", lambda: M.anneau((62, 111, 345), "z", 5, 7.95, 4.05))
+    P["rlt_z"] = ("Y", "acier", lambda: M.anneau((62, 115, 345), "z", 5, 7.95, 4.05))
     P["palier_x"] = ("bati", "pla", lambda: D(U(box(-158, -14, 10, -148, 14, 40), box(-158, -25, 10, -148, 25, 14)),
                                              cyl((-158, 0, 30), "x", 5, 8.05), cyl((-153, 0, 30), "x", 5, 6)))
-    P["palier_y"] = ("bati", "pla", lambda: D(U(box(-12, 60, 0, 12, 67, 29), box(-23, 60, 0, 23, 67, 4)),
+    P["palier_y"] = ("bati", "pla", lambda: D(U(box(-14, 60, 0, 14, 67, 30), box(-25, 60, 0, 25, 67, 4)),
                                              cyl((0, 60, 19), "y", 5, 8.05), cyl((0, 65, 19), "y", 2, 6)))
-    P["palier_vis_z"] = ("Y", "pla", lambda: D(U(box(40, 103, 342, 74, 123, 350), box(40, 123, 328, 56, 155, 350)),
-                                              cyl((62, 111, 345), "z", 5, 8.05), cyl((62, 111, 342), "z", 3, 6)))
-    for n, corps, axe, base, face, sens, nez in (("bv_x1", "bati", "x", bx, -158, -1, 1), ("bv_x2", "bati", "x", bx, -153, 1, 5.5),
-                                                 ("bv_y1", "bati", "y", by, 60, -1, 1), ("bv_y2", "bati", "y", by, 65, 1, 2.2),
-                                                 ("bv_z1", "Y", "z", bz, 350, 1, 1), ("bv_z2", "Y", "z", bz, 345, -1, 3.5)):
+    P["palier_vis_z"] = ("Y", "pla", lambda: D(U(box(40, 103, 342, 76, 127, 350), box(40, 127, 328, 56, 155, 350)),
+                                              cyl((62, 115, 345), "z", 5, 8.05), cyl((62, 115, 342), "z", 3, 6)))
+    P["couv_x"] = ("bati", "pla", lambda: D(box(-160, -14, 16, -158, 14, 40), cyl((-160, 0, 30), "x", 2, 6.5)))
+    P["couv_y"] = ("bati", "pla", lambda: D(box(-14, 58, 10.5, 14, 60, 30), cyl((0, 58, 19), "y", 2, 6.5)))
+    P["couv_z"] = ("Y", "pla", lambda: D(box(48, 104, 350, 76, 126, 352), cyl((62, 115, 350), "z", 2, 6.5)))
+    for n, corps, axe, base, face, sens, nez in (("bv_x1", "bati", "x", bx, -158, -1, 2.5), ("bv_x2", "bati", "x", bx, -153, 1, 5.5),
+                                                 ("bv_y1", "bati", "y", by, 60, -1, 2.5), ("bv_y2", "bati", "y", by, 65, 1, 2.2),
+                                                 ("bv_z1", "Y", "z", bz, 350, 1, 2.5), ("bv_z2", "Y", "z", bz, 345, -1, 3.5)):
         g = bague_vis(axe, base, face, sens)
         P[n] = (corps, "acier", lambda g=g, nez=nez: g(nez))
 
@@ -181,8 +186,9 @@ def pieces(tetes=True):
                                              box(XM-25, 19, 10, XM, 28.5, 14)), cyl((XM-6, 0, 30), "x", 12, 11.5)))
     remplace("support_moteur_y", lambda: D(U(box(-23, 211, -30, 23, 215, 40), box(-34, 185, 0, -22, 211, 4),
                                              box(22, 185, 0, 34, 211, 4)), cyl((0, 209, 19), "y", 12, 11.5)))
-    remplace("palier_moteur_z", lambda: D(U(box(40, 90, 130, 84, 134, 134), box(40, 134, 100, 84, 155, 134)),
-                                          box(-40, 115, 35, 40, 155, 385), cyl((62, 111, 129), "z", 6, 11.5)))
+    remplace("palier_moteur_z", lambda: D(U(box(40, 94, 130, 84, 138, 134), box(40, 138, 100, 84, 155, 134)),
+                                          box(-40, 115, 35, 40, 155, 385), cyl((62, 115, 129), "z", 6, 11.5)))
+    remplace("moteur_z", lambda: M.nema((62, 115, 130), "z", 1))
     remplace("table_x", table_x)
     remplace("table_y", table_y)
     remplace("piece", lambda: D(cyl((0, 0, z+BAS), "z", HAUT, RAYON),
@@ -203,7 +209,7 @@ def pieces(tetes=True):
     remplace("fraise", lambda: [cyl((0, 0, zo-M.LO), "z", 40, 3)])
     for n, corps, deb, axe, moteur_r in (("coupleur_x", "bati", (XM-32, 0, 30), "x", None),
                                          ("coupleur_y", "bati", (0, 183, 19), "y", None),
-                                         ("coupleur_z", "Y", (62, 111, 142), "z", None)):
+                                         ("coupleur_z", "Y", (62, 115, 142), "z", None)):
         i = "xyz".index(axe); d = np.eye(3)[i]
         cote_vis, cote_mot = (np.array(deb, float), np.array(deb, float)+10*d)
         if axe == "z":                                   # moteur sous la vis

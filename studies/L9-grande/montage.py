@@ -66,6 +66,8 @@ def verifie_vis(objs, leves, corps):
             g = [n for n, o in autres.items() if coupe(outil, o) > 2]
             if g:
                 pb.append(f"cle bloquee par {g[:3]}")
+        if v.a is None and v.presse and coupe(cylindre(p+(v.L-0.2)*d, d, 1.5, 0.3*m), objs[v.presse]) < 0.05:
+            pb.append(f"la pointe ne porte pas sur {v.presse}")
         noyau = cylindre(p+0.1*d, d, v.L-0.2, 0.40*m)
         g = [n for n, o in autres.items() if coupe(noyau, o) > 2]
         if g:
@@ -116,6 +118,30 @@ def retenues(objs):
     return libres
 
 
+def axes_de_vis(objs):
+    """Jeu axial de chaque vis T8 (0,1 mm doit suffire pour toucher) et paroi autour des logements de 688."""
+    erreurs = []
+    for a, i, centre in (("x", 0, (-155.5, 0, 30)), ("y", 1, (0, 62.5, 19)), ("z", 2, (62, 115, 347.5))):
+        fixes = objs["palier_vis_z" if a == "z" else f"palier_{a}"] + objs[f"couv_{a}"]
+        rlt, bagues = objs[f"rlt_{a}"], objs[f"bv_{a}1"] + objs[f"bv_{a}2"]
+        for s in (-0.1, 0.1):
+            d = [0.0]*3; d[i] = s
+            if coupe(rlt.translate(tuple(d)), fixes) < 0.05:
+                erreurs.append(f"{a}: roulement libre vers {'+' if s > 0 else '-'}")
+            if coupe(bagues.translate(tuple(d)), rlt) < 0.05:
+                erreurs.append(f"{a}: vis libre vers {'+' if s > 0 else '-'}")
+        axe = [0, 0, 0]; axe[i] = 1
+        bloc = objs["palier_vis_z" if a == "z" else f"palier_{a}"]
+        anneau = cylindre(np.array(centre, float)-0.5*np.array(axe), axe, 1.0, 9.5, 8.2)
+        plein = coupe(anneau, bloc)/anneau.volume()
+        if plein < 0.99:
+            erreurs.append(f"{a}: paroi du logement pleine a {100*plein:.0f} %")
+    poids = objs["ecrou_z"].bounding_box()
+    if (poids[2]+poids[5])/2 > objs["chariot_z"].bounding_box()[2] + 47-12:
+        erreurs.append("z: flasque de l'ecrou au-dessus du bossage (poids sur les vis)")
+    return erreurs
+
+
 if __name__ == "__main__":
     pieces = A.charge()
     pieces_mat = {n: p[1] for n, p in pieces.items()}
@@ -133,4 +159,6 @@ if __name__ == "__main__":
     print(f"demontage par translation : {len(ordre)} pieces sorties, {len(coinces)} coincees {coinces}")
     lib = retenues(leves)
     print(f"pieces sans vis et non captives : {len(lib)} {lib}")
-    print("VERDICT :", "PASS" if not (e or repos or coinces or lib) else "FAIL")
+    ax = axes_de_vis(objs)
+    print(f"vis T8 (jeu axial 0,1 mm, parois, ecrou Z) : {len(ax)} defaut {ax}")
+    print("VERDICT :", "PASS" if not (e or repos or coinces or lib or ax) else "FAIL")

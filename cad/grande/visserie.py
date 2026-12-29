@@ -24,7 +24,7 @@ def liste(ZP, ZO, XM, BAS):
         u, w = 15.5*i, 15.5*j
         v(f"mx{k}", (XM-4, u, 30+w), X, 3, 8, "support_moteur_x", "moteur_x", avant=("table", "patin", "vis", "montant", "berceau"))
         v(f"my{k}", (u, 211, 19+w), Y, 3, 8, "support_moteur_y", "moteur_y", avant=("table", "patin", "vis", "tube"))
-        v(f"mz{k}", (62+u, 111+w, 134), mZ, 3, 8, "palier_moteur_z", "moteur_z", avant=("vis", "chariot", "patin_z"))
+        v(f"mz{k}", (62+u, 115+w, 134), mZ, 3, 8, "palier_moteur_z", "moteur_z", avant=("vis", "chariot", "patin_z"))
         v(f"mbo{k}", (u, 52, ZO+70+w), Y, 3, 8, "chariot_z", "moteur_bo", avant=("poulie", "tete"))
         v(f"mbp{k}", (u, -84, ZP-80+w), mY, 3, 8, "montant_avant", "moteur_bp", avant=("poulie", "berceau", "tourillon"),
           perce=("montant_avant",))
@@ -101,20 +101,24 @@ def liste(ZP, ZO, XM, BAS):
     # ecrous T8, paliers d'extremite des vis et leurs bagues
     for k, i in enumerate((-1, 1)):
         v(f"nx{k}", (58.5, 8*i, 30), mX, 3, 10, "ecrou_x", "table_x", avant=("montant", "berceau"))
-        v(f"ny{k}", (8*i, 86.5, 19), Y, 3, 10, "ecrou_y", "table_y", avant=("table_x", "montant", "berceau", "patin_x", "rail", "palier", "rlt", "bv_", "vis", "platine", "embase"))
-        v(f"nz{k}", (62+8*i, 111, ZO+15.5), mZ, 3, 10, "ecrou_z", "chariot_z", avant=("palier_vis_z", "rlt_z", "bv_z", "vis_z"))
+        v(f"ny{k}", (8*i, 86.5, 19), Y, 3, 10, "ecrou_y", "table_y", avant=("table_x", "montant", "berceau", "patin_x", "rail", "palier", "rlt", "bv_", "vis", "platine", "embase", "couv"))
+        v(f"nz{k}", (62+8*i, 115, ZO-15.5), Z, 3, 10, "ecrou_z", "chariot_z",
+          avant=("vis", "moteur", "coupleur", "palier", "rlt", "bv_", "couv", "table", "montant", "berceau"))
         v(f"bx{k}", (-153, 20*i, 14), mZ, 3, 10, "palier_x", "platine_x", avant=("table", "montant", "berceau"))
-        v(f"by{k}", (17.5*i, 63.5, 4), mZ, 3, 10, "palier_y", "embase_tube_150x50", avant=("table", "montant", "berceau", "patin"))
+        v(f"by{k}", (19.5*i, 63.5, 4), mZ, 3, 10, "palier_y", "embase_tube_150x50", avant=("table", "montant", "berceau", "patin"))
+        v(f"cx{k}", (-160, 11*i, 30), X, 3, 8, "couv_x", "palier_x")
+        v(f"cy{k}", (11*i, 58, 19), Y, 3, 8, "couv_y", "palier_y", avant=("rail_x", "patin", "table", "montant", "berceau"))
+        v(f"cz{k}", (62+11*i, 115, 352), mZ, 3, 8, "couv_z", "palier_vis_z", avant=("chariot", "bv_z"))
     for k, z in enumerate((334, 344)):
         v(f"bz{k}", (46, 145, z), mX, 4, 12, "palier_vis_z", "tube_colonne_80x40", avant=(), perce=("palier_vis_z",))
-    for n, p, d, s in (("bv_x1", (-162, -7, 30), Y, "vis_x"), ("bv_x2", (-144.5, -7, 30), Y, "vis_x"),
-                       ("bv_y1", (-7, 56, 19), X, "vis_y"), ("bv_y2", (-7, 70.2, 19), X, "vis_y"),
-                       ("bv_z1", (69, 111, 354), mX, "vis_z"), ("bv_z2", (69, 111, 338.5), mX, "vis_z")):
+    for n, p, d, s in (("bv_x1", (-163.5, -7, 30), Y, "vis_x"), ("bv_x2", (-144.5, -7, 30), Y, "vis_x"),
+                       ("bv_y1", (-7, 54.5, 19), X, "vis_y"), ("bv_y2", (-7, 70.2, 19), X, "vis_y"),
+                       ("bv_z1", (69, 115, 355.5), mX, "vis_z"), ("bv_z2", (69, 115, 338.5), mX, "vis_z")):
         v(n, p, d, 3, 2.98, None, n, s)
     # accouplements 5/8 : un frein sur la vis, un sur l'arbre moteur
     for n, p1, p2, d, vis_, mot in (("coupleur_x", (XM-27, -9.5, 30), (XM-17, -9.5, 30), Y, "vis_x", "moteur_x"),
                                     ("coupleur_y", (-9.5, 188, 19), (-9.5, 198, 19), X, "vis_y", "moteur_y"),
-                                    ("coupleur_z", (71.5, 111, 157), (71.5, 111, 147), mX, "vis_z", "moteur_z")):
+                                    ("coupleur_z", (71.5, 115, 157), (71.5, 115, 147), mX, "vis_z", "moteur_z")):
         v(n+"_v", p1, d, 3, 5.45, None, n, vis_)
         v(n+"_m", p2, d, 3, 6.95, None, n, mot)
     return L
