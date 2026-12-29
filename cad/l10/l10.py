@@ -35,7 +35,7 @@ def berceau():
     corps = U(box(-26, -46, z-88, 26, 46, z-56), box(-18, -46, z-88, 18, -34, z+18), box(-18, 34, z-88, 18, 46, z+18),
               *arriere, box(24, -23, z-88, 84, 23, z-84), box(24, -23, z-88, 28, 23, z-60))
     return D(corps, cyl((0, 0, z-63), "z", 7, 21.15), cyl((0, 0, z-88), "z", 7, 21.15), cyl((0, 0, z-81), "z", 18, 17),
-             cyl((XMOT, 0, z-89), "z", 6, 12), box(-18.1, -46, z-18.1, 18.1, -40, z+18.1))
+             cyl((XMOT, 0, z-89), "z", 6, 12), cyl((0, 0, z-57), "z", 2, 25), box(-18.1, -46, z-18.1, 18.1, -40, z+18.1))
 
 
 def nez():
@@ -95,17 +95,17 @@ def cable(p, axe, sens):
     return [cyl(tuple(q), axe, 25, 4)]
 
 
-def porte_outil():
-    """Cartouche de tournage : corps Ø40, nez, barreau 8 x 8 (arete a l'axe, pointe a ZO-80) ou barre Ø4."""
-    return U(cyl((0, 0, ZO-25), "z", 60, 20), cyl((0, 0, ZO-52), "z", 27, 10))
+def porte_outil(logement):
+    """Cartouche de tournage : corps Ø40, nez, logement de l'outil (a commander avec le bon logement)."""
+    return D(U(cyl((0, 0, ZO-25), "z", 60, 20), cyl((0, 0, ZO-52), "z", 27, 10)), logement())
 
 
 def barreau():
-    return [box(-8, -4, ZO-80, 0, 4, ZO-52)]
+    return [box(-8, -4, ZO-80, 0, 4, ZO-37)]          # arete a l'axe, pointe a ZO-80
 
 
 def barre_alesage():
-    return [cyl((0, 0, ZO-80), "z", 28, 2)]
+    return [cyl((0, 0, ZO-80), "z", 43, 2)]           # 28 mm hors du nez
 
 
 # ---------- assemblage ----------
@@ -121,7 +121,9 @@ vis += [Vis("poulie_c", (-19.1, 0, Z-96), (1, 0, 0), 3, 9.6, None, "poulie_c", "
         Vis("frein_c", (0, -46, Z-72), (0, 1, 0), 5, 31, None, "berceau", "nez", ("poulie",), ())]
 for k, a in enumerate((0, 120, 240)):
     x, y = 19*np.cos(np.radians(a)), 19*np.sin(np.radians(a))
-    vis.append(Vis(f"mandrin{k}", (round(x, 3), round(y, 3), Z-56), (0, 0, 1), 3, 10, "nez", "mandrin", None, ("*",), ()))
+    vis.append(Vis(f"mandrin{k}", (round(x, 3), round(y, 3), Z-53), (0, 0, 1), 3, 8, "nez", "mandrin", None, ("*",), ("nez",)))
+for k, zz in enumerate((ZO-48, ZO-41)):
+    vis.append(Vis(f"barreau{k}", (-4, -10, zz), (0, 1, 0), 3, 6, None, "porte_outil", "barreau", ("piece", "brut", "mandrin"), ()))
 G.VIS[:] = vis
 _l9 = M.pieces
 RETIRES = ("piece", "plateau_piece", "arbre_c", "bague_c0", "bague_c1", "cartouche_piece", "roulement_c0",
@@ -138,13 +140,14 @@ def pieces(tetes=True, mode=None):
         "nez": ("C", "acier", nez), "mandrin": ("C", "acier", mandrin), "brut": ("C", "laiton", brut),
         "roulement_c0": ("berceau", "acier", lambda: M.anneau((0, 0, Z-88), "z", 7, 20.95, 15.1)),
         "roulement_c1": ("berceau", "acier", lambda: M.anneau((0, 0, Z-63), "z", 7, 20.95, 15.1)),
-        "poulie_c": ("C", "alu", lambda: poulie(0, Z-101, R60, 10.05)),
-        "moteur_c": ("berceau", "moteur", lambda: M.nema((XMOT, 0, Z-88), "z", -1)),
+        "poulie_c": ("C", "alu", lambda: D(U(poulie(0, Z-101, R60, 10.05), cyl((0, 0, Z-91), "z", 3, 16)),
+                                          cyl((0, 0, Z-102), "z", 15, 10.05))),
+        "moteur_c": ("berceau", "moteur", lambda: M.nema((XMOT, 0, Z-84), "z", -1)),
         "poulie_c_moteur": ("berceau", "alu", lambda: poulie(XMOT, Z-101, R16, 2.55)),
         "courroie_c": ("berceau", "caoutchouc", lambda: courroie((0, 0, 0), R60, (XMOT, 0, 0), R16, "z", Z-99)),
         "courroie_bp": ("X", "caoutchouc", lambda: courroie((0, 0, Z), 26, (0, 0, Z-80), 8, "y", -80)),
         "courroie_bo": ("Z", "caoutchouc", lambda: courroie((0, 0, ZO), 26, (0, 0, ZO+70), 8, "y", 39)),
-        "cable_c": ("berceau", "cable", lambda: cable((XMOT, 0, Z-48), "z", 1)),
+        "cable_c": ("berceau", "cable", lambda: cable((XMOT, 0, Z-44), "z", 1)),
         "cable_x": ("bati", "cable", lambda: cable((G.XM+40, 0, 30), "x", 1)),
         "cable_bp": ("X", "cable", lambda: cable((0, -128, Z-80), "y", -1)),
         "cable_bo": ("Z", "cable", lambda: cable((0, 96, ZO+70), "y", 1)),
@@ -152,12 +155,12 @@ def pieces(tetes=True, mode=None):
     if mode == "tournage":
         for n in OUTIL_FRAISE:
             P.pop(n, None)
-        neuf["porte_outil"] = ("tete", "alu", porte_outil)
+        neuf["porte_outil"] = ("tete", "alu", lambda: porte_outil(barreau))
         neuf["barreau"] = ("tete", "acier", barreau)
     if mode == "alesage":
         for n in OUTIL_FRAISE:
             P.pop(n, None)
-        neuf["porte_outil"] = ("tete", "alu", porte_outil)
+        neuf["porte_outil"] = ("tete", "alu", lambda: porte_outil(barre_alesage))
         neuf["barre"] = ("tete", "acier", barre_alesage)
     for n, (c, m, f) in neuf.items():
         P[n] = (c, m, G.percee(n, f))
