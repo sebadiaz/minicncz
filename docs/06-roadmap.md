@@ -18,3 +18,5 @@ Priorité : ne pas lancer L5 comme liste d'achat avant les charges et interfaces
 Backlog ouvert par L1 (détail : [étude](../studies/L1-benchmark-architectures/README.md)) : cotes restantes des pièces témoins ; L3 : collisions, passage broche/mandrin, β, partage des avances ; lecture des articles ; marge à la singularité du 3-PRS ; raideurs tangentielle et de rotule sourcées.
 
 Ouvert après REQ-11 : carte de commande pour 9 axes, broche compacte, rails, jeu des rotules du commerce.
+
+Encombrement ([première vérification](../studies/L5-encombrement/README.md), non relue) : tête porte-pièce courte à concevoir ; broche 500 W écartée pour ce montage.

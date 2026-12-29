@@ -22,5 +22,6 @@ Ajouter une entrée par nouveau fichier ; les détails restent dans le fichier d
 | Pièces témoins et métrologie associée | [11-pieces-temoins](11-pieces-temoins.md) |
 | Étude L3 : double tripode | [studies/L3](../studies/L3-double-tripode/README.md) |
 | Sources d'achat autorisées et repérages | [bom/approvisionnement](../bom/approvisionnement.md) |
+| Encombrement des broches | [studies/L5](../studies/L5-encombrement/README.md) |
 | Étude L4 : petits efforts | [studies/L4](../studies/L4-petits-efforts/README.md) |
 | Étude L1 : comparaison A/B/C/D | [studies/L1](../studies/L1-benchmark-architectures/README.md) |
