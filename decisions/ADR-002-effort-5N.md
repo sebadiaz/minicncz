@@ -19,3 +19,8 @@ gravité 0,19 (Bo) et 0,37 N·m (Bp).
 - C n'a pas besoin de frein ; Bp et Bo gardent leurs vis-freins en complément (jeu des courroies).
 - Suppose des courroies dentées, **pas encore dessinées**, et un moteur maintenu sous tension.
 - La précision reste à mesurer : la flèche simulée à 5 N (≈ 0,05 mm) consomme toute la cible REQ-06.
+
+## Limites de ce calcul
+Les rapports 26/8 et 14/8 sont des rayons du modèle, pas des nombres de dents. 0,4 N·m est un couple de maintien
+supposé, plus faible en mouvement. La gravité suppose un moteur C de 0,28 kg et une broche de 0,35 kg. Moteur hors
+tension, Bp n'est probablement pas tenu sans serrer les vis-freins.

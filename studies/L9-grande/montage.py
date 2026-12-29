@@ -137,7 +137,7 @@ def axes_de_vis(objs):
         if plein < 0.99:
             erreurs.append(f"{a}: paroi du logement pleine a {100*plein:.0f} %")
     poids = objs["ecrou_z"].bounding_box()
-    if (poids[2]+poids[5])/2 > objs["chariot_z"].bounding_box()[2] + 47-12:
+    if poids[5] > objs["chariot_z"].bounding_box()[2] + 47+12+0.1:            # flasque sur le dessus : depasse
         erreurs.append("z: flasque de l'ecrou au-dessus du bossage (poids sur les vis)")
     return erreurs
 

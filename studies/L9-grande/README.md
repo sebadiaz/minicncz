@@ -1,7 +1,7 @@
 # L9 — Version agrandie de la machine à deux berceaux
 
-Date : 2026-12-29. **Vérification indépendante : FAIL (tenue des axes, transmissions). Ne rien acheter ni imprimer.**
-Chiffres : **simulation** sur hypothèses, aucune mesure.
+Date : 2026-12-29. **Dernière vérification indépendante : FAIL, corrections non relues. Ne rien acheter ni imprimer.**
+Chiffres : **simulation** sur hypothèses, aucune mesure. Effort de dimensionnement : [5 N](../../decisions/ADR-002-effort-5N.md).
 
 [Vidéo](machine-grande.mp4) · [pièces](../../cad/grande/README.md) · base : [L8](../L8-compacte/README.md)
 
@@ -15,22 +15,21 @@ radiales ; la pièce est vissée par dessous à un plateau ; vis pointeau taraud
 Toutes les vis sont dans [visserie.py](../../cad/grande/visserie.py), qui perce aussi les trous.
 
 ## Résultats
-- `montage.py` : 141 vis, clé droite de 45 mm, accès et prise vérifiés ; 72 solides démontables un à un par
-  translation ; aucun solide sans vis ni captivité (ce qui ne veut pas dire « axes tenus »).
-  Les freins sont contrôlés outil relevé de 120 mm, à une seule inclinaison.
-- `simule.py` : 188 solides (têtes de vis comprises), 464 poses, aucune pénétration > 1 mm³ (coupe exclue).
-- `raideur_grand.py` : 30 N → 0,28 mm (0,18 à 0,51) ; 5 N → 0,047 mm (0,030 à 0,085). **Valable seulement si les
-  freins tiennent** (non démontré), hors jeux ; trous des vis et porte-à-faux accru de la broche non pris en compte.
+- `montage.py` : voir [sortie_montage.txt](sortie_montage.txt) (vis : accès, prise, pointe ; démontage par
+  translation ; pièces libres ; jeu axial des vis T8, parois des logements, sens de l'écrou Z).
+- `simule.py` : voir [sortie_simule.txt](sortie_simule.txt) (interférences, têtes de vis comprises).
+- `raideur_grand.py` : à 5 N, 0,047 mm (0,030 à 0,085), freins supposés tenir, jeux non comptés.
 
-## Vérification indépendante : FAIL
-Confirmé : les défauts de montage précédents sont corrigés (géométrie nominale) et une gamme de montage sans
-impasse existe. Bloquant :
-1. **Axe C sans frein** ; le plateau n'est arrêté que par une vis pointeau M3 dans du PLA.
-2. **Couple des freins non acquis** : besoin estimé à 30 N environ 2,6 N·m (Bo) et 1,7 N·m (Bp), capacité estimée
-   0,6 à 2,6 N·m. [Éprouvette](../../cad/eprouvette-frein/README.md) à mesurer.
-3. **Axes linéaires non tenus** : ni écrous T8 ni paliers (le chariot Z tomberait) ; poulies sans dents, sans courroies.
+## Corrigé depuis les revues
+Montage de la tête, blocages, fixation de la pièce, écrous T8, paliers 688 avec couvercle, bagues.
 
-Aussi : filets en PLA sans insert ; bagues de 4 mm trop étroites pour une vis M3.
+## Restent ouverts
+- **Poulies dentées, courroies et leur tension : non dessinées.** La marge des moteurs (ADR-002) les suppose.
+- Vis T8 : avance 2 mm à un filet exigée à l'achat (les courantes avancent de 8 mm et le chariot descendrait).
+- Bagues à nez de longueurs particulières : à usiner ou remplacer par bague + rondelle.
+- Jeu des écrous non traité ; 0,3 mm entre têtes de vis de l'écrou Y et bague à Y = −10.
+- Filets dans le PLA sans insert ; couple des freins à mesurer sur l'[éprouvette](../../cad/eprouvette-frein/README.md).
+- Vibrations, chauffe, fluage, commande, [sécurité](../../docs/05-securite.md).
 
 Contrainte d'usage : toute pièce usinée reçoit dessous deux trous M3 taraudés à ±19 mm ; on la visse au plateau à
 l'établi, puis on pose le plateau.
