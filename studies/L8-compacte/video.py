@@ -87,12 +87,15 @@ document.getElementById('t').textContent=titre;document.getElementById('a').text
 </script>"""
 
 JS = """const {chromium}=require('playwright');const fs=require('fs');
-(async()=>{const d=process.argv[2];const b=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});
-const p=await b.newPage({viewport:{width:1280,height:720}});p.on('pageerror',e=>{console.log(e);process.exit(1)});
-await p.goto('file://'+d+'/page.html');await p.evaluate(x=>charge(x),JSON.parse(fs.readFileSync(d+'/mailles.json')));
-const F=JSON.parse(fs.readFileSync(d+'/images.json'));
-for(let i=0;i<F.length;i++){await p.evaluate(f=>image(f.T,f.V,f.titre,f.axes),F[i]);
-await p.screenshot({path:d+'/'+String(i).padStart(5,'0')+'.jpg',type:'jpeg',quality:92});}
+(async()=>{const d=process.argv[2];const F=JSON.parse(fs.readFileSync(d+'/images.json'));
+const M=JSON.parse(fs.readFileSync(d+'/mailles.json'));let i=0,essais=0,b,p;
+while(i<F.length){try{if(!p){b=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});
+p=await b.newPage({viewport:{width:1280,height:720}});p.on('pageerror',e=>{console.log(e);process.exit(1)});
+await p.goto('file://'+d+'/page.html');await p.evaluate(x=>charge(x),M);}
+await p.evaluate(f=>image(f.T,f.V,f.titre,f.axes),F[i]);
+await p.screenshot({path:d+'/'+String(i).padStart(5,'0')+'.jpg',type:'jpeg',quality:92});i++;
+if(i%150==0){await b.close();p=null;}}                 // navigateur relance : memoire
+catch(e){if(++essais>8)throw e;console.log('reprise a l image '+i);try{await b.close()}catch(x){}p=null;}}
 await b.close();})();"""
 
 
@@ -106,21 +109,22 @@ def camera(az, el, dist, cible=np.array([0, 55, 150.0]), focale=2.6):
     return (P @ V).T.ravel().tolist()
 
 
-def main(sortie):
+def main(sortie, controle=True):
     pieces = A.charge()
     images = scenario()
     corps = list(A.poses(0, 0, 0, 0, 0))
     frames, mauvais = [], {}
     for i, (titre, k) in enumerate(images):
         (x, y, z), T = transfo(k)
-        if i % 2 == 0:
+        if i % 2 == 0 and controle:
             for paire, v in A.interferences(pieces, T).items():
                 mauvais[paire] = max(v, mauvais.get(paire, 0))
         u = i/len(images)
         frames.append(dict(T={c: T[c].T.ravel().tolist() for c in corps}, titre=titre,
                            V=camera(-118+62*np.sin(2*np.pi*u*1.5), 20+8*np.sin(2*np.pi*u), 820),
                            axes=f"X {x:6.1f}   Y {y:6.1f}   Z {z:6.1f}   Bp {k['bp']:4.0f}°   Bo {k['bo']:4.0f}°"))
-    print(f"{len(images)} images ; paires qui se penetrent (une image sur deux controlee) : {len(mauvais)}")
+    print(f"{len(images)} images ; " + (f"paires qui se penetrent (une image sur deux controlee) : {len(mauvais)}"
+                                        if controle else "interferences non controlees dans ce lancement"))
     for p, v in mauvais.items():
         print("  ", p, round(v))
     mailles = []

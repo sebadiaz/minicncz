@@ -37,5 +37,18 @@ def scenario():
 
 V.scenario = scenario
 
+
+def charge_rendu():
+    """Maillages legers, pour l'image seulement (le controle d'interferences utilise les maillages fins)."""
+    import trimesh
+    P = {}
+    for nom, (corps, mat, f) in simule.A.M.pieces().items():
+        v, fa, _ = simule.A.M.maille(f, 14.0, 14)
+        P[nom] = (corps, mat, trimesh.Trimesh(v, fa), None)
+    print("triangles rendus :", sum(len(p[2].faces) for p in P.values()))
+    return P
+
 if __name__ == "__main__":
-    V.main(sys.argv[1])
+    if "--rendu-seul" in sys.argv:
+        simule.A.charge = charge_rendu
+    V.main(sys.argv[1], controle="--rendu-seul" not in sys.argv)

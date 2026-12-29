@@ -1,0 +1,22 @@
+930 images ; paires qui se penetrent (une image sur deux controlee) : 0
+node:internal/process/promises:394
+    triggerUncaughtException(err, true /* fromPromise */);
+    ^
+
+page.evaluate: Target page, context or browser has been closed
+    at /tmp/tmp6ckh19np/r.js:4:48 {
+  log: []
+}
+
+Node.js v22.24.0
+Traceback (most recent call last):
+  File "/home/user/minicncz/studies/L9-grande/video_grand.py", line 41, in <module>
+    V.main(sys.argv[1])
+    ~~~~~~^^^^^^^^^^^^^
+  File "/home/user/minicncz/studies/L8-compacte/video.py", line 134, in main
+    subprocess.run(["node", str(d/"r.js"), str(d)], check=True)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/subprocess.py", line 578, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command '['node', '/tmp/tmp6ckh19np/r.js', '/tmp/tmp6ckh19np']' returned non-zero exit status 1.
