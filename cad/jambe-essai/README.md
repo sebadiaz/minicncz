@@ -6,6 +6,8 @@ Date : 2026-12-29. **Éprouvette de mesure**, pas une pièce de la machine : auc
 
 Deux tiges M8 en triangle entre une rotule (haut) et un pivot à deux roulements (bas). Raison : sous 30 N de côté, une barre PLA pleine de 20 × 20 mm fléchirait d'environ 330 µm ; le triangle, environ 3 µm **hors liaisons** ([calcul](sortie_calcul.txt)). Les tiges métalliques sont l'exception à l'impression, justifiée par la rigidité.
 
+> **Ne pas acheter ni imprimer pour l'instant.** La [simulation](../../studies/L6-simulation/README.md) donne environ 77 µm de flèche latérale sous 30 N (et non 3 µm). Ce dessin est à remplacer.
+
 ## 1. Acheter (sources : [règles](../../bom/approvisionnement.md))
 | Qté | Article | Où |
 |---|---|---|

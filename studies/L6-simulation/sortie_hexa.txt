@@ -1,0 +1,5 @@
+a=55 Rb=75 L=110, meilleur ecartement (plateforme, base) = (10, 55) deg parmi 9
+Pire fleche outil/piece sous 30 N (um), actionneur 5 / 30 N/um
+tige + 2 rotules, k=4 (bas)     :    109 /     74
+tige + 2 rotules, k=9           :     72 /     37
+tige + 2 rotules, k=20 (haut)   :     55 /     20

@@ -22,3 +22,5 @@ Ouvert après REQ-11 : carte de commande pour 9 axes, broche compacte, rails, je
 Encombrement ([première vérification](../studies/L5-encombrement/README.md), non relue) : tête porte-pièce courte à concevoir ; broche 500 W écartée pour ce montage.
 
 Prochaine mesure : [jambe d'essai](../cad/jambe-essai/README.md) (raideur latérale et jeu), NOT RUN.
+
+Après simulation ([L6](../studies/L6-simulation/README.md), non relue) : essai de jambe suspendu ; comparer tripodes et six tiges (collisions, rotules, commande) avant toute pièce.

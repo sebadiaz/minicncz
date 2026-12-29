@@ -24,5 +24,6 @@ Ajouter une entrée par nouveau fichier ; les détails restent dans le fichier d
 | Sources d'achat autorisées et repérages | [bom/approvisionnement](../bom/approvisionnement.md) |
 | Encombrement des broches | [studies/L5](../studies/L5-encombrement/README.md) |
 | Jambe d'essai (CAO, achats, mesure) | [cad/jambe-essai](../cad/jambe-essai/README.md) |
+| Simulation de la jambe et de la machine | [studies/L6](../studies/L6-simulation/README.md) |
 | Étude L4 : petits efforts | [studies/L4](../studies/L4-petits-efforts/README.md) |
 | Étude L1 : comparaison A/B/C/D | [studies/L1](../studies/L1-benchmark-architectures/README.md) |
