@@ -50,3 +50,5 @@ Ajouter une entrée par nouveau fichier ; les détails restent dans le fichier d
 | Sources : efforts, PLA, organes (extraits non vérifiés) | [studies/sources-efforts-materiaux](../studies/sources-efforts-materiaux/README.md) |
 | Besoins d'achat (sans références) | [bom/besoins](../bom/besoins.md) |
 | Revue de la convergence (architecture, budget, besoins, essais) | [studies/comparaison-architectures/revue](../studies/comparaison-architectures/revue.md) |
+| Liste de courses (références vérifiées, sous-totaux) | [bom/liste-courses](../bom/liste-courses.md) |
+| Contre-vérification des achats Castorama | [bom/achats-castorama-revue](../bom/achats-castorama-revue.md) |

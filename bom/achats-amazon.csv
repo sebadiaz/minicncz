@@ -1,0 +1,70 @@
+id_besoin,module,fonction,reference_fabricant,designation_exacte,dimensions,caracteristiques,quantite_necessaire,conditionnement,nombre_de_lots,vendeur,expediteur,url_directe,prix_ttc_eur,disponibilite,date_verification,cout_total_eur,preuve_compatibilite,statut_commercial,compatibilite_cao,qualification_physique,attente_architecture
+B001,tête,arbre porte-outil de fraisage,,,,,1,,,,,,,,2026-12-30,,,BLOQUE,NON_VERIFIEE,NON_REALISEE,oui
+B003,porte-outil,"alesage (T1 Ø6, T2 Ø8)",,,,,1,,,,,,,,2026-12-30,,,BLOQUE,NON_VERIFIEE,NON_REALISEE,oui
+B004,porte-outil,"dressage, chariotage, epaulement",,,,,1,,,,,,,,2026-12-30,,,BLOQUE,NON_VERIFIEE,NON_REALISEE,oui
+B005,transmissions,"liaison moteur / vis Tr8 (X, Y, Z)",,,,,3,,,,,,,,2026-12-30,,,BLOQUE,NON_VERIFIEE,NON_REALISEE,oui
+B006,transmissions,"entrainement Bp, Bo, broche",,,,,3 (1 par axe),,,,,,,,2026-12-30,,,BLOQUE,NON_VERIFIEE,NON_REALISEE,oui
+B007,transmissions,entrainement C (60/16),,,,,1,,,,,,,,2026-12-30,,,BLOQUE,NON_VERIFIEE,NON_REALISEE,oui
+B009,transmissions,"ecrous des axes X, Y, Z",,,,,3,,,,,,,,2026-12-30,,,BLOQUE,NON_VERIFIEE,NON_REALISEE,oui
+B012,porte-outil,meplats,,,,,1,,,,,,,,2026-12-30,,,BLOQUE,NON_VERIFIEE,NON_REALISEE,oui
+B013,porte-pièce,serrage des temoins,,,,,1,,,,,,,,2026-12-30,,,BLOQUE,NON_VERIFIEE,NON_REALISEE,oui
+B014,transmissions,"moteurs X, Y, Z, Bp, Bo, C",,,,,6,,,,,,,,2026-12-30,,,BLOQUE,NON_VERIFIEE,NON_REALISEE,oui
+B015,tête,moteur de broche,,,,,1,,,,,,,,2026-12-30,,,BLOQUE,NON_VERIFIEE,NON_REALISEE,oui
+B018,transmissions,poulie de C,,,,,1,,,,,,,,2026-12-30,,,BLOQUE,NON_VERIFIEE,NON_REALISEE,oui
+B019,transmissions,poulie moteur C,,,,,1,,,,,,,,2026-12-30,,,BLOQUE,NON_VERIFIEE,NON_REALISEE,oui
+B020,guidages,rails de l'axe X,,,,,2,,,,,,,,2026-12-30,,,BLOQUE,NON_VERIFIEE,NON_REALISEE,oui
+B021,guidages,rails de l'axe Y,,,,,2,,,,,,,,2026-12-30,,,BLOQUE,NON_VERIFIEE,NON_REALISEE,oui
+B022,guidages,rails de l'axe Z,,,,,2,,,,,,,,2026-12-30,,,BLOQUE,NON_VERIFIEE,NON_REALISEE,oui
+B023,guidages,"patins X, Y, Z (4 par axe)",,,,,12,,,,,,,,2026-12-30,,,BLOQUE,NON_VERIFIEE,NON_REALISEE,oui
+B024,transmissions,"paliers d'extremite des vis X, Y, Z",,,,,3,,,,,,,,2026-12-30,,,BLOQUE,NON_VERIFIEE,NON_REALISEE,oui
+B025,tête,roulement arriere de Bo,,,,,1,,,,,,,,2026-12-30,,,BLOQUE,NON_VERIFIEE,NON_REALISEE,oui
+B026,porte-pièce,"roulements Bp (2), Bo avant (1), C (2)",,,,,5,,,,,,,,2026-12-30,,,BLOQUE,NON_VERIFIEE,NON_REALISEE,oui
+B027,tête,roulements de l'arbre outil,,,,,2,,,,,,,,2026-12-30,,,BLOQUE,NON_VERIFIEE,NON_REALISEE,oui
+B029,transmissions,vis de l'axe X,,,,,1,,,,,,,,2026-12-30,,,BLOQUE,NON_VERIFIEE,NON_REALISEE,oui
+B030,transmissions,vis de l'axe Y,,,,,1,,,,,,,,2026-12-30,,,BLOQUE,NON_VERIFIEE,NON_REALISEE,oui
+B031,transmissions,vis de l'axe Z,,,,,1,,,,,,,,2026-12-30,,,BLOQUE,NON_VERIFIEE,NON_REALISEE,oui
+B064,bâti,consommable : filament des pieces imprimees,,,,,A_DEFINIR (masse),,,,,,,,2026-12-30,,,BLOQUE,NON_VERIFIEE,NON_REALISEE,non
+B065,porte-outil,"forets (percages radial, 45 deg, avant-trou)",,,,,A_DEFINIR,,,,,,,,2026-12-30,,,BLOQUE,NON_VERIFIEE,NON_REALISEE,oui
+B066,porte-outil,porte-foret ou pinces de percage,,,,,1,,,,,,,,2026-12-30,,,BLOQUE,NON_VERIFIEE,NON_REALISEE,oui
+B067,porte-outil,"pinces, ecrou de pince et cles",,,,,A_DEFINIR,,,,,,,,2026-12-30,,,BLOQUE,NON_VERIFIEE,NON_REALISEE,oui
+B068,porte-outil,fraise petit diametre (option interpolation),,,,,A_DEFINIR,,,,,,,,2026-12-30,,,BLOQUE,NON_VERIFIEE,NON_REALISEE,oui
+B069,porte-outil,plaquettes ou acier d'outil de rechange,,,,,A_DEFINIR,,,,,,,,2026-12-30,,,BLOQUE,NON_VERIFIEE,NON_REALISEE,oui
+B072,transmissions,"tendeurs de courroie (C, Bp, Bo, broche)",,,,,4,,,,,,,,2026-12-30,,,BLOQUE,NON_VERIFIEE,NON_REALISEE,oui
+B077,bâti,"consommables d'impression : buse, adhesion plateau",,,,,A_DEFINIR,,,,,,,,2026-12-30,,,BLOQUE,NON_VERIFIEE,NON_REALISEE,non
+B078,commande,carte de commande,,,,,1,,,,,,,,2026-12-30,,,BLOQUE,NON_VERIFIEE,NON_REALISEE,oui
+B079,commande,pilotes de moteur pas a pas,,,,,6,,,,,,,,2026-12-30,,,BLOQUE,NON_VERIFIEE,NON_REALISEE,oui
+B080,commande,variateur de broche,,,,,1,,,,,,,,2026-12-30,,,BLOQUE,NON_VERIFIEE,NON_REALISEE,oui
+B081,commande,capteurs d'origine et fins de course,,,,,A_DEFINIR (>=6),,,,,,,,2026-12-30,,,BLOQUE,NON_VERIFIEE,NON_REALISEE,oui
+B082,commande,detection de la tete montee et de l'indexage,,,,,A_DEFINIR,,,,,,,,2026-12-30,,,BLOQUE,NON_VERIFIEE,NON_REALISEE,oui
+B083,commande,alimentation moteurs et broche,,,,,A_DEFINIR,,,,,,,,2026-12-30,,,BLOQUE,NON_VERIFIEE,NON_REALISEE,oui
+B084,commande,alimentation logique,,,,,A_DEFINIR,,,,,,,,2026-12-30,,,BLOQUE,NON_VERIFIEE,NON_REALISEE,oui
+B085,commande,cablage moteurs et signaux souple,,,,,A_DEFINIR (longueurs),,,,,,,,2026-12-30,,,BLOQUE,NON_VERIFIEE,NON_REALISEE,oui
+B086,commande,"cheminement : chaines porte-cables, passe-cables, serre-cables",,,,,A_DEFINIR,,,,,,,,2026-12-30,,,BLOQUE,NON_VERIFIEE,NON_REALISEE,oui
+B087,commande,"connecteurs, embouts, borniers",,,,,A_DEFINIR,,,,,,,,2026-12-30,,,BLOQUE,NON_VERIFIEE,NON_REALISEE,oui
+B088,commande,coffret electronique et ventilation,,,,,1,,,,,,,,2026-12-30,,,BLOQUE,NON_VERIFIEE,NON_REALISEE,oui
+B089,commande,ordinateur ou interface de pilotage et cable de liaison,,,,,1,,,,,,,,2026-12-30,,,BLOQUE,NON_VERIFIEE,NON_REALISEE,oui
+B090,métrologie,micrometre exterieur 0-25,,,,,1,,,,,,,,2026-12-30,,,BLOQUE,NON_VERIFIEE,NON_REALISEE,non
+B091,métrologie,micrometre exterieur 25-50,,,,,1,,,,,,,,2026-12-30,,,BLOQUE,NON_VERIFIEE,NON_REALISEE,non
+B092,métrologie,mesure d'alesage (piges ou micrometre d'alesage),,,,,A_DEFINIR,,,,,,,,2026-12-30,,,BLOQUE,NON_VERIFIEE,NON_REALISEE,non
+B093,métrologie,"comparateur au 0,001 et support magnetique",,,,,A_DEFINIR (>=1),,,,,,,,2026-12-30,,,BLOQUE,NON_VERIFIEE,NON_REALISEE,non
+B094,métrologie,"marbre, V et cales etalons",,,,,A_DEFINIR,,,,,,,,2026-12-30,,,BLOQUE,NON_VERIFIEE,NON_REALISEE,non
+B095,métrologie,thermometre,,,,,1,,,,,,,,2026-12-30,,,BLOQUE,NON_VERIFIEE,NON_REALISEE,non
+B096,métrologie,mesure de force 0 a 5 N et plus,,,,,1,,,,,,,,2026-12-30,,,BLOQUE,NON_VERIFIEE,NON_REALISEE,non
+B097,métrologie,equerre de precision,,,,,1,,,,,,,,2026-12-30,,,BLOQUE,NON_VERIFIEE,NON_REALISEE,non
+B098,métrologie,pied a coulisse,,,,,1,,,,,,,,2026-12-30,,,BLOQUE,NON_VERIFIEE,NON_REALISEE,non
+B099,métrologie,tachymetre sans contact,,,,,1,,,,,,,,2026-12-30,,,BLOQUE,NON_VERIFIEE,NON_REALISEE,non
+B100,métrologie,mesure d'angle,,,,,A_DEFINIR,,,,,,,,2026-12-30,,,BLOQUE,NON_VERIFIEE,NON_REALISEE,non
+B101,métrologie,multimetre,,,,,1,,,,,,,,2026-12-30,,,BLOQUE,NON_VERIFIEE,NON_REALISEE,non
+B103,sécurité,arret d'urgence materiel,,,,,1,,,,,,,,2026-12-30,,,BLOQUE,NON_VERIFIEE,NON_REALISEE,oui
+B104,sécurité,contacteur ou relais de securite,,,,,A_DEFINIR,,,,,,,,2026-12-30,,,BLOQUE,NON_VERIFIEE,NON_REALISEE,oui
+B105,sécurité,interrupteur-sectionneur consignable,,,,,1,,,,,,,,2026-12-30,,,BLOQUE,NON_VERIFIEE,NON_REALISEE,oui
+B106,sécurité,"protections de surintensite, thermique et differentielle",,,,,A_DEFINIR,,,,,,,,2026-12-30,,,BLOQUE,NON_VERIFIEE,NON_REALISEE,oui
+B107,sécurité,"entree secteur, cordon et mise a la terre",,,,,A_DEFINIR,,,,,,,,2026-12-30,,,BLOQUE,NON_VERIFIEE,NON_REALISEE,oui
+B108,sécurité,enceinte de confinement et ecran transparent,,,,,A_DEFINIR,,,,,,,,2026-12-30,,,BLOQUE,NON_VERIFIEE,NON_REALISEE,oui
+B109,sécurité,interverrouillage du capot,,,,,1,,,,,,,,2026-12-30,,,BLOQUE,NON_VERIFIEE,NON_REALISEE,oui
+B110,sécurité,"carters de courroies, mandrin et pieces tournantes",,,,,A_DEFINIR,,,,,,,,2026-12-30,,,BLOQUE,NON_VERIFIEE,NON_REALISEE,oui
+B111,sécurité,blocage positif Bp / Bo et maintien hors energie,,,,,A_DEFINIR,,,,,,,,2026-12-30,,,BLOQUE,NON_VERIFIEE,NON_REALISEE,oui
+B112,sécurité,protection oculaire,,,,,1,,,,,,,,2026-12-30,,,BLOQUE,NON_VERIFIEE,NON_REALISEE,non
+B113,sécurité,protection auditive,,,,,1,,,,,,,,2026-12-30,,,BLOQUE,NON_VERIFIEE,NON_REALISEE,non
+B114,sécurité,extincteur et moyens contre l'incendie,,,,,1,,,,,,,,2026-12-30,,,BLOQUE,NON_VERIFIEE,NON_REALISEE,non
+B115,sécurité,evacuation des copeaux et lubrifiant de coupe,,,,,A_DEFINIR,,,,,,,,2026-12-30,,,BLOQUE,NON_VERIFIEE,NON_REALISEE,oui

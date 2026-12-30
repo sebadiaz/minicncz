@@ -41,3 +41,9 @@ L10 figée, non validée ; pas de L11 avant arbitrage. Ordre : (1) cote, correct
 métrologue) ; (2) efforts réels sourcés ; (3) principe de suppression des jeux ; (4) bras de levier sur croquis coté ;
 (5) convergence des éléments finis ; (6) essais statiques proposés, après revue qualifiée ; (7) décision d'architecture.
 Détail : [bilan](../studies/faisabilite-structurelle/bilan.md), [modules](modules/README.md).
+
+## Convergence (2026-12-30)
+Faits (simulation et papier) : budget par cote (diamètres FAIL sans passe d'essai), comparaison de sept architectures
+(BLOCKED), liste de courses partielle. Ouverts : lecture de ±0,05 et passes d'essai (mainteneur) ; précharge et entraxe de
+broche, anti-jeu des vis ; budget à complétude réelle ; convention de jeu ; relevés Amazon (robots interdits : à relever
+à la main) ; vis, tubes, filament et métrologie absents chez Castorama.
