@@ -38,9 +38,9 @@ def colonne(e, tau, zf=170, contact=0.1):
     return flex, rot, ouvre/M0, 4*tau/(contact*A_JOINT)
 
 
-def portique(b, h, pied=14.2):
+def portique(b, h, pied=14.2, a=96.15):
     """Deux tirants encastres, plat, bout libre : (fleche au bout, moment du tirant proche) pour 1 N."""
-    xy = np.array([[0, -pied], [67.08, -pied], [0, 0], [67.08, 0], [67.08+96.15, 0]])
+    xy = np.array([[0, -pied], [67.08, -pied], [0, 0], [67.08, 0], [67.08+a, 0]])
     K, el = np.zeros((15, 15)), []
     for i, j, A, I in ((0, 2, 36.6, math.pi*6.47**4/64), (1, 3, 36.6, math.pi*6.47**4/64), (2, 3, b*h, b*h**3/12), (3, 4, b*h, b*h**3/12)):
         L = math.hypot(*(xy[j]-xy[i]))
@@ -83,15 +83,33 @@ def main():
         print(f"MACHINE {m:5} {tot[0]:.2f} a {tot[1]:.2f} mm sous 5 N, sans les jeux ; premier mode vers {f1[1]:.0f} a {f1[0]:.0f} Hz")
     print("mini-perceuse 5000 a 20000 tr/min = 83 a 333 Hz : peut croiser ce mode. Broche piece 300 tr/min = 5 Hz")
     # retenue acier de Z : plat sur deux tirants M8 (ecart 67), barre 96 plus loin ; methode de l'agent securite
+    # deux barres, mais chaque calcul suppose qu'UNE SEULE porte tout (l'autre mal reglee)
     P = 4.5*9.81
-    for nom, b, h in (("30 x 5, abandonne", 30, 5), ("40 x 8", 40, 8)):
-        d1, m = portique(b, h)
-        for tampon, dc in (("sans tampon", 0), ("tampon 30 N/mm", P/30)):
+    for nom, pied, a, angle in (("droite", 7.7, 97.0, 1.0), ("gauche", 22.4, 75.7, 1.5)):   # 1,5 : plat gauche coude de 20 deg, portique 3D de l'agent securite
+        d1, m = portique(40, 8, pied, a)
+        for k in (55, 185):                              # butee Ø30 x 17 : E 1,5 a 5 MPa (hypothese, durete inconnue), aire 650 mm2
             r = []
-            for c in (0, 1, 3, 10):
-                Q = P*(1+math.sqrt(1+2*c/(d1*P+dc)))
-                r.append(f"{c} mm : {Q:.0f} N, {Q*96.15/((b-9)*h*h/6):.0f}, {Q*(m/(math.pi*6.47**3/32)+2.2/36.6):.0f}")
-            print(f"RETENUE Z plat {nom}, {tampon} (chute : effort, MPa au trou du plat, MPa du tirant) | "+" | ".join(r))
+            for c in (1, 3, 10):
+                Q = P*(1+math.sqrt(1+2*c/(d1*P+P/k)))
+                r.append(f"{c} mm : {Q:.0f} N, plat {Q*a/((40-9)*8*8/6):.0f}, tirant {angle*Q*(m/(math.pi*6.47**3/32)+2.5/36.6):.0f} MPa, butee ecrasee de {Q/k:.1f}")
+            print(f"RETENUE Z barre {nom}, butee {k} N/mm | "+" | ".join(r))
+    # corniere : barre gauche a 55 mm de la vis M8 la plus proche, aile verticale seule, 30 x 3
+    print(f"   corniere, 250 N a gauche : {250*55/(3*30**2/6):.0f} MPa ; 2 vis M6 : negligeable")
+    # aile horizontale de 20 x 3, trou a 15 du dos ; methode de l'agent securite
+    print("   aile de la corniere : " + ", ".join(f"{Q} N : {Q*15.4/(20*3**2/6):.0f} MPa" for Q in (172, 256, 425)))
+    # tete qui pique : centre de gravite au plus 36 mm devant les barres, deux trous Ø10 a 110 mm l'un de l'autre sur une barre Ø8
+    M = P*36
+    print(f"   guide haut : jeu {math.degrees(2/110):.1f} deg ; barre M8 {M/(math.pi*6.47**3/32):.0f} MPa pose, {M*172/P/(math.pi*6.47**3/32):.0f} au choc de 1 mm")
+    # cable 2 mm, boucle de 2 brins, rupture 48 kg par brin (fiche) ; module apparent 40 GPa (hypothese), 160 mm
+    for mou in (10, 30):
+        k = 2*40000*1.5/160
+        fc = 9.81*(1+math.sqrt(1+2*mou/(9.81/k)))
+        print(f"CABLE perceuse de 1 kg, mou {mou} mm : {fc:.0f} N pour 2 brins, rupture 940")
+    # arbre a vis : 5 N au bout du brut
+    for v, L, D in ((6, 23, 25), (8, 33, 30)):
+        I = math.pi*v**4/64
+        fv = 0.5e3/(0.2*v)                                  # 0,5 N.m a la main, coefficient 0,2
+        print(f"ARBRE M{v} : fleche {5*L**3/(3*E_ACIER*I)*1000:.1f} um sous 5 N ; ecrou serre a 0,5 N.m : {fv:.0f} N, entraine {fv*0.15*6/1000:.2f} N.m contre {5*D/2/1000:.2f} demande par 5 N")
     # vis Tr8 seule
     lam = math.atan(2/(math.pi*7))
     mu = math.tan(lam)*math.cos(math.radians(15))

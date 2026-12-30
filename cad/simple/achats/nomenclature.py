@@ -16,7 +16,7 @@ RF = {r["id"]: r for r in csv.DictReader(open(ICI/"references.csv"))}
 # non dessine mais necessaire
 PLUS = {"axe": {"rondelle M5 (Ø10) sous vis a bois": 6, "vis M8 x 50, pour le banc": 2, "ecrou M8, fourni avec les vis M8 x 50": 4,
                 "plat acier ou alu 200 x 30 x 5 a 10, pour le banc": 1, "panneau bois 18 mm, 350 x 200 au moins": 1, "filament PLA, kg": 1},
-        "machine": {"rondelle M5 (Ø10) sous vis a bois": 12, "cable acier 2 mm et serre-cables, 2 liens de Z": 1, "tampon caoutchouc de la butee Z (30 N par mm environ)": 1, "panneau bois 18 mm, 400 x 420 au moins": 1, "filament PLA, kg": 3, "jeu de pinces ER32": 1},
+        "machine": {"rondelle M5 (Ø10) sous vis a bois": 12, "cable acier 2 mm": 1, "serre-cable 2 mm": 3, "vis M8 x 100 a filetage partiel, arbre T2": 1, "vis M6 x 80 a filetage partiel, arbre T1": 1, "bague d'arret ou entretoise Ø6 x 8 a 14 x 8": 1, "bague d'arret Ø8, entretoise T2": 1, "panneau bois 18 mm, 400 x 420 au moins": 1, "filament PLA, kg": 3, "jeu de pinces ER32": 1},
         "moteurs": {"vis M3 x 10": 16}}
 
 
@@ -39,7 +39,7 @@ def fiches_axe(c):
     return ecarts
 
 
-LOTS = {("2-machine-manuelle.csv", "C01"): 2, ("2-machine-manuelle.csv", "A13b"): 2}     # sinon un lot suffit
+LOTS = {("2-machine-manuelle.csv", "C01"): 3, ("2-machine-manuelle.csv", "Z03"): 2, ("2-machine-manuelle.csv", "Z05"): 2, ("2-machine-manuelle.csv", "A13b"): 2}     # sinon un lot suffit
 
 
 def compte(**v):

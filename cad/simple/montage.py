@@ -51,7 +51,7 @@ ETAPES = [
     ("9a corps de broche garni", {o: S[o] for o in ("corps_broche", "roulements_c", "bague_c", "porte_pince", "poulie_c")}, Z, 150),
 ]
 # vis, et ce qui est encore absent quand on la serre
-ABSENT = {"z_visserie_c": ("brut", "porte_pince"),   # piece reculee
+ABSENT = {"z_visserie_c": ("brut", "porte_pince", "retenue_ecrous", "cable_perceuse"),   # piece reculee, tete sur cale, ecrous de butee descendus de 25, cable decroche
           "x_visserie": ("x_molette", "x_vis_molette"), "y_vis_molette": ("z_bout_palier", "z_visserie", "z_tiges", "z_roulements"),   # Y recule
           "vis_collier": ("bague", "perceuse", "outil"),
           "vis_support": ("brut", "porte_pince", "collier_outil", "vis_collier", "bague", "perceuse", "outil", "goupille_bo"),

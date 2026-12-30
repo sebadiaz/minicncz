@@ -15,6 +15,8 @@ Trois domaines séparés : **un PASS numérique ne vaut ni montage réussi, ni s
 | Barreau sur toute la longueur, ER32 et ER40 | PASS | en deux réglages du porte-barreau |
 | Perçage d'équerre en bout avec mandrin Ø50 | **FAIL** | hors course |
 | Quantités des fiches = dessin | PASS | |
+| Pièces T1 et T2 sur vis : tournage de toute la longueur | PASS | centre des faces et alésage exclus |
+| Double retenue de Z : aucun contact sur les mouvements testés | PASS | câble vérifié outil droit seulement |
 
 ## 2. Achats et montage physique
 | Contrôle | État | Raison |
@@ -22,8 +24,9 @@ Trois domaines séparés : **un PASS numérique ne vaut ni montage réussi, ni s
 | Références Castorama de l'axe | PASS | fiches lues ; stock et livraison non |
 | Références Amazon de l'axe | **BLOCKED** | à ouvrir à la main |
 | Petits ressorts | **BLOCKED** | aucune référence trouvée |
+| Vis M6 × 80 à filetage partiel, entretoise Ø6, collier inox, vis M8 × 60 | **BLOCKED** | mots-clés seulement, aucune fiche vérifiée |
 | Mandrin Ø50 et son axe | **BLOCKED** | [interface non confirmée](mandrin.md) |
-| Bruts Ø25 et Ø30 sur arbre à vis, dans la pince ER32 | NOT RUN | brut percé d'avance ; non dessiné |
+| Bruts Ø25 et Ø30 sur arbre à vis, dans la pince ER32 | NOT RUN | **dessiné** ; brut percé d'avance |
 | Imprimante, pièce de réglage | NOT RUN | |
 | Premier axe imprimé et monté | NOT RUN | |
 | Jeu, répétabilité, déplacement, rectitude, équerrage, rigidité | NOT RUN | relecture du [banc](banc/README.md) d'abord |
@@ -31,8 +34,9 @@ Trois domaines séparés : **un PASS numérique ne vaut ni montage réussi, ni s
 ## 3. Sécurité
 | Contrôle | État | Raison |
 |---|---|---|
-| Revue de la retenue Z par l'agent sécurité | **FAIL** | défauts en partie corrigés ; [trois éléments manquent](axe-z.md) |
-| Z monté à la main | BLOCKED | cale de bois obligatoire, corrections à relire |
+| Retenue Z, deuxième avis de l'agent sécurité, usage à la main | PASS avec réserves, par calcul | cale obligatoire ; [corrections suivantes non relues](axe-z.md) |
+| Retenue Z avec moteur | **FAIL** | ni frein ni essai statique |
+| Z monté à la main | BLOCKED | relecture d'une personne qualifiée |
 | Banc de l'axe seul, à la main | BLOCKED | relecture signée d'une personne qualifiée ; aucun défaut de conception bloquant trouvé |
 | Retenue de la pièce | **FAIL** pour tourner | axe tenu vers l'avant par une seule bague ; [détail](mandrin.md) |
 | Essai statique de la retenue Z | NOT RUN | |

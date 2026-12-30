@@ -5,15 +5,37 @@ tenant, demandait une pièce tournée spéciale : **abandonné**. Détail des re
 
 | Solution | T1 laiton Ø25 | T2 alu Ø30 | Pièces | État |
 |---|---|---|---|---|
-| **A. Pince ER32 + arbre à vis** | oui, par l'alésage Ø6 | oui, par l'alésage Ø8 | standard | **solution proposée**, à essayer à la main |
+| **A. Pince ER32 + vis** | oui, par l'alésage Ø6 | oui, par l'alésage Ø8 | standard | **dessinée**, à essayer à la main |
 | B. Pince ER40, queue Ø25 | oui | non : pinces limitées à 26 | porte-pince C25-ER40-100 trouvé | possible pour T1 ; `corps_broche` à réimprimer, 6005 |
 | C. Mandrin Ø50 M14x1 sur queue Ø16 dans la pince ER32 | probable | probable | mandrin et queue du commerce | **non confirmé** : plages contradictoires, vitesse inconnue |
 | D. Sherline 63,5 mm et son arbre | 2 à 30 mors directs | juste à la limite | même fabricant, prévus ensemble | mieux documenté, mais trop gros pour ce dessin |
 
-## Solution A, sans mandrin
-Percer le brut d'avance, hors machine : Ø6 pour T1, Ø8 pour T2. L'enfiler sur une **vis M6 ou M8 à tige lisse**, le serrer entre rondelles et écrou ; la tige de la vis est serrée dans la pince ER32.
-Tout le tour et une face restent libres. Limites : **l'alésage n'est pas fait sur la machine**, la précision dépend du jeu entre vis et trou, et la face côté écrou reste cachée au centre.
-Un perçage radial jusqu'à l'alésage toucherait la vis : l'arrêter avant.
+## Solution A : le montage sur vis
+![vue éclatée, T2](images/arbre_vis.png)
+![en place, en tournage](images/arbre_vis_monte.png)
+
+De gauche à droite : pince ER32, vis sans tête, entretoise, brut déjà percé, rondelle, écrou à frein. Dans [simple.scad](simple.scad) : `serrage = "arbreT1"` ou `"arbreT2"`.
+
+| | T1, laiton Ø25 × 15 | T2, alu Ø30 × 25 |
+|---|---|---|
+| perçage d'avance | Ø6 | Ø8 |
+| vis à **filetage partiel** | M6 × 80, 62 mm lisses, 18 filetés | M8 × 100, 78 lisses, 22 filetés |
+| pince | ER32 de 6 | ER32 de 8 |
+| sort de la pince | 39 mm | 52 mm |
+| dans la pince | 41 mm | 48 mm |
+| entretoise acier, 8 mm de long | Ø6 intérieur, Ø ≤ 14 | bague d'arrêt Ø8, comme sur l'axe |
+
+0. **Mesurer la place derrière la pince** : la vis y entre de 41 à 48 mm, une pince fait environ 40. Raccourcir la vis si elle touche le fond, en gardant la pince pleine sur toute sa longueur.
+1. Scier la tête, ébavurer. **Mesurer la partie lisse : 5,90 à 6,00 ou 7,90 à 8,00.** Plus petit : refuser, le brut serait décentré.
+2. Serrer la partie lisse dans la pince, entretoise contre la face de la pince.
+3. Enfiler le brut : il porte sur la partie lisse, le filet ne commence que 2 mm avant sa face. Rondelle, écrou à frein, serrer d'environ 0,5 N·m **en plus** de l'effort qu'il faut déjà pour tourner l'écrou : le nylon freine et fait croire que c'est serré.
+4. **Ne plus desserrer** entre le tournage du diamètre et celui de l'épaulement : c'est ce qui les garde coaxiaux.
+
+Calcul ([raideur.py](raideur.py)) : flexion 2 µm sous 5 N ; l'écrou entraîne 0,28 à 0,37 N·m pour 0,07 demandé. **Le défaut dominant est le jeu vis-trou** : 0,1 mm de jeu décentre l'alésage de 0,05 mm,
+toute la tolérance. Prendre alors une **vis épaulée rectifiée** (ISO 7379), Ø6 à bout M5 ou Ø8 à bout M6 : même montage, meilleure portée.
+
+**Accès vérifié sur ordinateur** : tournage de 0 à 15 mm sur T1 et de 0 à 25 mm sur T2, donc toute la longueur, avec les deux sens du porte-barreau. Fraisage des méplats de T2 possible outil à 0, −15, −30, −45°.
+**Impossible ainsi :** dresser le centre des faces (caché par l'entretoise et la rondelle) ; percer l'alésage ; percer radialement jusqu'au bout, la vis est derrière : s'arrêter 1 mm avant et finir hors machine.
 
 ## Porte-pince ER32
 Référence vue : **C20-ER32-100**, queue Ø20 × 100, tête Ø50 × 54 ([Accu](https://www.accu.co.uk/straight-shank-er-collet-chucks/457678-C20-ER32-100),
@@ -31,4 +53,4 @@ C25-ER40-100 : [Accu](https://www.accu.co.uk/straight-shank-er-collet-chucks/457
 ## Retenue de la pièce : revue de l'agent sécurité
 **Aucune rotation permise.** Dans le dessin, l'axe n'est empêché de sortir vers l'avant que par le frottement d'**une bague fendue**, et les roulements s'appuient sur du plastique.
 La poulie est imprimée. Avant toute rotation : retenue positive de l'axe, vitesse maximale écrite pour chaque organe, poulie non imprimée ou justifiée, carter verrouillé, revue qualifiée.
-Sur la solution A, l'écrou peut aussi se desserrer. À la main, tout cela convient pour vérifier les positions.
+Sur la solution A, la vis n'est tenue que par le serrage de la pince. Avant toute rotation, il faudra une retenue positive : tête gardée derrière la pince, si la place existe ; l'écrou à frein limite le desserrage, il ne le supprime pas. À la main, tout cela convient pour vérifier les positions.

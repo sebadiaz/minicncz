@@ -50,7 +50,8 @@ def main():
     L += [(f"etape{n}", "60,0,-40", 800, dict(axe, etape=n)) for n in range(1, 8)]
     L += [("fraisage", "68,0,-35", 900, {}), ("tournage", "68,0,-35", 900, dict(mode="tournage", px=-90, pz=225)),
           ("incline", "68,0,-20", 900, dict(bp=45, bo=-30, px=-60, pz=270)),
-          ("retenue_z", "72,0,40", 900, {})]
+          ("retenue_z", "72,0,40", 900, {}), ("retenue_z_gauche", "70,0,-60", 900, dict(px=-105)),
+          ("arbre_vis", "65,0,25", 1100, dict(piece="arbre", serrage="arbreT2", eclate=1)), ("arbre_vis_monte", "68,0,30", 900, dict(mode="tournage", serrage="arbreT2", px=-30, pz=233))]
     with ThreadPoolExecutor(4) as ex:
         list(ex.map(vue, L))
     numeros()

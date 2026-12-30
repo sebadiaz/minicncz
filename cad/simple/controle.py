@@ -18,14 +18,15 @@ CACHE = ICI/"cache"
 QTE = dict(piece_de_reglage=1, bout_moteur=3, bout_palier=3, chariot=3, molette=3, berceau=1, corps_broche=1, poulie_c=1,
            colonne=2, support_outil=1, collier_outil=1, bague_reduction=1, porte_barreau=1)
 CONFIGS = {"fraisage": {}, "tournage": dict(mode="tournage"), "motorise": dict(motorise="true"),
-           "ER40": dict(serrage="ER40"), "mandrin50": dict(serrage="mandrin50")}
+           "ER40": dict(serrage="ER40"), "mandrin50": dict(serrage="mandrin50"),
+           "arbreT1": dict(serrage="arbreT1"), "arbreT2": dict(serrage="arbreT2")}
 COMMUN = ("bout_moteur bout_palier chariot tiges vis roulements bagues douilles ecrous ressort visserie visserie_c molette vis_molette "
           "butees accouplement moteur").split()
 OBJ = [t+"_"+n for t in "xyz" for n in COMMUN if n != "butees"]+(
     "berceau vis_berceau corps_broche poulie_c roulements_c bague_c porte_pince brut vis_pivot_bp vis_blocage_c vis_poulie c_moteur c_pignon c_courroie goupille_bp "
-    "colonne0 colonne1 tirants support_outil retenue_fixe retenue_ecrous retenue_corniere vis_support goupille_bo collier_outil vis_collier bague perceuse outil porte_barreau vis_barreau planche").split()
+    "colonne0 colonne1 tirants support_outil retenue_fixe retenue_ecrous retenue_corniere plaques_colonne cable_perceuse collier_inox arbre vis_support goupille_bo collier_outil vis_collier bague perceuse outil porte_barreau vis_barreau planche").split()
 # objets qui changent avec la configuration ; les autres sont repris de "fraisage"
-PROPRES = {"tournage": ("outil", "porte_barreau", "vis_barreau"), "motorise": ("z_vis", "tirants", "retenue_fixe"), "mandrin50": ("porte_pince", "brut"),
+PROPRES = {"tournage": ("outil", "porte_barreau", "vis_barreau"), "motorise": ("z_vis", "tirants", "retenue_fixe"), "mandrin50": ("porte_pince", "brut"), "arbreT1": ("brut", "arbre"), "arbreT2": ("brut", "arbre"),
            "ER40": ("corps_broche", "poulie_c", "vis_poulie", "vis_blocage_c", "roulements_c", "bague_c", "porte_pince", "brut")}
 MOTEURS = tuple(t+n for t in "xyz" for n in ("_accouplement", "_moteur"))+("c_moteur", "c_pignon", "c_courroie")
 # seuls contacts admis : vis a bois dans la planche, courroie sur ses poulies, outil dans le brut
@@ -35,7 +36,9 @@ VOULUS = [("_visserie", "planche"), ("c_courroie", "poulie_c"), ("c_courroie", "
 def attendu(o, cfg):
     if o in MOTEURS:
         return cfg == "motorise"
-    if o in ("bague", "perceuse"):
+    if o == "arbre":
+        return cfg.startswith("arbre")
+    if o in ("bague", "perceuse", "cable_perceuse", "collier_inox"):
         return cfg != "tournage"
     if o in ("porte_barreau", "vis_barreau"):
         return cfg == "tournage"
@@ -61,9 +64,12 @@ def admis(a, b):
     return any((va(a, x) and va(b, y)) or (va(a, y) and va(b, x)) for x, y in VOULUS)
 
 
-def interferences(S):
+def interferences(S, propres=None):
+    """Paires qui se touchent ; hors de "fraisage", les paires d'objets identiques, deja comparees, sont sautees."""
     B = {o: np.array(s.bounding_box()) for o, s in S.items()}
     for a, b in itertools.combinations(S, 2):
+        if propres is not None and a not in propres and b not in propres:
+            continue
         if (B[a][:3] > B[b][3:]).any() or (B[b][:3] > B[a][3:]).any() or admis(a, b):
             continue
         v = (S[a] ^ S[b]).volume()
@@ -108,7 +114,7 @@ def main():
             err.append(f"{n} : jamais controle dans le montage")
     for c in CONFIGS:
         S = {o: solide(CACHE/c/f"{o}.stl") for o in OBJ if attendu(o, c) and (c, o) not in {(x, y) for x, y, _ in vides}}
-        err += [f"[{c}] {a} / {b} : {v} mm3" for a, b, v in interferences(S)]
+        err += [f"[{c}] {a} / {b} : {v} mm3" for a, b, v in interferences(S, None if c == "fraisage" else (*PROPRES[c], *MOTEURS))]
         if c == "fraisage":                                      # controle positif : une vis deplacee de 3 mm doit etre vue
             assert list(interferences({"a": S["x_visserie_c"].translate((0, 3, 0)), "b": S["x_chariot"]})), "controle aveugle"
         print(f"{c} : {len(S)} objets compares deux a deux")

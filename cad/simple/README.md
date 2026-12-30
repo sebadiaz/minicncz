@@ -19,7 +19,7 @@ Tout est repris pas à pas dans la **[check-list](checklist.md)**. État de chaq
 |---|---|
 | Quelle matière pour quelle pièce | [materiaux](materiaux.md) |
 | Colonne en deux tronçons : raideur, serrage, vibrations | [colonne](colonne.md) |
-| Axe Z : retenue acier, **pas encore acceptée** | [axe-z](axe-z.md) |
+| Axe Z : double retenue acier, à la main seulement, **à faire relire** | [axe-z](axe-z.md) |
 | Bruts Ø25 et Ø30 | [mandrin](mandrin.md) |
 | Ce que l'ordinateur vérifie, et ce qu'il ne vérifie pas | [controles](controles.md) |
 

@@ -11,10 +11,12 @@ import numpy as np
 import trimesh.transformations as tf
 from controle import CACHE, ICI, solide
 import trajectoires as T
-NEZ = {"tournage": 76, "fraisage": 76, "ER40": 82, "mandrin50": 132}      # ou commence le brut degage (mors de 12 compris)
+NEZ = {"tournage": 76, "fraisage": 76, "ER40": 82, "mandrin50": 132, "arbreT1": 84, "arbreT2": 84}      # ou commence le brut degage (mors de 12 compris)
 DECALE = 45            # mandrin50 : axe X revisse 45 mm plus loin sur la planche (second jeu de trous, aucune piece changee)
-RAYON = {"tournage": 9, "fraisage": 9, "ER40": 12.5, "mandrin50": 15}
-SORTIE = 24            # brut degage devant la pince ou les mors
+RAYON = {"tournage": 9, "fraisage": 9, "ER40": 12.5, "mandrin50": 15, "arbreT1": 12.5, "arbreT2": 15}
+SORTIE = {"tournage": 24, "fraisage": 24, "ER40": 24, "mandrin50": 24, "arbreT1": 15, "arbreT2": 25}   # brut degage devant la pince ou les mors
+TOURS = ("tournage", "ER40", "mandrin50", "arbreT1", "arbreT2")
+FRAISES = ("fraisage", "ER40", "mandrin50", "arbreT1", "arbreT2")
 LT, EB = 85, 12        # pointe du barreau sous le pivot de l'outil, excentration
 LF = (45, 30)          # pointe de la fraise sous le pivot : dessin, et mini-perceuse remontee de 15 dans le collier
 ARETE = (-4, 4)        # arete coupante affutee sur un flanc ou l'autre du barreau de 8
@@ -41,7 +43,7 @@ def tourne(q, cfg, nez, cote):
         T.S.clear()
         S = {o: solide(CACHE/"tournage"/f"{o}.stl") for o in T.OBJ if T.attendu(o, "tournage")}
         if nez != "tournage":
-            for o in ("porte_pince", "brut", "corps_broche", "poulie_c", "vis_poulie", "vis_blocage_c", "roulements_c", "bague_c"):
+            for o in ("porte_pince", "brut", "corps_broche", "poulie_c", "vis_poulie", "vis_blocage_c", "roulements_c", "bague_c", *(("arbre",) if nez.startswith("arbre") else ())):
                 S[o] = solide(CACHE/nez/f"{o}.stl")
         if nez == "mandrin50":                                       # le module X a recule avec la piece
             S = {o: m for o, m in S.items() if not o.startswith("x_")}
@@ -72,23 +74,23 @@ def un(t):
 
 def cas():
     L = []
-    for nez in ("tournage", "ER40", "mandrin50"):
+    for nez in TOURS:
         R = RAYON[nez]
         for c in (1, -1):
-            for s in (1, 3, 5, 9, 14, 19, 23):                # distance au nez
+            for s in ((0, 3, 7.5, 12, 15) if nez == "arbreT1" else (0, 3, 8, 12.5, 17, 22, 25) if nez == "arbreT2" else (1, 3, 5, 9, 14, 19, 23)):                # distance au nez
                 for r in (R, R*0.6):
                     for bo in (0, -15, 15):
                         for t in ARETE:
                             L.append((("tournage", nez, c, float(s), round(r, 1), bo, t), regle((NEZ[nez]+s, r), 0, bo, c*EB+t, LT)))
-            for r in (R*0.5, 0.0):                               # dressage du bout jusqu'au centre
-                L.append((("dressage", nez, c, float(SORTIE), r, 0, -4), regle((NEZ[nez]+SORTIE, r), 0, 0, c*EB-4, LT)))
-    for nez in ("fraisage", "ER40", "mandrin50"):
+            for r in ((R*0.75,) if nez.startswith("arbre") else (R*0.5, 0.0)):                               # dressage du bout jusqu'au centre
+                L.append((("dressage", nez, c, float(SORTIE[nez]), r, 0, -4), regle((NEZ[nez]+SORTIE[nez], r), 0, 0, c*EB-4, LT)))
+    for nez in FRAISES:
         R, f = RAYON[nez], NEZ[nez]
         for bp in range(0, 91, 15):
             for bo in range(-45, 46, 15):
-                for lieu, p, e in (("bout", (f+SORTIE, 0), 90-bp-bo), ("dessus", (f+SORTIE/2, R), -bp-bo)):
-                    if abs(e) > 46:
-                        continue                                 # outil trop couche sur la surface
+                for lieu, p, e in (("bout", (f+SORTIE[nez], 0), 90-bp-bo), ("dessus", (f+SORTIE[nez]/2, R), -bp-bo)):
+                    if abs(e) > 46 or (lieu == "bout" and nez.startswith("arbre")):
+                        continue                                 # outil trop couche, ou vis dans l'axe
                     for y in (0, 0.7*R) if lieu == "bout" else (0,):
                         for lf, d in ((LF[0], 0), (LF[0], 20), (LF[1], 0), (LF[1], 20)):       # pose, puis recul dans l'axe de l'outil
                             q = regle(p, bp, bo, 0, lf, y)
@@ -111,7 +113,7 @@ def main():
         w.writerow(["operation", "serrage", "barreau_ou_Bp", "distance_au_nez_ou_Bo", "rayon_ou_y", "inclinaison_ou_recul", "arete_ou_sortie_outil", *T.REPOS, "resultat"])
         w.writerows([*k, *[round(float(q[c]), 1) for c in T.REPOS], r or "libre"] for k, q, r in R)
     ko = 0
-    for nez in ("tournage", "ER40", "mandrin50"):
+    for nez in TOURS:
         ok = {}
         for k, q, r in R:
             if k[0] == "tournage" and k[1] == nez:
@@ -125,8 +127,10 @@ def main():
         for c in (1, -1):
             v = sorted({k[3] for k, q, r in R if k[0] == "tournage" and k[1] == nez and k[2] == c and k[5] == 0 and k[3] != "bout" and not r})
             print("    barreau", "cote bout" if c > 0 else "cote mandrin", ":", f"{v[0]:.0f} a {v[-1]:.0f} mm du nez" if v else "rien")
-    for nez in ("fraisage", "ER40", "mandrin50"):
+    for nez in FRAISES:
         for lieu in ("fraisage bout", "fraisage dessus"):
+            if lieu == "fraisage bout" and nez.startswith("arbre"):
+                continue
             P = {}
             for k, q, r in R:
                 if k[:2] == (lieu, nez):

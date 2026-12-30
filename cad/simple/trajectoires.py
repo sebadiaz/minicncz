@@ -9,16 +9,16 @@ import sys
 from concurrent.futures import ProcessPoolExecutor
 import numpy as np
 import trimesh.transformations as tf
-from controle import CACHE, CONFIGS, ICI, OBJ, admis, attendu, solide
+from controle import PROPRES, MOTEURS, CACHE, CONFIGS, ICI, OBJ, admis, attendu, solide
 PB, HC, DO, OF = 92, 48, 72, 52
 REPOS = dict(px=-90, py=0, pz=215, bp=0, bo=0)
 COURSE = dict(px=(-105, 6), py=(-10, 51), pz=(178, 280), bp=(0, 90), bo=(-45, 45))
 CH = "chariot douilles ecrous ressort visserie_c".split()
 G = {"X": ["x_"+c for c in CH]+["berceau", "vis_berceau"],
-     "Bp": "corps_broche poulie_c roulements_c bague_c porte_pince brut vis_pivot_bp vis_blocage_c vis_poulie c_moteur c_pignon c_courroie goupille_bp".split(),
-     "Y": ["y_"+c for c in CH]+["colonne0", "colonne1", "tirants", "retenue_fixe"]+[o for o in OBJ if o.startswith("z_") and o[2:] not in CH],
-     "Z": ["z_"+c for c in CH]+["retenue_ecrous", "retenue_corniere", "support_outil", "vis_support", "goupille_bo"],
-     "Bo": "collier_outil vis_collier bague perceuse outil porte_barreau vis_barreau".split()}
+     "Bp": "corps_broche poulie_c roulements_c bague_c porte_pince brut arbre vis_pivot_bp vis_blocage_c vis_poulie c_moteur c_pignon c_courroie goupille_bp".split(),
+     "Y": ["y_"+c for c in CH]+["colonne0", "colonne1", "tirants", "retenue_fixe", "plaques_colonne"]+[o for o in OBJ if o.startswith("z_") and o[2:] not in CH],
+     "Z": ["z_"+c for c in CH]+["retenue_ecrous", "retenue_corniere", "cable_perceuse", "support_outil", "vis_support", "goupille_bo"],
+     "Bo": "collier_outil vis_collier bague perceuse collier_inox outil porte_barreau vis_barreau".split()}
 GR = {o: g for g, l in G.items() for o in l}                  # le reste est fixe
 S = {}
 
@@ -35,18 +35,20 @@ def pose(q, base):
     return M
 
 
-def touche(cfg, q, sans=()):
+def touche(cfg, q, sans=(), propres=None):
     if cfg not in S:
         S.clear()
         S[cfg] = {o: solide(CACHE/cfg/f"{o}.stl") for o in OBJ if attendu(o, cfg)}
     base = {**REPOS, **{k: v for k, v in CONFIGS.get(cfg, {}).items() if k in REPOS}}
     M = pose(q, base)
     s = {o: m.transform(M[GR.get(o, "fixe")][:3]) for o, m in S[cfg].items()
-         if not (o == "goupille_bp" and q["bp"] % 15) and not (o == "goupille_bo" and q["bo"] % 15) and o not in sans}
+         if not (o == "goupille_bp" and q["bp"] % 15) and not (o == "goupille_bo" and q["bo"] % 15) and not (o == "cable_perceuse" and q["bo"]) and o not in sans}
     B = {o: np.array(m.bounding_box()) for o, m in s.items()}
     n, r = list(s), []
     for i, a in enumerate(n):
         for b in n[i+1:]:
+            if propres is not None and a not in propres and b not in propres:
+                continue                                         # memes solides, meme pose : deja compares dans "fraisage"
             if GR.get(a) == GR.get(b) or (B[a][:3] > B[b][3:]).any() or (B[b][:3] > B[a][3:]).any() or admis(a, b):
                 continue
             if (s[a] ^ s[b]).volume() > 0.5:
@@ -60,6 +62,10 @@ def balayages():
     pas = lambda k, n: np.linspace(*COURSE[k], n)
     loin = dict(REPOS, pz=280)
     for cfg in CONFIGS:
+        if cfg.startswith("arbre"):                              # seule la piece change : angles, puis acces_outil.py
+            L += [(cfg, "Bp x Bo, X recule", dict(REPOS, px=-105, pz=280, bp=a, bo=b)) for a in (0, 30, 60, 90) for b in (-45, 0, 45)]
+            continue
+        L += [(cfg, "Y x Z x Bo, X recule", dict(REPOS, px=-105, py=a, pz=b, bo=c)) for a in (-10, 0, 20, 51) for b in (215, 247, 280) for c in (-45, 0, 45)]
         L += [(cfg, "X seul", dict(loin, px=v)) for v in pas("px", 25)]
         L += [(cfg, "Y seul", dict(loin, py=v)) for v in pas("py", 15)]
         L += [(cfg, "Z seul, nez retire", dict(REPOS, px=-105, pz=v)) for v in pas("pz", 25)]
@@ -73,7 +79,8 @@ def balayages():
 
 
 def un(t):
-    return t[0], t[1], t[2], touche(t[0], t[2], ("porte_pince", "brut", "outil") if "nez retire" in t[1] else ())
+    return t[0], t[1], t[2], touche(t[0], t[2], ("porte_pince", "brut", "outil") if "nez retire" in t[1] else (),
+                                      None if t[0] == "fraisage" else (*PROPRES[t[0]], *MOTEURS))
 
 
 def main():
@@ -90,11 +97,15 @@ def main():
     for cfg in CONFIGS:
         for m in dict.fromkeys(x[1] for x in R):
             r = [x for x in R if x[0] == cfg and x[1] == m]
+            if not r:
+                continue
             k = [x for x in r if x[3]]
             print(f"{cfg:10} {m:24} {len(r)-len(k):3}/{len(r):3} libres", "| "+", ".join(sorted({p for x in k for p in x[3]})[:4]) if k else "")
     lim = [x for x in R if x[3] and x[0] == "tournage" and x[1] == "Bp x Bo"]
     print(f"LIMITE CONNUE, non comptee : en tournage, X a -60, {len(lim)} couples d'angles sur 36 touchent le nez. Regle : reculer X a fond et monter Z avant de changer un angle")
-    ko = [x for x in R if x[3] and "carte" not in x[1] and not (x[0] == "tournage" and x[1] == "Bp x Bo") and x[0] != "mandrin50"]
+    bas = [x for x in R if x[3] and x[0] == "tournage" and x[1].startswith("Y x Z") and x[2]["pz"] < 280]
+    print(f"LIMITE CONNUE, non comptee : en tournage, outil incline avant de monter Z, {len(bas)} positions sur 24 touchent le nez")
+    ko = [x for x in R if x[3] and "carte" not in x[1] and not (x[0] == "tournage" and x[1] in ("Bp x Bo", "Y x Z x Bo, X recule") and (x[1] == "Bp x Bo" or x[2]["pz"] < 280)) and x[0] != "mandrin50"]
     print("mandrin50 : gabarit d'etude, contacts affiches mais non comptes ; ne travaille que Bp couche (voir mandrin.md)")
     print("FAIL : contacts sur un mouvement simple" if ko else "PASS : mouvements simples libres ; les cartes disent ou il ne faut pas aller")
     return bool(ko)
