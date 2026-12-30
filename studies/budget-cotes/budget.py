@@ -3,7 +3,7 @@
 """Budget d'erreur par cote finie des pieces temoins (docs/11), chaine L10. Aucune valeur n'est mesuree.
 Unites : um, demi-largeur, sur la cote ecrite (effet radial x 2 sur un diametre). Angle : um sur 10 mm.
 Donnees : couples.csv (un etat par couple), chaine.py (jeux), ../modules/metrologie/modele.py (U).
-Controle : composants.csv (termes attendus), termes.csv (classes, bornes), matrice.csv (exclusions interdites), exclusions.empreinte.
+Controle : liaisons.csv et composants.csv (termes attendus), termes.csv (classes, bornes), matrice.csv (exclusions interdites), exclusions.empreinte.
 
     budget.py             table ; 0 = table complete (PAS une acceptation), 2 = table incomplete
     budget.py --strict    1 tant qu'une cote n'est pas PASS
@@ -11,6 +11,7 @@ Controle : composants.csv (termes attendus), termes.csv (classes, bornes), matri
     budget.py --ecartes   exclusions et leur justification
     budget.py --empreinte  empreinte des exclusions actuelles (a enregistrer APRES relecture)
     budget.py --autotest  defauts injectes"""
+import ast
 import csv
 import hashlib
 import math
@@ -27,7 +28,7 @@ from jeux import pire_cas, quadratique, sur_cote  # noqa: E402
 
 TOL = 50.0
 LAITON, ALU = 19e-6, 23e-6                    # /K, hypotheses de nuance
-JEU = ("vis", "pvis", "pat", "roul", "rbp", "rbo", "rout", "c")
+JEU = ("vis", "pvis", "pat", "roul", "rbp", "rbo", "rout", "c", "cbp", "cbo")
 
 # id : (libelle, statut). H = hypothese.
 TERMES = {
@@ -36,6 +37,7 @@ TERMES = {
     "pat": ("jeu des patins, bascule comprise", "calcul sur H"), "roul": ("jeu des paliers de broche piece", "calcul sur H"),
     "rbp": ("jeu des paliers Bp", "calcul sur H"), "rbo": ("jeu des paliers Bo", "calcul sur H"),
     "rout": ("jeu des paliers de broche outil", "calcul sur H"), "c": ("jeu de courroie C", "calcul sur H"),
+    "cbp": ("jeu de courroie Bp", "calcul sur H"), "cbo": ("jeu de courroie Bo", "calcul sur H"),
     "rep": ("reprise de contact des liaisons plaquees", "H"), "th_m": ("thermique machine", "ordre de grandeur"),
     "th_p": ("thermique piece", "calcul sur H"), "fr": ("faux-rond de broche outil", "H"),
     "geo": ("geometrie et pivots", "H"), "grav": ("gravite, masses supposees", "calcul sur H"),
@@ -50,8 +52,7 @@ TERMES = {
 # Fourchettes du budget L10 (bas, haut), um machine ; centre = moyenne geometrique, simple convention.
 L10 = dict(th_m=(20, 100), fr=(10, 50), geo=(20, 50), grav=(17, 17), pas=(5, 50), r_out=(5, 25),
            usure=(2, 10), bav=(2, 10), repr=(50, 100))
-# Origine et repose de la cartouche au bec (um, demi-largeur), PARAMETRE. Le module tete est en cours de correction : reporter
-# ici ses valeurs quand elles seront fixees (solutions.csv, erreur_piece_um ; une difference est signalee, pas bloquante).
+# Origine et repose de la cartouche au bec (um, demi-largeur), PARAMETRE lu dans le module tete, sans recopie.
 def lire_tpo():
     """Repose de l'outil, lue dans le module tete (aucune recopie)."""
     with open(ICI.parent/"modules"/"tete-porte-outil"/"solutions.csv", newline="") as f:
@@ -100,11 +101,11 @@ COTES = {
     "T2-ML": cote("méplats, longueur", -25, "lineaire", None, "passe", "X", 90, "X90", "long", ALU),
     "T2-MA": cote("méplats, position angulaire (µm à r = 15)", -15, "lineaire", None, "passe", "Y", 90, "Y90", "plat", ALU),
     "T2-PD": cote("perçage radial, diamètre", None, "diametre", None, "aucune", "Y", 90, None, "int", ALU),
-    "T2-PP": cote("perçage radial, position", -25, "lineaire", None, "suivante", "Y", 90, "Y90", "pos", ALU),
+    "T2-PP": cote("perçage radial, position", -25, "lineaire", None, "suivante", "XY", 90, "Y90", "pos", ALU),
     "T2-PZ": cote("perçage radial, profondeur", -15, "lineaire", None, "passe", "Z", 90, "percage", "pos", ALU),
     "T2b-ANG": cote("perçage oblique, angle 45° (µm sur 10 mm)", None, "angle", None, "suivante", "Y", 90, None, "ang", ALU),
     "T2b-PD": cote("perçage oblique, diamètre", None, "diametre", None, "aucune", "Y", 90, None, "int", ALU),
-    "T2b-PP": cote("perçage oblique, position", -25, "lineaire", None, "suivante", "Y", 90, "T45", "pos", ALU),
+    "T2b-PP": cote("perçage oblique, position", -25, "lineaire", None, "suivante", "XY", 90, "T45", "pos", ALU),
     "T2b-PZ": cote("perçage oblique, profondeur", -25, "lineaire", None, "passe", "Z", 90, "T45", "pos", ALU),
     "G-COAX1": cote("coaxialité, même serrage (diamétrale)", None, "diametre", None, "aucune", "X", 0, None, "coax"),
     "G-COAX2": cote("coaxialité après reprise (diamétrale)", None, "diametre", None, "reglage", "X", 0, None, "coax"),
@@ -122,7 +123,7 @@ OPERATIONS = {
     "T2-L25": ("longueur_totale", 30),
     "T2-A8": ("tournage_diametre", 25),
     "T2-MD": ("fraisage", 25),
-    "T2-ML": ("fraisage", 15),
+    "T2-ML": ("fraisage_lateral", 15),
     "T2-MA": ("fraisage_angulaire", 25),
     "T2-PD": ("percage_diametre", 0),
     "T2-PP": ("percage_position", 15),
@@ -177,9 +178,44 @@ def table(nom):
     return lignes_csv(ICI/nom)
 
 
+MODELES = [ICI.parent/d/"modele.py" for d in ("comparaison-architectures", "comparaison-equitable")]
+ROLES = {k: ("guidage", "transmission", "indexage") for k in ("bp", "bo", "c")}
+
+
+def liaisons_du_depot(sources=None, interfaces=None):
+    """Liaisons et axes trouves par lecture des modeles d'architecture et de interfaces.py, jamais d'une liste d'ici."""
+    trouve = set()
+    for texte in sources or [f.read_text() for f in MODELES]:
+        for n in ast.walk(ast.parse(texte)):
+            if not isinstance(n, ast.Call) or getattr(n.func, "attr", getattr(n.func, "id", "")) not in ("guide", "liaison", "paliers", "ressort"):
+                continue
+            for a in n.args[:2]:
+                if isinstance(a, ast.JoinedStr):
+                    a = "".join(x.value if isinstance(x, ast.Constant) else "*" for x in a.values)
+                elif isinstance(a, ast.Constant):
+                    a = a.value
+                if isinstance(a, str) and (":" in a or a.startswith("guidage")):
+                    trouve.add(("liaison", a))
+    I = interfaces or chaine.I.MODULES
+    axes = {k[len("course_"):].upper() for k in I["commun"] if k.startswith("course_")}
+    axes |= {k for k, x in I["commun"].items() if isinstance(x.v, tuple) and not k.startswith("course_")}      # angles
+    axes |= {k.split("_")[0] for k in I["transmissions"] if k.endswith("_rapport")} | {"broche_outil"}
+    return trouve | {("axe:"+a, role) for a in axes for role in ROLES.get(a, ("guidage", "transmission"))}
+
+
+def termes_des_liaisons(lignes=None, depot=None):
+    lignes = table("liaisons.csv") if lignes is None else lignes
+    depot = liaisons_du_depot() if depot is None else depot
+    la = {(r["source"], r["cle"]): r for r in lignes}
+    err = [f"liaison {s} / {k} du depot absente de liaisons.csv" for s, k in sorted(depot-set(la))]
+    err += [f"liaison {s} / {k} de liaisons.csv introuvable dans le depot" for s, k in sorted(set(la)-depot)]
+    err += [f"liaison {s} / {k} : ni terme ni raison" for (s, k), r in la.items() if not r["termes"] and len(r["raison"]) < 25]
+    return {t for r in lignes for t in r["termes"].split()}, err
+
+
 def termes_attendus():
-    """Termes derives des composants et liaisons ; chaque composant doit exister dans sa source."""
-    att, err = set(), []
+    """Termes derives des liaisons (depot) et des autres composants ; chaque composant doit exister dans sa source."""
+    att, err = termes_des_liaisons()
     for r in table("composants.csv"):
         att |= set(r["termes"].split())
         if r["cle"] not in (ICI.parents[1]/r["source"]).read_text():
@@ -206,7 +242,7 @@ def verifier(lignes, cotes=None, termes=None, val=None, res=None):
     attendus, e = termes_attendus()
     err += e
     for nom, s in (("la table TERMES", set(termes)), ("termes.csv", set(regles)), ("couples.csv", {t for _, t in couples})):
-        err += [f"terme {t} attendu (composants.csv) mais absent de {nom}" for t in sorted(attendus-s)]
+        err += [f"terme {t} attendu (liaisons.csv, composants.csv) mais absent de {nom}" for t in sorted(attendus-s)]
         err += [f"terme {t} de {nom} sans composant d'origine" for t in sorted(s-attendus)]
     if sorted(cotes) != sorted(ATTENDUES):
         err.append("liste des cotes différente de la liste attendue")
@@ -290,7 +326,8 @@ def valeur(t, c):
         if mesure == "perp" and t == "roul":                     # face : jeu axial, plus la bascule sur 30 mm
             return tuple(chaine.jeu_angle(t, i, base=30.0)+chaine.axial(t, i) for i in range(3))
         h = min(15.0, chaine.FACE) if c["bp"] == 90 and c["corr"] == "passe" else chaine.FACE   # meplat a mi-hauteur
-        return fois(k, tuple(chaine.jeu(t, c["axe"], c["bp"], i, h=h) for i in range(3)))
+        # XY : position dans le plan, chaque terme pris dans sa pire direction (majorant)
+        return fois(k, tuple(max(chaine.jeu(t, a, c["bp"], i, h=h) for a in c["axe"]) for i in range(3)))
     if typ == "angle" or (mesure == "perp" and t == "geo"):
         return fois((10.0 if typ == "angle" else 30.0)/BRAS_ANGLE, trois(t))
     if t == "fl":
@@ -472,6 +509,18 @@ def autotest():
     for t in TERMES:
         assert trouve(verifier([r for r in base if r["terme"] != t], termes={k: x for k, x in TERMES.items() if k != t}),
                       f"terme {t} attendu", "TERMES"), t
+    # une liaison, une courroie ou un axe absent echoue ; une liaison ou un axe ajoute au depot aussi
+    liens = table("liaisons.csv")
+    for r in liens:
+        assert trouve(termes_des_liaisons([x for x in liens if x is not r])[1], r["source"], r["cle"], "absente"), r
+    sans_bo = [dict(r, termes=" ".join(t for t in r["termes"].split() if t != "cbo")) for r in liens]
+    assert trouve(termes_des_liaisons(sans_bo)[1], "axe:bo", "ni terme ni raison")
+    textes = [f.read_text() for f in MODELES]
+    plus = liaisons_du_depot(textes+['m.liaison("outil:renvoi nouveau", p, a, b)'])
+    assert trouve(termes_des_liaisons(depot=plus)[1], "renvoi nouveau", "absente")
+    I = chaine.I
+    axe = dict(I.MODULES, commun=dict(I.COMMUN, course_w=I.P((0.0, 1.0), "H")))
+    assert trouve(termes_des_liaisons(depot=liaisons_du_depot(interfaces=axe))[1], "axe:W", "transmission")
     # B3b. exclusion mensongere, bien redigee : la matrice et l'empreinte la refusent separement
     faux = change("T1-D25", "roul", etat="exclu", classe="", justification="le jeu de la broche pièce ne change pas le diamètre obtenu en tournage")
     assert trouve(verifier(faux), "T1-D25/roul", "exclusion interdite") and trouve(verifier(faux), "empreinte")

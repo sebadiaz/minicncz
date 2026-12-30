@@ -8,6 +8,8 @@ T1-D25,rbp,chiffre,C,"deux 6806 opposés, chargés par le poids du berceau ; un 
 T1-D25,rbo,chiffre,C,"tête en porte-à-faux : le poids plaque les deux paliers Bo verticalement, pas horizontalement"
 T1-D25,rout,exclu,,en tournage la cartouche porte-outil fixe remplace la broche outil : ses paliers sont hors de la chaîne
 T1-D25,c,exclu,,C tourne en continu : une avance ou un retard angulaire ne change pas un rayon de révolution
+T1-D25,cbp,chiffre,C,"le berceau pivote autour de Bp dans le jeu de sa courroie : la face, 25 mm au-dessus du pivot, avance ou recule suivant X ; figé seulement si le frein tient"
+T1-D25,cbo,chiffre,C,"la tête pivote autour de Bo, à 80 mm au-dessus du bec : le jeu de sa courroie est multiplié par trois suivant X ; figé seulement si le frein tient"
 T1-D25,rep,chiffre,V,"même plaquées, les liaisons ne reviennent pas exactement au même contact (frottement, graisse) ; non mesuré"
 T1-D25,th_m,chiffre,P,"dérive lente : la correction efface l'écart déjà pris, reste l'évolution entre la mesure et la passe"
 T1-D25,th_p,chiffre,P,"alpha.L.dT, au plus sur la dimension de la pièce ; reste l'écart de température pièce/instrument au moment de la mesure"
@@ -39,6 +41,8 @@ T1-L15,rbp,chiffre,C,jeu vertical de Bp plaqué par le poids du berceau et du ma
 T1-L15,rbo,chiffre,C,Bo est plaqué par le poids de la tête si celui-ci dépasse l'effort axial ramené au palier avant
 T1-L15,rout,exclu,,en tournage la cartouche porte-outil fixe remplace la broche outil : ses paliers sont hors de la chaîne
 T1-L15,c,exclu,,face de révolution : l'angle instantané de C n'agit pas sur une cote axiale
+T1-L15,cbp,chiffre,C,"la rotation de Bp lève ou baisse le point de coupe, à 15 mm de l'axe ; le balourd du berceau peut renverser le jeu sans frein"
+T1-L15,cbo,exclu,,"outil vertical (Bo = 0) : la rotation déplace le bec suivant X ; suivant Z l'effet est du second ordre, sous 1 µm pour 5 milliradians"
 T1-L15,rep,chiffre,V,"même plaquées, les liaisons ne reviennent pas exactement au même contact (frottement, graisse) ; non mesuré"
 T1-L15,th_m,chiffre,P,"dérive lente : la correction efface l'écart déjà pris, reste l'évolution entre la mesure et la passe"
 T1-L15,th_p,chiffre,P,"alpha.L.dT, au plus sur la dimension de la pièce ; reste l'écart de température pièce/instrument au moment de la mesure"
@@ -70,6 +74,8 @@ T1-A6,rbp,chiffre,C,"deux 6806 opposés, chargés par le poids du berceau ; un e
 T1-A6,rbo,chiffre,C,"tête en porte-à-faux : le poids plaque les deux paliers Bo verticalement, pas horizontalement"
 T1-A6,rout,exclu,,en tournage la cartouche porte-outil fixe remplace la broche outil : ses paliers sont hors de la chaîne
 T1-A6,c,exclu,,C tourne en continu : une avance ou un retard angulaire ne change pas un rayon de révolution
+T1-A6,cbp,chiffre,C,"le berceau pivote autour de Bp dans le jeu de sa courroie : la face, 25 mm au-dessus du pivot, avance ou recule suivant X ; figé seulement si le frein tient"
+T1-A6,cbo,chiffre,C,"la tête pivote autour de Bo, à 80 mm au-dessus du bec : le jeu de sa courroie est multiplié par trois suivant X ; figé seulement si le frein tient"
 T1-A6,rep,chiffre,V,"même plaquées, les liaisons ne reviennent pas exactement au même contact (frottement, graisse) ; non mesuré"
 T1-A6,th_m,chiffre,P,"dérive lente : la correction efface l'écart déjà pris, reste l'évolution entre la mesure et la passe"
 T1-A6,th_p,chiffre,P,"alpha.L.dT, au plus sur la dimension de la pièce ; reste l'écart de température pièce/instrument au moment de la mesure"
@@ -101,6 +107,8 @@ T1-ED,rbp,chiffre,C,"deux 6806 opposés, chargés par le poids du berceau ; un e
 T1-ED,rbo,chiffre,C,"tête en porte-à-faux : le poids plaque les deux paliers Bo verticalement, pas horizontalement"
 T1-ED,rout,exclu,,en tournage la cartouche porte-outil fixe remplace la broche outil : ses paliers sont hors de la chaîne
 T1-ED,c,exclu,,C tourne en continu : une avance ou un retard angulaire ne change pas un rayon de révolution
+T1-ED,cbp,chiffre,C,"le berceau pivote autour de Bp dans le jeu de sa courroie : la face, 25 mm au-dessus du pivot, avance ou recule suivant X ; figé seulement si le frein tient"
+T1-ED,cbo,chiffre,C,"la tête pivote autour de Bo, à 80 mm au-dessus du bec : le jeu de sa courroie est multiplié par trois suivant X ; figé seulement si le frein tient"
 T1-ED,rep,chiffre,V,"même plaquées, les liaisons ne reviennent pas exactement au même contact (frottement, graisse) ; non mesuré"
 T1-ED,th_m,chiffre,P,"dérive lente : la correction efface l'écart déjà pris, reste l'évolution entre la mesure et la passe"
 T1-ED,th_p,chiffre,P,"alpha.L.dT, au plus sur la dimension de la pièce ; reste l'écart de température pièce/instrument au moment de la mesure"
@@ -132,6 +140,8 @@ T1-EL,rbp,chiffre,C,jeu vertical de Bp plaqué par le poids du berceau et du man
 T1-EL,rbo,chiffre,C,Bo est plaqué par le poids de la tête si celui-ci dépasse l'effort axial ramené au palier avant
 T1-EL,rout,exclu,,en tournage la cartouche porte-outil fixe remplace la broche outil : ses paliers sont hors de la chaîne
 T1-EL,c,exclu,,face de révolution : l'angle instantané de C n'agit pas sur une cote axiale
+T1-EL,cbp,chiffre,C,"la rotation de Bp lève ou baisse le point de coupe, à 15 mm de l'axe ; le balourd du berceau peut renverser le jeu sans frein"
+T1-EL,cbo,exclu,,"outil vertical (Bo = 0) : la rotation déplace le bec suivant X ; suivant Z l'effet est du second ordre, sous 1 µm pour 5 milliradians"
 T1-EL,rep,chiffre,V,"même plaquées, les liaisons ne reviennent pas exactement au même contact (frottement, graisse) ; non mesuré"
 T1-EL,th_m,chiffre,P,"dérive lente : la correction efface l'écart déjà pris, reste l'évolution entre la mesure et la passe"
 T1-EL,th_p,chiffre,P,"alpha.L.dT, au plus sur la dimension de la pièce ; reste l'écart de température pièce/instrument au moment de la mesure"
@@ -163,6 +173,8 @@ T1-ER,rbp,exclu,,"Bp reste bloqué : son jeu translate la pièce, le profil du b
 T1-ER,rbo,exclu,,"Bo bloqué : son jeu déplace le porte-outil, la forme de l'arête ne change pas"
 T1-ER,rout,exclu,,raccord tourné avec un barreau fixe : aucune broche outil montée
 T1-ER,c,exclu,,"raccord de révolution : la courroie ne règle que l'angle, sans effet sur le profil axial"
+T1-ER,cbp,exclu,,le pivotement du berceau déplace le raccord sous un bec inchangé : même rayon
+T1-ER,cbo,exclu,,quelques milliradians de rotation de la tête déplacent le bec sans changer son arrondi
 T1-ER,rep,exclu,,"revenir au contact un peu plus loin déplace le raccord, sans modifier la courbure de l'arête"
 T1-ER,th_m,exclu,,la dilatation du bâti déplace le bec ; sur un raccord de rayon millimétrique elle ne change pas sa forme
 T1-ER,th_p,exclu,,"alpha fois un rayon de raccord d'ordre 1 mm sur 10 K donne moins de 0,3 µm : négligé, calcul"
@@ -194,6 +206,8 @@ T2-D30,rbp,chiffre,C,"deux 6806 opposés, chargés par le poids du berceau ; un 
 T2-D30,rbo,chiffre,C,"tête en porte-à-faux : le poids plaque les deux paliers Bo verticalement, pas horizontalement"
 T2-D30,rout,exclu,,en tournage la cartouche porte-outil fixe remplace la broche outil : ses paliers sont hors de la chaîne
 T2-D30,c,exclu,,C tourne en continu : une avance ou un retard angulaire ne change pas un rayon de révolution
+T2-D30,cbp,chiffre,C,"le berceau pivote autour de Bp dans le jeu de sa courroie : la face, 25 mm au-dessus du pivot, avance ou recule suivant X ; figé seulement si le frein tient"
+T2-D30,cbo,chiffre,C,"la tête pivote autour de Bo, à 80 mm au-dessus du bec : le jeu de sa courroie est multiplié par trois suivant X ; figé seulement si le frein tient"
 T2-D30,rep,chiffre,V,"même plaquées, les liaisons ne reviennent pas exactement au même contact (frottement, graisse) ; non mesuré"
 T2-D30,th_m,chiffre,P,"dérive lente : la correction efface l'écart déjà pris, reste l'évolution entre la mesure et la passe"
 T2-D30,th_p,chiffre,P,"alpha.L.dT, au plus sur la dimension de la pièce ; reste l'écart de température pièce/instrument au moment de la mesure"
@@ -225,6 +239,8 @@ T2-L25,rbp,chiffre,C,jeu vertical de Bp plaqué par le poids du berceau et du ma
 T2-L25,rbo,chiffre,C,Bo est plaqué par le poids de la tête si celui-ci dépasse l'effort axial ramené au palier avant
 T2-L25,rout,exclu,,en tournage la cartouche porte-outil fixe remplace la broche outil : ses paliers sont hors de la chaîne
 T2-L25,c,exclu,,face de révolution : l'angle instantané de C n'agit pas sur une cote axiale
+T2-L25,cbp,chiffre,C,"la rotation de Bp lève ou baisse le point de coupe, à 15 mm de l'axe ; le balourd du berceau peut renverser le jeu sans frein"
+T2-L25,cbo,exclu,,"outil vertical (Bo = 0) : la rotation déplace le bec suivant X ; suivant Z l'effet est du second ordre, sous 1 µm pour 5 milliradians"
 T2-L25,rep,chiffre,V,"même plaquées, les liaisons ne reviennent pas exactement au même contact (frottement, graisse) ; non mesuré"
 T2-L25,th_m,chiffre,P,"dérive lente : la correction efface l'écart déjà pris, reste l'évolution entre la mesure et la passe"
 T2-L25,th_p,chiffre,P,"alpha.L.dT, au plus sur la dimension de la pièce ; reste l'écart de température pièce/instrument au moment de la mesure"
@@ -256,6 +272,8 @@ T2-A8,rbp,chiffre,C,"deux 6806 opposés, chargés par le poids du berceau ; un e
 T2-A8,rbo,chiffre,C,"tête en porte-à-faux : le poids plaque les deux paliers Bo verticalement, pas horizontalement"
 T2-A8,rout,exclu,,en tournage la cartouche porte-outil fixe remplace la broche outil : ses paliers sont hors de la chaîne
 T2-A8,c,exclu,,C tourne en continu : une avance ou un retard angulaire ne change pas un rayon de révolution
+T2-A8,cbp,chiffre,C,"le berceau pivote autour de Bp dans le jeu de sa courroie : la face, 25 mm au-dessus du pivot, avance ou recule suivant X ; figé seulement si le frein tient"
+T2-A8,cbo,chiffre,C,"la tête pivote autour de Bo, à 80 mm au-dessus du bec : le jeu de sa courroie est multiplié par trois suivant X ; figé seulement si le frein tient"
 T2-A8,rep,chiffre,V,"même plaquées, les liaisons ne reviennent pas exactement au même contact (frottement, graisse) ; non mesuré"
 T2-A8,th_m,chiffre,P,"dérive lente : la correction efface l'écart déjà pris, reste l'évolution entre la mesure et la passe"
 T2-A8,th_p,chiffre,P,"alpha.L.dT, au plus sur la dimension de la pièce ; reste l'écart de température pièce/instrument au moment de la mesure"
@@ -287,6 +305,8 @@ T2-MD,rbp,chiffre,C,"paliers Bp : poids vertical favorable, composante alternée
 T2-MD,rbo,chiffre,C,la fraise charge Bo en porte-à-faux dans des sens alternés ; précharge à dépasser calculée
 T2-MD,rout,chiffre,C,"l'effort de coupe tourne avec la dent : le jeu des paliers est parcouru à chaque tour, seule une précharge l'annule"
 T2-MD,c,exclu,,"fraise en bout balayant tout le plat : une petite rotation l'incline, sa distance minimale à l'axe est inchangée au premier ordre ; angle compté en T2-MA"
+T2-MD,cbp,chiffre,C,"pièce couchée : le plat est déporté du pivot Bp, la rotation du berceau devient une erreur de hauteur"
+T2-MD,cbo,exclu,,"outil vertical (Bo = 0) : la rotation déplace le bec suivant X ; suivant Z l'effet est du second ordre, sous 1 µm pour 5 milliradians"
 T2-MD,rep,chiffre,V,"même plaquées, les liaisons ne reviennent pas exactement au même contact (frottement, graisse) ; non mesuré"
 T2-MD,th_m,chiffre,P,"dérive lente : la correction efface l'écart déjà pris, reste l'évolution entre la mesure et la passe"
 T2-MD,th_p,chiffre,P,"alpha.L.dT, au plus sur la dimension de la pièce ; reste l'écart de température pièce/instrument au moment de la mesure"
@@ -318,6 +338,8 @@ T2-ML,rbp,chiffre,C,"paliers Bp : poids vertical favorable, composante alternée
 T2-ML,rbo,chiffre,C,la fraise charge Bo en porte-à-faux dans des sens alternés ; précharge à dépasser calculée
 T2-ML,rout,chiffre,C,"l'effort de coupe tourne avec la dent : le jeu des paliers est parcouru à chaque tour, seule une précharge l'annule"
 T2-ML,c,exclu,,la longueur du plat est suivant l'axe de C : une rotation autour de cet axe ne la change pas
+T2-ML,cbp,chiffre,C,"pièce couchée : le plat est à 15 mm au-dessus du pivot Bp, sa rotation le déplace suivant X"
+T2-ML,cbo,chiffre,C,"la fraise pend 80 mm sous Bo : le jeu de courroie la déplace suivant X, sens de la longueur du plat"
 T2-ML,rep,chiffre,V,"même plaquées, les liaisons ne reviennent pas exactement au même contact (frottement, graisse) ; non mesuré"
 T2-ML,th_m,chiffre,P,"dérive lente : la correction efface l'écart déjà pris, reste l'évolution entre la mesure et la passe"
 T2-ML,th_p,chiffre,P,"alpha.L.dT, au plus sur la dimension de la pièce ; reste l'écart de température pièce/instrument au moment de la mesure"
@@ -349,6 +371,8 @@ T2-MA,rbp,chiffre,C,"paliers Bp : poids vertical favorable, composante alternée
 T2-MA,rbo,chiffre,C,la fraise charge Bo en porte-à-faux dans des sens alternés ; précharge à dépasser calculée
 T2-MA,rout,chiffre,C,"l'effort de coupe tourne avec la dent : le jeu des paliers est parcouru à chaque tour, seule une précharge l'annule"
 T2-MA,c,chiffre,C,indexage : jeu de courroie sans effet si C arrive toujours du même côté puis est freiné ; sinon la position freinée varie dans tout le jeu
+T2-MA,cbp,exclu,,"Bp tourne autour de Y : aucun déplacement suivant Y, direction où se lit l'azimut du plat"
+T2-MA,cbo,exclu,,"Bo tourne autour de Y : le bec ne se déplace pas suivant Y, où se lit l'azimut du plat"
 T2-MA,rep,chiffre,V,"même plaquées, les liaisons ne reviennent pas exactement au même contact (frottement, graisse) ; non mesuré"
 T2-MA,th_m,chiffre,P,"dérive lente : la correction efface l'écart déjà pris, reste l'évolution entre la mesure et la passe"
 T2-MA,th_p,chiffre,P,"alpha.L.dT, au plus sur la dimension de la pièce ; reste l'écart de température pièce/instrument au moment de la mesure"
@@ -380,6 +404,8 @@ T2-PD,rbp,exclu,,"Bp décale le berceau entier d'un bloc pendant l'avance : effe
 T2-PD,rbo,exclu,,le jeu de Bo déplace la broche outil entière ; l'élargissement du trou vient des paliers de la broche elle-même
 T2-PD,rout,chiffre,C,l'arbre de broche se promène dans ses paliers sous l'effort radial du foret : trou élargi
 T2-PD,c,exclu,,C freiné pendant l'avance ; la courroie ne fixe que l'azimut du trou
+T2-PD,cbp,exclu,,"le berceau entier pivote lentement devant la rotation du foret : le trou est déplacé, pas élargi à chaque tour"
+T2-PD,cbo,exclu,,"la tête entière pivote avec sa broche : la position du trou change, pas l'enveloppe du foret"
 T2-PD,rep,exclu,,aucun retour d'axe entre l'attaque et la sortie du foret : pas de reprise de contact pendant la cote
 T2-PD,th_m,exclu,,"la dilatation est lente devant un perçage : elle déplace le trou, elle ne l'élargit pas"
 T2-PD,th_p,exclu,,"dilatation d'un trou de quelques millimètres sous 1 µm pour 10 K, devant un terme foret inconnu"
@@ -411,6 +437,8 @@ T2-PP,rbp,chiffre,C,"paliers Bp : poids vertical favorable, composante alternée
 T2-PP,rbo,chiffre,C,la fraise charge Bo en porte-à-faux dans des sens alternés ; précharge à dépasser calculée
 T2-PP,rout,chiffre,C,"l'effort de coupe tourne avec la dent : le jeu des paliers est parcouru à chaque tour, seule une précharge l'annule"
 T2-PP,c,chiffre,C,indexage : jeu de courroie sans effet si C arrive toujours du même côté puis est freiné ; sinon la position freinée varie dans tout le jeu
+T2-PP,cbp,chiffre,C,berceau libre dans sa courroie : le point visé se déplace dans le plan X Z ; Bp est remis en place à chaque pièce
+T2-PP,cbo,chiffre,C,le foret pend 80 mm sous Bo : le jeu de courroie déplace le point percé suivant X ; Bo peut être resserré ailleurs à chaque pièce
 T2-PP,rep,chiffre,V,"même plaquées, les liaisons ne reviennent pas exactement au même contact (frottement, graisse) ; non mesuré"
 T2-PP,th_m,chiffre,P,"la correction faite sur une pièce précédente efface la dérive moyenne, reste l'évolution entre deux pièces à régime atteint"
 T2-PP,th_p,chiffre,P,"alpha.L.dT, au plus sur la dimension de la pièce ; reste l'écart de température pièce/instrument au moment de la mesure"
@@ -442,6 +470,8 @@ T2-PZ,rbp,chiffre,C,"paliers Bp : poids vertical favorable, composante alternée
 T2-PZ,rbo,chiffre,C,la fraise charge Bo en porte-à-faux dans des sens alternés ; précharge à dépasser calculée
 T2-PZ,rout,chiffre,C,"l'effort de coupe tourne avec la dent : le jeu des paliers est parcouru à chaque tour, seule une précharge l'annule"
 T2-PZ,c,exclu,,"à profondeur suivant un rayon, une rotation de C déplace le trou en azimut, second ordre sur la profondeur"
+T2-PZ,cbp,chiffre,C,"pièce couchée : le plat est déporté du pivot Bp, la rotation du berceau devient une erreur de hauteur"
+T2-PZ,cbo,exclu,,"outil vertical (Bo = 0) : la rotation déplace le bec suivant X ; suivant Z l'effet est du second ordre, sous 1 µm pour 5 milliradians"
 T2-PZ,rep,chiffre,V,"même plaquées, les liaisons ne reviennent pas exactement au même contact (frottement, graisse) ; non mesuré"
 T2-PZ,th_m,chiffre,P,"dérive lente : la correction efface l'écart déjà pris, reste l'évolution entre la mesure et la passe"
 T2-PZ,th_p,chiffre,P,"alpha.L.dT, au plus sur la dimension de la pièce ; reste l'écart de température pièce/instrument au moment de la mesure"
@@ -473,6 +503,8 @@ T2b-ANG,rbp,chiffre,C,le jeu des deux paliers Bp laisse tourner le berceau autou
 T2b-ANG,rbo,chiffre,C,le jeu opposé des deux paliers Bo incline la broche outil
 T2b-ANG,rout,chiffre,C,jeu opposé des deux paliers de broche outil : l'axe du foret s'incline à l'attaque
 T2b-ANG,c,exclu,,tourner C fait tourner le trou autour de l'axe de la pièce : son inclinaison de 45 degrés sur cet axe est conservée
+T2b-ANG,cbp,chiffre,C,le jeu de la courroie Bp s'ajoute directement à l'angle du trou
+T2b-ANG,cbo,chiffre,C,la tête inclinée dans le jeu de sa courroie incline le foret d'autant
 T2b-ANG,rep,inconnu,V,"reprise de contact en rotation : aucune donnée, à relever au comparateur avec les jeux"
 T2b-ANG,th_m,chiffre,P,dilatation inégale des colonnes et bras : inclinaison prise égale à la dérive ramenée au bras de 80 mm
 T2b-ANG,th_p,exclu,,une dilatation uniforme de la pièce conserve les angles
@@ -504,6 +536,8 @@ T2b-PD,rbp,exclu,,"Bp décale le berceau entier d'un bloc pendant l'avance : eff
 T2b-PD,rbo,exclu,,le jeu de Bo déplace la broche outil entière ; l'élargissement du trou vient des paliers de la broche elle-même
 T2b-PD,rout,chiffre,C,l'arbre de broche se promène dans ses paliers sous l'effort radial du foret : trou élargi
 T2b-PD,c,exclu,,C freiné pendant l'avance ; la courroie ne fixe que l'azimut du trou
+T2b-PD,cbp,exclu,,"le berceau entier pivote lentement devant la rotation du foret : le trou est déplacé, pas élargi à chaque tour"
+T2b-PD,cbo,exclu,,"la tête entière pivote avec sa broche : la position du trou change, pas l'enveloppe du foret"
 T2b-PD,rep,exclu,,aucun retour d'axe entre l'attaque et la sortie du foret : pas de reprise de contact pendant la cote
 T2b-PD,th_m,exclu,,"la dilatation est lente devant un perçage : elle déplace le trou, elle ne l'élargit pas"
 T2b-PD,th_p,exclu,,"dilatation d'un trou de quelques millimètres sous 1 µm pour 10 K, devant un terme foret inconnu"
@@ -535,6 +569,8 @@ T2b-PP,rbp,chiffre,C,"paliers Bp : poids vertical favorable, composante alterné
 T2b-PP,rbo,chiffre,C,la fraise charge Bo en porte-à-faux dans des sens alternés ; précharge à dépasser calculée
 T2b-PP,rout,chiffre,C,"l'effort de coupe tourne avec la dent : le jeu des paliers est parcouru à chaque tour, seule une précharge l'annule"
 T2b-PP,c,chiffre,C,indexage : jeu de courroie sans effet si C arrive toujours du même côté puis est freiné ; sinon la position freinée varie dans tout le jeu
+T2b-PP,cbp,chiffre,C,berceau libre dans sa courroie : le point visé se déplace dans le plan X Z ; Bp est remis en place à chaque pièce
+T2b-PP,cbo,chiffre,C,le foret pend 80 mm sous Bo : le jeu de courroie déplace le point percé suivant X ; Bo peut être resserré ailleurs à chaque pièce
 T2b-PP,rep,chiffre,V,"même plaquées, les liaisons ne reviennent pas exactement au même contact (frottement, graisse) ; non mesuré"
 T2b-PP,th_m,chiffre,P,"la correction faite sur une pièce précédente efface la dérive moyenne, reste l'évolution entre deux pièces à régime atteint"
 T2b-PP,th_p,chiffre,P,"alpha.L.dT, au plus sur la dimension de la pièce ; reste l'écart de température pièce/instrument au moment de la mesure"
@@ -566,6 +602,8 @@ T2b-PZ,rbp,chiffre,C,"paliers Bp : poids vertical favorable, composante alterné
 T2b-PZ,rbo,chiffre,C,la fraise charge Bo en porte-à-faux dans des sens alternés ; précharge à dépasser calculée
 T2b-PZ,rout,chiffre,C,"l'effort de coupe tourne avec la dent : le jeu des paliers est parcouru à chaque tour, seule une précharge l'annule"
 T2b-PZ,c,exclu,,la face d'entrée est de révolution autour de C : l'azimut ne modifie pas la profondeur du trou oblique
+T2b-PZ,cbp,chiffre,C,"pièce couchée : le plat est déporté du pivot Bp, la rotation du berceau devient une erreur de hauteur"
+T2b-PZ,cbo,exclu,,"outil vertical (Bo = 0) : la rotation déplace le bec suivant X ; suivant Z l'effet est du second ordre, sous 1 µm pour 5 milliradians"
 T2b-PZ,rep,chiffre,V,"même plaquées, les liaisons ne reviennent pas exactement au même contact (frottement, graisse) ; non mesuré"
 T2b-PZ,th_m,chiffre,P,"dérive lente : la correction efface l'écart déjà pris, reste l'évolution entre la mesure et la passe"
 T2b-PZ,th_p,chiffre,P,"alpha.L.dT, au plus sur la dimension de la pièce ; reste l'écart de température pièce/instrument au moment de la mesure"
@@ -597,6 +635,8 @@ G-COAX1,rbp,exclu,,le berceau porte la broche : bouger dans Bp ne sépare pas l'
 G-COAX1,rbo,exclu,,"Bo appartient au côté outil, fixe en tournage : il ne déplace pas l'axe de rotation de la pièce"
 G-COAX1,rout,exclu,,"les deux surfaces sont tournées ou alésées à l'outil fixe, broche outil déposée"
 G-COAX1,c,exclu,,"la courroie transmet un angle, pas une position radiale ; sa tension n'est pas un jeu et relève du terme roul"
+G-COAX1,cbp,exclu,,la courroie Bp incline broche et pièce ensemble : l'axe de rotation reste lié à la pièce
+G-COAX1,cbo,exclu,,"la tête ne porte que l'outil : son pivotement change les rayons, pas l'axe commun des surfaces"
 G-COAX1,rep,chiffre,V,contact des billes non répétable d'un tour à l'autre : borne prise égale à la reprise d'une liaison plaquée
 G-COAX1,th_m,exclu,,"entre deux passes la dérive déplace l'arête, donc le diamètre ; l'axe matériel de rotation ne quitte pas la pièce"
 G-COAX1,th_p,exclu,,une dilatation de révolution garde alésage et extérieur concentriques
@@ -628,6 +668,8 @@ G-COAX2,rbp,exclu,,le berceau porte la broche : bouger dans Bp ne sépare pas l'
 G-COAX2,rbo,exclu,,"Bo appartient au côté outil, fixe en tournage : il ne déplace pas l'axe de rotation de la pièce"
 G-COAX2,rout,exclu,,"les deux surfaces sont tournées ou alésées à l'outil fixe, broche outil déposée"
 G-COAX2,c,exclu,,"la courroie transmet un angle, pas une position radiale ; sa tension n'est pas un jeu et relève du terme roul"
+G-COAX2,cbp,exclu,,la courroie Bp incline broche et pièce ensemble : l'axe de rotation reste lié à la pièce
+G-COAX2,cbo,exclu,,"la tête ne porte que l'outil : son pivotement change les rayons, pas l'axe commun des surfaces"
 G-COAX2,rep,chiffre,V,contact des billes non répétable d'un tour à l'autre : borne prise égale à la reprise d'une liaison plaquée
 G-COAX2,th_m,exclu,,"entre deux passes la dérive déplace l'arête, donc le diamètre ; l'axe matériel de rotation ne quitte pas la pièce"
 G-COAX2,th_p,exclu,,une dilatation de révolution garde alésage et extérieur concentriques
@@ -659,6 +701,8 @@ G-PERP,rbp,exclu,,pendant un dressage continu Bp garde le même appui (effort ax
 G-PERP,rbo,exclu,,"tête chargée dans un sens constant pendant le dressage : décalage uniforme de la face, sans pente"
 G-PERP,rout,exclu,,face dressée au barreau fixe : la broche outil n'est pas montée
 G-PERP,c,exclu,,la vitesse angulaire irrégulière laisse la face plane : elle ne déplace l'arête ni en X ni en Z
+G-PERP,cbp,chiffre,C,l'effort de dressage change de bras autour de Bp : sans frein le berceau bascule et la face n'est plus d'équerre à l'axe C
+G-PERP,cbo,exclu,,"Bo déplace le bec dans le plan de la face, suivant X, sans l'écarter en Z au premier ordre"
 G-PERP,rep,chiffre,V,"même plaquées, les liaisons ne reviennent pas exactement au même contact (frottement, graisse) ; non mesuré"
 G-PERP,th_m,exclu,,dressage de courte durée : la dérive y est négligée ; le défaut d'équerrage durable est compté dans geo
 G-PERP,th_p,exclu,,l'échauffement uniforme agrandit la pièce sans incliner la face sur l'axe

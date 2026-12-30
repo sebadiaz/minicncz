@@ -15,7 +15,8 @@ MODULES = ("bati-guidages", "porte-piece", "tete", "transmissions", "commande", 
 
 
 BUDGET = ["studies/budget-cotes/*", "bom/besoins.csv", "studies/modules/tete-porte-outil/solutions.csv", "studies/conventions/*.py", "studies/modules/metrologie/*",
-          "studies/modules/FORMAT.md", "cad/modules/interfaces.py", "studies/comparaison-architectures/modele.py"]
+          "studies/modules/FORMAT.md", "cad/modules/interfaces.py", "studies/comparaison-architectures/modele.py",
+          "studies/comparaison-equitable/modele.py", "studies/modules/guidages-transmissions/modele.py"]
 
 
 def l10(nom, script, *args, modules=(), **env):

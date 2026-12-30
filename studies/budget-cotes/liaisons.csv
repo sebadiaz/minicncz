@@ -1,0 +1,33 @@
+source,cle,termes,raison
+liaison,guidage X + vis,vis pvis pat,
+liaison,guidage Y + vis,vis pvis pat,
+liaison,guidage Z + vis,vis pvis pat,
+liaison,"bati:assemblages (pieds, traverse)",rep geo,assemblage vissé : pas de jeu compté ; glissement sous charge non étudié
+liaison,outil:roulements Bo + frein,rbo cbo,
+liaison,outil:roulements broche outil,rout,
+liaison,outil:serrage cartouche,orig,
+liaison,piece:axe C,c,
+liaison,piece:roulements broche,roul,
+liaison,piece:roulements Bp + frein,rbp cbp,
+liaison,piece:serrage mandrin,serr repr repr_z,
+liaison,*:coulisseaux + vis,,double tripode seulement : absent de la chaîne série L10
+liaison,*:pivots des jambes,,pivots propres aux jambes du double tripode
+liaison,*:vis,,vis des six jambes du double tripode
+liaison,*:rotules,,rotules de plateforme du double tripode
+axe:X,guidage,pat,
+axe:X,transmission,vis pvis pas,
+axe:Y,guidage,pat,
+axe:Y,transmission,vis pvis pas,
+axe:Z,guidage,pat,
+axe:Z,transmission,vis pvis pas,
+axe:bp,guidage,rbp,
+axe:bp,transmission,cbp,
+axe:bp,indexage,ang,
+axe:bo,guidage,rbo,
+axe:bo,transmission,cbo,
+axe:bo,indexage,cbo geo,Bo reste à 0 pour toutes les cotes témoins ; un angle Bo programmé demanderait un terme d'indexage propre
+axe:c,guidage,roul,
+axe:c,transmission,c,
+axe:c,indexage,c,
+axe:broche_outil,guidage,rout,
+axe:broche_outil,transmission,,"la courroie de broche ne règle que l'angle de l'outil, sans effet sur la position du bec ; sa tension charge les paliers"

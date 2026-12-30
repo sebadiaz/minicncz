@@ -3,6 +3,7 @@
 """Jeux de la chaine L10 ramenes au point de coupe, par direction machine. mm en entree, um (demi-largeur) en sortie.
 Convention : ../conventions/jeux.py (jeu total). Bras : cad/modules/interfaces.py. Aucune valeur mesuree.
 Corps rigides, pire cas geometrique. Repere machine : X table, Y colonne, Z vertical."""
+import ast
 import sys
 from pathlib import Path
 
@@ -16,6 +17,26 @@ from jeux import angulaire, demi, deux_paliers  # noqa: E402
 # Jeux TOTAUX communs (mm) : une seule source, conventions/hypotheses.py. Rien n'est recopie ici.
 JEUX = dict(patin=H.JEU["patin"], vis=H.JEU["ecrou_tr8"], rlt=H.JEU["roulement_radial"], courroie_c=H.JEU["courroie_primitif"])
 NON_UTILISES = dict(rotule="rotules presentes seulement dans les tripodes ; ce budget decrit la chaine serie L10")
+GUIDAGES = ETUDES/"modules"/"guidages-transmissions"/"modele.py"
+
+
+def lire_table(nom, chemin=GUIDAGES):
+    """Lit un dictionnaire constant d'un module sans l'executer (numpy inutile, aucune recopie)."""
+    def val(n):
+        if isinstance(n, ast.Dict):
+            return {ast.literal_eval(k): val(x) for k, x in zip(n.keys, n.values)}
+        if isinstance(n, ast.Call) and getattr(n.func, "id", "") == "dict":
+            return {k.arg: val(k.value) for k in n.keywords}
+        return ast.literal_eval(n)
+    for n in ast.parse(chemin.read_text()).body:
+        if isinstance(n, ast.Assign) and getattr(n.targets[0], "id", "") == nom:
+            return val(n.value)
+    raise ValueError(f"{nom} introuvable dans {chemin}")
+
+
+_C, INCLINES = lire_table("COURROIES"), lire_table("INCLINES")
+RAYON_COURROIE = dict(cbp=_C["Bp"][0][0], cbo=_C["Bo"][0][0])     # mm, poulies menees de L10
+BALOURD = {k: x["W"]*x["bras"] for k, x in INCLINES.items()}      # N.m
 ROULEMENT = dict(roul="r6806", rbp="r6806", rbo="r6806", rout="r6001", pvis=H.PALIER_VIS)
 
 v = I.v
@@ -79,6 +100,10 @@ def jeu(terme, axe, bp, i, r=RAYON, h=FACE):
         return axial("rbo", i)+bascule(jr, B["bo"], LO) if axe == "Y" else deux_paliers(jr, B["bo"], B["bodep"])
     if terme == "rout":
         return axial("rout", i) if axe == "Z" else deux_paliers(jr, B["o"], B["odep"])
+    if terme in RAYON_COURROIE:                           # Bp et Bo tournent autour de Y : bras lu dans le plan X Z
+        dx, dz = (r, h) if bp == 0 else (h, r)
+        bras_ = {"X": dz if terme == "cbp" else LO, "Z": dx if terme == "cbp" else 0.0, "Y": 0.0}[axe]
+        return angulaire(JEUX["courroie_c"][i], RAYON_COURROIE[terme], bras_)
     if terme == "c":
         return angulaire(JEUX["courroie_c"][i], v("transmissions", "c_rayon_poulie"), r)
     raise KeyError(terme)
@@ -87,6 +112,8 @@ def jeu(terme, axe, bp, i, r=RAYON, h=FACE):
 def jeu_angle(terme, i, base=10.0):
     """Inclinaison due aux jeux, en um sur une longueur base (mm)."""
     B, jp, jr = bras(), JEUX["patin"][i], JEUX["rlt"][i]
+    if terme in RAYON_COURROIE:
+        return angulaire(JEUX["courroie_c"][i], RAYON_COURROIE[terme], base)
     return {"pat": lambda: bascule(jp, B["gx"], base)+bascule(jp, B["yx"], base)+bascule(jp, B["zx"], base),
             "roul": lambda: bascule(jr, B["c"], base), "rbp": lambda: bascule(jr, B["bp"], base),
             "rbo": lambda: bascule(jr, B["bo"], base), "rout": lambda: bascule(jr, B["o"], base)}[terme]()
@@ -111,11 +138,13 @@ def maintien():
                  ("charge radiale, palier arriere de la broche piece", m(F*(FACE-PC1)/B["c"]), "N"),
                  ("effort axial permanent, broche piece", m(F), "N")],
         "rbp": [("charge radiale par palier Bp", m(F*(0.5+RAYON/B["bp"])), "N"),
-                ("effort axial permanent, axe Bp", m(F), "N"),
-                ("couple de frein Bp, coupe seule", m(F*(FACE**2+RAYON**2)**.5/1000), "N.m")],
+                ("effort axial permanent, axe Bp", m(F), "N")],
+        "cbp": [("couple de frein ou de goupille Bp, coupe + balourd, serre apres approche du meme cote",
+                 m(F*(FACE**2+RAYON**2)**.5/1000+BALOURD["Bp"]), "N.m")],
         "rbo": [("charge radiale, palier avant de Bo", m(F*(1+B["bodep"]/B["bo"])), "N"),
-                ("effort axial permanent, axe Bo", m(F), "N"),
-                ("couple de frein Bo, coupe seule", m(F*LO/1000), "N.m")],
+                ("effort axial permanent, axe Bo", m(F), "N")],
+        "cbo": [("couple de frein ou de goupille Bo, coupe + balourd, serre apres approche du meme cote",
+                 m(F*LO/1000+BALOURD["Bo"]), "N.m")],
         "rout": [("charge radiale, palier avant de la broche outil", m(F*(1+B["odep"]/B["o"])), "N"),
                  ("effort axial permanent, broche outil", m(F), "N")],
         "c": [("couple de frein C, r = 15", m(F*RAYON/1000), "N.m"),
@@ -127,8 +156,11 @@ def autotest():
     assert not controler_jeux(), controler_jeux()
     assert controler_jeux(dict(H.JEU, ecrou_tr8=(.005, .02, .10)))   # divergence avec la source commune
     assert controler_jeux(dict(H.JEU, nouveau=(1, 2, 3)))            # jeu commun nouveau, ignore ici
+    # courroie de Bo : le bec a 80 mm, poulie de 26 mm ; meme valeur que le module guidages (154 um)
+    assert abs(jeu("cbo", "X", 0, 1)-50*80/26) < 1e-6 and jeu("cbo", "Z", 0, 1) == jeu("cbp", "Y", 0, 1) == 0
+    assert abs(jeu("cbp", "X", 0, 1)-50*25/26) < 1e-6 and jeu("cbp", "Z", 90, 1) == jeu("cbp", "X", 0, 1)
     k = maintien()
-    assert set(k) == set(ROULEMENT) | {"vis", "pat", "c"}
+    assert set(k) == set(ROULEMENT) | set(RAYON_COURROIE) | {"vis", "pat", "c"}
     assert abs(k["roul"][0][1][1]-k["roul"][1][1][1]-F) < 1e-9       # equilibre des forces sur la broche
     assert abs(k["c"][1][1][1]*v("transmissions", "c_rayon_poulie")-F*RAYON) < 1e-6
     assert abs(jeu("roul", "X", 0, 1)-38.8) < 1e-9                   # valeur de la convention
@@ -146,7 +178,7 @@ def autotest():
 
 if __name__ == "__main__":
     autotest()
-    for t in ("vis", "pvis", "pat", "roul", "rbp", "rbo", "rout"):
+    for t in ("vis", "pvis", "pat", "roul", "rbp", "rbo", "cbp", "cbo", "rout"):
         print(t, {(a, bp): [round(jeu(t, a, bp, i), 1) for i in range(3)] for a in "XYZ" for bp in (0, 90)})
     for t, l in maintien().items():
         for n, x, u in l:

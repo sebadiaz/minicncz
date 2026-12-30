@@ -7,6 +7,8 @@ roulements 6806 de Bp,rbp,cad/modules/interfaces.py,bp_demi_entraxe
 roulements de Bo,rbo,cad/modules/interfaces.py,bo_paliers_porte_a_faux
 roulements 6001 de la broche outil,rout fr,bom/besoins.csv,B027
 courroie et poulie de C,c,studies/conventions/hypotheses.py,courroie_primitif
+"courroie et poulie de Bp, 80 dents",cbp,bom/besoins.csv,B119
+"courroie et poulie de Bo, 80 dents",cbo,bom/besoins.csv,B119
 toute liaison replacée,rep,cad/modules/interfaces.py,GUIDAGES
 structure sous l'effort de coupe,fl,studies/conventions/hypotheses.py,EFFORT_FINITION
 structure sous son poids,grav,cad/modules/interfaces.py,berceau_fond_section

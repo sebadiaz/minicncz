@@ -8,6 +8,8 @@ rbp,C,0.3,150,400,"jeu interne, bras de levier voisin de 1"
 rbo,C,0.5,200,500,"jeu interne, porte-à-faux de tête"
 rout,C,0.5,200,500,"jeu interne, porte-à-faux d'outil"
 c,C,5,300,700,"jeu de denture GT2 de 0,02 à 0,5 mm au primitif"
+cbp,C,3,500,1200,jeu de courroie GT2 ramené de 26 mm à 15 à 30 mm de Bp
+cbo,C,5,900,2000,jeu de courroie GT2 ramené de 26 mm à 80 mm de Bo
 rep,V,0.5,50,150,"dispersion de contact, sous le jeu"
 th_m,P,1,300,900,10 µm/K sur 1 à 30 K
 th_p,P,0.05,20,40,"alpha.L.dT : 0,2 à 0,7 µm/K"

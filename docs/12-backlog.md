@@ -9,7 +9,7 @@ tension sans validation qualifiée et accord du mainteneur.
 | 1 | Relever à la main les fiches Amazon de priorité 1 ([liste](../bom/amazon-a-verifier.csv)) : d'abord RB3010 (A019), mandrin (A013), patins préchargés (A051), broche compacte (A007), écrou anti-jeu (A027), boucles GT2 | mainteneur | `importer_fiches.py` accepte la fiche, un second agent la relit |
 | 2 | Accepter ou refuser les tolérances et jalons **proposés** ([exigences](../studies/budget-cotes/exigences-progressives.md)) | mainteneur | réponse notée dans [11](11-pieces-temoins.md) |
 | 3 | Nez de broche acier sous-traité : oui ou non | mainteneur | sinon ne garder que PB10 et PB3T |
-| 4 | Relire les 287 exclusions du budget | revue-independante | empreinte signée |
+| 4 | Relire les 306 exclusions du budget | revue-independante | empreinte signée |
 | 5 | Sourcer frottements, module du PLA, raideurs de patin, billes, efforts de coupe | veille-scientifique | page ouverte et citée, pas un extrait |
 
 ## P1 : conception, sans CAO détaillée

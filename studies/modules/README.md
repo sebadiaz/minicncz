@@ -25,7 +25,7 @@ Préfixes d'essais : PP = étude porte-pièce, GT = guidages-transmissions (T1 y
 
 ## Ce que la matrice change
 1. **La précharge est le premier gain, partout** : broche, vis, patins, Bo. Sans elle, mesurer puis corriger ne sert à rien :
-   le reste sur un diamètre est de @LIBRES@ µm, contre 36 avec elle ([budget](../budget-cotes/README.md), quadratique, central).
+   le reste sur un diamètre est de 548 µm, contre 36 avec elle ([budget](../budget-cotes/README.md), quadratique, central).
 2. Avec elle, le budget reste **BLOCKED** et non PASS : pire cas 126 µm pour ±50, fluage et vibrations inconnus.
 3. La raideur vient ensuite des **supports imprimés** (berceau, supports de vis), pas des roulements.
 4. En série, G2, V2, frein B1 et TPO-1 font 0,87 N/µm en X (goupille non comptée), donc 6 µm sous 5 N **avant** bâti, broches et outil.

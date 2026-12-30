@@ -46,6 +46,7 @@ On ne mesure aucune pièce usinée : on vérifie que chaque jeu est tenu, avec l
 | Diamètres, coaxialité | broche pièce : boucle 0, +5, 0, −5, 0 N à la face ; retour à ±5 µm, sans palier de jeu | ±5 µm au rayon = reprise de contact supposée au budget |
 | Longueurs, épaulement, voile | même boucle, axiale, sur la broche et sur chaque vis | jeu axial calculé : ±40 µm pour un 6806, ±28 µm pour un 688, non préchargés ; écrou ±75 µm |
 | Diamètres, positions | même boucle au bec, en X, Y, Z ; retour à ±10 µm | trois axes en série |
+| Diamètres, positions | Bo puis Bp approchés du même côté, serrés 10 fois : étendue ≤ 10 µm au bec ; tenue sous 0,61 et 0,88 N·m | critère T4 du module guidages ; courroie libre calculée à ±154 (Bo) et ±48 µm (Bp) |
 | Entraînement par méplats | C indexé 10 fois du même côté puis freiné : ±20 µm à r = 15 | moins de la moitié de ±50 ; courroie libre calculée à ±39 |
 | Coaxialité après reprise | étalon repris et dégauchi 10 fois : battement ≤ 0,02 | reste supposé au budget |
 | Tous | dérive au comparateur pendant 1 h, charge et température relevées | premier chiffre pour le fluage, aujourd'hui inconnu |
