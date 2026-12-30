@@ -1,5 +1,16 @@
 # Backlog priorisé
 
+## Maintenant : la machine simple ([dossier](../cad/simple/README.md), [décision](../decisions/ADR-005-machine-simple-abs.md))
+| # | Tâche | Qui |
+|---|---|---|
+| S1 | Vérifier si la Tronxy a un plateau chauffant (ABS) | mainteneur |
+| S2 | Imprimer la pièce de réglage, noter les jeux | mainteneur |
+| S3 | Imprimer et monter un seul axe, sans moteur | mainteneur |
+| S4 | Corriger le dessin selon S2 et S3 | Claude |
+| S5 | Colonne, outil, berceau ; puis moteurs et capot après relecture qualifiée | ensuite |
+
+**Tout ce qui suit est en pause.**
+
 Date : 2026-12-30. Règle : une tâche n'entre en CAO détaillée que si sa preuve existe. Rien n'est acheté, fabriqué ni mis sous
 tension sans validation qualifiée et accord du mainteneur.
 

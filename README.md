@@ -6,6 +6,7 @@ Un centre de micro-usinage combinant tournage, fraisage et perçage, avec un man
 
 Objectif : concevoir une machine reproductible sans disposer d’une CNC au départ, capable de fabriquer des pièces originales d’horlogerie décorative et de modélisme RC. Concevoir pour produire **presque toutes les pièces spécifiques** avec une petite imprimante FDM de classe Tronxy X1 : pièces finales imprimées partout où la fonction et la sécurité le permettent, géométries modulaires, et moules/gabarits imprimés pour les exceptions. Réserver les achats et la sous-traitance aux composants de précision ou de sécurité réellement irréalisables ainsi.
 
+- **[Machine simple en ABS, à imprimer et ajuster : priorité actuelle](cad/simple/README.md)**
 - [Exigences et usages](docs/01-exigences.md)
 - [Architectures candidates](docs/02-architectures.md)
 - [Étude de faisabilité](docs/03-faisabilite.md)

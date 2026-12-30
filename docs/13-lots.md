@@ -1,5 +1,7 @@
 # Lots de travail par module
 
+> **En pause** depuis l'[ADR-005](../decisions/ADR-005-machine-simple-abs.md). Rendus : L3, L7, L8. Interrompus : L1, L2, L4, L6. L5 non commencé.
+
 Date : 2026-12-30. Critères écrits **avant** les calculs ; toute modification est datée en bas. Cadre : [ADR-004](../decisions/ADR-004-tolerances-angles-convergence.md),
 [conventions](../studies/conventions/README.md), [impression](10-impression-fdm.md). Un lot bloqué n'arrête pas les autres.
 

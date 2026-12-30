@@ -1,0 +1,34 @@
+cle,type,bas,central,haut,unite,lot,statut,source
+k_patin,raideur,2e4,5e4,1e5,N/mm,,hypothese,comparaison-architectures/modele.py RAID
+r_patin,raideur,2e6,5e6,1e7,N.mm/rad,,hypothese,idem
+k_vis,raideur,5e3,1e4,2.5e4,N/mm,L2,hypothese,idem ; vis + ecrou + supports en serie
+k_rlt,raideur,8e3,2e4,4e4,N/mm,,hypothese,idem ; paliers Bp et Bo et pivots de jambes
+k_broche,raideur,1e4,2.5e4,5e4,N/mm,,hypothese,idem ; broche outil
+k_broche_piece,raideur,1e4,2.5e4,5e4,N/mm,L3,hypothese,idem ; chaque palier de la broche piece
+k_frein,raideur,4e6,1.2e7,3e7,N.mm/rad,L4,hypothese,idem ; blocage de Bp et de Bo
+k_pied,raideur,2e7,5e7,2e8,N.mm/rad,,hypothese,idem ; tout assemblage de tube et tout pied
+k_mandrin,raideur,5e5,2e6,8e6,N.mm/rad,,hypothese,idem
+k_po,raideur,3e6,1e7,3e7,N.mm/rad,,hypothese,idem ; serrage de cartouche
+k_cidx,raideur,4e6,1.2e7,3e7,N.mm/rad,,hypothese,idem ; frein de C
+k_cmot,raideur,30e3,61e3,120e3,N.mm/rad,,hypothese,idem
+ea_courroie,raideur,5e3,7.5e3,1e4,N,,hypothese,idem
+k_rotule,raideur,3e3,1e4,3e4,N/mm,,hypothese,idem ; aucune fiche
+E_pla,raideur,1600,2500,3500,MPa,,hypothese,idem
+piece:berceau,facteur,1,1,1,-,L1,hypothese,raideur du berceau rapportee a la section du modele
+piece:montants,facteur,1,1,1,-,,hypothese,idem
+patin,jeu_libre,0.002,0.005,0.015,mm total,,hypothese,conventions/hypotheses.py
+vis,jeu_libre,0.081,0.206,0.393,mm total,L2,hypothese,hypotheses.py : ecrou Tr8 + axial du palier 688 (guidages-transmissions V0-L10)
+rlt,jeu_libre,0.003,0.010,0.030,mm total,,hypothese,conventions/hypotheses.py ; Bp Bo pivots broche outil (axial deduit)
+rlt_broche_piece,jeu_libre,0.003,0.010,0.030,mm total,L3,hypothese,idem (axial deduit)
+rotule,jeu_libre,0.005,0.020,0.050,mm total,,hypothese,conventions/hypotheses.py
+courroie_c,jeu_libre,0.05,0.10,0.25,mm total au primitif,,hypothese,conventions/hypotheses.py
+courroie_b,jeu_libre,0.05,0.10,0.25,mm total au primitif,L4,hypothese,idem ; Bp et Bo motorises
+goupille_b,jeu_libre,0.02,0.05,0.10,mm total au rayon 40,L4,hypothese,guidages-transmissions B2 ; repli R
+patin,jeu_tenu,0,0.0015,0.0130,mm total,,hypothese,INCONNU sur fiche ; meme residu que les roulements (choix d'etude)
+vis,jeu_tenu,0,0,0,mm total,L2,calcul,guidages-transmissions V2 sous la precharge
+rlt,jeu_tenu,0,0.0015,0.0130,mm total,,hypothese,porte-piece PB1
+rlt_broche_piece,jeu_tenu,0,0.0015,0.0130,mm total,L3,hypothese,porte-piece PB1 et PB3
+rotule,jeu_tenu,0,0.0015,0.0130,mm total,,hypothese,INCONNU ; meme residu que les roulements : FAVORABLE aux tripodes
+courroie_c,jeu_tenu,0,0,0,mm total,,hypothese,frein de C ou couple permanent
+courroie_b,jeu_tenu,0,0,0,mm total,L4,hypothese,goupille puis frein ; decalage au serrage INCONNU
+goupille_b,jeu_tenu,0,0,0,mm total,L4,hypothese,idem

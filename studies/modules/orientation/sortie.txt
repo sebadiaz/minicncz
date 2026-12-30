@@ -1,0 +1,157 @@
+CALCUL SUR HYPOTHESES, AUCUNE MESURE. favorable / central / defavorable. INCONNU n'est pas zero.
+
+Couples (N.m) : Bp coupe 0.146, balourd max 0.713, somme 0.859 ; Bo coupe 0.400, balourd max 0.200, somme 0.600 ; C coupe 0.075, balourd max 0.000, somme 0.075
+±0,3 deg vaut 131 um (Bp, 25 mm), 419 um (Bo, 80 mm), 79 um (C, 15 mm) ; 5 um valent 0.0115 deg (Bp), 0.0036 deg (Bo), 0.0191 deg (C)
+
+(A) PRECISION D'ORIENTATION, sans charge : ou l'axe s'arrete, demi-largeur
+ Bp
+  id  mode        defaut fixe deg           variable deg              variable um au point     angle non mesure +-0,3 | 5 um sans remesurer
+  K1  continu     0.01 / 0.03 / 0.04        0.056 / 0.11 / 0.28       24.5 / 49.1 / 123        FAIL au defavorable  | FAIL
+  K2  continu     0.01 / 0.03 / 0.04        0.0028 / 0.014 / 0.063    1.24 / 5.94 / 27.7       PASS                 | FAIL
+  K3  continu     0.001 / 0.003 / 0.004     0.057 / 0.11 / 0.23       25 / 50 / 100            PASS                 | FAIL
+  K4  continu     0.0025 / 0.0075 / 0.01    0.083 / 0.17 / 0.33       36.4 / 72.7 / 145        FAIL au defavorable  | FAIL
+  K5  continu     0.001 / 0.003 / 0.004     0.0042 / 0.0083 / 0.025   1.82 / 3.64 / 10.9       PASS                 | FAIL au defavorable
+  K6  continu     0.072 / 0.14 / 0.29       INCONNU                   INCONNU                  BLOCKED              | BLOCKED
+  V1  angle libre 0.01 / 0.03 / 0.04        0.097 / 0.19 / 0.44       42.4 / 84.8 / 194        FAIL au defavorable  | FAIL
+  V2  angle libre 0.01 / 0.03 / 0.04        INCONNU                   INCONNU                  BLOCKED              | BLOCKED
+  V3  angle libre 0.01 / 0.03 / 0.04        0.15 / 0.3 / 0.66         66.2 / 132 / 289         FAIL                 | FAIL
+  I1  indexe      0.082 / 0.16 / 0.33       0.025 / 0.057 / 0.12      10.7 / 25 / 53.6         FAIL au defavorable  | FAIL
+  I2  indexe      0.082 / 0.16 / 0.33       0.032 / 0.069 / 0.15      13.8 / 30 / 63.6         FAIL au defavorable  | FAIL
+  I3  indexe      0.082 / 0.16 / 0.33       INCONNU                   INCONNU                  BLOCKED              | BLOCKED
+  I4  indexe      0.082 / 0.16 / 0.33       INCONNU                   INCONNU                  BLOCKED              | BLOCKED
+  I5  indexe      0.082 / 0.16 / 0.33       INCONNU                   INCONNU                  BLOCKED              | BLOCKED
+  I6  indexe      INCONNU                   INCONNU                   INCONNU                  BLOCKED              | BLOCKED
+ Bo
+  id  mode        defaut fixe deg           variable deg              variable um au point     angle non mesure +-0,3 | 5 um sans remesurer
+  K1  continu     0.01 / 0.03 / 0.04        0.056 / 0.11 / 0.28       78.5 / 157 / 393         FAIL au defavorable  | FAIL
+  K2  continu     0.01 / 0.03 / 0.04        0.0026 / 0.012 / 0.056    3.63 / 17 / 77.8         PASS                 | FAIL
+  K3  continu     0.001 / 0.003 / 0.004     0.057 / 0.11 / 0.23       80 / 160 / 320           PASS                 | FAIL
+  K4  continu     0.0025 / 0.0075 / 0.01    0.083 / 0.17 / 0.33       116 / 233 / 465          FAIL au defavorable  | FAIL
+  K5  continu     0.001 / 0.003 / 0.004     0.0042 / 0.0083 / 0.025   5.82 / 11.6 / 34.9       PASS                 | FAIL
+  K6  continu     0.072 / 0.14 / 0.29       INCONNU                   INCONNU                  BLOCKED              | BLOCKED
+  V1  angle libre 0.01 / 0.03 / 0.04        0.097 / 0.19 / 0.44       136 / 271 / 621          FAIL au defavorable  | FAIL
+  V2  angle libre 0.01 / 0.03 / 0.04        INCONNU                   INCONNU                  BLOCKED              | BLOCKED
+  V3  angle libre 0.01 / 0.03 / 0.04        0.15 / 0.3 / 0.66         212 / 424 / 926          FAIL                 | FAIL
+  I1  indexe      0.082 / 0.16 / 0.33       0.025 / 0.057 / 0.12      34.3 / 80 / 171          FAIL au defavorable  | FAIL
+  I2  indexe      0.082 / 0.16 / 0.33       0.032 / 0.069 / 0.15      44.1 / 96 / 203          FAIL au defavorable  | FAIL
+  I3  indexe      0.082 / 0.16 / 0.33       INCONNU                   INCONNU                  BLOCKED              | BLOCKED
+  I4  indexe      0.082 / 0.16 / 0.33       INCONNU                   INCONNU                  BLOCKED              | BLOCKED
+  I5  indexe      0.082 / 0.16 / 0.33       INCONNU                   INCONNU                  BLOCKED              | BLOCKED
+  I6  indexe      INCONNU                   INCONNU                   INCONNU                  BLOCKED              | BLOCKED
+ C
+  id  mode        defaut fixe deg           variable deg              variable um au point     angle non mesure +-0,3 | 5 um sans remesurer
+  K1  continu     0.013 / 0.04 / 0.053      0.075 / 0.15 / 0.38       19.6 / 39.3 / 98.2       FAIL au defavorable  | FAIL
+  K2  continu     0.013 / 0.04 / 0.053      0.0043 / 0.02 / 0.09      1.14 / 5.22 / 23.6       PASS                 | FAIL
+  V1  angle libre 0.013 / 0.04 / 0.053      0.12 / 0.23 / 0.54        30.3 / 60.7 / 141        FAIL au defavorable  | FAIL
+  V2  angle libre 0.013 / 0.04 / 0.053      INCONNU                   INCONNU                  BLOCKED              | BLOCKED
+  V3  angle libre 0.013 / 0.04 / 0.053      0.17 / 0.34 / 0.76        44.6 / 89.3 / 198        FAIL                 | FAIL
+  I1  indexe      0.082 / 0.16 / 0.33       0.025 / 0.057 / 0.12      6.43 / 15 / 32.1         FAIL au defavorable  | FAIL
+  I2  indexe      0.082 / 0.16 / 0.33       0.032 / 0.069 / 0.15      8.26 / 18 / 38.2         FAIL au defavorable  | FAIL
+  I3  indexe      0.082 / 0.16 / 0.33       INCONNU                   INCONNU                  BLOCKED              | BLOCKED
+  I4  indexe      0.082 / 0.16 / 0.33       INCONNU                   INCONNU                  BLOCKED              | BLOCKED
+  I5  indexe      0.082 / 0.16 / 0.33       INCONNU                   INCONNU                  BLOCKED              | BLOCKED
+  I6  indexe      INCONNU                   INCONNU                   INCONNU                  BLOCKED              | BLOCKED
+  Mesure d'angle : comparateur sur 80 mm 0.0036 / 0.0072 / 0.014 deg ; capteur magnetique non etalonne 0.1 / 0.3 / 0.8 deg
+
+(B) TENUE SOUS CHARGE, position deja prise
+ Bp
+  id  raideur N/um au point    fleche 5 N um             fleche balourd max um    tient par
+  K1  0.299 / 0.188 / 0.101    19.5 / 31.1 / 57.7        95.5 / 152 / 282         moteur
+  K2  0.299 / 0.188 / 0.101    19.5 / 31.1 / 57.7        95.5 / 152 / 282         moteur
+  K3  1.95 / 1.28 / 0.39       2.99 / 4.55 / 14.9        14.6 / 22.2 / 73.1       frottement du filet
+  K4  1.56 / 0.923 / 0.388     3.74 / 6.32 / 15          18.3 / 30.9 / 73.5       moteur
+  K5  2.58 / 1.75 / 0.635      2.26 / 3.33 / 9.18        11.1 / 16.3 / 44.9       moteur
+  K6  3.6 / 2.36 / 0.72        1.62 / 2.47 / 8.1         7.93 / 12.1 / 39.6       frottement du filet
+  V1  3.68 / 2.42 / 0.736      1.59 / 2.41 / 7.93        7.75 / 11.8 / 38.8       frottement
+  V2  3.57 / 2.37 / 0.731      1.63 / 2.46 / 7.97        7.99 / 12 / 39           frottement
+  V3  2.71 / 1.78 / 0.542      2.15 / 3.27 / 10.8        10.5 / 16 / 52.6         frottement
+  I1  3.41 / 2.26 / 0.695      1.71 / 2.58 / 8.39        8.36 / 12.6 / 41         forme
+  I2  3.41 / 2.26 / 0.695      1.71 / 2.58 / 8.39        8.36 / 12.6 / 41         forme
+  I3  3.3 / 2.21 / 0.69        1.76 / 2.64 / 8.45        8.63 / 12.9 / 41.3       forme, ressort
+  I4  INCONNU                  INCONNU                   INCONNU                  forme, ressort
+  I5  INCONNU                  INCONNU                   INCONNU                  forme, ressort
+  I6  INCONNU                  INCONNU                   INCONNU                  forme, ressort
+  tourillon Ø29 seul (inclus) : 4 / 2.63 / 0.8 N/um
+ Bo
+  id  raideur N/um au point    fleche 5 N um             fleche balourd max um    tient par
+  K1  0.0344 / 0.0221 / 0.0128 145 / 227 / 389           72.8 / 114 / 195         moteur
+  K2  0.0344 / 0.0221 / 0.0128 145 / 227 / 389           72.8 / 114 / 195         moteur
+  K3  0.372 / 0.245 / 0.0745   13.4 / 20.4 / 67.1        6.73 / 10.2 / 33.6       frottement du filet
+  K4  0.25 / 0.139 / 0.0735    20 / 36 / 68              10 / 18 / 34.1           moteur
+  K5  0.71 / 0.511 / 0.3       7.04 / 9.78 / 16.6        3.53 / 4.9 / 8.34        moteur
+  K6  3.5 / 2.3 / 0.7          1.43 / 2.17 / 7.15        0.716 / 1.09 / 3.58      frottement du filet
+  V1  4.46 / 2.93 / 0.893      1.12 / 1.7 / 5.6          0.561 / 0.854 / 2.81     frottement
+  V2  3.26 / 2.36 / 0.831      1.53 / 2.12 / 6.02        0.769 / 1.06 / 3.01      frottement
+  V3  0.82 / 0.539 / 0.164     6.1 / 9.28 / 30.5         3.06 / 4.65 / 15.3       frottement
+  I1  2.27 / 1.58 / 0.517      2.2 / 3.17 / 9.67         1.1 / 1.59 / 4.84        forme
+  I2  2.27 / 1.58 / 0.517      2.2 / 3.17 / 9.67         1.1 / 1.59 / 4.84        forme
+  I3  1.85 / 1.36 / 0.492      2.7 / 3.67 / 10.2         1.35 / 1.84 / 5.09       forme, ressort
+  I4  INCONNU                  INCONNU                   INCONNU                  forme, ressort
+  I5  INCONNU                  INCONNU                   INCONNU                  forme, ressort
+  I6  INCONNU                  INCONNU                   INCONNU                  forme, ressort
+ C
+  id  raideur N/um au point    fleche 5 N um             fleche balourd max um    tient par
+  K1  0.586 / 0.383 / 0.226    8.53 / 13.1 / 22.1        0 / 0 / 0                moteur
+  K2  0.586 / 0.383 / 0.226    8.53 / 13.1 / 22.1        0 / 0 / 0                moteur
+  V1  127 / 83.4 / 25.4        0.0394 / 0.0599 / 0.197   0 / 0 / 0                frottement
+  V2  92.7 / 67.1 / 23.6       0.054 / 0.0745 / 0.211    0 / 0 / 0                frottement
+  V3  23.3 / 15.3 / 4.66       0.214 / 0.326 / 1.07      0 / 0 / 0                frottement
+  I1  64.6 / 44.8 / 14.7       0.0774 / 0.112 / 0.34     0 / 0 / 0                forme
+  I2  64.6 / 44.8 / 14.7       0.0774 / 0.112 / 0.34     0 / 0 / 0                forme
+  I3  52.8 / 38.8 / 14         0.0948 / 0.129 / 0.357    0 / 0 / 0                forme, ressort
+  I4  INCONNU                  INCONNU                   INCONNU                  forme, ressort
+  I5  INCONNU                  INCONNU                   INCONNU                  forme, ressort
+  I6  INCONNU                  INCONNU                   INCONNU                  forme, ressort
+
+  Glissement du frein (mu 0,15, marge 3, r 35, deux faces) et du doigt (V 60 deg, ressort 40 N)
+  Bp : serrage 245 N ; marge restante si le serrage perd 30/50/80 % : 2.1 / 1.5 / 0.6 ; collier r 15 : 573 N ; doigt : marge a l'ejection 4.1 (mu 0,05 : 3.2), couple de rappel 1.76 N.m
+  Bo : serrage 172 N ; marge restante si le serrage perd 30/50/80 % : 2.1 / 1.5 / 0.6 ; collier r 15 : 400 N ; doigt : marge a l'ejection 5.9 (mu 0,05 : 4.5), couple de rappel 1.76 N.m
+  C : serrage 21 N ; marge restante si le serrage perd 30/50/80 % : 2.1 / 1.5 / 0.6 ; collier r 15 : 50 N ; doigt : marge a l'ejection 47.5 (mu 0,05 : 36.4), couple de rappel 1.76 N.m
+  Bp, balourd permanent dans le tourillon PLA : E 2300, 1040 (170 h, extrait), 700 -> 10.9 / 24 / 35.7 um, 0.025 / 0.055 / 0.082 deg ; la difference est du fluage
+  Lames : flechies de 3 mm, 354 N/mm2 ; raccourcissement a 0,2 mm d'approche 0.6 um
+
+(C) Rayon de la goupille : jeu total 0,05 mm, demi-erreur um au point
+  Bp : r 15 -> 42 ; r 25 -> 25 ; r 35 -> 18 ; r 38 -> 16 ; r 48 -> 13 ; jeu total admis a r 35 pour 5 um : 0.0140 mm
+  Bo : r 15 -> 133 ; r 25 -> 80 ; r 35 -> 57 ; r 38 -> 53 ; r 48 -> 42 ; jeu total admis a r 35 pour 5 um : 0.0044 mm
+  C : r 15 -> 25 ; r 25 -> 15 ; r 35 -> 11 ; r 38 -> 10 ; r 48 -> 8 ; jeu total admis a r 35 pour 5 um : 0.0233 mm
+  trou conique decentre radialement : debattement tangentiel 14.3 / 32 / 64 um au doigt ; encoche radiale : 0
+
+(D) Continu sous 5 N : reduction minimale pour la raideur du SEUL moteur, et jeu total admis
+  Bp    5 um : K >=    729 N.m/rad ; reduction >=  6.0 ; jeu <= 1.38 arcmin
+  Bp   10 um : K >=    364 N.m/rad ; reduction >=  4.3 ; jeu <= 2.75 arcmin
+  Bp   20 um : K >=    182 N.m/rad ; reduction >=  3.0 ; jeu <= 5.50 arcmin
+  Bo    5 um : K >=   6400 N.m/rad ; reduction >= 17.9 ; jeu <= 0.43 arcmin
+  Bo   10 um : K >=   3200 N.m/rad ; reduction >= 12.6 ; jeu <= 0.86 arcmin
+  Bo   20 um : K >=   1600 N.m/rad ; reduction >=  8.9 ; jeu <= 1.72 arcmin
+
+(E) Jeu qui s'inverse en trajectoire continue (crete a crete, um au point)
+  Bp 0..45 : balourd nul a 13.9 deg ; courroie 162 / 279 / 580, 14 inversions ; rappel -0.48 N.m : 113 / 180 / 335, 0 inversion ; couple moteur 0.20 N.m sur 0.4
+     hors balourd : K5 8.15 / 13.9 / 40.2 ; K6 avec rappel, flexion seule 3.24 / 4.93 / 16.2
+  Bo -30..30 : balourd nul a -83.0 deg ; courroie 462 / 790 / 1.6e+03, 24 inversions ; rappel +0.36 N.m : 305 / 476 / 817, 0 inversion ; couple moteur 0.19 N.m sur 0.4
+     hors balourd : K5 25.7 / 42.8 / 103 ; K6 avec rappel, flexion seule 2.86 / 4.35 / 14.3
+
+(F) Rang et conditionnement, longueur de reference 25 mm
+  Bp   0 Bo    0 : rang 4 ; SINGULIER (outil parallele a C)
+  Bp  30 Bo   30 : rang 4 ; SINGULIER (outil parallele a C)
+  Bp   1 Bo    0 : rang 5 ; sigma1/sigma5 = 218.3
+  Bp   5 Bo    0 : rang 5 ; sigma1/sigma5 = 43.7
+  Bp  15 Bo    0 : rang 5 ; sigma1/sigma5 = 14.7
+  Bp  45 Bo    0 : rang 5 ; sigma1/sigma5 = 5.6
+  Bp  90 Bo    0 : rang 5 ; sigma1/sigma5 = 5.5
+  Bp  60 Bo  -30 : rang 5 ; sigma1/sigma5 = 5.5
+  Bp  15 Bo  -30 : rang 5 ; sigma1/sigma5 = 5.6
+  orientation a 1 deg/s : C <= 480 deg/s exige un ecart >= 0.12 deg a l'axe C ; chariots <= 10 mm/s a r = 15 : >= 1.50 deg
+  orientation a 1 deg/s : C <= 480 deg/s exige un ecart >= 0.12 deg a l'axe C ; chariots <= 20 mm/s a r = 15 : >= 0.75 deg
+  orientation a 5 deg/s : C <= 480 deg/s exige un ecart >= 0.60 deg a l'axe C ; chariots <= 20 mm/s a r = 15 : >= 3.75 deg
+
+(G) Trou a 45 deg : repartition de l'inclinaison, erreur (um) pour 0,01 deg d'erreur sur chaque axe utilise
+  Bp 45 Bo 0 : Bp 4.4, Bo 0.0, somme 4.4 ; chariot x -17.7 mm
+  Bp 30 Bo -15 : Bp 4.4, Bo 14.0, somme 18.3 ; chariot x 8.2 mm
+  Bp 15 Bo -30 : Bp 4.4, Bo 14.0, somme 18.3 ; chariot x 33.5 mm
+
+(H) Hors tension
+  Bp : retenue sans courant 0.23 / 0.13 / 0.06 N.m contre balourd 0.71 -> BOUGE ; energie liberee au plus 0.56 J
+  Bo : retenue sans courant 0.23 / 0.13 / 0.06 N.m contre balourd 0.20 -> incertain ; energie liberee au plus 0.20 J
+  vis sans fin 1 filet, Ø16 module 1 : irreversible si mu > 0.059 (hors vibrations)
+
+CONTROLES : PASS (230 verifications, defauts injectes compris ; accord avec la cinematique L10 : PASS)

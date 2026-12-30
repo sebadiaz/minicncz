@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="1000" viewBox="0 0 1180 1000" font-family="DejaVu Sans, Arial, sans-serif"><rect width="1180" height="1000" fill="white"/><text x="20.0" y="30.0" font-size="16" fill="#b3372b" text-anchor="start" font-weight="bold">ÉTUDE : interface commune d'orientation (Bp, Bo). Pas un plan de fabrication, rien n'est mesuré.</text>
+<text x="20.0" y="58.0" font-size="14" fill="#222" text-anchor="start" font-weight="bold">Vue de face, suivant l'axe (mm)</text>
+<circle cx="260.0" cy="390.0" r="120.0" fill="#f2f2f2" stroke="#222" stroke-width="2" stroke-dasharray=""/>
+<circle cx="260.0" cy="390.0" r="105.0" fill="none" stroke="#999" stroke-width="1" stroke-dasharray="6 4"/>
+<circle cx="260.0" cy="390.0" r="45.0" fill="none" stroke="#222" stroke-width="1.2" stroke-dasharray=""/>
+<circle cx="260.0" cy="390.0" r="60.0" fill="none" stroke="#999" stroke-width="1" stroke-dasharray="3 3"/>
+<circle cx="260.0" cy="390.0" r="76.4" fill="none" stroke="#1f5fa8" stroke-width="1.2" stroke-dasharray="8 3"/>
+<circle cx="312.0" cy="360.0" r="5.1" fill="none" stroke="#222" stroke-width="1.2" stroke-dasharray=""/>
+<circle cx="260.0" cy="330.0" r="5.1" fill="none" stroke="#222" stroke-width="1.2" stroke-dasharray=""/>
+<circle cx="208.0" cy="360.0" r="5.1" fill="none" stroke="#222" stroke-width="1.2" stroke-dasharray=""/>
+<circle cx="208.0" cy="420.0" r="5.1" fill="none" stroke="#222" stroke-width="1.2" stroke-dasharray=""/>
+<circle cx="260.0" cy="450.0" r="5.1" fill="none" stroke="#222" stroke-width="1.2" stroke-dasharray=""/>
+<circle cx="312.0" cy="420.0" r="5.1" fill="none" stroke="#222" stroke-width="1.2" stroke-dasharray=""/>
+<line x1="325.8" y1="455.8" x2="342.7" y2="472.7" stroke="#2c7a4b" stroke-width="5" stroke-dasharray=""/>
+<line x1="340.5" y1="436.5" x2="361.3" y2="448.5" stroke="#2c7a4b" stroke-width="5" stroke-dasharray=""/>
+<line x1="349.8" y1="414.1" x2="373.0" y2="420.3" stroke="#2c7a4b" stroke-width="5" stroke-dasharray=""/>
+<line x1="353.0" y1="390.0" x2="377.0" y2="390.0" stroke="#2c7a4b" stroke-width="5" stroke-dasharray=""/>
+<line x1="349.8" y1="365.9" x2="373.0" y2="359.7" stroke="#2c7a4b" stroke-width="5" stroke-dasharray=""/>
+<line x1="340.5" y1="343.5" x2="361.3" y2="331.5" stroke="#2c7a4b" stroke-width="5" stroke-dasharray=""/>
+<line x1="325.8" y1="324.2" x2="342.7" y2="307.3" stroke="#2c7a4b" stroke-width="5" stroke-dasharray=""/>
+<rect x="196.6" y="119.6" width="126.9" height="126.9" fill="#ddd" fill-opacity="0.25" stroke="#999" stroke-width="1.2" stroke-dasharray=""/>
+<circle cx="260.0" cy="183.1" r="15.3" fill="none" stroke="#1f5fa8" stroke-width="1.2" stroke-dasharray=""/>
+<text x="329.4" y="163.1" font-size="12" fill="#999" text-anchor="start" font-weight="">moteur NEMA 17, sur lumières de 4</text>
+<line x1="260.0" y1="390.0" x2="260.0" y2="183.1" stroke="#999" stroke-width="0.8" stroke-dasharray="10 3 2 3"/>
+<text x="329.4" y="179.1" font-size="12" fill="#1f5fa8" text-anchor="start" font-weight="">entraxe Bo 69.0 ; Bp 79.4</text>
+<rect x="110.0" y="351.0" width="60.0" height="174.0" fill="#b3372b" fill-opacity="0.25" stroke="#b3372b" stroke-width="1.2" stroke-dasharray=""/>
+<text x="126.0" y="541.0" font-size="13" fill="#b3372b" text-anchor="middle" font-weight="bold">FREIN</text>
+<rect x="350.0" y="351.0" width="60.0" height="174.0" fill="#2c7a4b" fill-opacity="0.25" stroke="#2c7a4b" stroke-width="1.2" stroke-dasharray=""/>
+<text x="394.0" y="541.0" font-size="13" fill="#2c7a4b" text-anchor="middle" font-weight="bold">DOIGT</text>
+<rect x="200.0" y="516.0" width="120.0" height="48.0" fill="#a06a00" fill-opacity="0.25" stroke="#a06a00" stroke-width="1.2" stroke-dasharray="5 3"/>
+<text x="260.0" y="543.0" font-size="12" fill="#a06a00" text-anchor="middle" font-weight="">évolution : vis tangente</text>
+<line x1="140.0" y1="588.0" x2="380.0" y2="588.0" stroke="#222" stroke-width="1.0" stroke-dasharray=""/>
+<line x1="140.0" y1="584.0" x2="140.0" y2="592.0" stroke="#222" stroke-width="1.0" stroke-dasharray=""/>
+<line x1="380.0" y1="584.0" x2="380.0" y2="592.0" stroke="#222" stroke-width="1.0" stroke-dasharray=""/>
+<text x="260.0" y="583.0" font-size="12" fill="#222" text-anchor="middle" font-weight="">disque Ø80 x 8</text>
+<text x="20.0" y="612.0" font-size="12" fill="#222" text-anchor="start" font-weight="">• r 35 : piste de frein à gauche, 7 encoches en V radiales (60°) au pas de 15° à droite</text>
+<text x="20.0" y="630.0" font-size="12" fill="#222" text-anchor="start" font-weight="">• Bp : encoches 0, 45, 90° (et 15, 30, 60, 75) ; Bo : -30, 0, +30° (et ±15 ; ±45 hors course)</text>
+<text x="20.0" y="648.0" font-size="12" fill="#222" text-anchor="start" font-weight="">• alésage Ø30 ; 6 vis M3 sur Ø40, communes au disque et à la poulie de 80 dents (Ø primitif 50,9)</text>
+<text x="20.0" y="666.0" font-size="12" fill="#222" text-anchor="start" font-weight="">• vue de Bo ; sur Bp, le moteur est dessous et la vis tangente dessus</text>
+<text x="20.0" y="684.0" font-size="12" fill="#222" text-anchor="start" font-weight="">• brides latérales : 4 vis M4, 20 (axe) x 30 (vertical), à 35 de l'axe ; cale de 7 sur Bo</text>
+<text x="680.0" y="102.0" font-size="14" fill="#222" text-anchor="start" font-weight="bold">Bo, vu de dessus : fond de tête ramené de y = 34 à 28</text>
+<rect x="680.0" y="216.0" width="69.0" height="168.0" fill="#bbb" fill-opacity="0.25" stroke="#999" stroke-width="1.2" stroke-dasharray=""/>
+<text x="714.5" y="397.0" font-size="11" fill="#999" text-anchor="middle" font-weight="">tête</text>
+<rect x="809.0" y="216.0" width="132.0" height="168.0" fill="#bbb" fill-opacity="0.25" stroke="#999" stroke-width="1.2" stroke-dasharray=""/>
+<text x="875.0" y="397.0" font-size="11" fill="#999" text-anchor="middle" font-weight="">chariot Z</text>
+<rect x="749.0" y="256.5" width="192.0" height="87.0" fill="#bbb" fill-opacity="0.25" stroke="#999" stroke-width="1.2" stroke-dasharray=""/>
+<text x="845.0" y="356.5" font-size="11" fill="#999" text-anchor="middle" font-weight="">tourillon Ø29</text>
+<rect x="749.0" y="180.0" width="24.0" height="240.0" fill="#444" fill-opacity="0.25" stroke="#222" stroke-width="1.2" stroke-dasharray=""/>
+<rect x="773.0" y="220.5" width="27.0" height="159.0" fill="#1f5fa8" fill-opacity="0.25" stroke="#1f5fa8" stroke-width="1.2" stroke-dasharray=""/>
+<rect x="774.5" y="388.5" width="34.2" height="61.5" fill="#b3372b" fill-opacity="0.25" stroke="#b3372b" stroke-width="1.2" stroke-dasharray=""/>
+<rect x="808.7" y="384.9" width="78.3" height="65.1" fill="#b3372b" fill-opacity="0.25" stroke="#b3372b" stroke-width="1.2" stroke-dasharray=""/>
+<rect x="727.4" y="390.0" width="20.1" height="60.0" fill="#b3372b" fill-opacity="0.25" stroke="#b3372b" stroke-width="1.2" stroke-dasharray=""/>
+<rect x="727.4" y="426.0" width="159.6" height="24.0" fill="#b3372b" fill-opacity="0.25" stroke="#b3372b" stroke-width="1.2" stroke-dasharray=""/>
+<rect x="774.5" y="150.0" width="34.2" height="61.5" fill="#2c7a4b" fill-opacity="0.25" stroke="#2c7a4b" stroke-width="1.2" stroke-dasharray=""/>
+<rect x="808.7" y="150.0" width="78.3" height="65.1" fill="#2c7a4b" fill-opacity="0.25" stroke="#2c7a4b" stroke-width="1.2" stroke-dasharray=""/>
+<line x1="670.0" y1="300.0" x2="956.0" y2="300.0" stroke="#999" stroke-width="0.8" stroke-dasharray="10 3 2 3"/>
+<line x1="749.0" y1="492.0" x2="773.0" y2="492.0" stroke="#222" stroke-width="1.0" stroke-dasharray=""/>
+<line x1="749.0" y1="488.0" x2="749.0" y2="496.0" stroke="#222" stroke-width="1.0" stroke-dasharray=""/>
+<line x1="773.0" y1="488.0" x2="773.0" y2="496.0" stroke="#222" stroke-width="1.0" stroke-dasharray=""/>
+<text x="779.0" y="496.0" font-size="12" fill="#222" text-anchor="start" font-weight="">disque 8 : y 28 à 36</text>
+<line x1="773.0" y1="514.0" x2="800.0" y2="514.0" stroke="#222" stroke-width="1.0" stroke-dasharray=""/>
+<line x1="773.0" y1="510.0" x2="773.0" y2="518.0" stroke="#222" stroke-width="1.0" stroke-dasharray=""/>
+<line x1="800.0" y1="510.0" x2="800.0" y2="518.0" stroke="#222" stroke-width="1.0" stroke-dasharray=""/>
+<text x="806.0" y="518.0" font-size="12" fill="#222" text-anchor="start" font-weight="">poulie 9 : y 36 à 45</text>
+<text x="680.0" y="542.0" font-size="14" fill="#222" text-anchor="start" font-weight="bold">Bp, vu de dessus : disque en bout de tourillon (tenon conique, vis M5)</text>
+<rect x="770.0" y="635.0" width="66.0" height="210.0" fill="#bbb" fill-opacity="0.25" stroke="#999" stroke-width="1.2" stroke-dasharray=""/>
+<text x="803.0" y="858.0" font-size="11" fill="#999" text-anchor="middle" font-weight="">montant avant</text>
+<rect x="731.0" y="696.5" width="105.0" height="87.0" fill="#bbb" fill-opacity="0.25" stroke="#999" stroke-width="1.2" stroke-dasharray=""/>
+<text x="783.5" y="796.5" font-size="11" fill="#999" text-anchor="middle" font-weight="">tourillon Ø29</text>
+<rect x="707.0" y="620.0" width="24.0" height="240.0" fill="#444" fill-opacity="0.25" stroke="#222" stroke-width="1.2" stroke-dasharray=""/>
+<rect x="731.0" y="660.5" width="27.0" height="159.0" fill="#1f5fa8" fill-opacity="0.25" stroke="#1f5fa8" stroke-width="1.2" stroke-dasharray=""/>
+<rect x="732.5" y="845.9" width="97.5" height="65.1" fill="#b3372b" fill-opacity="0.25" stroke="#b3372b" stroke-width="1.2" stroke-dasharray=""/>
+<rect x="683.0" y="830.0" width="22.5" height="81.0" fill="#b3372b" fill-opacity="0.25" stroke="#b3372b" stroke-width="1.2" stroke-dasharray=""/>
+<rect x="683.0" y="866.0" width="147.0" height="45.0" fill="#b3372b" fill-opacity="0.25" stroke="#b3372b" stroke-width="1.2" stroke-dasharray=""/>
+<rect x="732.5" y="569.0" width="97.5" height="65.1" fill="#2c7a4b" fill-opacity="0.25" stroke="#2c7a4b" stroke-width="1.2" stroke-dasharray=""/>
+<rect x="732.5" y="569.0" width="34.5" height="81.0" fill="#2c7a4b" fill-opacity="0.25" stroke="#2c7a4b" stroke-width="1.2" stroke-dasharray=""/>
+<line x1="670.0" y1="740.0" x2="956.0" y2="740.0" stroke="#999" stroke-width="0.8" stroke-dasharray="10 3 2 3"/>
+<line x1="707.0" y1="932.0" x2="731.0" y2="932.0" stroke="#222" stroke-width="1.0" stroke-dasharray=""/>
+<line x1="707.0" y1="928.0" x2="707.0" y2="936.0" stroke="#222" stroke-width="1.0" stroke-dasharray=""/>
+<line x1="731.0" y1="928.0" x2="731.0" y2="936.0" stroke="#222" stroke-width="1.0" stroke-dasharray=""/>
+<text x="737.0" y="936.0" font-size="12" fill="#222" text-anchor="start" font-weight="">disque 8 : y -91 à -83</text>
+<line x1="731.0" y1="954.0" x2="758.0" y2="954.0" stroke="#222" stroke-width="1.0" stroke-dasharray=""/>
+<line x1="731.0" y1="950.0" x2="731.0" y2="958.0" stroke="#222" stroke-width="1.0" stroke-dasharray=""/>
+<line x1="758.0" y1="950.0" x2="758.0" y2="958.0" stroke="#222" stroke-width="1.0" stroke-dasharray=""/>
+<text x="764.0" y="958.0" font-size="12" fill="#222" text-anchor="start" font-weight="">poulie 9 : y -83 à -74</text>
+<text x="680.0" y="975.0" font-size="12" fill="#222" text-anchor="start" font-weight="">rouge : frein ; vert : doigt ; bleu : poulie ; noir : disque ; ocre : évolution</text></svg>

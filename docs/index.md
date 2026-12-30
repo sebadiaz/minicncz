@@ -67,3 +67,5 @@ Ajouter une entrée par nouveau fichier ; les détails restent dans le fichier d
 | Familles d'achat : la caractéristique qui décide | [bom/familles](../bom/familles.md) |
 | Cinq essais non motorisés : protocoles, fiches, matériel (NOT RUN) | [essais-non-motorises](../studies/essais-non-motorises/README.md) |
 | Nez de broche : solutions sans tour, sous conditions | [nez-broche](../studies/modules/nez-broche/README.md) |
+| **Machine simple en ABS : à imprimer et ajuster (priorité actuelle)** | [cad/simple](../cad/simple/README.md) |
+| Décision : simplifier | [ADR-005](../decisions/ADR-005-machine-simple-abs.md) |
