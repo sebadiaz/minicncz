@@ -120,7 +120,8 @@ for k, (i, j) in enumerate([(i, j) for i in (-1, 1) for j in (-1, 1)]):
 vis += [Vis("ecrou_nez", (-14, 0, Z-104), (1, 0, 0), 3, 4.1, None, "ecrou_nez", "nez", (), ()),
         Vis("poulie_c", (-19.1, 0, Z-96), (1, 0, 0), 3, 9.6, None, "poulie_c", "nez", (), ()),
         Vis("poulie_c_moteur", (XMOT, R16, Z-96), (0, -1, 0), 3, 2.6, None, "poulie_c_moteur", "moteur_c", (), ()),
-        Vis("frein_c", (-26, 0, Z-72), (1, 0, 0), 5, 11.6, None, "berceau", "nez", (), ())]
+        # frein C : porte sur l'entretoise, serree entre les bagues et solidaire de la broche (couple de freinage NON calcule)
+        Vis("frein_c", (-26.5, 0, Z-72), (1, 0, 0), 5, 10, None, "berceau", "entretoise_c", (), ())]
 for k, a in enumerate((0, 120, 240)):
     x, y = 19*np.cos(np.radians(a)), 19*np.sin(np.radians(a))
     vis.append(Vis(f"mandrin{k}", (round(x, 3), round(y, 3), Z-51.8), (0, 0, 1), 3, 8, "nez", "mandrin", None, ("*",), ("nez",)))

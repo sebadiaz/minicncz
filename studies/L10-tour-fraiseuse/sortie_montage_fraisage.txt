@@ -1,7 +1,8 @@
-mode fraisage : 95 solides, 163 vis (6 sans objet dans ce mode)
+mode fraisage : 101 solides, 164 vis (6 sans objet dans ce mode)
 vis en defaut : 0
 recouvrements au repos : 0 []
-demontage par translation : 86 sorties, 0 coincees []
+demontage par translation : 88 sorties, 0 coincees []
 pieces sans vis et non captives : 0 []
 vis T8 : 0 defaut []
+changement d'outil par le bas (X=80, Z=62, 100 mm) : 0 obstacle []
 VERDICT : PASS
