@@ -44,4 +44,6 @@ Le seuil de 25 % est une marge forfaitaire contre l'erreur d'un modèle de poutr
 | V3 | Référence simplifiée contre L10 par éléments finis (65,8 µm, moyen) | écart ≤ 30 % ; au-delà, valeurs absolues inutilisables |
 
 ## Ajouts datés
-Aucun.
+**2026-12-30, consigne après la [revue](revue.md) (les critères ne changent pas).** Après la première exécution :
+guidage Y raccordé à l'embase (topologie) ; paliers Bp et Bo rendus axiaux comme en L8/L10 (V3 passe de +32 % à +17 % :
+V3 n'est donc **pas** un contrôle indépendant) ; jeux comparés à 0,1 µm près (D2).

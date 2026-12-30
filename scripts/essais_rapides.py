@@ -89,13 +89,15 @@ def porte_piece(s):
 def tete(s):
     vis = [v for v in s.vis if v.nom.startswith("cart_po")]
     o, t = s.solide("porte_outil"), s.solide("tete")
+    axe = sum(boite(o))[:2]/2                                 # axe propre de la cartouche
+    tourne = o.translate((-float(axe[0]), -float(axe[1]), 0)).rotate((0, 0, 10.0)).translate((float(axe[0]), float(axe[1]), 0))
     d = [np.array(v.d, float) for v in vis]
     base = (o ^ t).volume()
     return [
         (len(vis) >= 2, f"{len(vis)} vis de blocage du porte-outil"),
         ((o.translate((0, 0, 1.0)) ^ t).volume() - base > 1, "butee axiale : 1 mm vers le haut rencontre la tete"),
-        ((o.rotate((0, 0, 10.0)) ^ t).volume() - base > 1, "anti-rotation : 10 degres rencontrent la tete"),
-        (any(np.dot(a, b) < 0.5 for a in d for b in d), "serrages a au moins 60 degres l'un de l'autre"),
+        ((tourne ^ t).volume() - base > 1, "anti-rotation : 10 degres autour de son axe rencontrent la tete"),
+        (any(-0.87 < np.dot(a, b) < 0.5 for a in d for b in d), "serrages entre 60 et 150 degres l'un de l'autre"),
     ]
 
 
@@ -127,8 +129,11 @@ def transmissions(s):
         for v in vis:                                               # lumiere : la vis glisse de +-1 mm sans matiere
             noyau = cyl(np.array(v.p)+0.1*np.array(v.d), v.d, v.L-0.2, 0.4*v.m)
             avant = (noyau ^ s.solide(support)).volume()
-            coulisse &= all((noyau.translate(tuple(k*sens)) ^ s.solide(support)).volume() - avant < 0.5
-                            for k in (-1.0, 1.0))
+            piece = s.solide(support)
+            travers = np.cross(sens, np.array(v.d, float))
+            coulisse &= (cyl(v.p, v.d, v.L, 0.4*v.m+2.0, 0.4*v.m+0.6) ^ piece).volume() > 1     # la vis traverse le support
+            coulisse &= all((noyau.translate(tuple(k*sens)) ^ piece).volume() - avant < 0.5 for k in (-1.0, 1.0))
+            coulisse &= any((noyau.translate(tuple(k*travers)) ^ piece).volume() - avant > 0.5 for k in (-1.5, 1.5))
         res.append((coulisse, f"courroie {nom} : moteur reglable de +-1 mm ({len(vis)} vis dans {support})"))
     return res
 
@@ -163,6 +168,23 @@ def bati_guidages(s):
     return res
 
 
+def interfaces(s, valeurs):
+    """valeurs : {nom: (piece, cote z attendue des centres en repere machine)} ; la CAO fait foi."""
+    res = []
+    for nom, (piece, z) in valeurs.items():
+        reel = float(sum(boite(s.solide(piece)))[2]/2)
+        res.append((abs(reel-z) <= 0.1, f"{nom} : interface {z:.1f}, CAO {reel:.1f} ({piece})"))
+    return res
+
+
+def valeurs_interfaces():
+    sys.path.insert(0, str(RACINE/"cad"/"modules"))
+    import interfaces as I
+    I.controle()
+    z, (a, b) = I.v("porte_piece", "bp_z"), I.v("porte_piece", "broche_paliers_z")
+    return {"palier broche haut": ("roulement_c1", z+a), "palier broche bas": ("roulement_c0", z+b)}
+
+
 def juge(lignes):
     """Aucune assertion = FAIL : un test vide ne passe pas."""
     for ok, texte in lignes:
@@ -179,5 +201,7 @@ if __name__ == "__main__":
     if sys.argv[1] == "securite":
         print("revue qualifiee requise (C12) : hors de portee d'un test")
         sys.exit(3)
+    if sys.argv[1] == "interfaces":
+        sys.exit(juge(interfaces(reference(), valeurs_interfaces())))
     controle, mode = MODULES[sys.argv[1]]
     sys.exit(juge(controle(reference(mode))))

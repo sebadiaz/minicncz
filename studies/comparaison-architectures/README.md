@@ -5,6 +5,10 @@ Date : 2026-12-30. Modèle : [modele.py](modele.py) (poutres 3D, ressorts de lia
 [cad/modules/interfaces.py](../../cad/modules/interfaces.py). **Calcul sur hypothèses, aucune mesure, aucune CAO.**
 Reproduire : `python3 studies/comparaison-architectures/modele.py` (numpy, environ 10 min, graine fixe). Non relu.
 
+> **[Revue](revue.md) (2026-12-30) : décision BLOCKED confirmée ; exclusion de E, F, G : FAIL.** Aucune variante n'est
+> éliminée : avec des tiges en aluminium F et G rejoignent A en flèche, et E revient à 77 µm avec des bras de 24 mm.
+> La convention de jeu n'est pas définie (81 µm pour la broche, ou environ 40).
+
 ## Décision : BLOCKED
 Aucune architecture n'est retenue pour CAO détaillée. A, B, C et D ne se départagent pas (aucune ne gagne 25 % sur
 une autre de façon robuste). **P1 (15 µm) et P2 (jeu 15 µm) : FAIL en simulation pour les sept variantes.**

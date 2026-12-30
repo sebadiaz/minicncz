@@ -92,6 +92,22 @@ def rails(long_rail):
 res["patin dans son rail admis"] = ok(rails(100))
 res["patin hors rail detecte"] = not ok(rails(70))
 
+# defauts trouves par la revue : support hors des vis, cartouche ronde hors axe, vis opposees, selection vide
+loin = courroies()
+for _, _, _, _, support in R.COURROIES.values():
+    loin._s[support] = loin._s[support].translate((1000.0, 0, 0))
+res["support de moteur hors des vis detecte"] = not ok(R.transmissions(loin))
+excentre = porte(False)
+excentre._s = {k: v.translate((50.0, 0, 0)) for k, v in excentre._s.items()}
+res["cartouche ronde hors axe detectee"] = not ok(R.tete(excentre))
+opposes = porte(True)
+opposes.vis = [V("cart_po0", (-28, 0, 0), (1, 0, 0), 3, 8), V("cart_po1", (28, 0, 0), (-1, 0, 0), 3, 8)]
+res["serrages opposes detectes"] = not ok(R.tete(opposes))
+palier = R.Scene(dict(r=disque(20, (0, 0, 115.5))), [])
+res["interface conforme admise"] = ok(R.interfaces(palier, dict(a=("r", 115.5))))
+res["interface fausse detectee"] = not ok(R.interfaces(palier, dict(a=("r", 112.0))))
+res["selection sans essai non verte"] = muet(E.main, ["integration", "securite"]) != 0
+
 # --- cache : l'empreinte suit le code, les donnees et les versions, pas les commentaires
 with tempfile.TemporaryDirectory() as d:
     f = Path(d)/"a.py"

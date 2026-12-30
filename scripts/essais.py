@@ -9,8 +9,8 @@ sys.dont_write_bytecode = True
 RACINE = Path(__file__).resolve().parents[1]
 CACHE = RACINE/".essais"
 L10 = "studies/L10-tour-fraiseuse"
-CAO = ["cad/compacte/*.py", "cad/grande/*.py", "cad/l10/*.py"]
-MODELE = CAO + ["studies/L8-compacte/*.py", "studies/L9-grande/*.py", f"{L10}/*.py"]
+CAO = ["cad/compacte/*.py", "cad/grande/*.py", "cad/l10/*.py", "studies/L8-compacte/*.py", "studies/L9-grande/*.py"]
+MODELE = CAO + [f"{L10}/*.py"]
 MODULES = ("bati-guidages", "porte-piece", "tete", "transmissions", "commande", "metrologie", "securite")
 
 
@@ -34,7 +34,9 @@ CONTROLES = [l10("mutations", "test_mutations.py", modules=("commande",))] + \
      for m in ("tournage", "alesage", "fraisage")]
 NIVEAUX = dict(
     rapide=[rapide(m) for m in ("bati-guidages", "porte-piece", "tete", "transmissions", "securite")]
-    + [l10("commande", "cinematique.py", modules=("commande",)),
+    + [dict(nom="interfaces", cmd=["scripts/essais_rapides.py", "interfaces"], env={},
+            entrees=CAO + ["scripts/essais_rapides.py", "cad/modules/*.py"], modules=("porte-piece", "tete")),
+       l10("commande", "cinematique.py", modules=("commande",)),
        dict(nom="metrologie", cmd=["studies/budget-cotes/budget.py", "--strict"], env={},
             entrees=["studies/budget-cotes/*.py"], modules=("metrologie",)),
        dict(nom="budget_autotest", cmd=["studies/budget-cotes/budget.py", "--autotest"], env={},
@@ -81,6 +83,9 @@ def main(argv):
         print(__doc__, "modules :", ", ".join(MODULES))
         return 2
     essais = [e for e in NIVEAUX[argv[0]] if len(argv) == 1 or argv[1] in e["modules"]]
+    if not essais:
+        print("BLOCKED aucun essai pour cette selection : rien n'est verifie")
+        return 3
     CACHE.mkdir(exist_ok=True)
     f = CACHE/"cache.json"
     cache = json.loads(f.read_text()) if f.exists() else {}

@@ -3,8 +3,8 @@
 Date : 2026-12-30. Liste : [besoins.csv](besoins.csv), tirée de [l10-nomenclature.csv](l10-nomenclature.csv) (L10 **non validée**, FAIL)
 et des fiches [modules](../docs/modules/README.md). Aucune référence, aucun prix, aucune URL. **Aucune commande autorisée.**
 
-- 115 lignes : 88 EN_ATTENTE_ARCHITECTURE, 21 A_RECHERCHER, 6 A_FAIRE_USINER ; 51 sont absentes de la nomenclature L10.
-- `ligne_l10` : numéro de ligne du fichier (en-tête = 1) ; toutes les lignes 2 à 84 sont reprises, les pièces imprimées via la ligne « filament ».
+- 118 lignes (3 ajoutées après revue : rondelles, précharge, outillage) : 91 EN_ATTENTE_ARCHITECTURE, 21 A_RECHERCHER, 6 A_FAIRE_USINER ; 51 sont absentes de la nomenclature L10.
+- `ligne_l10` : numéro de ligne du fichier (en-tête = 1) ; toutes les lignes 2 à 85 sont reprises, les pièces imprimées via la ligne « filament ».
 - Dimensions : cotes du modèle L10, au statut **hypothèse**, en mm. Elles expriment un besoin, pas une disponibilité.
 - `commun` : besoin indépendant de la variante, mais ses caractéristiques peuvent rester à dimensionner.
 - A_RECHERCHER autorise une recherche, pas un achat. A_FAIRE_USINER dépend aussi de l'architecture : aucun plan n'est prêt.

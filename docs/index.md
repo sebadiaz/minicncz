@@ -49,3 +49,4 @@ Ajouter une entrée par nouveau fichier ; les détails restent dans le fichier d
 | Interfaces paramétriques entre modules | [cad/modules/interfaces.py](../cad/modules/interfaces.py) |
 | Sources : efforts, PLA, organes (extraits non vérifiés) | [studies/sources-efforts-materiaux](../studies/sources-efforts-materiaux/README.md) |
 | Besoins d'achat (sans références) | [bom/besoins](../bom/besoins.md) |
+| Revue de la convergence (architecture, budget, besoins, essais) | [studies/comparaison-architectures/revue](../studies/comparaison-architectures/revue.md) |

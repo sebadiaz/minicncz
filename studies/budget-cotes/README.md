@@ -13,6 +13,10 @@ python3 -B budget.py --autotest # défauts injectés
 physique : NOT RUN.** Aucune mesure n'existe. 5 N est une hypothèse de dimensionnement, 15 µm (C8) une proposition : ni
 l'un ni l'autre n'est une performance. C8 n'est ni utilisé ni modifié.
 
+> **Non validé (revue du 2026-12-30)** : voir [la revue](../comparaison-architectures/revue.md). Le contrôle de
+> complétude ne peut pas échouer (termes absents remplis automatiquement) ; avec un jeu de roulements de 81 µm les
+> verdicts « avec passe : BLOCKED » des diamètres et longueurs deviendraient FAIL.
+
 ## Conventions
 
 - µm, demi-largeur, dans l'unité de la cote : un effet radial compte double sur un diamètre.
