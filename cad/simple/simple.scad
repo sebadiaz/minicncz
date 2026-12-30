@@ -162,7 +162,7 @@ module colonne() difference() {                                       // x : 96,
   for (z = [7, HCOL-7], s = [-1, 1]) translate([s*38, -50, z]) cy(4.3, 25);
 }
 XR = 58;  YR = -116.5;                     // retenue de Z, repere de la colonne : barre droite, devant
-XL = -70; YL = -82;                        // barre gauche, derriere le berceau ; le poids de la tete est entre les deux
+XL = -70; YL = -82;                        // barre gauche, derriere le berceau ; le poids est un peu devant les deux : guide haut
 HT = 17;                                   // butee caoutchouc de porte Ø30 x 17, repercee a 8,5
 module support_outil() difference() {                                 // plan xz ; dos en y = 0, avance vers -y ; z = 0 au centre du chariot Z
   translate([0, 0, 0]) rotate([90, 0, 0]) linear_extrude(EP) hull() { translate([-48, -39]) square([96, 63]); translate([0, OF]) circle(48); }
@@ -333,7 +333,7 @@ module cote_outil() translate([0, YC+py, HC]) {
     std("retenue Z", "plat acier 40 x 8 x 195") translate([0, 0, ZR]) difference() {
       translate([XR, YR, 0]) rotate(atan2(30-YR, -15-XR)) translate([-15, -20, 0]) cube([195, 40, 8]);
       for (p = [[-15, 30], [15, -30], [XR, YR]]) translate([p[0], p[1], -1]) cylinder(d=9, h=12); }
-    std("retenue Z", "plat acier 40 x 8 x 170") translate([0, 0, ZR2]) difference() {
+    std("retenue Z", "plat acier 40 x 8 x 171") translate([0, 0, ZR2]) difference() {
       translate([XL, YL, 0]) rotate(atan2(30-YL, 15-XL)) translate([-15, -26.2, 0]) cube([171, 40, 8]);
       for (p = [[15, 30], [-15, -30], [XL, YL]]) translate([p[0], p[1], -1]) cylinder(d=9, h=12); }
     for (k = [[XR, YR, ZR, motorise ? 360 : 320], [XL, YL, ZR2, motorise ? 400 : 360]]) translate([k[0], k[1], k[2]]) {
@@ -359,7 +359,7 @@ module cote_outil() translate([0, YC+py, HC]) {
         translate([-85, 0, -46]) { translate([0, -13.1, 0]) cube([171, 3, 30]); translate([131, -40.1, 27]) cube([20, 30, 3]); }
         for (x = [-15, 15]) translate([x, -20, -30]) cy(9, 20);
         for (x = [-47, 47]) translate([x, -20, -25]) cy(9, 20);         // passage de la cle de 3
-        translate([33, -20, -31]) cy(6, 20);                           // cable de la mini-perceuse
+        for (x = [-33, 33]) translate([x, -20, -31]) cy(6, 20);        // cables : mini-perceuse a droite ; porte-barreau du cote de ses vis
         for (x = [-78, -62]) translate([x, -20, -27]) cy(6.5, 20);
         for (z = [-24, -38]) translate([76, -20, z]) cy(6.5, 20);
         translate([XR, YR+40+HC, -30]) cylinder(d=10, h=30); }
@@ -380,6 +380,8 @@ module cote_outil() translate([0, YC+py, HC]) {
     if (mode == "fraisage" && bo == 0) acier("cable_perceuse") {      // boucle : deux brins de 2 mm ; mou de 10 mm au plus. Longueur a regler a la main
       c = [[21.5, -72, 91], [44, -70, 88], [50.5, -60, 60], [50.5, -45, 0], [36, -20, -31], [33, -14.5, -31]];
       for (i = [0:len(c)-2]) hull() { translate(c[i]) sphere(d=4, $fn=12); translate(c[i+1]) sphere(d=4, $fn=12); } }
+    if (mode == "tournage" && bo == 0) acier("cable_barreau") {       // boucle prise sous la tete de la vis M5 x 35, rondelle
+      s = -cote_barreau; hull() { translate([s*24.1, -67.1, 29.1]) sphere(d=4, $fn=12); translate([s*33, -14.5, -31]) sphere(d=4, $fn=12); } }
     if (bo % 15 == 0) acier("goupille_bo") std("outil", "goupille Ø5 x 40") translate([0, -EP-26, OF+32]) cy(4.9, 40);
     translate([0, -EP-0.05, OF]) rotate([0, bo, 0]) {
       imp("#86aed4", "collier_outil", "collier_outil") collier_outil();
@@ -395,7 +397,8 @@ module cote_outil() translate([0, YC+py, HC]) {
         translate([0, -BR, 20.1]) rotate(cote_barreau > 0 ? 0 : 180) mirror([0, 0, 1]) rotate(180) {
           imp("#7a8794", "porte_barreau", "porte_barreau") porte_barreau();
           acier("outil") std("outil", "barreau HSS 8 x 8 x 100") translate([-EB-4, -4, 7]) cube([8, 8, 98]);
-          acier("vis_barreau") for (z = [43, 55]) translate([0, 0, z]) { std("outil", "vis M5 x 30") translate([-EB+4.3, 0, 0]) cx(4.8, 30); translate([-EB+34.3, 0, 0]) cx(8.5, 5);
+          acier("vis_barreau") for (z = [43, 55]) translate([0, 0, z]) { L = z == 43 ? 35 : 30; std("outil", str("vis M5 x ", L)) translate([-EB+4.3, 0, 0]) cx(4.8, L); translate([-EB+4.3+L, 0, 0]) cx(8.5, 5);
+            if (z == 43) std("outil", "rondelle M5") translate([-EB+4.25+L-1, 0, 0]) tube(10, 5.3, 0.95);
             std("outil", "ecrou M5") translate([10.2, 0, 0]) rotate([0, 90, 0]) ecr(5); } }
       } }
   }

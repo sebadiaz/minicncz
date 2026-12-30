@@ -37,7 +37,7 @@ Vis M3 de Castorama : possibles, mais à recouper. Le coffret évite ce travail.
 ## Ensuite seulement
 | Liste | Articles | Vérifié chez Castorama | Sans référence |
 |---|---|---|---|
-| [2. Machine manuelle](2-machine-manuelle.csv), axe compris | 64 | 190,22 €, **très partiel** | vis M6 × 80 à filetage partiel, entretoise Ø6, collier inox 30-45, vis M6 × 16, rondelle large M8 Ø24, vis M8 × 60, écrous M3 et M6, pinces ER32 ; plat 40 × 8 à relire |
+| [2. Machine manuelle](2-machine-manuelle.csv), axe compris | 65 | 190,22 €, **très partiel** | vis M6 × 80 à filetage partiel, entretoise Ø6, collier inox 30-45, vis M5 × 35, vis M6 × 16, rondelle large M8 Ø24, vis M8 × 60, écrous M3 et M6, pinces ER32 ; plat 40 × 8 à relire |
 | [3. Motorisation](3-motorisation.csv), en plus | 8 | 2,99 €, **très partiel** | presque tout ; ni pilotes, ni alimentation, ni sécurité électrique |
 
 ## À mesurer à la réception

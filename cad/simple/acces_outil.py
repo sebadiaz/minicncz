@@ -50,6 +50,7 @@ def tourne(q, cfg, nez, cote):
         if cote < 0:
             for o in ("outil", "porte_barreau", "vis_barreau"):
                 S[o] = S[o].scale((-1, -1, 1))                   # demi-tour autour de l'axe de l'outil (x = 0, y = 0)
+            S["cable_barreau"] = S["cable_barreau"].scale((-1, 1, 1))      # l'ancrage change de cote avec les vis
         T.S[(cfg, nez, cote)] = S
     return T.touche((cfg, nez, cote), q)
 

@@ -17,7 +17,7 @@ CH = "chariot douilles ecrous ressort visserie_c".split()
 G = {"X": ["x_"+c for c in CH]+["berceau", "vis_berceau"],
      "Bp": "corps_broche poulie_c roulements_c bague_c porte_pince brut arbre vis_pivot_bp vis_blocage_c vis_poulie c_moteur c_pignon c_courroie goupille_bp".split(),
      "Y": ["y_"+c for c in CH]+["colonne0", "colonne1", "tirants", "retenue_fixe", "plaques_colonne"]+[o for o in OBJ if o.startswith("z_") and o[2:] not in CH],
-     "Z": ["z_"+c for c in CH]+["retenue_ecrous", "retenue_corniere", "cable_perceuse", "support_outil", "vis_support", "goupille_bo"],
+     "Z": ["z_"+c for c in CH]+["retenue_ecrous", "retenue_corniere", "cable_perceuse", "cable_barreau", "support_outil", "vis_support", "goupille_bo"],
      "Bo": "collier_outil vis_collier bague perceuse collier_inox outil porte_barreau vis_barreau".split()}
 GR = {o: g for g, l in G.items() for o in l}                  # le reste est fixe
 S = {}
@@ -42,7 +42,7 @@ def touche(cfg, q, sans=(), propres=None):
     base = {**REPOS, **{k: v for k, v in CONFIGS.get(cfg, {}).items() if k in REPOS}}
     M = pose(q, base)
     s = {o: m.transform(M[GR.get(o, "fixe")][:3]) for o, m in S[cfg].items()
-         if not (o == "goupille_bp" and q["bp"] % 15) and not (o == "goupille_bo" and q["bo"] % 15) and not (o == "cable_perceuse" and q["bo"]) and o not in sans}
+         if not (o == "goupille_bp" and q["bp"] % 15) and not (o == "goupille_bo" and q["bo"] % 15) and not (o.startswith("cable") and q["bo"]) and o not in sans}
     B = {o: np.array(m.bounding_box()) for o, m in s.items()}
     n, r = list(s), []
     for i, a in enumerate(n):

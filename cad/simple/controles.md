@@ -33,13 +33,13 @@ excentré de 12 mm et l'axe X vissé 4 mm plus loin. **Aucune pièce de l'axe n'
 font toucher le nez et l'outil. X et Z ensemble peuvent aussi se toucher : lire la carte dans [trajectoires.csv](trajectoires.csv).
 
 ## Non vérifié
-Le câble de la mini-perceuse quand l'outil est incliné ; mouvements mêlant Y et l'inclinaison de la pièce ; entre deux pas de la grille ; ordre de montage de Y, Z et de la colonne ; câbles ; filets et fluage du plastique ; cotes réelles
+Les câbles quand l'outil est incliné ; mouvements mêlant Y et l'inclinaison de la pièce ; entre deux pas de la grille ; ordre de montage de Y, Z et de la colonne ; câbles ; filets et fluage du plastique ; cotes réelles
 des articles achetés ; forme réelle du tranchant ; toute coupe.
 
 ## Vérifications indépendantes
 1. Montage **refusé** : deux défauts bloquants, huit importants. 2. Bloquants levés, cinq importants de plus.
 3. Axe relu après corrections : **aucun bloquant**, cinq importants. Corrigés : paroi de 0,7 mm portée à 1,2 ; rondelles de roulement ; pièce de réglage imprimée debout ; vis M4 ; guide.
    Le remplacement du ressort central par deux petits ressorts et ces corrections n'ont été relus **que par les contrôles automatiques**.
-4. Retenue Z et serrage : deux passes de l'agent sécurité, voir [axe-z](axe-z.md).
+4. Retenue Z et serrage : trois passes de l'agent sécurité, voir [axe-z](axe-z.md).
 
 Restent 3,8 mm de plastique derrière les écrous M8 du pivot de la pièce : serrer modérément.

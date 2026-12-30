@@ -577,8 +577,8 @@ tournage,"Bp x Bo, X recule",-105.0,0.0,280.0,90.0,0.0,
 tournage,"Bp x Bo, X recule",-105.0,0.0,280.0,90.0,15.0,
 tournage,"Bp x Bo, X recule",-105.0,0.0,280.0,90.0,30.0,
 tournage,"Bp x Bo, X recule",-105.0,0.0,280.0,90.0,45.0,
-tournage,carte X-Z,-105.0,0.0,178.0,0.0,0.0,brut/porte_barreau ; brut/vis_barreau
-tournage,carte X-Z,-105.0,0.0,190.75,0.0,0.0,brut/porte_barreau
+tournage,carte X-Z,-105.0,0.0,178.0,0.0,0.0,porte_pince/vis_barreau ; brut/porte_barreau ; brut/vis_barreau
+tournage,carte X-Z,-105.0,0.0,190.75,0.0,0.0,porte_pince/cable_barreau ; porte_pince/vis_barreau ; brut/porte_barreau
 tournage,carte X-Z,-105.0,0.0,203.5,0.0,0.0,
 tournage,carte X-Z,-105.0,0.0,216.25,0.0,0.0,
 tournage,carte X-Z,-105.0,0.0,229.0,0.0,0.0,
@@ -586,8 +586,8 @@ tournage,carte X-Z,-105.0,0.0,241.75,0.0,0.0,
 tournage,carte X-Z,-105.0,0.0,254.5,0.0,0.0,
 tournage,carte X-Z,-105.0,0.0,267.25,0.0,0.0,
 tournage,carte X-Z,-105.0,0.0,280.0,0.0,0.0,
-tournage,carte X-Z,-91.12,0.0,178.0,0.0,0.0,porte_pince/porte_barreau ; porte_pince/vis_barreau ; brut/porte_barreau ; brut/vis_barreau
-tournage,carte X-Z,-91.12,0.0,190.75,0.0,0.0,porte_pince/porte_barreau ; porte_pince/vis_barreau ; brut/porte_barreau
+tournage,carte X-Z,-91.12,0.0,178.0,0.0,0.0,porte_pince/cable_barreau ; porte_pince/porte_barreau ; porte_pince/vis_barreau ; brut/porte_barreau ; brut/vis_barreau
+tournage,carte X-Z,-91.12,0.0,190.75,0.0,0.0,porte_pince/cable_barreau ; porte_pince/porte_barreau ; porte_pince/vis_barreau ; brut/porte_barreau
 tournage,carte X-Z,-91.12,0.0,203.5,0.0,0.0,porte_pince/porte_barreau ; porte_pince/vis_barreau
 tournage,carte X-Z,-91.12,0.0,216.25,0.0,0.0,
 tournage,carte X-Z,-91.12,0.0,229.0,0.0,0.0,
@@ -595,8 +595,8 @@ tournage,carte X-Z,-91.12,0.0,241.75,0.0,0.0,
 tournage,carte X-Z,-91.12,0.0,254.5,0.0,0.0,
 tournage,carte X-Z,-91.12,0.0,267.25,0.0,0.0,
 tournage,carte X-Z,-91.12,0.0,280.0,0.0,0.0,
-tournage,carte X-Z,-77.25,0.0,178.0,0.0,0.0,porte_pince/porte_barreau ; porte_pince/vis_barreau ; brut/porte_barreau ; brut/vis_barreau
-tournage,carte X-Z,-77.25,0.0,190.75,0.0,0.0,porte_pince/porte_barreau ; porte_pince/vis_barreau ; brut/porte_barreau
+tournage,carte X-Z,-77.25,0.0,178.0,0.0,0.0,porte_pince/cable_barreau ; porte_pince/porte_barreau ; porte_pince/vis_barreau ; brut/porte_barreau ; brut/vis_barreau
+tournage,carte X-Z,-77.25,0.0,190.75,0.0,0.0,porte_pince/cable_barreau ; porte_pince/porte_barreau ; porte_pince/vis_barreau ; brut/porte_barreau
 tournage,carte X-Z,-77.25,0.0,203.5,0.0,0.0,porte_pince/porte_barreau ; porte_pince/vis_barreau
 tournage,carte X-Z,-77.25,0.0,216.25,0.0,0.0,
 tournage,carte X-Z,-77.25,0.0,229.0,0.0,0.0,
@@ -604,59 +604,59 @@ tournage,carte X-Z,-77.25,0.0,241.75,0.0,0.0,
 tournage,carte X-Z,-77.25,0.0,254.5,0.0,0.0,
 tournage,carte X-Z,-77.25,0.0,267.25,0.0,0.0,
 tournage,carte X-Z,-77.25,0.0,280.0,0.0,0.0,
-tournage,carte X-Z,-63.38,0.0,178.0,0.0,0.0,porte_pince/outil ; porte_pince/porte_barreau ; porte_pince/vis_barreau ; brut/porte_barreau
-tournage,carte X-Z,-63.38,0.0,190.75,0.0,0.0,porte_pince/outil ; porte_pince/porte_barreau ; porte_pince/vis_barreau ; brut/porte_barreau
-tournage,carte X-Z,-63.38,0.0,203.5,0.0,0.0,porte_pince/outil ; porte_pince/porte_barreau ; porte_pince/vis_barreau
-tournage,carte X-Z,-63.38,0.0,216.25,0.0,0.0,porte_pince/outil
-tournage,carte X-Z,-63.38,0.0,229.0,0.0,0.0,porte_pince/outil
+tournage,carte X-Z,-63.38,0.0,178.0,0.0,0.0,berceau/cable_barreau ; porte_pince/cable_barreau ; porte_pince/outil ; porte_pince/porte_barreau ; porte_pince/vis_barreau ; brut/porte_barreau
+tournage,carte X-Z,-63.38,0.0,190.75,0.0,0.0,berceau/cable_barreau ; porte_pince/outil ; porte_pince/porte_barreau ; porte_pince/vis_barreau ; brut/porte_barreau
+tournage,carte X-Z,-63.38,0.0,203.5,0.0,0.0,berceau/cable_barreau ; porte_pince/outil ; porte_pince/porte_barreau ; porte_pince/vis_barreau
+tournage,carte X-Z,-63.38,0.0,216.25,0.0,0.0,berceau/cable_barreau ; porte_pince/outil
+tournage,carte X-Z,-63.38,0.0,229.0,0.0,0.0,berceau/cable_barreau ; porte_pince/outil
 tournage,carte X-Z,-63.38,0.0,241.75,0.0,0.0,porte_pince/outil
 tournage,carte X-Z,-63.38,0.0,254.5,0.0,0.0,
 tournage,carte X-Z,-63.38,0.0,267.25,0.0,0.0,
 tournage,carte X-Z,-63.38,0.0,280.0,0.0,0.0,
-tournage,carte X-Z,-49.5,0.0,178.0,0.0,0.0,porte_pince/outil ; porte_pince/porte_barreau ; porte_pince/vis_barreau
-tournage,carte X-Z,-49.5,0.0,190.75,0.0,0.0,porte_pince/outil ; porte_pince/porte_barreau ; porte_pince/vis_barreau
-tournage,carte X-Z,-49.5,0.0,203.5,0.0,0.0,porte_pince/outil ; porte_pince/porte_barreau
-tournage,carte X-Z,-49.5,0.0,216.25,0.0,0.0,porte_pince/outil
-tournage,carte X-Z,-49.5,0.0,229.0,0.0,0.0,porte_pince/outil
-tournage,carte X-Z,-49.5,0.0,241.75,0.0,0.0,porte_pince/outil
+tournage,carte X-Z,-49.5,0.0,178.0,0.0,0.0,berceau/cable_barreau ; roulements_c/vis_barreau ; bague_c/vis_barreau ; porte_pince/cable_barreau ; porte_pince/outil ; porte_pince/porte_barreau ; porte_pince/vis_barreau
+tournage,carte X-Z,-49.5,0.0,190.75,0.0,0.0,berceau/cable_barreau ; corps_broche/vis_barreau ; porte_pince/outil ; porte_pince/porte_barreau ; porte_pince/vis_barreau
+tournage,carte X-Z,-49.5,0.0,203.5,0.0,0.0,berceau/cable_barreau ; porte_pince/outil ; porte_pince/porte_barreau
+tournage,carte X-Z,-49.5,0.0,216.25,0.0,0.0,berceau/cable_barreau ; porte_pince/outil
+tournage,carte X-Z,-49.5,0.0,229.0,0.0,0.0,berceau/cable_barreau ; porte_pince/outil
+tournage,carte X-Z,-49.5,0.0,241.75,0.0,0.0,berceau/cable_barreau ; porte_pince/outil
 tournage,carte X-Z,-49.5,0.0,254.5,0.0,0.0,
 tournage,carte X-Z,-49.5,0.0,267.25,0.0,0.0,
 tournage,carte X-Z,-49.5,0.0,280.0,0.0,0.0,
-tournage,carte X-Z,-35.62,0.0,178.0,0.0,0.0,corps_broche/porte_barreau ; roulements_c/porte_barreau ; roulements_c/vis_barreau ; bague_c/porte_barreau ; bague_c/vis_barreau ; porte_pince/outil ; porte_pince/porte_barreau ; porte_pince/vis_barreau
-tournage,carte X-Z,-35.62,0.0,190.75,0.0,0.0,corps_broche/porte_barreau ; corps_broche/vis_barreau ; roulements_c/porte_barreau ; roulements_c/vis_barreau ; bague_c/porte_barreau ; bague_c/vis_barreau ; porte_pince/outil ; porte_pince/porte_barreau ; porte_pince/vis_barreau
-tournage,carte X-Z,-35.62,0.0,203.5,0.0,0.0,corps_broche/porte_barreau ; corps_broche/vis_barreau ; porte_pince/outil ; porte_pince/porte_barreau
-tournage,carte X-Z,-35.62,0.0,216.25,0.0,0.0,porte_pince/outil
-tournage,carte X-Z,-35.62,0.0,229.0,0.0,0.0,porte_pince/outil
-tournage,carte X-Z,-35.62,0.0,241.75,0.0,0.0,porte_pince/outil
+tournage,carte X-Z,-35.62,0.0,178.0,0.0,0.0,berceau/cable_barreau ; corps_broche/cable_barreau ; corps_broche/porte_barreau ; corps_broche/vis_barreau ; roulements_c/cable_barreau ; roulements_c/porte_barreau ; roulements_c/vis_barreau ; bague_c/porte_barreau ; bague_c/vis_barreau ; porte_pince/outil ; porte_pince/porte_barreau ; porte_pince/vis_barreau
+tournage,carte X-Z,-35.62,0.0,190.75,0.0,0.0,berceau/cable_barreau ; corps_broche/cable_barreau ; corps_broche/porte_barreau ; corps_broche/vis_barreau ; roulements_c/cable_barreau ; roulements_c/porte_barreau ; roulements_c/vis_barreau ; bague_c/porte_barreau ; bague_c/vis_barreau ; porte_pince/outil ; porte_pince/porte_barreau ; porte_pince/vis_barreau
+tournage,carte X-Z,-35.62,0.0,203.5,0.0,0.0,berceau/cable_barreau ; corps_broche/cable_barreau ; corps_broche/porte_barreau ; corps_broche/vis_barreau ; porte_pince/outil ; porte_pince/porte_barreau ; vis_pivot_bp/cable_barreau
+tournage,carte X-Z,-35.62,0.0,216.25,0.0,0.0,berceau/cable_barreau ; corps_broche/cable_barreau ; porte_pince/outil ; vis_pivot_bp/cable_barreau
+tournage,carte X-Z,-35.62,0.0,229.0,0.0,0.0,berceau/cable_barreau ; porte_pince/outil
+tournage,carte X-Z,-35.62,0.0,241.75,0.0,0.0,berceau/cable_barreau ; porte_pince/outil
 tournage,carte X-Z,-35.62,0.0,254.5,0.0,0.0,
 tournage,carte X-Z,-35.62,0.0,267.25,0.0,0.0,
 tournage,carte X-Z,-35.62,0.0,280.0,0.0,0.0,
-tournage,carte X-Z,-21.75,0.0,178.0,0.0,0.0,corps_broche/porte_barreau ; corps_broche/vis_barreau ; roulements_c/porte_barreau ; roulements_c/vis_barreau ; bague_c/porte_barreau ; bague_c/vis_barreau ; porte_pince/outil ; porte_pince/porte_barreau ; porte_pince/vis_barreau
-tournage,carte X-Z,-21.75,0.0,190.75,0.0,0.0,corps_broche/porte_barreau ; corps_broche/vis_barreau ; roulements_c/porte_barreau ; roulements_c/vis_barreau ; bague_c/porte_barreau ; bague_c/vis_barreau ; porte_pince/outil ; porte_pince/porte_barreau ; porte_pince/vis_barreau
-tournage,carte X-Z,-21.75,0.0,203.5,0.0,0.0,corps_broche/porte_barreau ; corps_broche/vis_barreau ; porte_pince/outil
-tournage,carte X-Z,-21.75,0.0,216.25,0.0,0.0,porte_pince/outil
-tournage,carte X-Z,-21.75,0.0,229.0,0.0,0.0,porte_pince/outil
-tournage,carte X-Z,-21.75,0.0,241.75,0.0,0.0,porte_pince/outil
+tournage,carte X-Z,-21.75,0.0,178.0,0.0,0.0,berceau/cable_barreau ; corps_broche/cable_barreau ; corps_broche/porte_barreau ; corps_broche/vis_barreau ; roulements_c/porte_barreau ; roulements_c/vis_barreau ; bague_c/porte_barreau ; bague_c/vis_barreau ; porte_pince/outil ; porte_pince/porte_barreau ; porte_pince/vis_barreau ; vis_pivot_bp/cable_barreau
+tournage,carte X-Z,-21.75,0.0,190.75,0.0,0.0,berceau/cable_barreau ; corps_broche/cable_barreau ; corps_broche/porte_barreau ; corps_broche/vis_barreau ; roulements_c/porte_barreau ; roulements_c/vis_barreau ; bague_c/porte_barreau ; bague_c/vis_barreau ; porte_pince/outil ; porte_pince/porte_barreau ; porte_pince/vis_barreau ; vis_pivot_bp/cable_barreau
+tournage,carte X-Z,-21.75,0.0,203.5,0.0,0.0,berceau/cable_barreau ; corps_broche/cable_barreau ; corps_broche/porte_barreau ; corps_broche/vis_barreau ; porte_pince/outil
+tournage,carte X-Z,-21.75,0.0,216.25,0.0,0.0,berceau/cable_barreau ; corps_broche/cable_barreau ; porte_pince/outil
+tournage,carte X-Z,-21.75,0.0,229.0,0.0,0.0,berceau/cable_barreau ; porte_pince/outil
+tournage,carte X-Z,-21.75,0.0,241.75,0.0,0.0,berceau/cable_barreau ; porte_pince/outil
 tournage,carte X-Z,-21.75,0.0,254.5,0.0,0.0,
 tournage,carte X-Z,-21.75,0.0,267.25,0.0,0.0,
 tournage,carte X-Z,-21.75,0.0,280.0,0.0,0.0,
-tournage,carte X-Z,-7.88,0.0,178.0,0.0,0.0,corps_broche/outil ; corps_broche/porte_barreau ; corps_broche/vis_barreau ; roulements_c/outil ; roulements_c/porte_barreau ; roulements_c/vis_barreau ; bague_c/outil ; bague_c/porte_barreau ; porte_pince/outil ; porte_pince/porte_barreau ; porte_pince/vis_barreau ; vis_pivot_bp/porte_barreau
-tournage,carte X-Z,-7.88,0.0,190.75,0.0,0.0,corps_broche/outil ; corps_broche/porte_barreau ; corps_broche/vis_barreau ; roulements_c/outil ; roulements_c/porte_barreau ; roulements_c/vis_barreau ; bague_c/outil ; bague_c/porte_barreau ; porte_pince/outil ; porte_pince/porte_barreau
-tournage,carte X-Z,-7.88,0.0,203.5,0.0,0.0,corps_broche/outil ; corps_broche/porte_barreau ; corps_broche/vis_barreau ; roulements_c/outil ; bague_c/outil ; porte_pince/outil
-tournage,carte X-Z,-7.88,0.0,216.25,0.0,0.0,corps_broche/outil ; roulements_c/outil ; bague_c/outil ; porte_pince/outil
-tournage,carte X-Z,-7.88,0.0,229.0,0.0,0.0,corps_broche/outil ; roulements_c/outil ; bague_c/outil ; porte_pince/outil
-tournage,carte X-Z,-7.88,0.0,241.75,0.0,0.0,corps_broche/outil ; roulements_c/outil ; porte_pince/outil
+tournage,carte X-Z,-7.88,0.0,178.0,0.0,0.0,berceau/cable_barreau ; corps_broche/cable_barreau ; corps_broche/outil ; corps_broche/porte_barreau ; corps_broche/vis_barreau ; roulements_c/outil ; roulements_c/porte_barreau ; roulements_c/vis_barreau ; bague_c/outil ; bague_c/porte_barreau ; porte_pince/outil ; porte_pince/porte_barreau ; porte_pince/vis_barreau ; vis_pivot_bp/cable_barreau ; vis_pivot_bp/porte_barreau
+tournage,carte X-Z,-7.88,0.0,190.75,0.0,0.0,berceau/cable_barreau ; corps_broche/cable_barreau ; corps_broche/outil ; corps_broche/porte_barreau ; corps_broche/vis_barreau ; roulements_c/outil ; roulements_c/porte_barreau ; roulements_c/vis_barreau ; bague_c/outil ; bague_c/porte_barreau ; porte_pince/outil ; porte_pince/porte_barreau ; vis_pivot_bp/cable_barreau
+tournage,carte X-Z,-7.88,0.0,203.5,0.0,0.0,berceau/cable_barreau ; corps_broche/cable_barreau ; corps_broche/outil ; corps_broche/porte_barreau ; corps_broche/vis_barreau ; roulements_c/outil ; bague_c/outil ; porte_pince/outil ; vis_pivot_bp/cable_barreau
+tournage,carte X-Z,-7.88,0.0,216.25,0.0,0.0,berceau/cable_barreau ; corps_broche/cable_barreau ; corps_broche/outil ; roulements_c/outil ; bague_c/outil ; porte_pince/outil ; vis_pivot_bp/cable_barreau ; goupille_bp/cable_barreau
+tournage,carte X-Z,-7.88,0.0,229.0,0.0,0.0,berceau/cable_barreau ; corps_broche/cable_barreau ; corps_broche/outil ; roulements_c/outil ; bague_c/outil ; porte_pince/outil ; goupille_bp/cable_barreau
+tournage,carte X-Z,-7.88,0.0,241.75,0.0,0.0,berceau/cable_barreau ; corps_broche/cable_barreau ; corps_broche/outil ; roulements_c/outil ; porte_pince/outil ; goupille_bp/cable_barreau
 tournage,carte X-Z,-7.88,0.0,254.5,0.0,0.0,
 tournage,carte X-Z,-7.88,0.0,267.25,0.0,0.0,
 tournage,carte X-Z,-7.88,0.0,280.0,0.0,0.0,
-tournage,carte X-Z,6.0,0.0,178.0,0.0,0.0,corps_broche/outil ; corps_broche/porte_barreau ; corps_broche/vis_barreau ; roulements_c/outil ; roulements_c/porte_barreau ; roulements_c/vis_barreau ; porte_pince/outil ; porte_pince/porte_barreau ; porte_pince/vis_barreau ; vis_pivot_bp/porte_barreau
-tournage,carte X-Z,6.0,0.0,190.75,0.0,0.0,corps_broche/outil ; corps_broche/porte_barreau ; corps_broche/vis_barreau ; roulements_c/outil ; roulements_c/porte_barreau ; roulements_c/vis_barreau ; porte_pince/outil ; porte_pince/porte_barreau
-tournage,carte X-Z,6.0,0.0,203.5,0.0,0.0,corps_broche/outil ; corps_broche/porte_barreau ; corps_broche/vis_barreau ; roulements_c/outil ; porte_pince/outil
-tournage,carte X-Z,6.0,0.0,216.25,0.0,0.0,corps_broche/outil ; roulements_c/outil ; porte_pince/outil
-tournage,carte X-Z,6.0,0.0,229.0,0.0,0.0,corps_broche/outil ; roulements_c/outil ; porte_pince/outil
-tournage,carte X-Z,6.0,0.0,241.75,0.0,0.0,corps_broche/outil ; roulements_c/outil
-tournage,carte X-Z,6.0,0.0,254.5,0.0,0.0,
-tournage,carte X-Z,6.0,0.0,267.25,0.0,0.0,
+tournage,carte X-Z,6.0,0.0,178.0,0.0,0.0,berceau/cable_barreau ; corps_broche/cable_barreau ; corps_broche/outil ; corps_broche/porte_barreau ; corps_broche/vis_barreau ; roulements_c/cable_barreau ; roulements_c/outil ; roulements_c/porte_barreau ; roulements_c/vis_barreau ; porte_pince/outil ; porte_pince/porte_barreau ; porte_pince/vis_barreau ; vis_pivot_bp/porte_barreau
+tournage,carte X-Z,6.0,0.0,190.75,0.0,0.0,berceau/cable_barreau ; corps_broche/cable_barreau ; corps_broche/outil ; corps_broche/porte_barreau ; corps_broche/vis_barreau ; roulements_c/cable_barreau ; roulements_c/outil ; roulements_c/porte_barreau ; roulements_c/vis_barreau ; porte_pince/outil ; porte_pince/porte_barreau
+tournage,carte X-Z,6.0,0.0,203.5,0.0,0.0,berceau/cable_barreau ; corps_broche/cable_barreau ; corps_broche/outil ; corps_broche/porte_barreau ; corps_broche/vis_barreau ; roulements_c/outil ; porte_pince/outil
+tournage,carte X-Z,6.0,0.0,216.25,0.0,0.0,berceau/cable_barreau ; corps_broche/cable_barreau ; corps_broche/outil ; roulements_c/outil ; porte_pince/outil
+tournage,carte X-Z,6.0,0.0,229.0,0.0,0.0,corps_broche/cable_barreau ; corps_broche/outil ; roulements_c/outil ; porte_pince/outil
+tournage,carte X-Z,6.0,0.0,241.75,0.0,0.0,corps_broche/cable_barreau ; corps_broche/outil ; corps_broche/vis_barreau ; roulements_c/outil
+tournage,carte X-Z,6.0,0.0,254.5,0.0,0.0,corps_broche/cable_barreau
+tournage,carte X-Z,6.0,0.0,267.25,0.0,0.0,corps_broche/cable_barreau
 tournage,carte X-Z,6.0,0.0,280.0,0.0,0.0,
 tournage,"carte X-Z, Bp 90",-105.0,0.0,178.0,90.0,0.0,
 tournage,"carte X-Z, Bp 90",-105.0,0.0,195.0,90.0,0.0,
@@ -672,37 +672,37 @@ tournage,"carte X-Z, Bp 90",-86.5,0.0,229.0,90.0,0.0,
 tournage,"carte X-Z, Bp 90",-86.5,0.0,246.0,90.0,0.0,
 tournage,"carte X-Z, Bp 90",-86.5,0.0,263.0,90.0,0.0,
 tournage,"carte X-Z, Bp 90",-86.5,0.0,280.0,90.0,0.0,
-tournage,"carte X-Z, Bp 90",-68.0,0.0,178.0,90.0,0.0,
-tournage,"carte X-Z, Bp 90",-68.0,0.0,195.0,90.0,0.0,
-tournage,"carte X-Z, Bp 90",-68.0,0.0,212.0,90.0,0.0,
+tournage,"carte X-Z, Bp 90",-68.0,0.0,178.0,90.0,0.0,berceau/cable_barreau
+tournage,"carte X-Z, Bp 90",-68.0,0.0,195.0,90.0,0.0,berceau/cable_barreau
+tournage,"carte X-Z, Bp 90",-68.0,0.0,212.0,90.0,0.0,berceau/cable_barreau
 tournage,"carte X-Z, Bp 90",-68.0,0.0,229.0,90.0,0.0,
 tournage,"carte X-Z, Bp 90",-68.0,0.0,246.0,90.0,0.0,
 tournage,"carte X-Z, Bp 90",-68.0,0.0,263.0,90.0,0.0,
 tournage,"carte X-Z, Bp 90",-68.0,0.0,280.0,90.0,0.0,
-tournage,"carte X-Z, Bp 90",-49.5,0.0,178.0,90.0,0.0,corps_broche/vis_barreau
-tournage,"carte X-Z, Bp 90",-49.5,0.0,195.0,90.0,0.0,corps_broche/vis_barreau
-tournage,"carte X-Z, Bp 90",-49.5,0.0,212.0,90.0,0.0,porte_pince/vis_barreau
-tournage,"carte X-Z, Bp 90",-49.5,0.0,229.0,90.0,0.0,porte_pince/vis_barreau
+tournage,"carte X-Z, Bp 90",-49.5,0.0,178.0,90.0,0.0,berceau/cable_barreau ; corps_broche/cable_barreau ; corps_broche/vis_barreau ; roulements_c/vis_barreau
+tournage,"carte X-Z, Bp 90",-49.5,0.0,195.0,90.0,0.0,berceau/cable_barreau ; corps_broche/cable_barreau ; corps_broche/vis_barreau ; porte_pince/vis_barreau
+tournage,"carte X-Z, Bp 90",-49.5,0.0,212.0,90.0,0.0,berceau/cable_barreau ; porte_pince/vis_barreau
+tournage,"carte X-Z, Bp 90",-49.5,0.0,229.0,90.0,0.0,berceau/cable_barreau ; porte_pince/cable_barreau ; porte_pince/vis_barreau
 tournage,"carte X-Z, Bp 90",-49.5,0.0,246.0,90.0,0.0,porte_pince/vis_barreau
 tournage,"carte X-Z, Bp 90",-49.5,0.0,263.0,90.0,0.0,
 tournage,"carte X-Z, Bp 90",-49.5,0.0,280.0,90.0,0.0,
-tournage,"carte X-Z, Bp 90",-31.0,0.0,178.0,90.0,0.0,corps_broche/porte_barreau ; corps_broche/vis_barreau ; roulements_c/porte_barreau ; roulements_c/vis_barreau ; bague_c/porte_barreau ; porte_pince/porte_barreau ; porte_pince/vis_barreau ; vis_blocage_c/outil
-tournage,"carte X-Z, Bp 90",-31.0,0.0,195.0,90.0,0.0,corps_broche/porte_barreau ; corps_broche/vis_barreau ; roulements_c/porte_barreau ; roulements_c/vis_barreau ; bague_c/porte_barreau ; bague_c/vis_barreau ; porte_pince/porte_barreau ; porte_pince/vis_barreau ; vis_blocage_c/outil
-tournage,"carte X-Z, Bp 90",-31.0,0.0,212.0,90.0,0.0,porte_pince/porte_barreau ; porte_pince/vis_barreau ; brut/porte_barreau ; vis_blocage_c/outil
-tournage,"carte X-Z, Bp 90",-31.0,0.0,229.0,90.0,0.0,porte_pince/porte_barreau ; porte_pince/vis_barreau
-tournage,"carte X-Z, Bp 90",-31.0,0.0,246.0,90.0,0.0,porte_pince/porte_barreau ; porte_pince/vis_barreau ; brut/vis_barreau
-tournage,"carte X-Z, Bp 90",-31.0,0.0,263.0,90.0,0.0,brut/vis_barreau
+tournage,"carte X-Z, Bp 90",-31.0,0.0,178.0,90.0,0.0,berceau/cable_barreau ; corps_broche/cable_barreau ; corps_broche/porte_barreau ; corps_broche/vis_barreau ; roulements_c/cable_barreau ; roulements_c/porte_barreau ; roulements_c/vis_barreau ; bague_c/porte_barreau ; porte_pince/cable_barreau ; porte_pince/porte_barreau ; porte_pince/vis_barreau ; vis_pivot_bp/cable_barreau ; vis_blocage_c/outil
+tournage,"carte X-Z, Bp 90",-31.0,0.0,195.0,90.0,0.0,berceau/cable_barreau ; corps_broche/cable_barreau ; corps_broche/porte_barreau ; corps_broche/vis_barreau ; roulements_c/cable_barreau ; roulements_c/porte_barreau ; roulements_c/vis_barreau ; bague_c/cable_barreau ; bague_c/porte_barreau ; bague_c/vis_barreau ; porte_pince/cable_barreau ; porte_pince/porte_barreau ; porte_pince/vis_barreau ; vis_pivot_bp/cable_barreau ; vis_blocage_c/outil
+tournage,"carte X-Z, Bp 90",-31.0,0.0,212.0,90.0,0.0,berceau/cable_barreau ; porte_pince/cable_barreau ; porte_pince/porte_barreau ; porte_pince/vis_barreau ; brut/porte_barreau ; vis_pivot_bp/cable_barreau ; vis_blocage_c/outil
+tournage,"carte X-Z, Bp 90",-31.0,0.0,229.0,90.0,0.0,berceau/cable_barreau ; porte_pince/cable_barreau ; porte_pince/porte_barreau ; porte_pince/vis_barreau
+tournage,"carte X-Z, Bp 90",-31.0,0.0,246.0,90.0,0.0,berceau/cable_barreau ; porte_pince/cable_barreau ; porte_pince/porte_barreau ; porte_pince/vis_barreau ; brut/cable_barreau ; brut/vis_barreau
+tournage,"carte X-Z, Bp 90",-31.0,0.0,263.0,90.0,0.0,porte_pince/cable_barreau ; brut/cable_barreau ; brut/vis_barreau
 tournage,"carte X-Z, Bp 90",-31.0,0.0,280.0,90.0,0.0,
-tournage,"carte X-Z, Bp 90",-12.5,0.0,178.0,90.0,0.0,corps_broche/outil ; corps_broche/porte_barreau ; corps_broche/vis_barreau ; roulements_c/outil ; roulements_c/porte_barreau ; roulements_c/vis_barreau ; bague_c/porte_barreau ; porte_pince/porte_barreau ; porte_pince/vis_barreau ; vis_pivot_bp/porte_barreau ; vis_blocage_c/outil
-tournage,"carte X-Z, Bp 90",-12.5,0.0,195.0,90.0,0.0,corps_broche/outil ; corps_broche/porte_barreau ; roulements_c/outil ; roulements_c/porte_barreau ; roulements_c/vis_barreau ; bague_c/porte_barreau ; bague_c/vis_barreau ; porte_pince/outil ; porte_pince/porte_barreau ; porte_pince/vis_barreau ; vis_blocage_c/outil
-tournage,"carte X-Z, Bp 90",-12.5,0.0,212.0,90.0,0.0,corps_broche/outil ; roulements_c/outil ; porte_pince/outil ; porte_pince/porte_barreau ; porte_pince/vis_barreau ; brut/porte_barreau ; vis_blocage_c/outil
-tournage,"carte X-Z, Bp 90",-12.5,0.0,229.0,90.0,0.0,corps_broche/outil ; roulements_c/outil ; porte_pince/outil ; porte_pince/porte_barreau ; porte_pince/vis_barreau ; brut/porte_barreau
-tournage,"carte X-Z, Bp 90",-12.5,0.0,246.0,90.0,0.0,porte_pince/outil ; porte_pince/porte_barreau ; porte_pince/vis_barreau ; brut/porte_barreau ; brut/vis_barreau
+tournage,"carte X-Z, Bp 90",-12.5,0.0,178.0,90.0,0.0,berceau/cable_barreau ; corps_broche/cable_barreau ; corps_broche/outil ; corps_broche/porte_barreau ; corps_broche/vis_barreau ; roulements_c/cable_barreau ; roulements_c/outil ; roulements_c/porte_barreau ; roulements_c/vis_barreau ; bague_c/porte_barreau ; porte_pince/porte_barreau ; porte_pince/vis_barreau ; vis_pivot_bp/porte_barreau ; vis_blocage_c/outil
+tournage,"carte X-Z, Bp 90",-12.5,0.0,195.0,90.0,0.0,berceau/cable_barreau ; corps_broche/cable_barreau ; corps_broche/outil ; corps_broche/porte_barreau ; roulements_c/cable_barreau ; roulements_c/outil ; roulements_c/porte_barreau ; roulements_c/vis_barreau ; bague_c/porte_barreau ; bague_c/vis_barreau ; porte_pince/cable_barreau ; porte_pince/outil ; porte_pince/porte_barreau ; porte_pince/vis_barreau ; vis_blocage_c/outil ; goupille_bp/cable_barreau
+tournage,"carte X-Z, Bp 90",-12.5,0.0,212.0,90.0,0.0,berceau/cable_barreau ; corps_broche/outil ; roulements_c/outil ; porte_pince/cable_barreau ; porte_pince/outil ; porte_pince/porte_barreau ; porte_pince/vis_barreau ; brut/porte_barreau ; vis_blocage_c/outil
+tournage,"carte X-Z, Bp 90",-12.5,0.0,229.0,90.0,0.0,berceau/cable_barreau ; corps_broche/outil ; roulements_c/outil ; porte_pince/cable_barreau ; porte_pince/outil ; porte_pince/porte_barreau ; porte_pince/vis_barreau ; brut/porte_barreau
+tournage,"carte X-Z, Bp 90",-12.5,0.0,246.0,90.0,0.0,porte_pince/cable_barreau ; porte_pince/outil ; porte_pince/porte_barreau ; porte_pince/vis_barreau ; brut/porte_barreau ; brut/vis_barreau
 tournage,"carte X-Z, Bp 90",-12.5,0.0,263.0,90.0,0.0,porte_pince/outil ; brut/porte_barreau ; brut/vis_barreau
 tournage,"carte X-Z, Bp 90",-12.5,0.0,280.0,90.0,0.0,porte_pince/outil ; brut/porte_barreau
-tournage,"carte X-Z, Bp 90",6.0,0.0,178.0,90.0,0.0,corps_broche/porte_barreau ; corps_broche/vis_barreau ; roulements_c/outil ; roulements_c/porte_barreau ; roulements_c/vis_barreau ; bague_c/outil ; bague_c/porte_barreau ; porte_pince/outil ; porte_pince/porte_barreau ; porte_pince/vis_barreau ; vis_pivot_bp/porte_barreau
-tournage,"carte X-Z, Bp 90",6.0,0.0,195.0,90.0,0.0,corps_broche/porte_barreau ; corps_broche/vis_barreau ; roulements_c/outil ; roulements_c/porte_barreau ; roulements_c/vis_barreau ; bague_c/outil ; bague_c/porte_barreau ; bague_c/vis_barreau ; porte_pince/outil ; porte_pince/porte_barreau ; porte_pince/vis_barreau
-tournage,"carte X-Z, Bp 90",6.0,0.0,212.0,90.0,0.0,roulements_c/outil ; bague_c/outil ; porte_pince/outil ; porte_pince/porte_barreau ; porte_pince/vis_barreau ; brut/porte_barreau
+tournage,"carte X-Z, Bp 90",6.0,0.0,178.0,90.0,0.0,berceau/cable_barreau ; corps_broche/cable_barreau ; corps_broche/porte_barreau ; corps_broche/vis_barreau ; roulements_c/outil ; roulements_c/porte_barreau ; roulements_c/vis_barreau ; bague_c/outil ; bague_c/porte_barreau ; porte_pince/outil ; porte_pince/porte_barreau ; porte_pince/vis_barreau ; vis_pivot_bp/porte_barreau
+tournage,"carte X-Z, Bp 90",6.0,0.0,195.0,90.0,0.0,berceau/cable_barreau ; corps_broche/porte_barreau ; corps_broche/vis_barreau ; roulements_c/outil ; roulements_c/porte_barreau ; roulements_c/vis_barreau ; bague_c/outil ; bague_c/porte_barreau ; bague_c/vis_barreau ; porte_pince/outil ; porte_pince/porte_barreau ; porte_pince/vis_barreau
+tournage,"carte X-Z, Bp 90",6.0,0.0,212.0,90.0,0.0,berceau/cable_barreau ; roulements_c/outil ; bague_c/outil ; porte_pince/outil ; porte_pince/porte_barreau ; porte_pince/vis_barreau ; brut/porte_barreau
 tournage,"carte X-Z, Bp 90",6.0,0.0,229.0,90.0,0.0,roulements_c/outil ; bague_c/outil ; porte_pince/outil ; porte_pince/porte_barreau ; porte_pince/vis_barreau ; brut/porte_barreau
 tournage,"carte X-Z, Bp 90",6.0,0.0,246.0,90.0,0.0,porte_pince/outil ; porte_pince/porte_barreau ; porte_pince/vis_barreau ; brut/porte_barreau ; brut/vis_barreau
 tournage,"carte X-Z, Bp 90",6.0,0.0,263.0,90.0,0.0,porte_pince/outil ; brut/porte_barreau ; brut/vis_barreau

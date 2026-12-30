@@ -87,7 +87,7 @@ def main():
     P = 4.5*9.81
     for nom, pied, a, angle in (("droite", 7.7, 97.0, 1.0), ("gauche", 22.4, 75.7, 1.5)):   # 1,5 : plat gauche coude de 20 deg, portique 3D de l'agent securite
         d1, m = portique(40, 8, pied, a)
-        for k in (55, 185):                              # butee Ø30 x 17 : E 1,5 a 5 MPa (hypothese, durete inconnue), aire 650 mm2
+        for k in (55, 185):                              # butee Ø30 x 17 : E 1,5 a 5 MPa (hypothese, durete inconnue), aire 395 mm2 sous rondelle de 24 ; fourchette large gardee
             r = []
             for c in (1, 3, 10):
                 Q = P*(1+math.sqrt(1+2*c/(d1*P+P/k)))
@@ -105,6 +105,14 @@ def main():
         k = 2*40000*1.5/160
         fc = 9.81*(1+math.sqrt(1+2*mou/(9.81/k)))
         print(f"CABLE perceuse de 1 kg, mou {mou} mm : {fc:.0f} N pour 2 brins, rupture 940")
+    # porte-barreau de tournage 0,17 kg, boucle du meme cable ; longueur utile selon l'inclinaison de l'outil
+    choc = lambda m, mou, L: m*9.81*(1+math.sqrt(1+2*mou/(m*9.81/(2*40000*1.5/L))))
+    d = []
+    for bo in (0, 45, -45):
+        a = math.radians(bo)
+        x, z = -24.7*math.cos(a)-22.9*math.sin(a), 24.7*math.sin(a)-22.9*math.cos(a)
+        d.append(math.dist((x, -67.2, z), (-33, -14.5, -83)))
+    print(f"CABLE porte-barreau 0,17 kg, mou 10 mm : {choc(0.17, 10, d[0]):.0f} N, 30 mm : {choc(0.17, 30, d[0]):.0f} N, rupture 940 ; distance outil a 0, 45, -45 : "+", ".join(f"{v:.0f}" for v in d)+" mm")
     # arbre a vis : 5 N au bout du brut
     for v, L, D in ((6, 23, 25), (8, 33, 30)):
         I = math.pi*v**4/64

@@ -60,7 +60,7 @@ serre-cable 2 mm,Z05
 bague d'arret ou entretoise Ø6 x 8 a 14 x 8,
 "bague d'arret Ø8, entretoise T2",A07
 ecrou M8 a frein,Z02
-plat acier 40 x 8 x 170,A17b
+plat acier 40 x 8 x 171,A17b
 plat acier 40 x 8 x 195,A17b
 plat acier 40 x 8 x 80,A17b
 "corniere acier 30 x 30 x 3, 171 de long",Z01
@@ -78,3 +78,4 @@ tige filetee M8 x 384,C01
 tige filetee M8 x 400,C01
 tige filetee M8 x 420,C01
 rondelle M8 large (24),
+vis M5 x 35,

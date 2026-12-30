@@ -24,9 +24,9 @@ COMMUN = ("bout_moteur bout_palier chariot tiges vis roulements bagues douilles 
           "butees accouplement moteur").split()
 OBJ = [t+"_"+n for t in "xyz" for n in COMMUN if n != "butees"]+(
     "berceau vis_berceau corps_broche poulie_c roulements_c bague_c porte_pince brut vis_pivot_bp vis_blocage_c vis_poulie c_moteur c_pignon c_courroie goupille_bp "
-    "colonne0 colonne1 tirants support_outil retenue_fixe retenue_ecrous retenue_corniere plaques_colonne cable_perceuse collier_inox arbre vis_support goupille_bo collier_outil vis_collier bague perceuse outil porte_barreau vis_barreau planche").split()
+    "colonne0 colonne1 tirants support_outil retenue_fixe retenue_ecrous retenue_corniere plaques_colonne cable_perceuse cable_barreau collier_inox arbre vis_support goupille_bo collier_outil vis_collier bague perceuse outil porte_barreau vis_barreau planche").split()
 # objets qui changent avec la configuration ; les autres sont repris de "fraisage"
-PROPRES = {"tournage": ("outil", "porte_barreau", "vis_barreau"), "motorise": ("z_vis", "tirants", "retenue_fixe"), "mandrin50": ("porte_pince", "brut"), "arbreT1": ("brut", "arbre"), "arbreT2": ("brut", "arbre"),
+PROPRES = {"tournage": ("outil", "porte_barreau", "vis_barreau", "cable_barreau"), "motorise": ("z_vis", "tirants", "retenue_fixe"), "mandrin50": ("porte_pince", "brut"), "arbreT1": ("brut", "arbre"), "arbreT2": ("brut", "arbre"),
            "ER40": ("corps_broche", "poulie_c", "vis_poulie", "vis_blocage_c", "roulements_c", "bague_c", "porte_pince", "brut")}
 MOTEURS = tuple(t+n for t in "xyz" for n in ("_accouplement", "_moteur"))+("c_moteur", "c_pignon", "c_courroie")
 # seuls contacts admis : vis a bois dans la planche, courroie sur ses poulies, outil dans le brut
@@ -40,7 +40,7 @@ def attendu(o, cfg):
         return cfg.startswith("arbre")
     if o in ("bague", "perceuse", "cable_perceuse", "collier_inox"):
         return cfg != "tournage"
-    if o in ("porte_barreau", "vis_barreau"):
+    if o in ("porte_barreau", "vis_barreau", "cable_barreau"):
         return cfg == "tournage"
     return o not in ("z_molette", "z_vis_molette") or cfg != "motorise"
 
