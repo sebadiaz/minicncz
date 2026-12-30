@@ -15,7 +15,7 @@ import chaine  # noqa: E402
 
 TOL = 50.0                    # um, exigence finale
 QUART = 25.0                  # um, docs/11 : U <= quart de la largeur
-TYPES = dict(ext="diametre exterieur 25 a 30", int="alesage 6 a 8", long="longueur 15 a 25", plat="meplat a l'axe",
+TYPES = dict(ext="diametre exterieur 25 a 30", int="alesage 6 a 8", long="longueur entre deux faces visibles", total="longueur totale, une face sur appui", plat="meplat a l'axe",
              pos="position de percage", coax="coaxialite, diametrale", perp="perpendicularite, sur 30 mm",
              ang="angle a 45 deg, um sur 10 mm")
 R, N = math.sqrt(3), 1.0      # demi-largeur rectangulaire ; ecart type
@@ -43,20 +43,21 @@ COMP = [("erreur du comparateur, course 0,1 mm", (1, 2, 4), R), ("etalon ou cale
         ("repetabilite", (1, 2, 4), N), ("tenue du support", (1, 3, 8), R)]
 REPRISE = ("reprise de contact des axes", (2, 5, 15), R)      # meme hypothese que le terme rep du budget
 PAS = ("pas de vis local, au plus un demi-pas entier", (1, 2.5, 5), R)
+ASSISE = ("assise de la face cachee", None, R)              # inconnue : U non calculable
 ROT = ("broche tournee a la main, jeu tenu", (1, 3, 10), R)
 
 P = {
     "MET-0": ("pied a coulisse seul", dict(
-        ext=PIED+[th(30)], int=PIED+[corde(6), th(8)], long=PIED+[th(25)],
+        ext=PIED+[th(30)], int=PIED+[corde(6), th(8)], long=PIED+[th(15)], total=PIED+[th(25)],
         plat=PIED+fois(.5, PIED)+[th(15)])),
     "MET-1": ("micrometre et piges, piece laissee au mandrin", dict(
-        ext=MICRO+[th(30)], int=PIGES+[th(8)], long=MICRO+[("parallelisme des faces", (1, 3, 8), R), th(25)],
+        ext=MICRO+[th(30)], int=PIGES+[th(8)], total=MICRO+[("parallelisme des faces", (1, 3, 8), R), th(25)],
         plat=MICRO+fois(.5, MICRO)+[th(15)])),
     "MET-2": ("comparateur sur support fixe et etalon", dict(
-        ext=fois(2, COMP+[ROT])+[th(30)], long=COMP+[REPRISE, th(25)], coax=COMP+[ROT], perp=COMP+[ROT])),
+        ext=fois(2, COMP+[ROT])+[th(30)], long=COMP+[REPRISE, th(15)], total=COMP+[REPRISE, ASSISE, th(25)], coax=COMP+[ROT], perp=COMP+[ROT])),
     "MET-3": ("contact electrique d'origine et etalon", dict(
         ext=fois(2, [("repetabilite du contact", (2, 5, 15), N), REPRISE, PAS])+[("etalon", (.5, 1, 3), R), th(30)],
-        long=[("repetabilite du contact", (2, 5, 15), N), REPRISE, PAS, ("etalon", (.5, 1, 3), R), th(25)],
+        long=[("repetabilite du contact", (2, 5, 15), N), REPRISE, PAS, ("etalon", (.5, 1, 3), R), th(15)],
         plat=[("repetabilite du contact", (2, 5, 15), N), REPRISE, PAS, ("etalon", (.5, 1, 3), R), th(15)])),
     "MET-4": ("broche etalon au mandrin et comparateur dans la tete", dict(
         coax=COMP+[ROT, ("faux-rond de la broche etalon", (1, 3, 8), R)],
@@ -69,18 +70,24 @@ P = {
         ang=fois(.1, COMP)+[("pige inclinee dans 10 mm de trou", (5, 10, 20), R), ("barre sinus de 100 mm", (.5, 1, 2), R)])),
 }
 # Principe pris par le budget pour chaque type : hypothese de calcul, pas un choix retenu.
-POUR_BUDGET = dict(ext="MET-1", int="MET-1", long="MET-2", plat="MET-1", pos="MET-5", coax="MET-2", perp="MET-2", ang="MET-5")
+POUR_BUDGET = dict(ext="MET-1", int="MET-1", long="MET-2", total="MET-1", plat="MET-1", pos="MET-5", coax="MET-2", perp="MET-2", ang="MET-5")
 
 
 def U(comp, i):
+    """k = 2, composantes independantes ; None si une composante est inconnue (jamais zero)."""
     if not comp:
         raise ValueError("chaine d'incertitude vide")
+    if any(val is None for _, val, _ in comp):
+        return None
     return 2*math.sqrt(sum((val[i]/d)**2 for _, val, d in comp))
 
 
 def triplet(pid, typ):
     c = P[pid][1].get(typ)
-    return tuple(U(c, i) for i in range(3)) if c else None
+    if not c:
+        return None
+    x = tuple(U(c, i) for i in range(3))
+    return "INCONNU" if None in x else x
 
 
 def u_budget(typ):
@@ -118,7 +125,8 @@ def autotest():
     assert abs(corde(6)[1][1]-1000*.25/12) < .1                       # developpement w2/2D
     assert triplet("MET-0", "ext")[0] > QUART                         # meme au mieux, le pied depasse le quart
     assert triplet("MET-0", "int")[1] > triplet("MET-0", "ext")[1]
-    assert set(POUR_BUDGET) == set(TYPES) and all(u_budget(t) for t in TYPES)
+    assert set(POUR_BUDGET) == set(TYPES) and all(isinstance(u_budget(t), tuple) for t in TYPES)
+    assert triplet("MET-2", "total") == "INCONNU"                     # assise inconnue : pas de U
     try:
         U([], 0)
     except ValueError:
@@ -135,8 +143,9 @@ def main():
         print(f"{pid} {nom}")
         for t, lib in TYPES.items():
             x = triplet(pid, t)
-            print(f"   {t:5s}{lib:32s}" + (f"{x[0]:5.1f} /{x[1]:5.1f} /{x[2]:5.1f}  reste {TOL-x[1]:5.1f}  {qualifie(x)}"
-                                          if x else "non applicable"))
+            if isinstance(x, tuple):
+                x = f"{x[0]:5.1f} /{x[1]:5.1f} /{x[2]:5.1f}  reste {TOL-x[1]:5.1f}  {qualifie(x)}"
+            print(f"   {t:6s}{lib:38s}" + (x or "non applicable"))
     print("Jeu de la broche piece vu par un comparateur a la face, si rien ne le plaque (demi-largeur, radial) : "
           + " / ".join(f"{chaine.jeu('roul', 'X', 0, i):.1f}" for i in range(3)))
     err = controler_csv()

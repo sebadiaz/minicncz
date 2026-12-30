@@ -14,7 +14,7 @@ MODELE = CAO + [f"{L10}/*.py"]
 MODULES = ("bati-guidages", "porte-piece", "tete", "transmissions", "commande", "metrologie", "securite")
 
 
-BUDGET = ["studies/budget-cotes/*.py", "studies/budget-cotes/couples.csv", "studies/conventions/*.py", "studies/modules/metrologie/*",
+BUDGET = ["studies/budget-cotes/*", "bom/besoins.csv", "studies/modules/tete-porte-outil/solutions.csv", "studies/conventions/*.py", "studies/modules/metrologie/*",
           "studies/modules/FORMAT.md", "cad/modules/interfaces.py", "studies/comparaison-architectures/modele.py"]
 
 

@@ -1,7 +1,7 @@
 cote,terme,etat,classe,justification
 T1-D25,fl,chiffre,P,"répétable tant que profondeur, avance et arête ne changent pas ; reste la variation d'effort entre la passe mesurée et la passe de correction"
 T1-D25,vis,chiffre,C,"la vis X avance contre l'effort radial : même flanc chargé si l'approche est toujours dans ce sens, sinon le jeu est rendu à chaque inversion"
-T1-D25,pvis,chiffre,C,le 608 qui arrête la vis X a un grand jeu axial : même face en appui seulement si l'arête avance contre l'effort radial
+T1-D25,pvis,chiffre,C,le 688 qui arrête la vis X a un grand jeu axial : même face en appui seulement si l'arête avance contre l'effort radial
 T1-D25,pat,chiffre,C,"basculement de la table et de la colonne : plaqué si le moment du poids dépasse celui de l'effort (seuils calculés), sinon il bascule à chaque passe"
 T1-D25,roul,chiffre,C,charge radiale de sens constant en tournage : la bague reste du même côté si aucun balourd ni choc ne la décolle ; sans précharge ce n'est pas montré
 T1-D25,rbp,chiffre,C,"deux 6806 opposés, chargés par le poids du berceau ; un effort horizontal peut les décoller faute de précharge horizontale"
@@ -12,7 +12,7 @@ T1-D25,rep,chiffre,V,"même plaquées, les liaisons ne reviennent pas exactement
 T1-D25,th_m,chiffre,P,"dérive lente : la correction efface l'écart déjà pris, reste l'évolution entre la mesure et la passe"
 T1-D25,th_p,chiffre,P,"alpha.L.dT, au plus sur la dimension de la pièce ; reste l'écart de température pièce/instrument au moment de la mesure"
 T1-D25,fr,exclu,,outil fixe en tournage : le battement de la broche outil n'existe pas dans cette opération
-T1-D25,geo,chiffre,R,"défaut d'équerrage et de position des pivots, identique au même point de la course"
+T1-D25,geo,chiffre,P,l'écart moyen se corrige au même point ; la pente des guidages reste et donne une conicité sur la longueur de la surface
 T1-D25,grav,chiffre,R,masses et pose identiques à chaque passe : fléchissement constant
 T1-D25,pas,chiffre,P,l'erreur de pas est la même au même endroit ; reste l'erreur locale d'au plus un demi-pas entier sur la petite course de correction
 T1-D25,orig,chiffre,R,origine constante tant que la cartouche n'est pas reposée ; à refaire après chaque dépose
@@ -32,7 +32,7 @@ T1-D25,mes,chiffre,M,la passe de correction vise la cote lue : l'incertitude de 
 T1-D25,passe,chiffre,M,sous l'épaisseur minimale de copeau l'arête frotte et n'enlève rien : l'écart reste sur la pièce
 T1-L15,fl,chiffre,P,"répétable tant que profondeur, avance et arête ne changent pas ; reste la variation d'effort entre la passe mesurée et la passe de correction"
 T1-L15,vis,chiffre,C,le poids de l'ensemble Z garde l'écrou sur le même flanc tant qu'il dépasse l'effort axial vers le haut (seuil calculé)
-T1-L15,pvis,chiffre,C,le poids suspendu à la vis Z appuie toujours la même face du 608 tant qu'il dépasse l'effort montant
+T1-L15,pvis,chiffre,C,le poids suspendu à la vis Z appuie toujours la même face du 688 tant qu'il dépasse l'effort montant
 T1-L15,pat,chiffre,C,les patins chargés verticalement restent plaqués par le poids ; ceux de la coulisse Z le sont par le moment de la tête en porte-à-faux
 T1-L15,roul,chiffre,C,jeu axial des 6806 (non le radial) et bascule de la broche : plaqués par le poids du mandrin et la poussée axiale si l'effort radial ne relève pas un bord
 T1-L15,rbp,chiffre,C,jeu vertical de Bp plaqué par le poids du berceau et du mandrin
@@ -43,7 +43,7 @@ T1-L15,rep,chiffre,V,"même plaquées, les liaisons ne reviennent pas exactement
 T1-L15,th_m,chiffre,P,"dérive lente : la correction efface l'écart déjà pris, reste l'évolution entre la mesure et la passe"
 T1-L15,th_p,chiffre,P,"alpha.L.dT, au plus sur la dimension de la pièce ; reste l'écart de température pièce/instrument au moment de la mesure"
 T1-L15,fr,exclu,,outil fixe en tournage : le battement de la broche outil n'existe pas dans cette opération
-T1-L15,geo,chiffre,R,"défaut d'équerrage et de position des pivots, identique au même point de la course"
+T1-L15,geo,chiffre,P,l'écart moyen se corrige au même point ; la pente des guidages reste et donne une conicité sur la longueur de la surface
 T1-L15,grav,chiffre,R,masses et pose identiques à chaque passe : fléchissement constant
 T1-L15,pas,chiffre,P,l'erreur de pas est la même au même endroit ; reste l'erreur locale d'au plus un demi-pas entier sur la petite course de correction
 T1-L15,orig,chiffre,R,origine constante tant que la cartouche n'est pas reposée ; à refaire après chaque dépose
@@ -55,7 +55,7 @@ T1-L15,bav,chiffre,V,"crêtes et bavures variables d'une passe à l'autre, écra
 T1-L15,flu,inconnu,V,fluage du PLA et perte de précharge jamais mesurés ; le résidu dépend du temps entre la mesure et la passe
 T1-L15,vib,inconnu,V,amplitude au bec inconnue : ni amortissement ni excitation mesurés
 T1-L15,repr,exclu,,un excentrage radial de la prise ne déplace pas une face axiale
-T1-L15,repr_z,inconnu,R,"assise de la face arrière inconnue mais figée entre mesure et correction, la pièce restant serrée"
+T1-L15,repr_z,inconnu,V,"la face posée est cachée par l'appui : la longueur ne se mesure que pièce démontée, et la remettre change l'assise, inconnue"
 T1-L15,foret,exclu,,cote finie au barreau ou à la barre d'alésage ; l'avant-trou est entièrement repris
 T1-L15,ang,exclu,,Bp reste freiné à 0 pendant tout le tournage ; son défaut fixe est dans geo
 T1-L15,rbec,exclu,,dressage perpendiculaire à l'axe : le même point du bec coupe toute la face
@@ -63,7 +63,7 @@ T1-L15,mes,chiffre,M,la passe de correction vise la cote lue : l'incertitude de 
 T1-L15,passe,chiffre,M,sous l'épaisseur minimale de copeau l'arête frotte et n'enlève rien : l'écart reste sur la pièce
 T1-A6,fl,chiffre,P,"répétable tant que profondeur, avance et arête ne changent pas ; reste la variation d'effort entre la passe mesurée et la passe de correction"
 T1-A6,vis,chiffre,C,"la vis X avance contre l'effort radial : même flanc chargé si l'approche est toujours dans ce sens, sinon le jeu est rendu à chaque inversion"
-T1-A6,pvis,chiffre,C,le 608 qui arrête la vis X a un grand jeu axial : même face en appui seulement si l'arête avance contre l'effort radial
+T1-A6,pvis,chiffre,C,le 688 qui arrête la vis X a un grand jeu axial : même face en appui seulement si l'arête avance contre l'effort radial
 T1-A6,pat,chiffre,C,"basculement de la table et de la colonne : plaqué si le moment du poids dépasse celui de l'effort (seuils calculés), sinon il bascule à chaque passe"
 T1-A6,roul,chiffre,C,charge radiale de sens constant en tournage : la bague reste du même côté si aucun balourd ni choc ne la décolle ; sans précharge ce n'est pas montré
 T1-A6,rbp,chiffre,C,"deux 6806 opposés, chargés par le poids du berceau ; un effort horizontal peut les décoller faute de précharge horizontale"
@@ -74,7 +74,7 @@ T1-A6,rep,chiffre,V,"même plaquées, les liaisons ne reviennent pas exactement 
 T1-A6,th_m,chiffre,P,"dérive lente : la correction efface l'écart déjà pris, reste l'évolution entre la mesure et la passe"
 T1-A6,th_p,chiffre,P,"alpha.L.dT, au plus sur la dimension de la pièce ; reste l'écart de température pièce/instrument au moment de la mesure"
 T1-A6,fr,exclu,,outil fixe en tournage : le battement de la broche outil n'existe pas dans cette opération
-T1-A6,geo,chiffre,R,"défaut d'équerrage et de position des pivots, identique au même point de la course"
+T1-A6,geo,chiffre,P,l'écart moyen se corrige au même point ; la pente des guidages reste et donne une conicité sur la longueur de la surface
 T1-A6,grav,chiffre,R,masses et pose identiques à chaque passe : fléchissement constant
 T1-A6,pas,chiffre,P,l'erreur de pas est la même au même endroit ; reste l'erreur locale d'au plus un demi-pas entier sur la petite course de correction
 T1-A6,orig,chiffre,R,origine constante tant que la cartouche n'est pas reposée ; à refaire après chaque dépose
@@ -94,7 +94,7 @@ T1-A6,mes,chiffre,M,la passe de correction vise la cote lue : l'incertitude de l
 T1-A6,passe,chiffre,M,sous l'épaisseur minimale de copeau l'arête frotte et n'enlève rien : l'écart reste sur la pièce
 T1-ED,fl,chiffre,P,"répétable tant que profondeur, avance et arête ne changent pas ; reste la variation d'effort entre la passe mesurée et la passe de correction"
 T1-ED,vis,chiffre,C,"la vis X avance contre l'effort radial : même flanc chargé si l'approche est toujours dans ce sens, sinon le jeu est rendu à chaque inversion"
-T1-ED,pvis,chiffre,C,le 608 qui arrête la vis X a un grand jeu axial : même face en appui seulement si l'arête avance contre l'effort radial
+T1-ED,pvis,chiffre,C,le 688 qui arrête la vis X a un grand jeu axial : même face en appui seulement si l'arête avance contre l'effort radial
 T1-ED,pat,chiffre,C,"basculement de la table et de la colonne : plaqué si le moment du poids dépasse celui de l'effort (seuils calculés), sinon il bascule à chaque passe"
 T1-ED,roul,chiffre,C,charge radiale de sens constant en tournage : la bague reste du même côté si aucun balourd ni choc ne la décolle ; sans précharge ce n'est pas montré
 T1-ED,rbp,chiffre,C,"deux 6806 opposés, chargés par le poids du berceau ; un effort horizontal peut les décoller faute de précharge horizontale"
@@ -105,7 +105,7 @@ T1-ED,rep,chiffre,V,"même plaquées, les liaisons ne reviennent pas exactement 
 T1-ED,th_m,chiffre,P,"dérive lente : la correction efface l'écart déjà pris, reste l'évolution entre la mesure et la passe"
 T1-ED,th_p,chiffre,P,"alpha.L.dT, au plus sur la dimension de la pièce ; reste l'écart de température pièce/instrument au moment de la mesure"
 T1-ED,fr,exclu,,outil fixe en tournage : le battement de la broche outil n'existe pas dans cette opération
-T1-ED,geo,chiffre,R,"défaut d'équerrage et de position des pivots, identique au même point de la course"
+T1-ED,geo,chiffre,P,l'écart moyen se corrige au même point ; la pente des guidages reste et donne une conicité sur la longueur de la surface
 T1-ED,grav,chiffre,R,masses et pose identiques à chaque passe : fléchissement constant
 T1-ED,pas,chiffre,P,l'erreur de pas est la même au même endroit ; reste l'erreur locale d'au plus un demi-pas entier sur la petite course de correction
 T1-ED,orig,chiffre,R,origine constante tant que la cartouche n'est pas reposée ; à refaire après chaque dépose
@@ -125,7 +125,7 @@ T1-ED,mes,chiffre,M,la passe de correction vise la cote lue : l'incertitude de l
 T1-ED,passe,chiffre,M,sous l'épaisseur minimale de copeau l'arête frotte et n'enlève rien : l'écart reste sur la pièce
 T1-EL,fl,chiffre,P,"répétable tant que profondeur, avance et arête ne changent pas ; reste la variation d'effort entre la passe mesurée et la passe de correction"
 T1-EL,vis,chiffre,C,le poids de l'ensemble Z garde l'écrou sur le même flanc tant qu'il dépasse l'effort axial vers le haut (seuil calculé)
-T1-EL,pvis,chiffre,C,le poids suspendu à la vis Z appuie toujours la même face du 608 tant qu'il dépasse l'effort montant
+T1-EL,pvis,chiffre,C,le poids suspendu à la vis Z appuie toujours la même face du 688 tant qu'il dépasse l'effort montant
 T1-EL,pat,chiffre,C,les patins chargés verticalement restent plaqués par le poids ; ceux de la coulisse Z le sont par le moment de la tête en porte-à-faux
 T1-EL,roul,chiffre,C,jeu axial des 6806 (non le radial) et bascule de la broche : plaqués par le poids du mandrin et la poussée axiale si l'effort radial ne relève pas un bord
 T1-EL,rbp,chiffre,C,jeu vertical de Bp plaqué par le poids du berceau et du mandrin
@@ -136,7 +136,7 @@ T1-EL,rep,chiffre,V,"même plaquées, les liaisons ne reviennent pas exactement 
 T1-EL,th_m,chiffre,P,"dérive lente : la correction efface l'écart déjà pris, reste l'évolution entre la mesure et la passe"
 T1-EL,th_p,chiffre,P,"alpha.L.dT, au plus sur la dimension de la pièce ; reste l'écart de température pièce/instrument au moment de la mesure"
 T1-EL,fr,exclu,,outil fixe en tournage : le battement de la broche outil n'existe pas dans cette opération
-T1-EL,geo,chiffre,R,"défaut d'équerrage et de position des pivots, identique au même point de la course"
+T1-EL,geo,chiffre,P,l'écart moyen se corrige au même point ; la pente des guidages reste et donne une conicité sur la longueur de la surface
 T1-EL,grav,chiffre,R,masses et pose identiques à chaque passe : fléchissement constant
 T1-EL,pas,chiffre,P,l'erreur de pas est la même au même endroit ; reste l'erreur locale d'au plus un demi-pas entier sur la petite course de correction
 T1-EL,orig,exclu,,les deux faces de l'épaulement sont faites par la même arête : l'erreur d'origine s'annule dans la différence
@@ -156,7 +156,7 @@ T1-EL,mes,chiffre,M,la passe de correction vise la cote lue : l'incertitude de l
 T1-EL,passe,chiffre,M,sous l'épaisseur minimale de copeau l'arête frotte et n'enlève rien : l'écart reste sur la pièce
 T1-ER,fl,exclu,,le rayon est la copie de la forme du bec : une translation constante de l'arête le déplace sans changer sa valeur
 T1-ER,vis,exclu,,"un décalage de X ou Z translate le raccord entier, sa courbure vient de l'arête"
-T1-ER,pvis,exclu,,la vis qui glisse dans son 608 translate le barreau : le profil laissé par le bec est le même
+T1-ER,pvis,exclu,,la vis qui glisse dans son 688 translate le barreau : le profil laissé par le bec est le même
 T1-ER,pat,exclu,,"le basculement déplace le bec sans le déformer ; la rotation, sous le milliradian, ne change pas un rayon de raccord"
 T1-ER,roul,exclu,,"le jeu de broche change le diamètre où se place le raccord, pas la forme laissée par le bec"
 T1-ER,rbp,exclu,,"Bp reste bloqué : son jeu translate la pièce, le profil du bec est inchangé"
@@ -187,7 +187,7 @@ T1-ER,mes,exclu,,"aucune correction par passe : le bec est changé, pas compens�
 T1-ER,passe,exclu,,raccord de forme sans passe de reprise calculée
 T2-D30,fl,chiffre,P,"répétable tant que profondeur, avance et arête ne changent pas ; reste la variation d'effort entre la passe mesurée et la passe de correction"
 T2-D30,vis,chiffre,C,"la vis X avance contre l'effort radial : même flanc chargé si l'approche est toujours dans ce sens, sinon le jeu est rendu à chaque inversion"
-T2-D30,pvis,chiffre,C,le 608 qui arrête la vis X a un grand jeu axial : même face en appui seulement si l'arête avance contre l'effort radial
+T2-D30,pvis,chiffre,C,le 688 qui arrête la vis X a un grand jeu axial : même face en appui seulement si l'arête avance contre l'effort radial
 T2-D30,pat,chiffre,C,"basculement de la table et de la colonne : plaqué si le moment du poids dépasse celui de l'effort (seuils calculés), sinon il bascule à chaque passe"
 T2-D30,roul,chiffre,C,charge radiale de sens constant en tournage : la bague reste du même côté si aucun balourd ni choc ne la décolle ; sans précharge ce n'est pas montré
 T2-D30,rbp,chiffre,C,"deux 6806 opposés, chargés par le poids du berceau ; un effort horizontal peut les décoller faute de précharge horizontale"
@@ -198,7 +198,7 @@ T2-D30,rep,chiffre,V,"même plaquées, les liaisons ne reviennent pas exactement
 T2-D30,th_m,chiffre,P,"dérive lente : la correction efface l'écart déjà pris, reste l'évolution entre la mesure et la passe"
 T2-D30,th_p,chiffre,P,"alpha.L.dT, au plus sur la dimension de la pièce ; reste l'écart de température pièce/instrument au moment de la mesure"
 T2-D30,fr,exclu,,outil fixe en tournage : le battement de la broche outil n'existe pas dans cette opération
-T2-D30,geo,chiffre,R,"défaut d'équerrage et de position des pivots, identique au même point de la course"
+T2-D30,geo,chiffre,P,l'écart moyen se corrige au même point ; la pente des guidages reste et donne une conicité sur la longueur de la surface
 T2-D30,grav,chiffre,R,masses et pose identiques à chaque passe : fléchissement constant
 T2-D30,pas,chiffre,P,l'erreur de pas est la même au même endroit ; reste l'erreur locale d'au plus un demi-pas entier sur la petite course de correction
 T2-D30,orig,chiffre,R,origine constante tant que la cartouche n'est pas reposée ; à refaire après chaque dépose
@@ -218,7 +218,7 @@ T2-D30,mes,chiffre,M,la passe de correction vise la cote lue : l'incertitude de 
 T2-D30,passe,chiffre,M,sous l'épaisseur minimale de copeau l'arête frotte et n'enlève rien : l'écart reste sur la pièce
 T2-L25,fl,chiffre,P,"répétable tant que profondeur, avance et arête ne changent pas ; reste la variation d'effort entre la passe mesurée et la passe de correction"
 T2-L25,vis,chiffre,C,le poids de l'ensemble Z garde l'écrou sur le même flanc tant qu'il dépasse l'effort axial vers le haut (seuil calculé)
-T2-L25,pvis,chiffre,C,le poids suspendu à la vis Z appuie toujours la même face du 608 tant qu'il dépasse l'effort montant
+T2-L25,pvis,chiffre,C,le poids suspendu à la vis Z appuie toujours la même face du 688 tant qu'il dépasse l'effort montant
 T2-L25,pat,chiffre,C,les patins chargés verticalement restent plaqués par le poids ; ceux de la coulisse Z le sont par le moment de la tête en porte-à-faux
 T2-L25,roul,chiffre,C,jeu axial des 6806 (non le radial) et bascule de la broche : plaqués par le poids du mandrin et la poussée axiale si l'effort radial ne relève pas un bord
 T2-L25,rbp,chiffre,C,jeu vertical de Bp plaqué par le poids du berceau et du mandrin
@@ -229,7 +229,7 @@ T2-L25,rep,chiffre,V,"même plaquées, les liaisons ne reviennent pas exactement
 T2-L25,th_m,chiffre,P,"dérive lente : la correction efface l'écart déjà pris, reste l'évolution entre la mesure et la passe"
 T2-L25,th_p,chiffre,P,"alpha.L.dT, au plus sur la dimension de la pièce ; reste l'écart de température pièce/instrument au moment de la mesure"
 T2-L25,fr,exclu,,outil fixe en tournage : le battement de la broche outil n'existe pas dans cette opération
-T2-L25,geo,chiffre,R,"défaut d'équerrage et de position des pivots, identique au même point de la course"
+T2-L25,geo,chiffre,P,l'écart moyen se corrige au même point ; la pente des guidages reste et donne une conicité sur la longueur de la surface
 T2-L25,grav,chiffre,R,masses et pose identiques à chaque passe : fléchissement constant
 T2-L25,pas,chiffre,P,l'erreur de pas est la même au même endroit ; reste l'erreur locale d'au plus un demi-pas entier sur la petite course de correction
 T2-L25,orig,chiffre,R,origine constante tant que la cartouche n'est pas reposée ; à refaire après chaque dépose
@@ -241,7 +241,7 @@ T2-L25,bav,chiffre,V,"crêtes et bavures variables d'une passe à l'autre, écra
 T2-L25,flu,inconnu,V,fluage du PLA et perte de précharge jamais mesurés ; le résidu dépend du temps entre la mesure et la passe
 T2-L25,vib,inconnu,V,amplitude au bec inconnue : ni amortissement ni excitation mesurés
 T2-L25,repr,exclu,,un excentrage radial de la prise ne déplace pas une face axiale
-T2-L25,repr_z,inconnu,R,"assise de la face arrière inconnue mais figée entre mesure et correction, la pièce restant serrée"
+T2-L25,repr_z,inconnu,V,"la face posée est cachée par l'appui : la longueur ne se mesure que pièce démontée, et la remettre change l'assise, inconnue"
 T2-L25,foret,exclu,,cote finie au barreau ou à la barre d'alésage ; l'avant-trou est entièrement repris
 T2-L25,ang,exclu,,Bp reste freiné à 0 pendant tout le tournage ; son défaut fixe est dans geo
 T2-L25,rbec,exclu,,dressage perpendiculaire à l'axe : le même point du bec coupe toute la face
@@ -249,7 +249,7 @@ T2-L25,mes,chiffre,M,la passe de correction vise la cote lue : l'incertitude de 
 T2-L25,passe,chiffre,M,sous l'épaisseur minimale de copeau l'arête frotte et n'enlève rien : l'écart reste sur la pièce
 T2-A8,fl,chiffre,P,"répétable tant que profondeur, avance et arête ne changent pas ; reste la variation d'effort entre la passe mesurée et la passe de correction"
 T2-A8,vis,chiffre,C,"la vis X avance contre l'effort radial : même flanc chargé si l'approche est toujours dans ce sens, sinon le jeu est rendu à chaque inversion"
-T2-A8,pvis,chiffre,C,le 608 qui arrête la vis X a un grand jeu axial : même face en appui seulement si l'arête avance contre l'effort radial
+T2-A8,pvis,chiffre,C,le 688 qui arrête la vis X a un grand jeu axial : même face en appui seulement si l'arête avance contre l'effort radial
 T2-A8,pat,chiffre,C,"basculement de la table et de la colonne : plaqué si le moment du poids dépasse celui de l'effort (seuils calculés), sinon il bascule à chaque passe"
 T2-A8,roul,chiffre,C,charge radiale de sens constant en tournage : la bague reste du même côté si aucun balourd ni choc ne la décolle ; sans précharge ce n'est pas montré
 T2-A8,rbp,chiffre,C,"deux 6806 opposés, chargés par le poids du berceau ; un effort horizontal peut les décoller faute de précharge horizontale"
@@ -260,7 +260,7 @@ T2-A8,rep,chiffre,V,"même plaquées, les liaisons ne reviennent pas exactement 
 T2-A8,th_m,chiffre,P,"dérive lente : la correction efface l'écart déjà pris, reste l'évolution entre la mesure et la passe"
 T2-A8,th_p,chiffre,P,"alpha.L.dT, au plus sur la dimension de la pièce ; reste l'écart de température pièce/instrument au moment de la mesure"
 T2-A8,fr,exclu,,outil fixe en tournage : le battement de la broche outil n'existe pas dans cette opération
-T2-A8,geo,chiffre,R,"défaut d'équerrage et de position des pivots, identique au même point de la course"
+T2-A8,geo,chiffre,P,l'écart moyen se corrige au même point ; la pente des guidages reste et donne une conicité sur la longueur de la surface
 T2-A8,grav,chiffre,R,masses et pose identiques à chaque passe : fléchissement constant
 T2-A8,pas,chiffre,P,l'erreur de pas est la même au même endroit ; reste l'erreur locale d'au plus un demi-pas entier sur la petite course de correction
 T2-A8,orig,chiffre,R,origine constante tant que la cartouche n'est pas reposée ; à refaire après chaque dépose
@@ -280,7 +280,7 @@ T2-A8,mes,chiffre,M,la passe de correction vise la cote lue : l'incertitude de l
 T2-A8,passe,chiffre,M,sous l'épaisseur minimale de copeau l'arête frotte et n'enlève rien : l'écart reste sur la pièce
 T2-MD,fl,chiffre,P,l'effort moyen de fraisage se répète à passe égale ; sa variation d'une passe à l'autre reste
 T2-MD,vis,chiffre,C,axe Z pesant : flanc constant si le poids dépasse l'effort alterné de la fraise (seuil calculé)
-T2-MD,pvis,chiffre,C,le poids suspendu à la vis Z appuie toujours la même face du 608 tant qu'il dépasse l'effort montant
+T2-MD,pvis,chiffre,C,le poids suspendu à la vis Z appuie toujours la même face du 688 tant qu'il dépasse l'effort montant
 T2-MD,pat,chiffre,C,l'effort de fraise alterne : seul un poids ou une précharge au-dessus du seuil calculé évite le basculement
 T2-MD,roul,chiffre,C,"broche horizontale : le poids du mandrin plaque vers le bas, l'effort alterné de la fraise l'en décolle sans précharge suffisante"
 T2-MD,rbp,chiffre,C,"paliers Bp : poids vertical favorable, composante alternée de fraisage horizontale non retenue sans précharge"
@@ -291,7 +291,7 @@ T2-MD,rep,chiffre,V,"même plaquées, les liaisons ne reviennent pas exactement 
 T2-MD,th_m,chiffre,P,"dérive lente : la correction efface l'écart déjà pris, reste l'évolution entre la mesure et la passe"
 T2-MD,th_p,chiffre,P,"alpha.L.dT, au plus sur la dimension de la pièce ; reste l'écart de température pièce/instrument au moment de la mesure"
 T2-MD,fr,exclu,,cote donnée par le bout de l'outil : un battement radial ne change pas la hauteur atteinte
-T2-MD,geo,chiffre,R,"défaut d'équerrage et de position des pivots, identique au même point de la course"
+T2-MD,geo,chiffre,P,l'écart moyen se corrige au même point ; la pente des guidages reste et donne une conicité sur la longueur de la surface
 T2-MD,grav,chiffre,R,masses et pose identiques à chaque passe : fléchissement constant
 T2-MD,pas,chiffre,P,l'erreur de pas est la même au même endroit ; reste l'erreur locale d'au plus un demi-pas entier sur la petite course de correction
 T2-MD,orig,chiffre,R,origine constante tant que la cartouche n'est pas reposée ; à refaire après chaque dépose
@@ -311,7 +311,7 @@ T2-MD,mes,chiffre,M,la passe de correction vise la cote lue : l'incertitude de l
 T2-MD,passe,chiffre,M,sous l'épaisseur minimale de copeau l'arête frotte et n'enlève rien : l'écart reste sur la pièce
 T2-ML,fl,chiffre,P,l'effort moyen de fraisage se répète à passe égale ; sa variation d'une passe à l'autre reste
 T2-ML,vis,chiffre,C,axe X horizontal : flanc constant seulement en approche unidirectionnelle et en opposition ; l'effort de fraise peut l'inverser
-T2-ML,pvis,chiffre,C,vis horizontale : l'effort alterné de la fraise fait passer le 608 d'une face à l'autre ; paire préchargée nécessaire
+T2-ML,pvis,chiffre,C,vis horizontale : l'effort alterné de la fraise fait passer le 688 d'une face à l'autre ; paire préchargée nécessaire
 T2-ML,pat,chiffre,C,l'effort de fraise alterne : seul un poids ou une précharge au-dessus du seuil calculé évite le basculement
 T2-ML,roul,chiffre,C,"suivant l'axe de broche couché, plus aucun poids ne plaque le jeu axial : précharge axiale nécessaire"
 T2-ML,rbp,chiffre,C,"paliers Bp : poids vertical favorable, composante alternée de fraisage horizontale non retenue sans précharge"
@@ -322,7 +322,7 @@ T2-ML,rep,chiffre,V,"même plaquées, les liaisons ne reviennent pas exactement 
 T2-ML,th_m,chiffre,P,"dérive lente : la correction efface l'écart déjà pris, reste l'évolution entre la mesure et la passe"
 T2-ML,th_p,chiffre,P,"alpha.L.dT, au plus sur la dimension de la pièce ; reste l'écart de température pièce/instrument au moment de la mesure"
 T2-ML,fr,chiffre,R,la fraise coupe à son enveloppe : écart constant tant que l'outil n'est pas démonté de la pince
-T2-ML,geo,chiffre,R,"défaut d'équerrage et de position des pivots, identique au même point de la course"
+T2-ML,geo,chiffre,P,l'écart moyen se corrige au même point ; la pente des guidages reste et donne une conicité sur la longueur de la surface
 T2-ML,grav,chiffre,R,masses et pose identiques à chaque passe : fléchissement constant
 T2-ML,pas,chiffre,P,l'erreur de pas est la même au même endroit ; reste l'erreur locale d'au plus un demi-pas entier sur la petite course de correction
 T2-ML,orig,chiffre,R,origine constante tant que la cartouche n'est pas reposée ; à refaire après chaque dépose
@@ -342,7 +342,7 @@ T2-ML,mes,chiffre,M,la passe de correction vise la cote lue : l'incertitude de l
 T2-ML,passe,chiffre,M,sous l'épaisseur minimale de copeau l'arête frotte et n'enlève rien : l'écart reste sur la pièce
 T2-MA,fl,chiffre,P,l'effort moyen de fraisage se répète à passe égale ; sa variation d'une passe à l'autre reste
 T2-MA,vis,chiffre,C,l'arête attaque suivant Y : la vis Y horizontale ne garde son flanc qu'en approche d'un seul côté
-T2-MA,pvis,chiffre,C,vis horizontale : l'effort alterné de la fraise fait passer le 608 d'une face à l'autre ; paire préchargée nécessaire
+T2-MA,pvis,chiffre,C,vis horizontale : l'effort alterné de la fraise fait passer le 688 d'une face à l'autre ; paire préchargée nécessaire
 T2-MA,pat,chiffre,C,l'effort de fraise alterne : seul un poids ou une précharge au-dessus du seuil calculé évite le basculement
 T2-MA,roul,chiffre,C,"broche horizontale : le poids du mandrin plaque vers le bas, l'effort alterné de la fraise l'en décolle sans précharge suffisante"
 T2-MA,rbp,chiffre,C,"paliers Bp : poids vertical favorable, composante alternée de fraisage horizontale non retenue sans précharge"
@@ -353,7 +353,7 @@ T2-MA,rep,chiffre,V,"même plaquées, les liaisons ne reviennent pas exactement 
 T2-MA,th_m,chiffre,P,"dérive lente : la correction efface l'écart déjà pris, reste l'évolution entre la mesure et la passe"
 T2-MA,th_p,chiffre,P,"alpha.L.dT, au plus sur la dimension de la pièce ; reste l'écart de température pièce/instrument au moment de la mesure"
 T2-MA,fr,chiffre,R,la fraise coupe à son enveloppe : écart constant tant que l'outil n'est pas démonté de la pince
-T2-MA,geo,chiffre,R,"défaut d'équerrage et de position des pivots, identique au même point de la course"
+T2-MA,geo,chiffre,P,l'écart moyen se corrige au même point ; la pente des guidages reste et donne une conicité sur la longueur de la surface
 T2-MA,grav,chiffre,R,masses et pose identiques à chaque passe : fléchissement constant
 T2-MA,pas,chiffre,P,l'erreur de pas est la même au même endroit ; reste l'erreur locale d'au plus un demi-pas entier sur la petite course de correction
 T2-MA,orig,chiffre,R,origine constante tant que la cartouche n'est pas reposée ; à refaire après chaque dépose
@@ -373,7 +373,7 @@ T2-MA,mes,chiffre,M,la passe de correction vise la cote lue : l'incertitude de l
 T2-MA,passe,chiffre,M,sous l'épaisseur minimale de copeau l'arête frotte et n'enlève rien : l'écart reste sur la pièce
 T2-PD,fl,exclu,,une flèche constante déplace le trou sans l'élargir ; son effet est porté par la cote de position
 T2-PD,vis,exclu,,"X et Y immobiles pendant l'avance du foret : un flanc d'écrou décalé donne une erreur de position, pas de diamètre"
-T2-PD,pvis,exclu,,les 608 de X et Y décalent le trou pendant l'attaque ; l'élargissement ne vient que des arbres tournants
+T2-PD,pvis,exclu,,les 688 de X et Y décalent le trou pendant l'attaque ; l'élargissement ne vient que des arbres tournants
 T2-PD,pat,exclu,,patins immobiles pendant l'avance de perçage ; leur décalage est compté sur la position du trou
 T2-PD,roul,chiffre,C,le foret tourne et son effort radial tourne avec lui : la broche pièce se promène dans son jeu et le trou s'élargit
 T2-PD,rbp,exclu,,"Bp décale le berceau entier d'un bloc pendant l'avance : effet sur la position, compté là"
@@ -404,7 +404,7 @@ T2-PD,mes,exclu,,un trou percé trop grand ne se corrige pas : aucune lecture n'
 T2-PD,passe,exclu,,aucune passe de reprise prévue après le foret ; l'interpolation à la fraise serait une autre opération
 T2-PP,fl,chiffre,P,l'effort moyen de fraisage se répète à passe égale ; sa variation d'une passe à l'autre reste
 T2-PP,vis,chiffre,C,axe X horizontal : flanc constant seulement en approche unidirectionnelle et en opposition ; l'effort de fraise peut l'inverser
-T2-PP,pvis,chiffre,C,vis horizontale : l'effort alterné de la fraise fait passer le 608 d'une face à l'autre ; paire préchargée nécessaire
+T2-PP,pvis,chiffre,C,vis horizontale : l'effort alterné de la fraise fait passer le 688 d'une face à l'autre ; paire préchargée nécessaire
 T2-PP,pat,chiffre,C,l'effort de fraise alterne : seul un poids ou une précharge au-dessus du seuil calculé évite le basculement
 T2-PP,roul,chiffre,C,"suivant l'axe de broche couché, plus aucun poids ne plaque le jeu axial : précharge axiale nécessaire"
 T2-PP,rbp,chiffre,C,"paliers Bp : poids vertical favorable, composante alternée de fraisage horizontale non retenue sans précharge"
@@ -415,10 +415,10 @@ T2-PP,rep,chiffre,V,"même plaquées, les liaisons ne reviennent pas exactement 
 T2-PP,th_m,chiffre,P,"la correction faite sur une pièce précédente efface la dérive moyenne, reste l'évolution entre deux pièces à régime atteint"
 T2-PP,th_p,chiffre,P,"alpha.L.dT, au plus sur la dimension de la pièce ; reste l'écart de température pièce/instrument au moment de la mesure"
 T2-PP,fr,chiffre,R,la fraise coupe à son enveloppe : écart constant tant que l'outil n'est pas démonté de la pince
-T2-PP,geo,chiffre,R,"défaut d'équerrage et de position des pivots, identique au même point de la course"
+T2-PP,geo,chiffre,P,l'écart moyen se corrige au même point ; la pente des guidages reste et donne une conicité sur la longueur de la surface
 T2-PP,grav,chiffre,R,masses et pose identiques à chaque passe : fléchissement constant
 T2-PP,pas,chiffre,P,pas répétable d'une pièce à la suivante au même point ; reste au plus un demi-pas entier du moteur
-T2-PP,orig,chiffre,R,origine constante tant que la cartouche n'est pas reposée ; à refaire après chaque dépose
+T2-PP,orig,chiffre,V,chaque pièce passe du tournage au perçage : la cartouche est reposée et l'origine refaite entre la pièce mesurée et la suivante
 T2-PP,r_out,exclu,,"l'axe du trou suit l'axe de l'outil, quel que soit le diamètre de celui-ci"
 T2-PP,usure,exclu,,une usure symétrique ne déplace pas l'axe du trou ; l'usure dissymétrique est dans le terme foret
 T2-PP,hpte,exclu,,la hauteur de pointe n'est définie que pour un outil de tour
@@ -435,7 +435,7 @@ T2-PP,mes,chiffre,M,la consigne de la pièce suivante est corrigée de l'écart 
 T2-PP,passe,exclu,,"enlever de la matière ne déplace pas un trou : correction sur la pièce suivante, sans petite passe"
 T2-PZ,fl,chiffre,P,l'effort moyen de fraisage se répète à passe égale ; sa variation d'une passe à l'autre reste
 T2-PZ,vis,chiffre,C,axe Z pesant : flanc constant si le poids dépasse l'effort alterné de la fraise (seuil calculé)
-T2-PZ,pvis,chiffre,C,le poids suspendu à la vis Z appuie toujours la même face du 608 tant qu'il dépasse l'effort montant
+T2-PZ,pvis,chiffre,C,le poids suspendu à la vis Z appuie toujours la même face du 688 tant qu'il dépasse l'effort montant
 T2-PZ,pat,chiffre,C,l'effort de fraise alterne : seul un poids ou une précharge au-dessus du seuil calculé évite le basculement
 T2-PZ,roul,chiffre,C,"broche horizontale : le poids du mandrin plaque vers le bas, l'effort alterné de la fraise l'en décolle sans précharge suffisante"
 T2-PZ,rbp,chiffre,C,"paliers Bp : poids vertical favorable, composante alternée de fraisage horizontale non retenue sans précharge"
@@ -446,7 +446,7 @@ T2-PZ,rep,chiffre,V,"même plaquées, les liaisons ne reviennent pas exactement 
 T2-PZ,th_m,chiffre,P,"dérive lente : la correction efface l'écart déjà pris, reste l'évolution entre la mesure et la passe"
 T2-PZ,th_p,chiffre,P,"alpha.L.dT, au plus sur la dimension de la pièce ; reste l'écart de température pièce/instrument au moment de la mesure"
 T2-PZ,fr,exclu,,cote donnée par le bout de l'outil : un battement radial ne change pas la hauteur atteinte
-T2-PZ,geo,chiffre,R,"défaut d'équerrage et de position des pivots, identique au même point de la course"
+T2-PZ,geo,chiffre,P,l'écart moyen se corrige au même point ; la pente des guidages reste et donne une conicité sur la longueur de la surface
 T2-PZ,grav,chiffre,R,masses et pose identiques à chaque passe : fléchissement constant
 T2-PZ,pas,chiffre,P,l'erreur de pas est la même au même endroit ; reste l'erreur locale d'au plus un demi-pas entier sur la petite course de correction
 T2-PZ,orig,chiffre,R,origine constante tant que la cartouche n'est pas reposée ; à refaire après chaque dépose
@@ -497,7 +497,7 @@ T2b-ANG,mes,chiffre,M,la consigne de la pièce suivante est corrigée de l'écar
 T2b-ANG,passe,exclu,,"la correction d'angle change la consigne Bp de la pièce suivante, pas une épaisseur de copeau"
 T2b-PD,fl,exclu,,une flèche constante déplace le trou sans l'élargir ; son effet est porté par la cote de position
 T2b-PD,vis,exclu,,"X et Y immobiles pendant l'avance du foret : un flanc d'écrou décalé donne une erreur de position, pas de diamètre"
-T2b-PD,pvis,exclu,,les 608 de X et Y décalent le trou pendant l'attaque ; l'élargissement ne vient que des arbres tournants
+T2b-PD,pvis,exclu,,les 688 de X et Y décalent le trou pendant l'attaque ; l'élargissement ne vient que des arbres tournants
 T2b-PD,pat,exclu,,patins immobiles pendant l'avance de perçage ; leur décalage est compté sur la position du trou
 T2b-PD,roul,chiffre,C,le foret tourne et son effort radial tourne avec lui : la broche pièce se promène dans son jeu et le trou s'élargit
 T2b-PD,rbp,exclu,,"Bp décale le berceau entier d'un bloc pendant l'avance : effet sur la position, compté là"
@@ -528,7 +528,7 @@ T2b-PD,mes,exclu,,un trou percé trop grand ne se corrige pas : aucune lecture n
 T2b-PD,passe,exclu,,aucune passe de reprise prévue après le foret ; l'interpolation à la fraise serait une autre opération
 T2b-PP,fl,chiffre,P,l'effort moyen de fraisage se répète à passe égale ; sa variation d'une passe à l'autre reste
 T2b-PP,vis,chiffre,C,axe X horizontal : flanc constant seulement en approche unidirectionnelle et en opposition ; l'effort de fraise peut l'inverser
-T2b-PP,pvis,chiffre,C,vis horizontale : l'effort alterné de la fraise fait passer le 608 d'une face à l'autre ; paire préchargée nécessaire
+T2b-PP,pvis,chiffre,C,vis horizontale : l'effort alterné de la fraise fait passer le 688 d'une face à l'autre ; paire préchargée nécessaire
 T2b-PP,pat,chiffre,C,l'effort de fraise alterne : seul un poids ou une précharge au-dessus du seuil calculé évite le basculement
 T2b-PP,roul,chiffre,C,"suivant l'axe de broche couché, plus aucun poids ne plaque le jeu axial : précharge axiale nécessaire"
 T2b-PP,rbp,chiffre,C,"paliers Bp : poids vertical favorable, composante alternée de fraisage horizontale non retenue sans précharge"
@@ -539,10 +539,10 @@ T2b-PP,rep,chiffre,V,"même plaquées, les liaisons ne reviennent pas exactement
 T2b-PP,th_m,chiffre,P,"la correction faite sur une pièce précédente efface la dérive moyenne, reste l'évolution entre deux pièces à régime atteint"
 T2b-PP,th_p,chiffre,P,"alpha.L.dT, au plus sur la dimension de la pièce ; reste l'écart de température pièce/instrument au moment de la mesure"
 T2b-PP,fr,chiffre,R,la fraise coupe à son enveloppe : écart constant tant que l'outil n'est pas démonté de la pince
-T2b-PP,geo,chiffre,R,"défaut d'équerrage et de position des pivots, identique au même point de la course"
+T2b-PP,geo,chiffre,P,l'écart moyen se corrige au même point ; la pente des guidages reste et donne une conicité sur la longueur de la surface
 T2b-PP,grav,chiffre,R,masses et pose identiques à chaque passe : fléchissement constant
 T2b-PP,pas,chiffre,P,pas répétable d'une pièce à la suivante au même point ; reste au plus un demi-pas entier du moteur
-T2b-PP,orig,chiffre,R,origine constante tant que la cartouche n'est pas reposée ; à refaire après chaque dépose
+T2b-PP,orig,chiffre,V,chaque pièce passe du tournage au perçage : la cartouche est reposée et l'origine refaite entre la pièce mesurée et la suivante
 T2b-PP,r_out,exclu,,"l'axe du trou suit l'axe de l'outil, quel que soit le diamètre de celui-ci"
 T2b-PP,usure,exclu,,une usure symétrique ne déplace pas l'axe du trou ; l'usure dissymétrique est dans le terme foret
 T2b-PP,hpte,exclu,,la hauteur de pointe n'est définie que pour un outil de tour
@@ -559,7 +559,7 @@ T2b-PP,mes,chiffre,M,la consigne de la pièce suivante est corrigée de l'écart
 T2b-PP,passe,exclu,,"enlever de la matière ne déplace pas un trou : correction sur la pièce suivante, sans petite passe"
 T2b-PZ,fl,chiffre,P,l'effort moyen de fraisage se répète à passe égale ; sa variation d'une passe à l'autre reste
 T2b-PZ,vis,chiffre,C,axe Z pesant : flanc constant si le poids dépasse l'effort alterné de la fraise (seuil calculé)
-T2b-PZ,pvis,chiffre,C,le poids suspendu à la vis Z appuie toujours la même face du 608 tant qu'il dépasse l'effort montant
+T2b-PZ,pvis,chiffre,C,le poids suspendu à la vis Z appuie toujours la même face du 688 tant qu'il dépasse l'effort montant
 T2b-PZ,pat,chiffre,C,l'effort de fraise alterne : seul un poids ou une précharge au-dessus du seuil calculé évite le basculement
 T2b-PZ,roul,chiffre,C,"broche horizontale : le poids du mandrin plaque vers le bas, l'effort alterné de la fraise l'en décolle sans précharge suffisante"
 T2b-PZ,rbp,chiffre,C,"paliers Bp : poids vertical favorable, composante alternée de fraisage horizontale non retenue sans précharge"
@@ -570,7 +570,7 @@ T2b-PZ,rep,chiffre,V,"même plaquées, les liaisons ne reviennent pas exactement
 T2b-PZ,th_m,chiffre,P,"dérive lente : la correction efface l'écart déjà pris, reste l'évolution entre la mesure et la passe"
 T2b-PZ,th_p,chiffre,P,"alpha.L.dT, au plus sur la dimension de la pièce ; reste l'écart de température pièce/instrument au moment de la mesure"
 T2b-PZ,fr,exclu,,cote donnée par le bout de l'outil : un battement radial ne change pas la hauteur atteinte
-T2b-PZ,geo,chiffre,R,"défaut d'équerrage et de position des pivots, identique au même point de la course"
+T2b-PZ,geo,chiffre,P,l'écart moyen se corrige au même point ; la pente des guidages reste et donne une conicité sur la longueur de la surface
 T2b-PZ,grav,chiffre,R,masses et pose identiques à chaque passe : fléchissement constant
 T2b-PZ,pas,chiffre,P,l'erreur de pas est la même au même endroit ; reste l'erreur locale d'au plus un demi-pas entier sur la petite course de correction
 T2b-PZ,orig,chiffre,R,origine constante tant que la cartouche n'est pas reposée ; à refaire après chaque dépose
@@ -590,7 +590,7 @@ T2b-PZ,mes,chiffre,M,la passe de correction vise la cote lue : l'incertitude de 
 T2b-PZ,passe,chiffre,M,sous l'épaisseur minimale de copeau l'arête frotte et n'enlève rien : l'écart reste sur la pièce
 G-COAX1,fl,exclu,,une flèche constante décale l'arête : la surface tournée reste centrée sur l'axe de rotation de la pièce
 G-COAX1,vis,exclu,,"la vis place l'arête et non l'axe de broche : elle change le diamètre des deux surfaces, pas leur axe commun"
-G-COAX1,pvis,exclu,,"le 608 de la vis X agit sur la position de l'arête : deux rayons faux, un seul axe de révolution"
+G-COAX1,pvis,exclu,,"le 688 de la vis X agit sur la position de l'arête : deux rayons faux, un seul axe de révolution"
 G-COAX1,pat,exclu,,les patins portent l'ensemble berceau et broche : l'axe de rotation reste fixe par rapport à la pièce serrée
 G-COAX1,roul,chiffre,C,"charge fixe : aucun effet sur la coaxialité ; charge tournante (balourd, mors) : l'axe parcourt tout le jeu. Borne retenue : tout le jeu"
 G-COAX1,rbp,exclu,,le berceau porte la broche : bouger dans Bp ne sépare pas l'axe de rotation de la pièce
@@ -621,7 +621,7 @@ G-COAX1,mes,exclu,,rien à corriger dans la même prise : la lecture sert au con
 G-COAX1,passe,exclu,,pas de seconde passe dédiée : l'axe est celui de la broche
 G-COAX2,fl,exclu,,une flèche constante décale l'arête : la surface tournée reste centrée sur l'axe de rotation de la pièce
 G-COAX2,vis,exclu,,"la vis place l'arête et non l'axe de broche : elle change le diamètre des deux surfaces, pas leur axe commun"
-G-COAX2,pvis,exclu,,"le 608 de la vis X agit sur la position de l'arête : deux rayons faux, un seul axe de révolution"
+G-COAX2,pvis,exclu,,"le 688 de la vis X agit sur la position de l'arête : deux rayons faux, un seul axe de révolution"
 G-COAX2,pat,exclu,,les patins portent l'ensemble berceau et broche : l'axe de rotation reste fixe par rapport à la pièce serrée
 G-COAX2,roul,chiffre,C,"charge fixe : aucun effet sur la coaxialité ; charge tournante (balourd, mors) : l'axe parcourt tout le jeu. Borne retenue : tout le jeu"
 G-COAX2,rbp,exclu,,le berceau porte la broche : bouger dans Bp ne sépare pas l'axe de rotation de la pièce

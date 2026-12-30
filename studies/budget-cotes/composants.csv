@@ -1,0 +1,26 @@
+composant,termes,source,cle
+"écrous des vis X, Y, Z",vis pas,studies/conventions/hypotheses.py,ecrou_tr8
+paliers de vis 688,pvis,studies/conventions/hypotheses.py,PALIER_VIS
+patins MGN12H,pat,studies/conventions/hypotheses.py,patin
+roulements 6806 de la broche pièce,roul,cad/modules/interfaces.py,broche_paliers_z
+roulements 6806 de Bp,rbp,cad/modules/interfaces.py,bp_demi_entraxe
+roulements de Bo,rbo,cad/modules/interfaces.py,bo_paliers_porte_a_faux
+roulements 6001 de la broche outil,rout fr,bom/besoins.csv,B027
+courroie et poulie de C,c,studies/conventions/hypotheses.py,courroie_primitif
+toute liaison replacée,rep,cad/modules/interfaces.py,GUIDAGES
+structure sous l'effort de coupe,fl,studies/conventions/hypotheses.py,EFFORT_FINITION
+structure sous son poids,grav,cad/modules/interfaces.py,berceau_fond_section
+colonnes et bras chauffés,th_m,cad/modules/interfaces.py,colonne_y
+équerrage des axes et pivots,geo,cad/modules/interfaces.py,bo_z
+pièces imprimées en PLA,flu,cad/modules/interfaces.py,enveloppe_fdm
+boucle outil-pièce dynamique,vib,studies/conventions/hypotheses.py,EFFORT_FINITION
+pièce,th_p,cad/modules/interfaces.py,piece_d
+mandrin,serr repr repr_z,cad/modules/interfaces.py,mandrin_appui_z
+cartouche porte-outil,orig,cad/modules/interfaces.py,logement_d
+barreau et barre,hpte usure,cad/modules/interfaces.py,barreau
+"barreau, rayon de bec",rbec,bom/besoins.csv,B004
+fraise,r_out,cad/modules/interfaces.py,fraise
+arête et copeau,bav passe,bom/besoins.csv,B004
+forets,foret,bom/besoins.csv,B065
+blocage de Bp,ang,bom/besoins.csv,B111
+instruments,mes,bom/besoins.csv,B090

@@ -33,18 +33,18 @@ Les diamètres percés dépendent du foret et de l'usage (vis, taraudage) : tol�
 le jeu va de −0,05 à +0,05. Un ajustement H7 vaut 0 à +0,012 (Ø6) et 0 à +0,015 (Ø8) (ISO 286, de mémoire, **à vérifier**), plus fin
 que l'exigence. Proposition sans rien relâcher : garder ±0,05 et ajouter une exigence d'**appairage**, alésage repris jusqu'au
 passage de l'arbre ou de la pige réelle, jeu diamétral visé 0 à 0,03. Le jeu ajouté se cumule au battement. Le reste central
-calculé pour un alésage est de 33 µm en quadratique, jeux tenus : l'appairage n'est pas démontré.
+calculé pour un alésage est de 38 à 39 µm en quadratique, jeux tenus : l'appairage n'est pas démontré.
 
 **Nominaux manquants (P).** Méplats à 13 mm de l'axe et trou radial à 9 mm de la face : valeurs déjà utilisées par le modèle de comparaison. Les
 nominaux d'épaulement restent à donner.
 
 ## Niveau 1 : maquette non motorisée
-On ne mesure aucune pièce usinée : on vérifie que les termes du budget existent et sont tenus. Essais à la main, à faire valider avant exécution.
+On ne mesure aucune pièce usinée : on vérifie que chaque jeu est tenu, avec les [efforts de maintien](README.md) calculés. Essais à la main, à faire valider avant exécution.
 
 | Fonction préparée | Jalon (P) | Raison |
 |---|---|---|
 | Diamètres, coaxialité | broche pièce : boucle 0, +5, 0, −5, 0 N à la face ; retour à ±5 µm, sans palier de jeu | ±5 µm au rayon = reprise de contact supposée au budget |
-| Longueurs, épaulement, voile | même boucle, axiale, sur la broche et sur chaque vis | jeu axial calculé : ±40 µm par palier non préchargé, soit 0,08 au total |
+| Longueurs, épaulement, voile | même boucle, axiale, sur la broche et sur chaque vis | jeu axial calculé : ±40 µm pour un 6806, ±28 µm pour un 688, non préchargés ; écrou ±75 µm |
 | Diamètres, positions | même boucle au bec, en X, Y, Z ; retour à ±10 µm | trois axes en série |
 | Entraînement par méplats | C indexé 10 fois du même côté puis freiné : ±20 µm à r = 15 | moins de la moitié de ±50 ; courroie libre calculée à ±39 |
 | Coaxialité après reprise | étalon repris et dégauchi 10 fois : battement ≤ 0,02 | reste supposé au budget |
@@ -56,12 +56,18 @@ Seulement après les portes G4 à G6 de [validation](../../docs/04-validation.md
 
 | Cotes | Jalon (P) | Raison (C, jeux tenus, central) |
 |---|---|---|
-| Diamètres, alésages | écart ≤ ±0,10 **et** étendue des 3 pièces ≤ 0,05 | pire cas calculé 88 à 90 µm : au-delà de 0,10, un terme est faux ou oublié |
-| Longueurs, méplats, positions | ±0,05 dès ce niveau | pire cas calculé 39 à 50 µm |
-| Coaxialité au même serrage ; perpendicularité | Ø0,05 ; 0,05 dès ce niveau | pire cas 24 ; 26 µm |
+| Diamètres, alésages | écart ≤ ±0,10 **et** étendue des 3 pièces ≤ 0,05 | entre le reste quadratique (36 à 39) et le pire cas (126 à 133) : voir ci-dessous |
+| Longueurs, méplats, positions | ±0,05 dès ce niveau | reste quadratique 18 à 26 µm ; pire cas 65 à 77 µm, donc non garanti ; assise des longueurs 15 et 25 inconnue |
+| Coaxialité au même serrage ; perpendicularité | Ø0,05 ; 0,05 dès ce niveau | pire cas 24 ; 43 µm |
 | Coaxialité après reprise | Ø0,10 | pire cas 51 µm, avec dégauchissage |
 | Appairage | l'arbre témoin entre dans les 3 alésages | fonction, pas chiffre |
 | Angle 45° | mesuré et publié, sans seuil | foret et indexage inconnus |
+
+**Jalon ±0,10 : raison revue.** La première version disait qu'au-delà de 0,10 un terme est forcément faux. C'est inexact : la passe A et
+la passe B apportent chacune leur aléa, et le pire cas atteint 0,13. Le jalon n'est pas élargi pour autant. ±0,10 vaut environ
+2,6 fois le reste quadratique : un écart supérieur est peu attendu si les termes sont indépendants, et impose de chercher le terme en
+cause avant de continuer. L'étendue ≤ 0,05 teste la dispersion, seule part qu'aucune correction n'enlève. Entre ±0,05 et
+±0,10, le jalon est passé mais la pièce est **non conforme**.
 
 ## Niveau 3 : machine finale
 Toutes les tolérances finales ci-dessus. Accepter seulement si écart mesuré + U ≤ tolérance, avec U ≤ 0,025 mm : pas de pied à coulisse

@@ -2,14 +2,17 @@
 # SPDX-License-Identifier: GPL-3.0-only
 """Budget d'erreur par cote finie des pieces temoins (docs/11), chaine L10. Aucune valeur n'est mesuree.
 Unites : um, demi-largeur, sur la cote ecrite (effet radial x 2 sur un diametre). Angle : um sur 10 mm.
-Donnees : couples.csv (un etat ecrit par couple cote-terme), chaine.py (jeux), ../modules/metrologie/modele.py (U).
+Donnees : couples.csv (un etat par couple), chaine.py (jeux), ../modules/metrologie/modele.py (U).
+Controle : composants.csv (termes attendus), termes.csv (classes, bornes), matrice.csv (exclusions interdites), exclusions.empreinte.
 
     budget.py             table ; 0 = table complete (PAS une acceptation), 2 = table incomplete
     budget.py --strict    1 tant qu'une cote n'est pas PASS
     budget.py --detail    chaque terme de chaque cote, avant et apres correction
     budget.py --ecartes   exclusions et leur justification
+    budget.py --empreinte  empreinte des exclusions actuelles (a enregistrer APRES relecture)
     budget.py --autotest  defauts injectes"""
 import csv
+import hashlib
 import math
 import re
 import sys
@@ -45,8 +48,13 @@ TERMES = {
     "passe": ("plus petite passe enlevable", "H"),
 }
 # Fourchettes du budget L10 (bas, haut), um machine ; centre = moyenne geometrique, simple convention.
-L10 = dict(th_m=(20, 100), fr=(10, 50), geo=(20, 50), grav=(17, 17), pas=(5, 50), orig=(10, 50), r_out=(5, 25),
+L10 = dict(th_m=(20, 100), fr=(10, 50), geo=(20, 50), grav=(17, 17), pas=(5, 50), r_out=(5, 25),
            usure=(2, 10), bav=(2, 10), repr=(50, 100))
+# Origine et repose de la cartouche au bec (um, demi-largeur), PARAMETRE. Le module tete est en cours de correction : reporter
+# ici ses valeurs quand elles seront fixees (solutions.csv, erreur_piece_um ; une difference est signalee, pas bloquante).
+TPO = {"TPO-1": (8, 67, 141), "TPO-5": (21, 38, 107)}
+ORIGINE = dict(non_refaite=tuple(f(x[i] for x in TPO.values()) for i, f in enumerate((min, max, max))),   # enveloppe
+               refaite=metro.triplet("MET-3", "long"))              # palpage : incertitude du contact et de l'etalon
 SERR = (0.0, 2.5, 5.0)
 REP = (2.0, 5.0, 15.0)                        # H, par direction, liaisons plaquees
 HPTE_MM = (0.02, 0.05, 0.20)                  # H : ecart de hauteur de l'arete a l'axe C
@@ -72,13 +80,13 @@ def cote(nom, nominal, typ, tol, corr, axe, bp, fl, mesure, alpha=None):
 
 COTES = {
     "T1-D25": cote("Ø25", 25, "diametre", TOL, "passe", "X", 0, "chariot", "ext", LAITON),
-    "T1-L15": cote("longueur 15", 15, "lineaire", TOL, "passe", "Z", 0, "dressage", "long", LAITON),
+    "T1-L15": cote("longueur 15", 15, "lineaire", TOL, "passe", "Z", 0, "dressage", "total", LAITON),
     "T1-A6": cote("alésage Ø6", 6, "diametre", TOL, "passe", "X", 0, "alesage", "int", LAITON),
     "T1-ED": cote("épaulement, diamètre", -25, "diametre", None, "passe", "X", 0, "chariot", "ext", LAITON),
     "T1-EL": cote("épaulement, longueur", -15, "lineaire", None, "passe", "Z", 0, "dressage", "long", LAITON),
     "T1-ER": cote("épaulement, rayon de raccord", None, "lineaire", None, "aucune", "X", 0, None, "long", LAITON),
     "T2-D30": cote("Ø30", 30, "diametre", TOL, "passe", "X", 0, "chariot", "ext", ALU),
-    "T2-L25": cote("longueur 25", 25, "lineaire", TOL, "passe", "Z", 0, "dressage", "long", ALU),
+    "T2-L25": cote("longueur 25", 25, "lineaire", TOL, "passe", "Z", 0, "dressage", "total", ALU),
     "T2-A8": cote("alésage Ø8", 8, "diametre", TOL, "passe", "X", 0, "alesage", "int", ALU),
     "T2-MD": cote("méplats, distance à l'axe", -15, "lineaire", None, "passe", "Z", 90, "Z90", "plat", ALU),
     "T2-ML": cote("méplats, longueur", -25, "lineaire", None, "passe", "X", 90, "X90", "long", ALU),
@@ -94,8 +102,37 @@ COTES = {
     "G-COAX2": cote("coaxialité après reprise (diamétrale)", None, "diametre", None, "reglage", "X", 0, None, "coax"),
     "G-PERP": cote("perpendicularité face/axe (sur 30 mm)", None, "lineaire", None, "reglage", "Z", 0, "dressage", "perp"),
 }
+# cote : (operation, cle de matrice.csv ; longueur de la surface engendree, mm, pour le reste de forme de geo)
+OPERATIONS = {
+    "T1-D25": ("tournage_diametre", 15),
+    "T1-L15": ("longueur_totale", 25),
+    "T1-A6": ("tournage_diametre", 15),
+    "T1-ED": ("tournage_diametre", 15),
+    "T1-EL": ("tournage_longueur", 25),
+    "T1-ER": ("raccord", 0),
+    "T2-D30": ("tournage_diametre", 25),
+    "T2-L25": ("longueur_totale", 30),
+    "T2-A8": ("tournage_diametre", 25),
+    "T2-MD": ("fraisage", 25),
+    "T2-ML": ("fraisage", 15),
+    "T2-MA": ("fraisage_angulaire", 25),
+    "T2-PD": ("percage_diametre", 0),
+    "T2-PP": ("percage_position", 15),
+    "T2-PZ": ("percage_profondeur", 10),
+    "T2b-ANG": ("percage_angle", 0),
+    "T2b-PD": ("percage_diametre", 0),
+    "T2b-PP": ("percage_position", 15),
+    "T2b-PZ": ("percage_profondeur", 10),
+    "G-COAX1": ("coaxialite", 0),
+    "G-COAX2": ("coaxialite_reprise", 0),
+    "G-PERP": ("perpendicularite", 0),
+}
 ATTENDUES = ("T1-D25 T1-L15 T1-A6 T1-ED T1-EL T1-ER T2-D30 T2-L25 T2-A8 T2-MD T2-ML T2-MA T2-PD T2-PP T2-PZ T2b-ANG "
              "T2b-PD T2b-PP T2b-PZ G-COAX1 G-COAX2 G-PERP").split()
+
+
+for _k, (_o, _l) in OPERATIONS.items():
+    COTES[_k].update(operation=_o, longueur=_l)
 
 
 # ---------------- completude : rien n'est jamais ajoute a la place de l'auteur ----------------
@@ -116,49 +153,109 @@ def lire(lignes):
 
 def lignes_csv(chemin=ICI/"couples.csv"):
     with open(chemin, newline="") as f:
-        return list(csv.DictReader(f))
+        lignes = list(csv.DictReader(f))
+    for n, r in enumerate(lignes, 2):
+        if None in r or None in r.values():
+            print(f"TABLE INCOMPLETE\n{chemin} ligne {n} : nombre de colonnes incorrect")
+            sys.exit(2)
+    return lignes
 
 
 def manquants(couples, cotes, termes):
     return [(c, t) for c in cotes for t in termes if (c, t) not in couples]
 
 
-def verifier(lignes, cotes=None, termes=None):
+def table(nom):
+    return lignes_csv(ICI/nom)
+
+
+def termes_attendus():
+    """Termes derives des composants et liaisons ; chaque composant doit exister dans sa source."""
+    att, err = set(), []
+    for r in table("composants.csv"):
+        att |= set(r["termes"].split())
+        if r["cle"] not in (ICI.parents[1]/r["source"]).read_text():
+            err.append(f"composant {r['composant']} : {r['cle']} introuvable dans {r['source']}")
+    return att, err
+
+
+def empreinte(lignes):
+    x = sorted((r["cote"], r["terme"], r["justification"].strip()) for r in lignes if r["etat"] == "exclu")
+    return hashlib.sha256(repr(x).encode()).hexdigest()
+
+
+def lire_empreinte():
+    return dict(l.split(" : ", 1) for l in (ICI/"exclusions.empreinte").read_text().splitlines() if " : " in l)
+
+
+def ecart_tpo():
+    """Valeurs du module tete changees depuis leur report dans TPO (signale seulement)."""
+    with open(ICI.parent/"modules"/"tete-porte-outil"/"solutions.csv", newline="") as f:
+        la = {r["id"]: tuple(r["erreur_piece_um_"+k] for k in ("bas", "central", "haut")) for r in csv.DictReader(f)}
+    return [f"{k} : module tete {la.get(k)}, budget {x}" for k, x in TPO.items() if la.get(k) != tuple(map(str, x))]
+
+
+def verifier(lignes, cotes=None, termes=None, val=None, res=None):
     cotes, termes = COTES if cotes is None else cotes, TERMES if termes is None else termes
+    val, res = val or valeur, res or residu
     couples, doublons = lire(lignes)
+    regles = {r["terme"]: r for r in table("termes.csv")}
+    matrice = {r["operation"]: r for r in table("matrice.csv")}
     err = [f"{c}/{t} : écrit deux fois" for c, t in doublons]
+    attendus, e = termes_attendus()
+    err += e
+    for nom, s in (("la table TERMES", set(termes)), ("termes.csv", set(regles)), ("couples.csv", {t for _, t in couples})):
+        err += [f"terme {t} attendu (composants.csv) mais absent de {nom}" for t in sorted(attendus-s)]
+        err += [f"terme {t} de {nom} sans composant d'origine" for t in sorted(s-attendus)]
     if sorted(cotes) != sorted(ATTENDUES):
         err.append("liste des cotes différente de la liste attendue")
     err += [f"{c}/{t} : ni chiffré, ni inconnu, ni exclu" for c, t in manquants(couples, cotes, termes)]
+    if empreinte(lignes) != lire_empreinte()["sha256"]:
+        err.append("exclusions modifiées depuis l'empreinte enregistrée : à relire, puis enregistrer")
     usage = {}
     for (c, t), r in couples.items():
-        if c not in cotes or t not in termes:
+        if c not in cotes or t not in termes or t not in regles:
             err.append(f"{c}/{t} : cote ou terme sans définition")
             continue
         j, etat, cl = (r["justification"] or "").strip(), r["etat"], r["classe"] or ""
+        op = matrice[OPERATIONS[c][0]]
+        propres = dict(x.split(":") for x in op["classes_propres"].split())
         if len(j) < 25 or len(j.split()) < 5 or GENERIQUE.search(j):
             err.append(f"{c}/{t} : justification vide ou générique")
         usage.setdefault(j.lower(), set()).add(t)
         if etat not in ("chiffre", "inconnu", "exclu"):
             err.append(f"{c}/{t} : état {etat!r} inconnu")
-        elif etat == "exclu" and cl:
-            err.append(f"{c}/{t} : exclu mais classé")
-        elif etat != "exclu" and cl not in CLASSES:
-            err.append(f"{c}/{t} : classe de répétabilité absente")
-        elif etat != "exclu" and (cl == "C") != (t in JEU):
-            err.append(f"{c}/{t} : la classe C est celle des jeux, et d'eux seuls")
-        elif etat == "chiffre":
-            try:
-                x = valeur(t, cotes[c])
-                assert len(x) == 3 and 0 <= x[0] <= x[1] <= x[2] and x[2] > 0
-                if cl == "P":
-                    y = residu(t, cotes[c])
-                    assert len(y) == 3 and all(0 <= a <= b for a, b in zip(y, x))
-            except (KeyError, TypeError, ValueError, AssertionError):
-                err.append(f"{c}/{t} : chiffré sans valeur calculable")
+            continue
+        if etat == "exclu":
+            if cl:
+                err.append(f"{c}/{t} : exclu mais classé")
+            if t in op["obligatoires"].split():
+                err.append(f"{c}/{t} : exclusion interdite pour {op['operation']}")
+            continue
+        if cl not in propres.get(t, regles[t]["classes"]).split():
+            err.append(f"{c}/{t} : classe {cl!r} non permise")
+        if etat == "chiffre":
+            err += controler_valeur(c, t, cotes[c], cl, regles[t], val, res)
     err += [f"justification partagée par plusieurs termes ({', '.join(sorted(s))}) : générique"
             for s in usage.values() if len(s) > 1]
     return err+chaine.controler_jeux()
+
+
+def controler_valeur(cid, t, c, cl, regle, val, res):
+    """Ordre, bornes physiques (um) et residu plausible. Une valeur en mm sort par le bas, en nm par le haut."""
+    try:
+        x = val(t, c)
+        if not (len(x) == 3 and 0 <= x[0] <= x[1] <= x[2]):
+            return [f"{cid}/{t} : triplet non ordonné"]
+        if not (float(regle["central_min"]) <= x[1] <= float(regle["central_max"]) and x[2] <= float(regle["haut_max"])):
+            return [f"{cid}/{t} : {x[1]:.3g} (haut {x[2]:.3g}) hors bornes physiques, unité à vérifier"]
+        if cl == "P":
+            y = res(t, c)
+            if not (len(y) == 3 and all(0 <= a <= b for a, b in zip(y, x)) and y[1] >= .01*x[1]):
+                return [f"{cid}/{t} : résidu {y} incohérent avec {x}"]
+    except (KeyError, TypeError, ValueError):
+        return [f"{cid}/{t} : chiffré sans valeur calculable"]
+    return []
 
 
 # ---------------- valeurs ----------------
@@ -185,7 +282,7 @@ def valeur(t, c):
         r = abs(c["nominal"])/2
         return tuple(2000*(math.hypot(r, d)-r) for d in HPTE_MM)
     if t == "repr":
-        return trois(t)                                          # deja diametral
+        return trois(t)                                          # faux-rond total = 2 x excentration = cote diametrale
     if t in JEU:
         if typ == "angle":
             return tuple(chaine.jeu_angle(t, i) for i in range(3))
@@ -197,6 +294,8 @@ def valeur(t, c):
         return fois((10.0 if typ == "angle" else 30.0)/BRAS_ANGLE, trois(t))
     if t == "fl":
         return fois(k, FLECHE[c["fl"]])
+    if t == "orig":
+        return fois(k, ORIGINE["non_refaite"])
     return fois(k, SERR if t == "serr" else REP if t == "rep" else trois(t))
 
 
@@ -211,19 +310,32 @@ def residu(t, c):
         return tuple(1000*c["alpha"]*abs(c["nominal"])*d for d in DT_MES)
     if t == "pas":
         return fois(k, DEMI_PAS)
+    if t == "geo":                                               # forme : pente x longueur (diametre : +/- pente x L)
+        return tuple(x/BRAS_ANGLE*c["longueur"] for x in trois(t))
     raise KeyError(t)
 
 
 ZERO = (0.0, 0.0, 0.0)
+MAINTIEN = chaine.maintien()
+
+
+def occurrences(t, c, cl):
+    """Apres correction, l'ecart vaut alea(passe B) - alea(passe A mesuree) : deux tirages d'un terme variable.
+    fl, th_m, th_p, pas, geo : residu deja defini comme une difference entre les deux passes, une fois.
+    Degauchissage (repr) : lu sur etalon avant la coupe, une fois. Majorant pour usure et serrage, en partie communs."""
+    lu_sur_piece = c["corr"] in ("passe", "suivante") or c["mesure"] == "perp"
+    return 2 if lu_sur_piece and cl in "VC" else 1
 
 
 def apres(t, c, cl, tenu):
     """tenu : jeux tenus par poids, precharge ou approche unique (condition NON demontree), et prise reglable."""
     x = valeur(t, c)
     if cl == "C":
-        return ZERO if tenu else x
+        return ZERO if tenu and t in MAINTIEN else x             # pas d'effort de maintien publie : pas de credit
     if cl == "K":
         return REGLAGE if tenu else x
+    if t == "orig" and cl == "V":
+        return ORIGINE["refaite"]                                # refaite a chaque repose ; ne vaut que si elle l'est
     if c["corr"] == "aucune" or cl in "VM":
         return x
     return ZERO if cl == "R" else residu(t, c)
@@ -242,8 +354,9 @@ def evaluer(cid, couples):
         elif r["etat"] == "chiffre":
             if cl != "M":
                 res["sans"].append((t, valeur(t, c)))
-            res["tenu"].append((t, apres(t, c, cl, True)))
-            res["libre"].append((t, apres(t, c, cl, False)))
+            for _ in range(occurrences(t, c, cl)):
+                res["tenu"].append((t, apres(t, c, cl, True)))
+                res["libre"].append((t, apres(t, c, cl, False)))
     u = metro.u_budget(c["mesure"])
     for cas in ("sans", "tenu", "libre"):
         # U deja dans la somme si la cote est corrigee : on ne la retire pas deux fois pour prononcer un FAIL
@@ -280,7 +393,7 @@ def main(argv):
     n = {e: sum(r["etat"] == e for r in lignes) for e in ("chiffre", "inconnu", "exclu")}
     print(f"{len(COTES)} cotes x {len(TERMES)} termes = {len(lignes)} couples ecrits : {n}")
     print("Q quadratique / P pire cas, um, valeurs centrales ; [Q bas - P haut]. Aucune mesure.")
-    print("tenus : jeux tenus et prise reglable (conditions NON demontrees) ; libres : jeux variables, L10 sans precharge.\n")
+    print("tenus : SI tous les efforts de maintien ci-dessous sont demontres et la prise reglable (NON demontre) ; libres : jeux variables, L10 sans precharge.\n")
     print("| Cote | Correction | Sans correction | Corrigée, jeux tenus | Corrigée, jeux libres | Inconnus restants | Si ±50 : sans / tenus / libres | Verdict |")
     print("|---|---|---|---|---|---|---|---|")
     fmt = lambda s: f"{s[1][0]:.0f} / {s[1][1]:.0f} [{s[0][0]:.0f} - {s[2][1]:.0f}]"
@@ -300,21 +413,31 @@ def main(argv):
             te, li = dict(r["tenu"]), dict(r["libre"])
             for t, x in r["sans"]+[(t, None) for t in te if t in ("mes", "passe")]:
                 f = lambda y: "-" if y is None else "/".join(f"{a:.1f}" for a in y)
-                print(f"      {t:6s}{couples[cid, t]['classe']:3s}{f(x):>20s}  tenus {f(te[t]):>18s}  libres {f(li[t]):>18s}")
+                print(f"      {t:6s}{couples[cid, t]['classe']:3s}{f(x):>20s}  tenus {f(te[t]):>18s}  libres {f(li[t]):>18s}  x{occurrences(t, c, couples[cid, t]['classe'])}")
     print("\nPied a coulisse au lieu du micrometre (corrigee, jeux tenus, central Q / P) :")
     for cid in ("T1-D25", "T1-A6", "T2-D30"):
         vals = [x for t, x in evaluer(cid, couples)["tenu"] if t != "mes"]
         u = metro.triplet("MET-0", COTES[cid]["mesure"])
         s = sommes(vals+[u])
         print(f"  {cid} : {s[1][0]:.0f} / {s[1][1]:.0f} ; limite d'acceptation avec ce pied 50 - {u[1]:.0f} = {50-u[1]:.0f}")
-    print("\nEffort minimal qui garde chaque jeu plaque sous 5 N (statique, sans frottement ; a comparer a une mesure) :")
-    for nom, x in chaine.seuils():
-        print(f"  {nom} : {x:.1f} N ({x/chaine.G:.2f} kg)")
+    print("\nEffort de maintien a depasser sous 5 N, bas / central / haut (statique ; aucun n'est mesure) :")
+    for t, l in MAINTIEN.items():
+        for nom, x, u in l:
+            print(f"  {t:5s}{nom} : " + (f"{x[1]:.2f}" if x[0] == x[2] else " / ".join(f"{a:.1f}" for a in x))+f" {u}")
+    print("\nOrigine d'outil (um, demi-largeur au bec) : "
+          + " ; ".join(f"{k} "+"/".join(f"{a:.0f}" for a in x) for k, x in ORIGINE.items()))
+    for m in ecart_tpo():
+        print("  ATTENTION "+m)
+    print(f"Exclusions : {empreinte(lignes)[:16]}..., {lire_empreinte()['statut']}")
     if "--ecartes" in argv:
         for r in lignes:
             if r["etat"] == "exclu":
                 print(f"  {r['cote']:8s}{r['terme']:7s}{r['justification']}")
     return 1 if "--strict" in argv and any(x != "PASS" for x in verdicts) else 0
+
+
+def regle_p(lignes, t):
+    return any(r["terme"] == t and r["classe"] == "P" and r["etat"] == "chiffre" for r in lignes)
 
 
 def autotest():
@@ -342,10 +465,29 @@ def autotest():
     # 4. etats et classes
     assert verifier(change("T1-D25", "flu", etat="chiffre"))                 # inconnu declare chiffre sans valeur
     assert verifier(change("T1-D25", "roul", classe=""))
-    assert verifier(change("T1-D25", "roul", classe="V"))                    # un jeu porte la condition C
     assert verifier(change("T1-D25", "fr", classe="R"))
     assert verifier(change("T1-D25", "roul", etat="oubli"))
     assert verifier(base+[base[0]])                                          # doublon
+    trouve = lambda err, *mots: any(all(m in e for m in mots) for e in err)
+    # B3a. terme retire A LA FOIS de TERMES et du CSV, pour chaque terme
+    for t in TERMES:
+        assert trouve(verifier([r for r in base if r["terme"] != t], termes={k: x for k, x in TERMES.items() if k != t}),
+                      f"terme {t} attendu", "TERMES"), t
+    # B3b. exclusion mensongere, bien redigee : la matrice et l'empreinte la refusent separement
+    faux = change("T1-D25", "roul", etat="exclu", classe="", justification="le jeu de la broche pièce ne change pas le diamètre obtenu en tournage")
+    assert trouve(verifier(faux), "T1-D25/roul", "exclusion interdite") and trouve(verifier(faux), "empreinte")
+    assert trouve(verifier(change("T1-D25", "c", justification="une autre raison assez longue, jamais relue par personne")), "empreinte")
+    # B3c. termes variables ou partiels reclasses repetables
+    for t in ("fl", "usure", "vib", "flu"):
+        assert trouve(verifier(change("T1-D25", t, classe="R")), f"T1-D25/{t}", "non permise"), t
+    assert trouve(verifier(change("T1-L15", "repr_z", classe="R")), "non permise")
+    assert trouve(verifier(change("T1-D25", "geo", classe="R")), "non permise")
+    # B3d. unites fausses, terme par terme : mm au lieu de um, puis nm
+    for t in {r["terme"] for r in base if r["etat"] == "chiffre"}:
+        for k in (.001, 1000):
+            assert trouve(verifier(base, val=lambda u, c: fois(k if u == t else 1, valeur(u, c))), f"/{t} :", "hors bornes"), (t, k)
+        if regle_p(base, t):
+            assert trouve(verifier(base, res=lambda u, c: fois(.001 if u == t else 1, residu(u, c))), f"/{t} :", "résidu"), t
     # 5. jugement : un inconnu n'est jamais un zero
     assert juger([(0, 0, 1)], ["flu"], 50, 0, 10) == "BLOCKED"
     assert juger([(1, 2, 3)], [], 50, 0, 10) == "PASS" and juger([(60, 60, 60)], [], 50, 0, 10) == "FAIL"
@@ -359,6 +501,15 @@ def autotest():
     assert abs(valeur("hpte", d)[1]-1000*.05**2/12.5) < 1e-3                 # dh2/R sur le diametre
     assert abs(valeur("th_p", COTES["T2-D30"])[2]-6.9) < 1e-6                # 23e-6 x 30 mm x 10 K
     assert apres("roul", d, "C", True) == ZERO and apres("roul", d, "C", False) == valeur("roul", d)
+    # 7. deux tirages apres correction ; conicite ; pas de credit sans effort de maintien publie
+    n = [t for t, _ in evaluer("T1-D25", couples)["tenu"]]
+    assert n.count("rep") == n.count("usure") == 2 and n.count("fl") == n.count("mes") == 1
+    assert [t for t, _ in evaluer("G-COAX1", couples)["tenu"]].count("rep") == 1
+    assert abs(residu("geo", d)[1]-math.sqrt(1000)/80*15) < 1e-6
+    assert "repr_z" in evaluer("T1-L15", couples)["inc_avec"]
+    garde = MAINTIEN.pop("c")
+    assert apres("c", COTES["T2-MA"], "C", True) == valeur("c", COTES["T2-MA"])
+    MAINTIEN["c"] = garde
     chaine.autotest()
     metro.autotest()
     print("autotest budget : PASS")
@@ -367,5 +518,7 @@ def autotest():
 if __name__ == "__main__":
     if "--autotest" in sys.argv:
         autotest()
+    elif "--empreinte" in sys.argv:
+        print(empreinte(lignes_csv()))
     else:
         sys.exit(main(sys.argv[1:]))

@@ -3,46 +3,35 @@
 """Jeux de la chaine L10 ramenes au point de coupe, par direction machine. mm en entree, um (demi-largeur) en sortie.
 Convention : ../conventions/jeux.py (jeu total). Bras : cad/modules/interfaces.py. Aucune valeur mesuree.
 Corps rigides, pire cas geometrique. Repere machine : X table, Y colonne, Z vertical."""
-import ast
 import sys
 from pathlib import Path
 
 sys.dont_write_bytecode = True
 ETUDES = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ETUDES/"conventions"), str(ETUDES.parent/"cad"/"modules")]
+import hypotheses as H  # noqa: E402
 import interfaces as I  # noqa: E402
-from jeux import angulaire, axial_depuis_radial, demi, deux_paliers  # noqa: E402
+from jeux import angulaire, demi, deux_paliers  # noqa: E402
 
-MODELE = ETUDES/"comparaison-architectures"/"modele.py"
-# Jeu TOTAL (favorable, central, defavorable), mm : copie de JEUX du modele de comparaison ; controler_jeux() compare.
-JEUX = dict(patin=(.002, .005, .015), vis=(.005, .02, .10), rlt=(.003, .01, .03), courroie_c=(.05, .10, .25))
-# Ecarts admis avec le modele : cle -> raison ecrite.
-ECARTS = dict(rotule="rotules presentes seulement dans les tripodes F et G ; ce budget decrit la chaine serie L10")
-
-# Le modele de comparaison applique le jeu RADIAL aussi dans l'axe des roulements ; ici : jeu axial de la convention.
-# Diametres de bille (mm), H : 6806 (broche piece, Bp, Bo) et 608 (vis) comme les modules porte-piece et guidages ; 6001 suppose.
-BILLE = dict(roul=3.969, rbp=3.969, rbo=3.969, rout=4.762, pvis=3.969)
+# Jeux TOTAUX communs (mm) : une seule source, conventions/hypotheses.py. Rien n'est recopie ici.
+JEUX = dict(patin=H.JEU["patin"], vis=H.JEU["ecrou_tr8"], rlt=H.JEU["roulement_radial"], courroie_c=H.JEU["courroie_primitif"])
+NON_UTILISES = dict(rotule="rotules presentes seulement dans les tripodes ; ce budget decrit la chaine serie L10")
+ROULEMENT = dict(roul="r6806", rbp="r6806", rbo="r6806", rout="r6001", pvis=H.PALIER_VIS)
 
 v = I.v
 Z_BP, FACE, LO = v("porte_piece", "bp_z"), v("porte_piece", "face_finie_z"), v("porte_outil", "pointe_sous_bo")
 PC1, PC2 = v("porte_piece", "broche_paliers_z")
 RAYON = v("commun", "piece_d")/2
 F = v("commun", "effort_N")
-G = 9.81
 
 
-def jeux_du_modele():
-    """Lit JEUX dans modele.py sans l'executer (numpy inutile)."""
-    for n in ast.parse(MODELE.read_text()).body:
-        if isinstance(n, ast.Assign) and getattr(n.targets[0], "id", "") == "JEUX":
-            return {k.arg: ast.literal_eval(k.value) for k in n.value.keywords}
-    raise ValueError("JEUX introuvable dans modele.py")
-
-
-def controler_jeux(ici=None, modele=None):
-    ici, modele = ici or JEUX, modele or jeux_du_modele()
-    return [f"jeu {k} : budget {ici.get(k)} / modele {modele.get(k)}, ecart non explique"
-            for k in sorted(set(ici) | set(modele)) if ici.get(k) != modele.get(k) and not ECARTS.get(k)]
+def controler_jeux(source=None):
+    """Tout jeu commun est utilise ou ecarte avec une raison ; memes valeurs que la source."""
+    source = source or H.JEU
+    pris = dict(patin="patin", ecrou_tr8="vis", roulement_radial="rlt", courroie_primitif="courroie_c")
+    err = [f"jeu commun {k} ni utilise ni ecarte" for k in source if k not in pris and not NON_UTILISES.get(k)]
+    err += [f"jeu {k} different de la source commune" for k, n in pris.items() if source.get(k) != JEUX[n]]
+    return err+([] if F == H.EFFORT_FINITION else ["effort des interfaces different de l'effort commun"])
 
 
 def bascule(j, entraxe, distance):
@@ -52,7 +41,7 @@ def bascule(j, entraxe, distance):
 
 def axial(palier, i):
     """Demi-largeur (um) suivant l'axe d'un arbre arrete par ses roulements a gorge, jeu axial tire du jeu radial."""
-    return deux_paliers(axial_depuis_radial(JEUX["rlt"][i], BILLE[palier]), 1.0, 0.0, axial=True)
+    return deux_paliers(H.axial(ROULEMENT[palier], i), 1.0, 0.0, axial=True)
 
 
 def bras():
@@ -73,7 +62,7 @@ def jeu(terme, axe, bp, i, r=RAYON, h=FACE):
     hx, hy = hp-v("guidages", "x_z"), hp-v("guidages", "y_z")
     if terme == "vis":
         return demi(JEUX["vis"][i])
-    if terme == "pvis":                                  # 608 : jeu axial, transmis tel quel a l'axe
+    if terme == "pvis":                                  # palier de vis : jeu axial, transmis tel quel a l'axe
         return axial("pvis", i)
     if terme == "pat":
         return {"X": bascule(jp, B["gx"], hx)+deux_paliers(jp, B["yy"], B["ydep"])+bascule(jp, B["yx"], hy)
@@ -103,25 +92,45 @@ def jeu_angle(terme, i, base=10.0):
             "rbo": lambda: bascule(jr, B["bo"], base), "rout": lambda: bascule(jr, B["o"], base)}[terme]()
 
 
-def seuils():
-    """Effort minimal qui garde chaque jeu plaque sous F, statique, sans frottement ni dynamique."""
+FROTTEMENT = (1.2, 4.0, 8.0)                  # N, H : guidages d'un axe (module guidages-transmissions)
+
+
+def maintien():
+    """terme -> [(description, (bas, central, haut), unite)] : effort a depasser pour que le jeu reste plaque sous F.
+    Statique, sans choc. Un jeu absent de cette table n'est jamais annonce tenu."""
     B = bras()
-    h = Z_BP+FACE
-    return [
-        ("poids centre de la table X (F suivant X)", F*(h-v("guidages", "x_z"))/(B["gx"]/2)),
-        ("poids centre de l'ensemble Y (F suivant Y)", F*(h-v("guidages", "y_z"))/(B["yy"]/2)),
-        ("poids de l'ensemble Z (F vers le haut)", F),
-        ("effort radial, palier avant de la broche piece", F*(1+(FACE-PC1)/B["c"])),
-        ("effort radial, palier arriere de la broche piece", F*(FACE-PC1)/B["c"]),
-        ("effort radial, palier avant de Bo", F*(1+B["bodep"]/B["bo"])),
-        ("effort radial, palier avant de la broche outil", F*(1+B["odep"]/B["o"])),
-    ]
+    h, m = Z_BP+FACE, lambda x: (x, x, x)
+    pousse = tuple(F+x for x in FROTTEMENT)
+    return {
+        "vis": [("effort permanent sur chaque ecrou (Z : poids de l'ensemble)", pousse, "N")],
+        "pvis": [("precharge axiale des paliers de chaque vis (Z : poids)", pousse, "N")],
+        "pat": [("precharge par patin, axe X", m(F*(h-v("guidages", "x_z"))/(2*B["gx"])), "N"),
+                ("precharge par patin, axe Y", m(F*(h-v("guidages", "y_z"))/(2*B["yy"])), "N"),
+                ("precharge par patin, axe Z", m(F*B["zy"]/(2*B["zz"])), "N")],
+        "roul": [("charge radiale, palier avant de la broche piece", m(F*(1+(FACE-PC1)/B["c"])), "N"),
+                 ("charge radiale, palier arriere de la broche piece", m(F*(FACE-PC1)/B["c"]), "N"),
+                 ("effort axial permanent, broche piece", m(F), "N")],
+        "rbp": [("charge radiale par palier Bp", m(F*(0.5+RAYON/B["bp"])), "N"),
+                ("effort axial permanent, axe Bp", m(F), "N"),
+                ("couple de frein Bp, coupe seule", m(F*(FACE**2+RAYON**2)**.5/1000), "N.m")],
+        "rbo": [("charge radiale, palier avant de Bo", m(F*(1+B["bodep"]/B["bo"])), "N"),
+                ("effort axial permanent, axe Bo", m(F), "N"),
+                ("couple de frein Bo, coupe seule", m(F*LO/1000), "N.m")],
+        "rout": [("charge radiale, palier avant de la broche outil", m(F*(1+B["odep"]/B["o"])), "N"),
+                 ("effort axial permanent, broche outil", m(F), "N")],
+        "c": [("couple de frein C, r = 15", m(F*RAYON/1000), "N.m"),
+              ("soit, au rayon primitif de la poulie", m(F*RAYON/v("transmissions", "c_rayon_poulie")), "N")],
+    }
 
 
 def autotest():
     assert not controler_jeux(), controler_jeux()
-    assert controler_jeux(dict(JEUX, rlt=(.003, .02, .03)))          # divergence detectee
-    assert controler_jeux(dict(JEUX, nouveau=(1, 2, 3)))             # jeu propre au budget sans raison
+    assert controler_jeux(dict(H.JEU, ecrou_tr8=(.005, .02, .10)))   # divergence avec la source commune
+    assert controler_jeux(dict(H.JEU, nouveau=(1, 2, 3)))            # jeu commun nouveau, ignore ici
+    k = maintien()
+    assert set(k) == set(ROULEMENT) | {"vis", "pat", "c"}
+    assert abs(k["roul"][0][1][1]-k["roul"][1][1][1]-F) < 1e-9       # equilibre des forces sur la broche
+    assert abs(k["c"][1][1][1]*v("transmissions", "c_rayon_poulie")-F*RAYON) < 1e-6
     assert abs(jeu("roul", "X", 0, 1)-38.8) < 1e-9                   # valeur de la convention
     # solide sur deux paliers opposes : calcul independant de la formule
     assert abs(jeu("rbo", "X", 0, 1)-1000*(.005+.010/bras()["bo"]*bras()["bodep"])) < 1e-9
@@ -139,5 +148,6 @@ if __name__ == "__main__":
     autotest()
     for t in ("vis", "pvis", "pat", "roul", "rbp", "rbo", "rout"):
         print(t, {(a, bp): [round(jeu(t, a, bp, i), 1) for i in range(3)] for a in "XYZ" for bp in (0, 90)})
-    for n, x in seuils():
-        print(f"{n} : {x:.1f} N ({x/G:.2f} kg)")
+    for t, l in maintien().items():
+        for n, x, u in l:
+            print(f"{t} : {n} : " + " / ".join(f"{a:.2f}" for a in x) + " " + u)
