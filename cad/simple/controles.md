@@ -40,6 +40,6 @@ des articles achetés ; forme réelle du tranchant ; toute coupe.
 1. Montage **refusé** : deux défauts bloquants, huit importants. 2. Bloquants levés, cinq importants de plus.
 3. Axe relu après corrections : **aucun bloquant**, cinq importants. Corrigés : paroi de 0,7 mm portée à 1,2 ; rondelles de roulement ; pièce de réglage imprimée debout ; vis M4 ; guide.
    Le remplacement du ressort central par deux petits ressorts et ces corrections n'ont été relus **que par les contrôles automatiques**.
-4. Retenue Z et serrage : trois passes de l'agent sécurité, voir [axe-z](axe-z.md).
+4. Retenue Z et serrage : cinq passes de l'agent sécurité, voir [axe-z](axe-z.md).
 
 Restent 3,8 mm de plastique derrière les écrous M8 du pivot de la pièce : serrer modérément.

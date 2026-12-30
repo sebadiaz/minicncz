@@ -1954,25 +1954,25 @@ tournage,tournage,-1,23.0,5.4,15,4,-128.7,0.0,225.4,0.0,15.0,hors course
 tournage,tournage,-1,bout,4.5,0,-4,-116.0,0.0,229.5,0.0,0.0,hors course
 tournage,tournage,-1,bout,0.0,0,-4,-116.0,0.0,225.0,0.0,0.0,hors course
 tournage,tournage,1,1.0,9,0,-4,-69.0,0.0,234.0,0.0,0.0,libre
-tournage,tournage,1,1.0,9,0,4,-61.0,0.0,234.0,0.0,0.0,berceau/cable_barreau ; porte_pince/outil
+tournage,tournage,1,1.0,9,0,4,-61.0,0.0,234.0,0.0,0.0,porte_pince/outil
 tournage,tournage,1,1.0,9,-15,-4,-47.3,0.0,229.0,0.0,-15.0,porte_pince/outil
 tournage,tournage,1,1.0,9,-15,4,-39.5,0.0,227.0,0.0,-15.0,porte_pince/outil
 tournage,tournage,1,1.0,9,15,-4,-91.3,0.0,233.2,0.0,15.0,libre
 tournage,tournage,1,1.0,9,15,4,-83.5,0.0,235.2,0.0,15.0,porte_pince/outil
 tournage,tournage,1,1.0,5.4,0,-4,-69.0,0.0,230.4,0.0,0.0,libre
-tournage,tournage,1,1.0,5.4,0,4,-61.0,0.0,230.4,0.0,0.0,berceau/cable_barreau ; porte_pince/outil
+tournage,tournage,1,1.0,5.4,0,4,-61.0,0.0,230.4,0.0,0.0,porte_pince/outil
 tournage,tournage,1,1.0,5.4,-15,-4,-47.3,0.0,225.4,0.0,-15.0,porte_pince/outil
 tournage,tournage,1,1.0,5.4,-15,4,-39.5,0.0,223.4,0.0,-15.0,porte_pince/outil
 tournage,tournage,1,1.0,5.4,15,-4,-91.3,0.0,229.6,0.0,15.0,libre
 tournage,tournage,1,1.0,5.4,15,4,-83.5,0.0,231.6,0.0,15.0,porte_pince/outil
 tournage,tournage,1,3.0,9,0,-4,-71.0,0.0,234.0,0.0,0.0,libre
-tournage,tournage,1,3.0,9,0,4,-63.0,0.0,234.0,0.0,0.0,berceau/cable_barreau ; porte_pince/outil
+tournage,tournage,1,3.0,9,0,4,-63.0,0.0,234.0,0.0,0.0,porte_pince/outil
 tournage,tournage,1,3.0,9,-15,-4,-49.3,0.0,229.0,0.0,-15.0,porte_pince/outil
 tournage,tournage,1,3.0,9,-15,4,-41.5,0.0,227.0,0.0,-15.0,porte_pince/outil
 tournage,tournage,1,3.0,9,15,-4,-93.3,0.0,233.2,0.0,15.0,libre
 tournage,tournage,1,3.0,9,15,4,-85.5,0.0,235.2,0.0,15.0,porte_pince/outil
 tournage,tournage,1,3.0,5.4,0,-4,-71.0,0.0,230.4,0.0,0.0,libre
-tournage,tournage,1,3.0,5.4,0,4,-63.0,0.0,230.4,0.0,0.0,berceau/cable_barreau ; porte_pince/outil
+tournage,tournage,1,3.0,5.4,0,4,-63.0,0.0,230.4,0.0,0.0,porte_pince/outil
 tournage,tournage,1,3.0,5.4,-15,-4,-49.3,0.0,225.4,0.0,-15.0,porte_pince/outil
 tournage,tournage,1,3.0,5.4,-15,4,-41.5,0.0,223.4,0.0,-15.0,porte_pince/outil
 tournage,tournage,1,3.0,5.4,15,-4,-93.3,0.0,229.6,0.0,15.0,libre
@@ -1984,7 +1984,7 @@ tournage,tournage,1,5.0,9,-15,4,-43.5,0.0,227.0,0.0,-15.0,porte_pince/outil
 tournage,tournage,1,5.0,9,15,-4,-95.3,0.0,233.2,0.0,15.0,libre
 tournage,tournage,1,5.0,9,15,4,-87.5,0.0,235.2,0.0,15.0,porte_pince/outil
 tournage,tournage,1,5.0,5.4,0,-4,-73.0,0.0,230.4,0.0,0.0,libre
-tournage,tournage,1,5.0,5.4,0,4,-65.0,0.0,230.4,0.0,0.0,berceau/cable_barreau ; porte_pince/outil
+tournage,tournage,1,5.0,5.4,0,4,-65.0,0.0,230.4,0.0,0.0,porte_pince/outil
 tournage,tournage,1,5.0,5.4,-15,-4,-51.3,0.0,225.4,0.0,-15.0,porte_pince/outil
 tournage,tournage,1,5.0,5.4,-15,4,-43.5,0.0,223.4,0.0,-15.0,porte_pince/outil
 tournage,tournage,1,5.0,5.4,15,-4,-95.3,0.0,229.6,0.0,15.0,libre

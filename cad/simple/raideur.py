@@ -97,22 +97,21 @@ def main():
     print(f"   corniere, 250 N a gauche : {250*55/(3*30**2/6):.0f} MPa ; 2 vis M6 : negligeable")
     # aile horizontale de 20 x 3, trou a 15 du dos ; methode de l'agent securite
     print("   aile de la corniere : " + ", ".join(f"{Q} N : {Q*15.4/(20*3**2/6):.0f} MPa" for Q in (172, 256, 425)))
-    # tete qui pique : centre de gravite au plus 36 mm devant les barres, deux trous Ø10 a 110 mm l'un de l'autre sur une barre Ø8
+    # tete qui pique : centre de gravite au plus 36 mm devant les barres, deux trous Ø12 a 110 mm l'un de l'autre sur une barre M10
     M = P*36
-    print(f"   guide haut : jeu {math.degrees(2/110):.1f} deg ; barre M8 {M/(math.pi*6.47**3/32):.0f} MPa pose, {M*172/P/(math.pi*6.47**3/32):.0f} au choc de 1 mm")
-    # cable 2 mm, boucle de 2 brins, rupture 48 kg par brin (fiche) ; module apparent 40 GPa (hypothese), 160 mm
-    for mou in (10, 30):
-        k = 2*40000*1.5/160
-        fc = 9.81*(1+math.sqrt(1+2*mou/(9.81/k)))
-        print(f"CABLE perceuse de 1 kg, mou {mou} mm : {fc:.0f} N pour 2 brins, rupture 940")
-    # porte-barreau de tournage 0,17 kg, boucle du meme cable ; longueur utile selon l'inclinaison de l'outil
-    choc = lambda m, mou, L: m*9.81*(1+math.sqrt(1+2*mou/(m*9.81/(2*40000*1.5/L))))
-    d = []
-    for bo in (0, 45, -45):
-        a = math.radians(bo)
-        x, z = -24.7*math.cos(a)-22.9*math.sin(a), 24.7*math.sin(a)-22.9*math.cos(a)
-        d.append(math.dist((x, -67.2, z), (-33, -14.5, -83)))
-    print(f"CABLE porte-barreau 0,17 kg, mou 10 mm : {choc(0.17, 10, d[0]):.0f} N, 30 mm : {choc(0.17, 30, d[0]):.0f} N, rupture 940 ; distance outil a 0, 45, -45 : "+", ".join(f"{v:.0f}" for v in d)+" mm")
+    print(f"   guide haut : jeu {math.degrees(2/110):.1f} deg ; barre M10 {M/(math.pi*8.16**3/32)+P/52:.0f} MPa posee, au choc : "+", ".join(f"{h} mm {Q*36/(math.pi*8.16**3/32)+Q/52:.0f}" for h, Q in ((1, 172), (3, 256), (10, 425)))+" (M8, abandonnee : 238 a 1 mm)")
+    # cables 2 mm, boucle de 2 brins (rupture 48 kg par brin, fiche ; 40 GPa et 1,5 mm2 par brin, hypotheses), ancres AU-DESSUS.
+    # Borne haute : collier disparu, chute verticale libre jusqu'a la tension, toute l'energie dans le cable. Traces = ceux de simple.scad
+    bas = [(24.1, -67.1, 29.1), (25, -58, 29.1), (34, -52, 33), (34, -50, 70)]
+    for nom, m, pts in (("porte-barreau, vis a droite", 0.17, bas+[(41, -35, 89), (41, -34, 91)]), ("porte-barreau, vis a gauche", 0.17, bas+[(50, -31, 86), (56.5, -31, 86)]),
+                        ("mini-perceuse 1 kg", 1.0, [(21.5, -68, 81), (41, -34, 90), (41, -34, 91)])):
+        r = []
+        for mou in (3, 5, 10):
+            L = sum(math.dist(a, b) for a, b in zip(pts, pts[1:]))+mou
+            dz, lat = pts[-1][2]-pts[0][2], math.dist(pts[0][:2], pts[-1][:2])
+            z, k, P = max(0, math.sqrt(max(L*L-lat*lat, 0))-dz), 2*1.5*40000/L, m*9.81
+            r.append(f"mou {mou} mm : chute {z:.0f} mm, {P+math.sqrt(P*P+2*k*P*z):.0f} N")
+        print(f"CABLE {nom} : "+" ; ".join(r)+" ; rupture 940 N")
     # arbre a vis : 5 N au bout du brut
     for v, L, D in ((6, 23, 25), (8, 33, 30)):
         I = math.pi*v**4/64

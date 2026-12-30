@@ -37,13 +37,13 @@ Vis M3 de Castorama : possibles, mais à recouper. Le coffret évite ce travail.
 ## Ensuite seulement
 | Liste | Articles | Vérifié chez Castorama | Sans référence |
 |---|---|---|---|
-| [2. Machine manuelle](2-machine-manuelle.csv), axe compris | 65 | 190,22 €, **très partiel** | vis M6 × 80 à filetage partiel, entretoise Ø6, collier inox 30-45, vis M5 × 35, vis M6 × 16, rondelle large M8 Ø24, vis M8 × 60, écrous M3 et M6, pinces ER32 ; plat 40 × 8 à relire |
+| [2. Machine manuelle](2-machine-manuelle.csv), axe compris | 68 | 208,59 €, **très partiel** | vis M6 × 80 à filetage partiel, entretoise Ø6, collier inox 30-45, vis M6 × 16, rondelles larges M8 Ø24 et M10 Ø30, vis M8 × 60, écrous M3 et M6, pinces ER32 ; plat 40 × 8 à relire |
 | [3. Motorisation](3-motorisation.csv), en plus | 8 | 2,99 €, **très partiel** | presque tout ; ni pilotes, ni alimentation, ni sécurité électrique |
 
 ## À mesurer à la réception
 Têtes des vis à bois et M5×50 (≤ 10), rondelles M3 (Ø9) et M8 (Ø15 sous la vis de pivot de l'outil), écrous laiton (bride 22, 4 trous sur Ø16).
 Vis M8×45 : vérifier que la tête hexagonale entre dans le lamage Ø17 avec sa douille, sinon tête cylindrique.
 
-**Retenue Z et montage sur vis** (lignes Z et T de [references.csv](references.csv), toutes vendues par Castorama) : cornière 13,50 €, écrous à frein 7,99, 2 butées caoutchouc 6,58, câble 19,50,
+**Retenue Z et montage sur vis** (barre M10 3,49 €, écrous M10 7,99 et à frein 6,89 ; lignes Z et T de [references.csv](references.csv), toutes vendues par Castorama) : cornière 13,50 €, écrous à frein 7,99, 2 butées caoutchouc 6,58, câble 19,50,
 3 serre-câbles 5,98 (en 2 lots), boulons M8 × 100 à filetage partiel 7,89. Le boulon hexagonal M8 × 100 de Castorama est **entièrement fileté** : à refuser pour cet usage, comme le M6 × 80.
 Mots-clés pour le reste : « vis H M6x80 filetage partiel DIN 931 8.8 », « entretoise acier 6x12x8 », « collier de serrage inox 32-50 », « vis épaulée ISO 7379 8 h8 M6 ».

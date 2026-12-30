@@ -9,7 +9,7 @@ import sys
 from concurrent.futures import ProcessPoolExecutor
 import numpy as np
 import trimesh.transformations as tf
-from controle import CACHE, ICI, solide
+from controle import CACHE, ICI, scad, solide
 import trajectoires as T
 NEZ = {"tournage": 76, "fraisage": 76, "ER40": 82, "mandrin50": 132, "arbreT1": 84, "arbreT2": 84}      # ou commence le brut degage (mors de 12 compris)
 DECALE = 45            # mandrin50 : axe X revisse 45 mm plus loin sur la planche (second jeu de trous, aucune piece changee)
@@ -50,7 +50,9 @@ def tourne(q, cfg, nez, cote):
         if cote < 0:
             for o in ("outil", "porte_barreau", "vis_barreau"):
                 S[o] = S[o].scale((-1, -1, 1))                   # demi-tour autour de l'axe de l'outil (x = 0, y = 0)
-            S["cable_barreau"] = S["cable_barreau"].scale((-1, 1, 1))      # l'ancrage change de cote avec les vis
+            droite = CACHE/"cable_droite.stl"
+            droite.exists() or scad(droite, quel="cable_barreau", mode="tournage", cote_barreau=-1)
+            S["cable_barreau"] = solide(droite)          # vis a droite : ancrage au guide haut
         T.S[(cfg, nez, cote)] = S
     return T.touche((cfg, nez, cote), q)
 

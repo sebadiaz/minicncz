@@ -219,9 +219,9 @@ module noir(n)  if (achats) o(n) color("#3a3d42") children();
 module std(t, a) { echo(str("STD;", t, ";", a)); children(); }
 module tube(d1, d2, l) difference() { cx(d1, l); translate([-1, 0, 0]) cx(d2, l+2); }
 module ecrou_bride(l) difference() { union() { tube(22, 8.1, 3.5); translate([l < 0 ? l : 0, 0, 0]) tube(10.2, 8.1, abs(l)); } for (a = [45:90:315]) rotate([a, 0, 0]) translate([-1, 8, 0]) cx(3.5, 6); }
-module rondelle(d, h) difference() { cylinder(d=d, h=h); translate([0, 0, -1]) cylinder(d=8.4, h=h+2); }
-module ecr_frein() difference() { hexa(13, 8); translate([0, 0, -1]) cylinder(d=8.05, h=11); }
-module ecr(d) difference() { hexa(d == 8 ? 13 : d == 5 ? 8 : 7, d == 8 ? 6.5 : d == 5 ? 4 : 3.2); translate([0, 0, -1]) cylinder(d=d+0.05, h=9); }
+module rondelle(d, h, i=8.4) difference() { cylinder(d=d, h=h); translate([0, 0, -1]) cylinder(d=i, h=h+2); }
+module ecr_frein(d=8) difference() { hexa(d == 10 ? 17 : 13, d); translate([0, 0, -1]) cylinder(d=d+0.05, h=13); }
+module ecr(d) difference() { hexa(d == 10 ? 17 : d == 8 ? 13 : d == 5 ? 8 : 7, d == 10 ? 8.4 : d == 8 ? 6.5 : d == 5 ? 4 : 3.2); translate([0, 0, -1]) cylinder(d=d+0.05, h=11); }
 module vis_v(d, l, tete) { cylinder(d=d-0.25, h=l); translate([0, 0, l]) cylinder(d=tete, h=max(3.6, d*0.9)); }                    // debout, tete en haut
 module et(n) if (piece != "axe" || etape == 0 || n <= etape) { if (piece == "axe" && etape > 0 && n < etape) color("#c9ced4") children(); else children(); }
 module ec(x, y=0, z=0) translate(piece == "axe" ? eclate*[x, y, z] : [0, 0, 0]) children();
@@ -332,18 +332,18 @@ module cote_outil() translate([0, YC+py, HC]) {
   acier("retenue_fixe") {
     std("retenue Z", "plat acier 40 x 8 x 195") translate([0, 0, ZR]) difference() {
       translate([XR, YR, 0]) rotate(atan2(30-YR, -15-XR)) translate([-15, -20, 0]) cube([195, 40, 8]);
-      for (p = [[-15, 30], [15, -30], [XR, YR]]) translate([p[0], p[1], -1]) cylinder(d=9, h=12); }
+      for (p = [[-15, 30, 9], [15, -30, 9], [XR, YR, 11]]) translate([p[0], p[1], -1]) cylinder(d=p[2], h=12); }
     std("retenue Z", "plat acier 40 x 8 x 171") translate([0, 0, ZR2]) difference() {
       translate([XL, YL, 0]) rotate(atan2(30-YL, 15-XL)) translate([-15, -26.2, 0]) cube([171, 40, 8]);
       for (p = [[15, 30], [-15, -30], [XL, YL]]) translate([p[0], p[1], -1]) cylinder(d=9, h=12); }
-    for (k = [[XR, YR, ZR, motorise ? 360 : 320], [XL, YL, ZR2, motorise ? 400 : 360]]) translate([k[0], k[1], k[2]]) {
-      std("retenue Z", str("tige filetee M8 x ", k[3])) translate([0, 0, 18-k[3]]) cylinder(d=8, h=k[3]);
-      std("retenue Z", "ecrou M8") translate([0, 0, -6.55]) ecr(8); std("retenue Z", "ecrou M8 a frein") translate([0, 0, 8.05]) ecr_frein(); } }
+    for (k = [[XR, YR, ZR, motorise ? 365 : 325, 10], [XL, YL, ZR2, motorise ? 400 : 360, 8]]) translate([k[0], k[1], k[2]]) { m = k[4];
+      std("retenue Z", str("tige filetee M", m, " x ", k[3])) translate([0, 0, m+11-k[3]]) cylinder(d=m, h=k[3]);
+      std("retenue Z", str("ecrou M", m)) translate([0, 0, m == 10 ? -8.45 : -6.55]) ecr(m); std("retenue Z", str("ecrou M", m, " a frein")) translate([0, 0, 8.05]) ecr_frein(m); } }
   // sous chaque aile de corniere : 1 mm, rondelle, butee caoutchouc, rondelle, 2 ecrous bloques l'un contre l'autre
-  acier("retenue_ecrous") for (k = [[XR, YR, -19], [XL, YL, -46]]) translate([k[0], k[1], pz-OF-HC+k[2]-1]) {
-    std("retenue Z", "butee caoutchouc de porte Ø30 x 17") translate([0, 0, -1.7-HT]) difference() { cylinder(d=30, h=HT); translate([0, 0, -1]) cylinder(d=8.5, h=30); }
-    for (z = [-1.65, -1.75-HT-1.6]) std("retenue Z", "rondelle M8 large (24)") translate([0, 0, z]) rondelle(24, 1.6);
-    for (n = [1, 2]) std("retenue Z", "ecrou M8") translate([0, 0, -1.8-HT-1.65-n*6.55]) ecr(8); }
+  acier("retenue_ecrous") for (k = [[XR, YR, -19, 10], [XL, YL, -46, 8]]) translate([k[0], k[1], pz-OF-HC+k[2]-1]) { m = k[3];
+    std("retenue Z", "butee caoutchouc de porte Ø30 x 17") translate([0, 0, -1.7-HT]) difference() { cylinder(d=30, h=HT); translate([0, 0, -1]) cylinder(d=m+0.5, h=30); }
+    for (z = [-1.65, -1.75-HT-1.6]) std("retenue Z", m == 10 ? "rondelle M10 large (30)" : "rondelle M8 large (24)") translate([0, 0, z]) rondelle(m == 10 ? 30 : 24, 1.6, m+0.4);
+    for (n = m == 10 ? [1, 2, 3] : [1, 2]) std("retenue Z", str("ecrou M", m)) translate([0, 0, -1.8-HT-1.65-n*(m == 10 ? 8.45 : 6.55)]) ecr(m); }
   c = pz-OF-HC-BP_-ZB;                                                    // centre du chariot Z dans la partie libre
   translate([0, -40.02, 0]) rotate([90, 0, 0]) rotate(90) translate([ZB+BP_+LZ+BM, 0, 0]) mirror([1, 0, 0]) axe(LZ, LZ-c, "z", false, motorise ? 270 : 300, motorise ? 20 : -10);
   if (!motorise) translate([0, -40-ZT, ZB+BP_+LZ+BM]) { translate([0, 0, 12]) mirror([0, 0, 1]) imp("#7a8794", "z_molette", "molette") molette();
@@ -356,32 +356,38 @@ module cote_outil() translate([0, YC+py, HC]) {
         std("outil", "ecrou M5") translate([0, 22.3, 0]) rotate([-90, 0, 0]) ecr(5); } }
     acier("retenue_corniere") {
       std("retenue Z", "corniere acier 30 x 30 x 3, 171 de long") difference() {
-        translate([-85, 0, -46]) { translate([0, -13.1, 0]) cube([171, 3, 30]); translate([131, -40.1, 27]) cube([20, 30, 3]); }
+        translate([-85, 0, -46]) { translate([0, -13.1, 0]) cube([171, 3, 30]); translate([131, -40.1, 27]) cube([25, 30, 3]); }
         for (x = [-15, 15]) translate([x, -20, -30]) cy(9, 20);
         for (x = [-47, 47]) translate([x, -20, -25]) cy(9, 20);         // passage de la cle de 3
-        for (x = [-33, 33]) translate([x, -20, -31]) cy(6, 20);        // cables : mini-perceuse a droite ; porte-barreau du cote de ses vis
         for (x = [-78, -62]) translate([x, -20, -27]) cy(6.5, 20);
         for (z = [-24, -38]) translate([76, -20, z]) cy(6.5, 20);
-        translate([XR, YR+40+HC, -30]) cylinder(d=10, h=30); }
+        translate([XR, YR+40+HC, -30]) cylinder(d=12, h=30); }
       // guide haut sur la barre droite : la tete ne peut plus piquer vers l'avant
       std("retenue Z", "corniere acier 30 x 30 x 3, 140 de long") difference() {
         translate([56, -10.05, -46]) { cube([30, 3, 140]); translate([27, 0, 0]) cube([3, 30, 140]); }
         for (p = [[76, -24], [76, -38], [62, 74], [76, 74]]) translate([p[0], -20, p[1]]) cy(6.5, 20); }
-      std("retenue Z", "corniere acier 30 x 30 x 3, 37 de long") difference() {
-        translate([49, -13.1, 64]) { cube([37, 3, 30]); translate([0, -27, 27]) cube([37, 30, 3]); }
+      std("retenue Z", "corniere acier 30 x 30 x 3, 51 de long") difference() {     // aile verticale coupee a gauche : passage du disque
+        union() { translate([47, -13.1, 64]) cube([39, 3, 30]); translate([35, -40.1, 91]) cube([51, 30, 3]); }
+        translate([41, -34, 80]) cylinder(d=6, h=30);                 // cable, AU-DESSUS de ce qu'il retient
         for (x = [62, 76]) translate([x, -20, 74]) cy(6.5, 20);
-        translate([XR, YR+40+HC, 80]) cylinder(d=10, h=30); }
+        translate([XR, YR+40+HC, 80]) cylinder(d=12, h=30); }
       std("retenue Z", "corniere acier 30 x 30 x 3, 30 de long") difference() {
-        translate([-85, -10.05, -46]) { cube([30, 3, 30]); cube([30, 30, 3]); }
+        translate([-85, -7, -46]) { cube([30, 3, 30]); cube([30, 30, 3]); }
         for (x = [-78, -62]) translate([x, -20, -27]) cy(6.5, 20);
         translate([XL, YL+40+HC, -50]) cylinder(d=10, h=30); }
-      for (p = [[-78, -27], [-62, -27], [76, -24], [76, -38], [62, 74], [76, 74]]) translate([p[0], 0, p[1]]) { std("retenue Z", "vis M6 x 16") { translate([0, -13.15, 0]) cy(5.8, 16); translate([0, -17.15, 0]) cy(11, 4); }
-        std("retenue Z", "ecrou M6") translate([0, -7, 0]) rotate([-90, 0, 0]) difference() { hexa(10, 5); translate([0, 0, -1]) cylinder(d=6.05, h=9); } } }
+      // montant gauche, entre A et B, tenu par les deux memes vis : ancrage haut du porte-barreau quand ses vis sont a gauche
+      std("retenue Z", "corniere acier 30 x 30 x 3, 140 de long") difference() {
+        translate([-85, -10.05, -46]) { cube([30, 3, 140]); translate([27, -27, 110]) cube([3, 30, 30]); }     // aile gardee en haut seulement : passage du berceau
+        for (x = [-78, -62]) translate([x, -20, -27]) cy(6.5, 20);
+        translate([-60, -31, 86]) cx(6, 20); }
+      for (p = [[-78, -27], [-62, -27], [76, -24], [76, -38], [62, 74], [76, 74]]) translate([p[0], 0, p[1]]) { std("retenue Z", "vis M6 x 16") { translate([0, -13.15, 0]) { cy(5.8, 16); translate([0, -4, 0]) cy(11, 4); } }
+        std("retenue Z", "ecrou M6") translate([0, p[0] < 0 ? -3.95 : -7, 0]) rotate([-90, 0, 0]) difference() { hexa(10, 5); translate([0, 0, -1]) cylinder(d=6.05, h=9); } } }
     if (mode == "fraisage" && bo == 0) acier("cable_perceuse") {      // boucle : deux brins de 2 mm ; mou de 10 mm au plus. Longueur a regler a la main
-      c = [[21.5, -72, 91], [44, -70, 88], [50.5, -60, 60], [50.5, -45, 0], [36, -20, -31], [33, -14.5, -31]];
+      c = [[21.5, -68, 81], [41, -34, 90], [41, -34, 96]];
       for (i = [0:len(c)-2]) hull() { translate(c[i]) sphere(d=4, $fn=12); translate(c[i+1]) sphere(d=4, $fn=12); } }
     if (mode == "tournage" && bo == 0) acier("cable_barreau") {       // boucle prise sous la tete de la vis M5 x 35, rondelle
-      s = -cote_barreau; hull() { translate([s*24.1, -67.1, 29.1]) sphere(d=4, $fn=12); translate([s*33, -14.5, -31]) sphere(d=4, $fn=12); } }
+      s = -cote_barreau; c = concat([[s*24.1, -67.1, 29.1], [s*25, -58, 29.1], [s*34, -52, 33], [s*34, -50, 70]], s > 0 ? [[41, -35, 89], [41, -34, 96]] : [[-50, -31, 86], [-60, -31, 86]]);   // contourne le fut du collier
+      for (i = [0:4]) hull() { translate(c[i]) sphere(d=4, $fn=12); translate(c[i+1]) sphere(d=4, $fn=12); } }
     if (bo % 15 == 0) acier("goupille_bo") std("outil", "goupille Ø5 x 40") translate([0, -EP-26, OF+32]) cy(4.9, 40);
     translate([0, -EP-0.05, OF]) rotate([0, bo, 0]) {
       imp("#86aed4", "collier_outil", "collier_outil") collier_outil();
@@ -391,7 +397,7 @@ module cote_outil() translate([0, YC+py, HC]) {
       if (mode == "fraisage") {
         translate([0, -BR, 20.1]) mirror([0, 0, 1]) imp("#7a8794", "bague", "bague_reduction") bague_reduction();
         noir("perceuse") std("outil", "mini-perceuse a col cylindrique") { translate([0, -BR, -15]) cylinder(d=d_col, h=36); translate([0, -BR, 20.2]) cylinder(d=36, h=90); }
-        acier("collier_inox") std("retenue Z", "collier de serrage inox 30-45") translate([0, -BR, 34]) difference() { cylinder(d=38, h=9); translate([0, 0, -1]) cylinder(d=36.1, h=12); }
+        acier("collier_inox") std("retenue Z", "collier de serrage inox 30-45") translate([0, -BR, 24]) difference() { cylinder(d=38, h=9); translate([0, 0, -1]) cylinder(d=36.1, h=12); }
         acier("outil") { translate([0, -BR, -25]) cylinder(d=9, h=9.9); translate([0, -BR, -45]) cylinder(d=3, h=20); }
       } else {
         translate([0, -BR, 20.1]) rotate(cote_barreau > 0 ? 0 : 180) mirror([0, 0, 1]) rotate(180) {

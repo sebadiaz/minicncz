@@ -34,10 +34,11 @@ Trois domaines séparés : **un PASS numérique ne vaut ni montage réussi, ni s
 ## 3. Sécurité
 | Contrôle | État | Raison |
 |---|---|---|
-| Retenue Z et guide haut, troisième avis de l'agent sécurité, usage à la main | PASS avec réserves, par calcul | cale obligatoire ; [frottement du guide à régler au montage](axe-z.md) |
-| Câble du porte-barreau en tournage | PASS par calcul et collisions, outil droit | non relu par l'agent ; le barreau seul reste non retenu |
+| Retenue Z et guide haut, avis de l'agent sécurité, usage à la main | PASS avec réserves, par calcul | cale obligatoire ; [frottement du guide à régler au montage](axe-z.md) |
+| Câble du porte-barreau en tournage | PASS avec réserves, par calcul, outil droit | relu par l'agent ; chute de 2 à 3 cm avant retenue ; le barreau seul reste non retenu |
+| Câble de la mini-perceuse | **FAIL** | trop près de sa rupture : [cale de bois sous elle](axe-z.md) |
 | Montée et descente libres avec le guide | NOT RUN | à essayer à la main avant tout usage |
-| Retenue Z avec moteur | **FAIL** | ni frein, ni essai statique ; barre droite à passer en M10 |
+| Retenue Z avec moteur | **FAIL** | ni frein, ni essai statique ; cornières D et E à renforcer |
 | Z monté à la main | BLOCKED | relecture d'une personne qualifiée |
 | Banc de l'axe seul, à la main | BLOCKED | relecture signée d'une personne qualifiée ; aucun défaut de conception bloquant trouvé |
 | Retenue de la pièce | **FAIL** pour tourner | axe tenu vers l'avant par une seule bague ; [détail](mandrin.md) |
