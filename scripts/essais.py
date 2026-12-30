@@ -14,6 +14,10 @@ MODELE = CAO + [f"{L10}/*.py"]
 MODULES = ("bati-guidages", "porte-piece", "tete", "transmissions", "commande", "metrologie", "securite")
 
 
+BUDGET = ["studies/budget-cotes/*.py", "studies/budget-cotes/couples.csv", "studies/conventions/*.py", "studies/modules/metrologie/*",
+          "studies/modules/FORMAT.md", "cad/modules/interfaces.py", "studies/comparaison-architectures/modele.py"]
+
+
 def l10(nom, script, *args, modules=(), **env):
     return dict(nom=nom, cmd=[f"{L10}/{script}", *args], env=env, entrees=MODELE, modules=modules)
 
@@ -38,9 +42,15 @@ NIVEAUX = dict(
             entrees=CAO + ["scripts/essais_rapides.py", "cad/modules/*.py"], modules=("porte-piece", "tete")),
        l10("commande", "cinematique.py", modules=("commande",)),
        dict(nom="metrologie", cmd=["studies/budget-cotes/budget.py", "--strict"], env={},
-            entrees=["studies/budget-cotes/*.py"], modules=("metrologie",)),
+            entrees=BUDGET, modules=("metrologie",)),
        dict(nom="budget_autotest", cmd=["studies/budget-cotes/budget.py", "--autotest"], env={},
-            entrees=["studies/budget-cotes/*.py"], modules=("metrologie",)),
+            entrees=BUDGET, modules=("metrologie",)),
+       dict(nom="conventions", cmd=["studies/conventions/jeux.py"], env={},
+            entrees=["studies/conventions/*.py"], modules=MODULES),
+       dict(nom="courroies", cmd=["studies/modules/guidages-transmissions/geometrie.py"], env={},
+            entrees=["studies/modules/guidages-transmissions/*.py", "studies/conventions/*.py"], modules=("transmissions",)),
+       dict(nom="import_fiches", cmd=["bom/importer_fiches.py", "--autotest"], env={},
+            entrees=["bom/*.py", "bom/*.csv"], modules=("securite",)),
        dict(nom="harnais", cmd=["scripts/test_essais.py"], env={}, entrees=["scripts/*.py"], modules=MODULES)],
     integration=INTEGRATION,
     **{"global": INTEGRATION + CONTROLES + [l10("cinematique", "cinematique.py", modules=("commande",)),
