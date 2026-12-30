@@ -1,5 +1,6 @@
 
 mutations 0
+montage_mutations 0
 cinematique 0
 controle_tournage 0
 controle_alesage 0
@@ -9,4 +10,8 @@ montage_tournage 0
 montage_alesage 0
 controle_tournage_D63 0
 controle_tournage_T1 0
+controle_alesage_T1 0
+controle_fraisage_T1 0
+controle_alesage_D63 0
+controle_fraisage_D63 0
 raideur 0

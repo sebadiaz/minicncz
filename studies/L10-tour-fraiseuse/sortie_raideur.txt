@@ -11,12 +11,12 @@ Elements finis L9
     10954 noeuds
 Elements finis : berceau L10
   berceau_l10      h=6.0 faces fixees  2 (  1319 mm2), chargees  2 (  1728 mm2)
-    16358 noeuds
+    16381 noeuds
 Elements finis : variantes
   support_ep       h=6.0 faces fixees  4 (  4860 mm2), chargees  2 (  1860 mm2)
     51696 noeuds
   berceau_l10_ep   h=6.0 faces fixees  2 (  1319 mm2), chargees  2 (  1728 mm2)
-    17180 noeuds
+    17259 noeuds
   tete_col         h=6.0 faces fixees  2 (  1210 mm2), chargees  1 (  7596 mm2)
     11123 noeuds
 
@@ -26,7 +26,7 @@ L9 (6001, plateau, C 14/8)
   alesage   alesage    bas  119.1 (119.1) | moyen   57.5 ( 57.5) | haut   33.9 ( 33.9)
   fraisage  meplat     bas  170.4 ( 77.1) | moyen   90.4 ( 36.6) | haut   56.4 ( 21.6)
   fraisage  percage    bas  160.0 ( 61.0) | moyen   85.8 ( 31.8) | haut   53.8 ( 20.0)
-  tournage  chariotage bas  170.0 (115.2) | moyen   86.6 ( 53.0) | haut   54.6 ( 29.1)
+  tournage  chariotage bas  170.0 (115.2) | moyen   86.6 ( 53.0) | haut   54.2 ( 29.1)
   tournage  dressage   bas  188.2 ( 34.3) | moyen   97.5 ( 16.1) | haut   58.6 (  9.0)
   PIRE (norme) : bas 188.2 / moyen 97.5 / haut 58.6 -> C8 (<= 15 um, moyen) : FAIL
 
@@ -42,7 +42,7 @@ L10 (6806, mandrin, C 14/8)
   alesage   alesage    bas  113.8 (113.8) | moyen   57.4 ( 57.4) | haut   35.9 ( 35.9)
   fraisage  meplat     bas  168.1 ( 74.3) | moyen   91.2 ( 37.1) | haut   58.3 ( 23.4)
   fraisage  percage    bas  159.0 ( 59.6) | moyen   86.9 ( 31.4) | haut   55.8 ( 20.0)
-  tournage  chariotage bas  164.3 (109.5) | moyen   89.0 ( 52.8) | haut   56.5 ( 31.1)
+  tournage  chariotage bas  164.3 (109.5) | moyen   88.1 ( 52.8) | haut   56.1 ( 31.1)
   tournage  dressage   bas  183.0 ( 31.3) | moyen   97.3 ( 15.2) | haut   60.5 (  9.0)
   PIRE (norme) : bas 183.0 / moyen 97.3 / haut 60.5 -> C8 (<= 15 um, moyen) : FAIL
 
@@ -89,7 +89,7 @@ V4 = V2 + V3
 S1 scenario : PLA a module effectif moitie (remplissage)
   alesage   alesage    bas  154.5 (154.5) | moyen   83.5 ( 83.5) | haut   54.5 ( 54.5)
   fraisage  meplat     bas  131.1 (104.0) | moyen   72.3 ( 56.2) | haut   48.1 ( 37.0)
-  fraisage  percage    bas  145.1 ( 81.8) | moyen   77.8 ( 45.6) | haut   50.6 ( 30.2)
+  fraisage  percage    bas  145.1 ( 81.8) | moyen   77.9 ( 45.6) | haut   50.6 ( 30.2)
   tournage  chariotage bas  159.6 (150.3) | moyen   87.2 ( 78.9) | haut   56.6 ( 49.8)
   tournage  dressage   bas  165.6 ( 40.8) | moyen   91.2 ( 21.3) | haut   59.5 ( 13.4)
   PIRE (norme) : bas 165.6 / moyen 91.2 / haut 59.5 -> C8 (<= 15 um, moyen) : sans verdict (scenario ou variante ecartee)
@@ -98,7 +98,7 @@ S2 scenario : pieces imprimees 10 fois plus raides (metal), V3
   alesage   alesage    bas   74.3 ( 74.3) | moyen   31.1 ( 31.1) | haut   16.3 ( 16.3)
   fraisage  meplat     bas   59.8 ( 47.9) | moyen   26.5 ( 20.7) | haut   15.0 ( 11.1)
   fraisage  percage    bas   73.3 ( 39.6) | moyen   31.7 ( 18.7) | haut   17.5 ( 10.9)
-  tournage  chariotage bas   84.2 ( 72.8) | moyen   39.0 ( 29.2) | haut   22.3 ( 14.3)
+  tournage  chariotage bas   84.2 ( 72.8) | moyen   39.0 ( 29.2) | haut   22.1 ( 14.3)
   tournage  dressage   bas   90.4 ( 23.1) | moyen   43.1 ( 10.0) | haut   25.1 (  5.2)
   PIRE (norme) : bas 90.4 / moyen 43.1 / haut 25.1 -> C8 (<= 15 um, moyen) : sans verdict (scenario ou variante ecartee)
 
@@ -113,8 +113,8 @@ X1 ecartee : tete a collier (heurte la poulie Bo)
 Sensibilite sur la pire de toutes les poses (65.8 um), un element a la fois, souplesse x0 / x1/3 / x3
   table X + montants               55.9   59.2   85.5
   axe C                            57.4   57.4  106.2
-  tete                             57.7   60.3   83.5
-  broche piece 6806                59.6   61.7   78.1
+  tete                             57.7   60.4   83.5
+  broche piece 6806                59.7   61.7   78.1
   berceau                          61.4   62.9   74.6
   roulements Bo + blocage          62.7   63.7   72.7
   serrage mandrin                  62.7   63.8   71.9

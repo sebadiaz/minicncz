@@ -1,4 +1,4 @@
-mode fraisage, piece T2, mandrin Ø50 : 229 solides, 1047 echantillons
+mode fraisage, piece T2, mandrin Ø50 : 235 solides, 1047 echantillons
 rayons mobiles : {'bp': np.float32(123.1), 'bo': np.float32(86.4), 'c': np.float32(25.5)} ; depassements : {}
 INTERFERENCES (> 1 mm3) : 0
 JEUX SOUS LE SEUIL (hors contacts nommes) : 0

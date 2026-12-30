@@ -4,5 +4,6 @@ recouvrements au repos : 0 []
 demontage par translation : 82 sorties, 0 coincees []
 pieces sans vis et non captives : 0 []
 vis T8 : 0 defaut []
-changement d'outil par le bas (X=80, Z=62, 100 mm) : 0 obstacle []
+changement d'outil par le bas (X=60, Z=60, 100 mm) : 0 obstacle []
+trajet vers la pose de changement (collisions, jeux, guidages) : 0 defaut []
 VERDICT : PASS
