@@ -5,6 +5,10 @@ Date : 2026-12-30. Suite de [L9](../L9-grande/README.md), dont les résultats re
 **Tout est simulation sur hypothèses : rien n'est fabriqué ni mesuré. Aucune commande, fabrication ou mise sous
 tension n'est autorisée.**
 
+> **Verdicts en cours de révision (2026-12-30).** Deux revues indépendantes ont conclu **FAIL** sur la version
+> `962d85b` (opérations de tournage incomplètes, broche et porte-outil mal retenus, courroie et câbles absents).
+> Ne pas se fier au tableau ci-dessous avant sa mise à jour.
+
 ## Conclusion
 La géométrie est cohérente pour les opérations étudiées (collisions, jeux, montage). **La machine n'atteint pas la
 précision visée** : sous 5 N la flèche calculée est de 66 µm (41 à 126) pour un critère de 15 µm, et aucune solution
