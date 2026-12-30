@@ -12,6 +12,8 @@ mode = "fraisage";   // "fraisage" (mini-perceuse) ou "tournage" (barreau 8 x 8)
 cote_barreau = 1;    // tournage : 1 barreau cote bout de la piece, -1 cote mandrin (tourner le porte-barreau d'un demi-tour)
 serrage = "ER32";    // "ER32" bruts <= 20 ; "ER40" <= 26 ; "arbreT1", "arbreT2" : piece temoin deja percee, sur vis M6 ou M8 ; "mandrin50" : gabarit d'etude
 motorise = false;    // moteurs, accouplements, courroie : plus tard, apres revue qualifiee
+TIR_BAS = -41.5;     // bas des tirants de colonne, sous la base de la colonne (colonne_fixe.scad les allonge)
+ECR_BAS = -41.6;     // leur ecrou du bas
 eclate = 0;          // piece = "axe" : 0 monte, 1 eclate
 etape = 0;           // piece = "axe" : 0 tout, 1 a 7 etapes du guide de montage
 
@@ -324,8 +326,8 @@ module cote_outil() translate([0, YC+py, HC]) {
   for (i = [0, 1]) translate([0, 0, i*HCOL]) imp(i ? "#8c7bb5" : "#a797cf", str("colonne", i), "colonne") colonne();
   ZR = motorise ? 345 : 309;  ZR2 = ZR+14.7;                           // plats au-dessus de la molette ou du moteur Z, l'un sur l'autre
   acier("tirants") for (x = [-15, 15], y = [-30, 30]) translate([x, y, 0]) {
-    z = x*y < 0 ? ZR : ZR2; long = (motorise ? 420 : 384); std("colonne", str("tige filetee M8 x ", long)) translate([0, 0, -41.5]) cylinder(d=8, h=long);
-    std("colonne", "ecrou M8") translate([0, 0, 6.4-HC]) rotate(90) ecr(8); std("colonne", "ecrou M8") translate([0, 0, 2*HCOL+9.8]) ecr(8); std("colonne", "rondelle M8") translate([0, 0, 2*HCOL+8.1]) rondelle(16, 1.6);
+    z = x*y < 0 ? ZR : ZR2; long = (motorise ? 420 : 384)-41.5-TIR_BAS; std("colonne", str("tige filetee M8 x ", long)) translate([0, 0, TIR_BAS]) cylinder(d=8, h=long);
+    std("colonne", "ecrou M8") translate([0, 0, ECR_BAS]) rotate(90) ecr(8); std("colonne", "ecrou M8") translate([0, 0, 2*HCOL+9.8]) ecr(8); std("colonne", "rondelle M8") translate([0, 0, 2*HCOL+8.1]) rondelle(16, 1.6);
     std("retenue Z", "ecrou M8") translate([0, 0, z-6.55]) ecr(8); std("retenue Z", "ecrou M8 a frein") translate([0, 0, z+8.05]) ecr_frein(); }
   acier("plaques_colonne") for (y = [-39.9, 0.1]) std("colonne", "plat acier 40 x 8 x 80") translate([-40, y, 2*HCOL+0.05]) difference() {  // les ecrous n'appuient plus sur le plastique
     cube([80, 39.8, 8]); for (x = [25, 55]) translate([x, y < 0 ? 9.9 : 29.9, -1]) cylinder(d=9, h=12); }

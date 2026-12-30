@@ -1,0 +1,76 @@
+dessin,jeu,mode,poses,nombre,min_5N_um,median_5N_um,max_5N_um,rotation_max_mrad,part_axe_Y_pct,part_trois_guidages_pct,equilibre
+reference,raide,fraisage,utile,29,66,89,99,1.33,22,47,1e-09
+reference,raide,tournage,utile,14,67,68,73,0.46,15,38,2e-10
+reference,raide,fraisage,repos,1,64,64,64,1.25,24,46,1e-11
+reference,raide,tournage,repos,1,64,64,64,0.40,13,36,3e-10
+reference,nominal,fraisage,utile,29,99,139,155,1.42,26,51,8e-09
+reference,nominal,tournage,utile,14,106,107,115,0.68,17,40,7e-10
+reference,nominal,fraisage,repos,1,97,97,97,1.25,28,51,4e-10
+reference,nominal,tournage,repos,1,102,102,102,0.58,15,38,1e-10
+reference,souple,fraisage,utile,29,239,359,424,1.96,17,46,2e-09
+reference,souple,tournage,utile,14,264,270,292,1.44,13,35,1e-09
+reference,souple,fraisage,repos,1,232,232,232,1.33,25,48,2e-09
+reference,souple,tournage,repos,1,255,255,255,1.20,9,30,1e-09
+reference sans planche,raide,fraisage,utile,29,66,88,99,1.33,22,47,3e-09
+reference sans planche,raide,tournage,utile,14,67,67,73,0.46,15,38,3e-10
+reference sans planche,raide,fraisage,repos,1,64,64,64,1.25,24,46,3e-10
+reference sans planche,raide,tournage,repos,1,64,64,64,0.40,13,36,2e-11
+reference sans planche,nominal,fraisage,utile,29,99,138,155,1.42,26,51,7e-09
+reference sans planche,nominal,tournage,utile,14,106,107,115,0.68,17,40,4e-10
+reference sans planche,nominal,fraisage,repos,1,96,96,96,1.25,28,51,1e-09
+reference sans planche,nominal,tournage,repos,1,102,102,102,0.58,15,38,3e-10
+reference sans planche,souple,fraisage,utile,29,223,325,380,1.94,23,52,1e-08
+reference sans planche,souple,tournage,utile,14,254,256,278,1.48,15,38,6e-10
+reference sans planche,souple,fraisage,repos,1,217,217,217,1.37,29,53,6e-10
+reference sans planche,souple,tournage,repos,1,244,244,244,1.23,12,35,4e-10
+colonne fixe,raide,fraisage,utile,29,118,167,186,1.30,21,32,1e-08
+colonne fixe,raide,tournage,utile,14,116,117,120,0.44,16,29,6e-10
+colonne fixe,raide,fraisage,repos,1,118,118,118,1.11,17,28,3e-10
+colonne fixe,raide,tournage,repos,1,110,110,110,0.35,18,30,1e-10
+colonne fixe,nominal,fraisage,utile,29,189,276,308,1.43,22,33,6e-09
+colonne fixe,nominal,tournage,utile,14,191,193,197,0.67,17,29,2e-09
+colonne fixe,nominal,fraisage,repos,1,190,190,190,1.05,17,28,1e-10
+colonne fixe,nominal,tournage,repos,1,182,182,182,0.52,18,30,3e-10
+colonne fixe,souple,fraisage,utile,29,447,679,760,2.37,22,33,1e-08
+colonne fixe,souple,tournage,utile,14,467,471,480,1.57,18,29,3e-09
+colonne fixe,souple,fraisage,repos,1,451,451,451,1.19,18,29,2e-09
+colonne fixe,souple,tournage,repos,1,443,443,443,1.18,19,30,1e-09
+"reference, colonne ideale",raide,fraisage,utile,29,59,77,87,1.33,21,51,2e-09
+"reference, colonne ideale",raide,tournage,utile,14,61,63,68,0.45,12,36,2e-10
+"reference, colonne ideale",raide,fraisage,repos,1,58,58,58,1.27,26,49,1e-10
+"reference, colonne ideale",raide,tournage,repos,1,61,61,61,0.40,9,32,1e-10
+"reference, colonne ideale",nominal,fraisage,utile,29,89,120,135,1.40,27,55,5e-09
+"reference, colonne ideale",nominal,tournage,utile,14,98,99,107,0.66,14,38,5e-10
+"reference, colonne ideale",nominal,fraisage,repos,1,86,86,86,1.27,31,55,4e-10
+"reference, colonne ideale",nominal,tournage,repos,1,96,96,96,0.57,11,34,5e-11
+"reference, colonne ideale",souple,fraisage,utile,29,215,329,389,1.86,16,49,2e-09
+"reference, colonne ideale",souple,tournage,utile,14,251,258,277,1.38,10,33,1e-09
+"reference, colonne ideale",souple,fraisage,repos,1,209,209,209,1.33,24,49,7e-10
+"reference, colonne ideale",souple,tournage,repos,1,248,248,248,1.16,7,29,6e-11
+"colonne fixe, colonne ideale",raide,fraisage,utile,29,70,102,113,1.31,25,49,1e-09
+"colonne fixe, colonne ideale",raide,tournage,utile,14,74,77,82,0.40,18,38,3e-10
+"colonne fixe, colonne ideale",raide,fraisage,repos,1,69,69,69,1.21,29,49,3e-10
+"colonne fixe, colonne ideale",raide,tournage,repos,1,75,75,75,0.34,18,37,3e-11
+"colonne fixe, colonne ideale",nominal,fraisage,utile,29,106,158,177,1.38,33,54,2e-09
+"colonne fixe, colonne ideale",nominal,tournage,utile,14,118,123,131,0.59,20,40,3e-10
+"colonne fixe, colonne ideale",nominal,fraisage,repos,1,104,104,104,1.18,33,53,2e-10
+"colonne fixe, colonne ideale",nominal,tournage,repos,1,121,121,121,0.47,20,38,2e-10
+"colonne fixe, colonne ideale",souple,fraisage,utile,29,245,387,442,1.93,34,55,1e-09
+"colonne fixe, colonne ideale",souple,tournage,utile,14,289,299,318,1.31,22,42,5e-10
+"colonne fixe, colonne ideale",souple,fraisage,repos,1,244,244,244,1.20,35,56,3e-10
+"colonne fixe, colonne ideale",souple,tournage,repos,1,292,292,292,1.00,21,40,3e-10
+reference,raide,fraisage,modes_Hz,23.2,29.5,70.7
+reference,nominal,fraisage,modes_Hz,18.1,22.1,52.2
+reference,souple,fraisage,modes_Hz,10.5,13.4,31.8
+reference sans planche,raide,fraisage,modes_Hz,23.3,29.5,70.7
+reference sans planche,nominal,fraisage,modes_Hz,18.1,22.1,52.2
+reference sans planche,souple,fraisage,modes_Hz,11.3,14.1,31.9
+colonne fixe,raide,fraisage,modes_Hz,15.5,18.8,51.9
+colonne fixe,nominal,fraisage,modes_Hz,11.7,14.8,40.9
+colonne fixe,souple,fraisage,modes_Hz,7.4,9.8,25.9
+"reference, colonne ideale",raide,fraisage,modes_Hz,26.5,37.2,78.9
+"reference, colonne ideale",nominal,fraisage,modes_Hz,20.6,26.8,60.9
+"reference, colonne ideale",souple,fraisage,modes_Hz,11.7,15.7,35.0
+"colonne fixe, colonne ideale",raide,fraisage,modes_Hz,46.3,49.1,51.9
+"colonne fixe, colonne ideale",nominal,fraisage,modes_Hz,36.0,38.5,40.9
+"colonne fixe, colonne ideale",souple,fraisage,modes_Hz,21.9,24.8,25.9

@@ -75,4 +75,5 @@ Ajouter une entrée par nouveau fichier ; les détails restent dans le fichier d
 | Machine simple : vérifier l'imprimante ; choisir la matière | [imprimante](../cad/simple/imprimante.md), [materiaux](../cad/simple/materiaux.md) |
 | Machine simple : colonne ; axe Z sans énergie ; bruts Ø25 et Ø30 | [colonne](../cad/simple/colonne.md), [axe-z](../cad/simple/axe-z.md), [mandrin](../cad/simple/mandrin.md) |
 | **Validation mécanique de la machine simple** : résultats, [revue](../studies/validation-mecanique-simple/revue.md) | [validation-mecanique-simple](../studies/validation-mecanique-simple/README.md) |
+| Variante à l'essai : colonne fixe, pièce mobile en X et Y (moins raide par le calcul) | [colonne-fixe](../studies/colonne-fixe/README.md) |
 | Machine simple : trois listes de courses | [achats](../cad/simple/achats/README.md) |
