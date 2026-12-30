@@ -67,7 +67,7 @@ Ajouter une entrée par nouveau fichier ; les détails restent dans le fichier d
 | Familles d'achat : la caractéristique qui décide | [bom/familles](../bom/familles.md) |
 | Cinq essais non motorisés : protocoles, fiches, matériel (NOT RUN) | [essais-non-motorises](../studies/essais-non-motorises/README.md) |
 | Nez de broche : solutions sans tour, sous conditions | [nez-broche](../studies/modules/nez-broche/README.md) |
-| **Machine simple : à imprimer et ajuster (priorité actuelle)** | [cad/simple](../cad/simple/README.md) |
+| Machine simple historique : maquette et essais d'axe réutilisables | [cad/simple](../cad/simple/README.md) |
 | Décisions : simplifier ; maquette PLA, un axe d'abord | [ADR-005](../decisions/ADR-005-machine-simple-abs.md), [ADR-006](../decisions/ADR-006-maquette-pla-un-axe.md) |
 | **Machine simple : check-list illustrée ; tableau PASS / FAIL / BLOCKED / NOT RUN** | [checklist](../cad/simple/checklist.md), [etat](../cad/simple/etat.md) |
 | Machine simple : monter le premier axe | [guide-axe](../cad/simple/guide-axe.md) |
@@ -78,3 +78,5 @@ Ajouter une entrée par nouveau fichier ; les détails restent dans le fichier d
 | Variante à l'essai : colonne fixe, pièce mobile en X et Y (moins raide par le calcul) | [colonne-fixe](../studies/colonne-fixe/README.md) |
 | Courses 200 × 200 × 200 : avec ou sans cage à rail haut | [agrandissement](../studies/agrandissement/README.md) |
 | Machine simple : trois listes de courses | [achats](../cad/simple/achats/README.md) |
+
+| **Nouvelle direction : deux poupées face à face, fraiseuse horizontale fixe (avant-projet)** | [ADR-007](../decisions/ADR-007-face-a-face.md), [studies/face-a-face](../studies/face-a-face/README.md) |

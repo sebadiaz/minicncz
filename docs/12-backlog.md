@@ -1,5 +1,8 @@
 # Backlog priorisé
 
+## Nouvelle direction d'étude de la machine complète (30-12-2026)
+[ADR-007](../decisions/ADR-007-face-a-face.md) et [variante face-à-face](../studies/face-a-face/README.md) : commencer par la cinématique et le domaine accessible du porte-pièce à six axes, avec broche de fraisage horizontale fixe. Les anciens lots de la machine simple restent des références de modules et de maquettes réutilisables, pas la CAO de référence de la nouvelle machine. Ne pas commander avant validation. Les contrôles et les garde-fous restent applicables.
+
 ## Maintenant : un seul axe ([dossier](../cad/simple/README.md), [décision](../decisions/ADR-006-maquette-pla-un-axe.md))
 | # | Tâche | Qui |
 |---|---|---|
