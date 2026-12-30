@@ -1,0 +1,23 @@
+id,piece,epaisseur_mm,z_bas_mm
+PB3T,disque avant,5.0,-55.0
+PB3T,bague de calage Ø30/34 (absente du module),1.0,-56.0
+PB3T,6806 avant,7.0,-63.0
+PB3T,poulie,17.0,-80.0
+PB3T,frein,15.0,-95.0
+PB3T,epaulements et reste,8.0,-103.0
+PB3T,6806 arriere,7.0,-110.0
+PB3T,ressort,2.0,-112.0
+PB3T,plaque,4.0,-116.0
+PB3T,tete de vis,3.3,-119.3
+PB10T,disque avant,5.0,-55.0
+PB10T,bague de calage Ø30/34,1.0,-56.0
+PB10T,RB3010,10.0,-66.0
+PB10T,degagement de la bride,6.0,-72.0
+PB10T,bague fendue = frein,15.0,-87.0
+PB10T,poulie,17.0,-104.0
+PB10T,"reste, pour garder l'arbre de 57",8.0,-112.0
+PB10T,plaque de secours,4.0,-116.0
+PB10T,tete de vis,3.3,-119.3
+NB1,"nez, collerette",5.0,-55.0
+NB1,corps,76.2,-131.2
+NB1,poulie arriere (largeur H),15.0,-146.2
