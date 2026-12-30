@@ -77,3 +77,29 @@ G  double tripode 70/70/150
   tiges de tripode en aluminium plein 20x16       A   76.7 B   94.4 C   91.6 D   90.1 E  192.1 F   85.6 G  101.6
 
 == D1 : 200 tirages apparies (raideurs log-uniformes dans [bas, haut], sections imprimees 0,85-1,15), graine 1
+  A  colonne, tete en porte-a-faux (principe L10)    fleche med   89.9 [p5  68.5, p95  124.2]  X/A med 1.00 [p5 1.00, p95 1.00]  P(X/A<=0,75) 0.00
+  B  colonne, berceau d'outil (paliers opposes)      fleche med  109.9 [p5  79.6, p95  161.9]  X/A med 1.23 [p5 1.13, p95 1.33]  P(X/A<=0,75) 0.00
+  C  portique, tete en porte-a-faux                  fleche med  107.5 [p5  78.5, p95  158.3]  X/A med 1.19 [p5 1.11, p95 1.29]  P(X/A<=0,75) 0.00
+  D  portique, double berceau                        fleche med  104.0 [p5  75.7, p95  153.6]  X/A med 1.17 [p5 1.07, p95 1.27]  P(X/A<=0,75) 0.00
+  E  double berceau, pivot Bo a 25 mm du bec         fleche med  225.8 [p5 139.1, p95  380.4]  X/A med 2.48 [p5 1.87, p95 3.21]  P(X/A<=0,75) 0.00
+  F  double tripode 55/55/110                        fleche med  380.3 [p5 241.8, p95  626.2]  X/A med 4.21 [p5 3.23, p95 5.28]  P(X/A<=0,75) 0.00
+  G  double tripode 70/70/150                        fleche med  670.8 [p5 404.8, p95 1139.7]  X/A med 7.36 [p5 5.38, p95 9.68]  P(X/A<=0,75) 0.00
+
+  Matrice P(ligne / colonne <= 0,75) ; D1 exige >= 0,95
+        A     B     C     D     E     F     G
+  A  0.00  0.05  0.01  0.01  1.00  1.00  1.00
+  B  0.00  0.00  0.00  0.00  1.00  1.00  1.00
+  C  0.00  0.00  0.00  0.00  1.00  1.00  1.00
+  D  0.00  0.00  0.00  0.00  1.00  1.00  1.00
+  E  0.00  0.00  0.00  0.00  0.00  1.00  1.00
+  F  0.00  0.00  0.00  0.00  0.00  0.00  1.00
+  G  0.00  0.00  0.00  0.00  0.00  0.00  0.00
+
+== Departage (D1 et D2)
+  A bat : ['F', 'G'] ; P1 FAIL ; P2 FAIL
+  B bat : ['F', 'G'] ; P1 FAIL ; P2 FAIL
+  C bat : ['F', 'G'] ; P1 FAIL ; P2 FAIL
+  D bat : ['E', 'F', 'G'] ; P1 FAIL ; P2 FAIL
+  E bat : ['F', 'G'] ; P1 FAIL ; P2 FAIL
+  F bat : ['G'] ; P1 FAIL ; P2 FAIL
+  G bat : [] ; P1 FAIL ; P2 FAIL
