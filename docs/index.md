@@ -80,3 +80,4 @@ Ajouter une entrée par nouveau fichier ; les détails restent dans le fichier d
 | Machine simple : trois listes de courses | [achats](../cad/simple/achats/README.md) |
 
 | **Nouvelle direction : deux poupées face à face, fraiseuse horizontale fixe (avant-projet)** | [ADR-007](../decisions/ADR-007-face-a-face.md), [studies/face-a-face](../studies/face-a-face/README.md) |
+| Poupées face à face V2 : maquette paramétrique, accès et déport | [étude V2](../studies/face-a-face/v2/README.md) |

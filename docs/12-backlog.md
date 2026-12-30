@@ -3,6 +3,9 @@
 ## Nouvelle direction d'étude de la machine complète (30-12-2026)
 [ADR-007](../decisions/ADR-007-face-a-face.md) et [variante face-à-face](../studies/face-a-face/README.md) : commencer par la cinématique et le domaine accessible du porte-pièce à six axes, avec broche de fraisage horizontale fixe. Les anciens lots de la machine simple restent des références de modules et de maquettes réutilisables, pas la CAO de référence de la nouvelle machine. Ne pas commander avant validation. Les contrôles et les garde-fous restent applicables.
 
+### Étape V2 (nouvelle référence d'étude, non constructible)
+[Résultats V2](../studies/face-a-face/v2/README.md) : maquette de positionnement, 11 025 poses et étude de déport A-C. Reprendre cette étude, pas le brouillon à 452 mm. Priorité : modéliser les interfaces réelles du module A/B/C et comparer les variantes +25/+45 mm sous charge, puis les montants Z, le tablier, les fixations et le budget de jeu. Aucun achat ni usinage avant qualification. Les anciens lots de l'axe restent utiles en tant que bancs autonomes.
+
 ## Maintenant : un seul axe ([dossier](../cad/simple/README.md), [décision](../decisions/ADR-006-maquette-pla-un-axe.md))
 | # | Tâche | Qui |
 |---|---|---|

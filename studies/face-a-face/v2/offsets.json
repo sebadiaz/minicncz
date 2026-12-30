@@ -1,0 +1,310 @@
+[
+  {
+    "id": "T1",
+    "noseOffset": 0,
+    "n": 392,
+    "inside": 356,
+    "free": 136,
+    "approach": 136,
+    "radial": [
+      {
+        "B": -90,
+        "ok": false,
+        "hit": "joue A -1 / broche fraisage; joue A -1 / porte outil; tourillon A -1 / broche fraisage; arbre A -1 / broche fraisage"
+      },
+      {
+        "B": 90,
+        "ok": false,
+        "hit": "joue A 1 / broche fraisage; joue A 1 / porte outil; tourillon A 1 / broche fraisage; moteur A (hyp.) / support broche; moteur A (hyp.) / broche fraisage; arbre A 1 / broche fraisage"
+      }
+    ],
+    "lever_mm": 31.5,
+    "angular_displacement_0_1deg_um": 54.97787143782138
+  },
+  {
+    "id": "T2",
+    "noseOffset": 0,
+    "n": 392,
+    "inside": 356,
+    "free": 158,
+    "approach": 158,
+    "radial": [
+      {
+        "B": -90,
+        "ok": false,
+        "hit": "joue A -1 / broche fraisage; tourillon A -1 / broche fraisage; arbre A -1 / broche fraisage"
+      },
+      {
+        "B": 90,
+        "ok": false,
+        "hit": "joue A 1 / broche fraisage; tourillon A 1 / broche fraisage; moteur A (hyp.) / support broche; moteur A (hyp.) / broche fraisage; arbre A 1 / broche fraisage"
+      }
+    ],
+    "lever_mm": 36.5,
+    "angular_displacement_0_1deg_um": 63.70451769779302
+  },
+  {
+    "id": "T1",
+    "noseOffset": 20,
+    "n": 392,
+    "inside": 360,
+    "free": 151,
+    "approach": 151,
+    "radial": [
+      {
+        "B": -90,
+        "ok": false,
+        "hit": "joue A -1 / broche fraisage"
+      },
+      {
+        "B": 90,
+        "ok": false,
+        "hit": "joue A 1 / broche fraisage; moteur A (hyp.) / support broche; moteur A (hyp.) / broche fraisage"
+      }
+    ],
+    "lever_mm": 51.5,
+    "angular_displacement_0_1deg_um": 89.88445647770796
+  },
+  {
+    "id": "T2",
+    "noseOffset": 20,
+    "n": 392,
+    "inside": 360,
+    "free": 207,
+    "approach": 207,
+    "radial": [
+      {
+        "B": -90,
+        "ok": true,
+        "hit": ""
+      },
+      {
+        "B": 90,
+        "ok": false,
+        "hit": "moteur A (hyp.) / support broche"
+      }
+    ],
+    "lever_mm": 56.5,
+    "angular_displacement_0_1deg_um": 98.61110273767962
+  },
+  {
+    "id": "T1",
+    "noseOffset": 25,
+    "n": 392,
+    "inside": 360,
+    "free": 154,
+    "approach": 154,
+    "radial": [
+      {
+        "B": -90,
+        "ok": true,
+        "hit": ""
+      },
+      {
+        "B": 90,
+        "ok": false,
+        "hit": "moteur A (hyp.) / support broche"
+      }
+    ],
+    "lever_mm": 56.5,
+    "angular_displacement_0_1deg_um": 98.61110273767962
+  },
+  {
+    "id": "T2",
+    "noseOffset": 25,
+    "n": 392,
+    "inside": 360,
+    "free": 208,
+    "approach": 208,
+    "radial": [
+      {
+        "B": -90,
+        "ok": true,
+        "hit": ""
+      },
+      {
+        "B": 90,
+        "ok": false,
+        "hit": "moteur A (hyp.) / support broche"
+      }
+    ],
+    "lever_mm": 61.5,
+    "angular_displacement_0_1deg_um": 107.33774899765126
+  },
+  {
+    "id": "T1",
+    "noseOffset": 30,
+    "n": 392,
+    "inside": 360,
+    "free": 155,
+    "approach": 155,
+    "radial": [
+      {
+        "B": -90,
+        "ok": true,
+        "hit": ""
+      },
+      {
+        "B": 90,
+        "ok": false,
+        "hit": "moteur A (hyp.) / support broche"
+      }
+    ],
+    "lever_mm": 61.5,
+    "angular_displacement_0_1deg_um": 107.33774899765126
+  },
+  {
+    "id": "T2",
+    "noseOffset": 30,
+    "n": 392,
+    "inside": 360,
+    "free": 215,
+    "approach": 215,
+    "radial": [
+      {
+        "B": -90,
+        "ok": true,
+        "hit": ""
+      },
+      {
+        "B": 90,
+        "ok": false,
+        "hit": "moteur A (hyp.) / support broche"
+      }
+    ],
+    "lever_mm": 66.5,
+    "angular_displacement_0_1deg_um": 116.0643952576229
+  },
+  {
+    "id": "T1",
+    "noseOffset": 35,
+    "n": 392,
+    "inside": 360,
+    "free": 158,
+    "approach": 158,
+    "radial": [
+      {
+        "B": -90,
+        "ok": true,
+        "hit": ""
+      },
+      {
+        "B": 90,
+        "ok": false,
+        "hit": "moteur A (hyp.) / support broche"
+      }
+    ],
+    "lever_mm": 66.5,
+    "angular_displacement_0_1deg_um": 116.0643952576229
+  },
+  {
+    "id": "T2",
+    "noseOffset": 35,
+    "n": 392,
+    "inside": 360,
+    "free": 213,
+    "approach": 213,
+    "radial": [
+      {
+        "B": -90,
+        "ok": true,
+        "hit": ""
+      },
+      {
+        "B": 90,
+        "ok": false,
+        "hit": "moteur A (hyp.) / support broche"
+      }
+    ],
+    "lever_mm": 71.5,
+    "angular_displacement_0_1deg_um": 124.79104151759456
+  },
+  {
+    "id": "T1",
+    "noseOffset": 40,
+    "n": 392,
+    "inside": 360,
+    "free": 164,
+    "approach": 164,
+    "radial": [
+      {
+        "B": -90,
+        "ok": true,
+        "hit": ""
+      },
+      {
+        "B": 90,
+        "ok": false,
+        "hit": "moteur A (hyp.) / support broche"
+      }
+    ],
+    "lever_mm": 71.5,
+    "angular_displacement_0_1deg_um": 124.79104151759456
+  },
+  {
+    "id": "T2",
+    "noseOffset": 40,
+    "n": 392,
+    "inside": 360,
+    "free": 214,
+    "approach": 214,
+    "radial": [
+      {
+        "B": -90,
+        "ok": true,
+        "hit": ""
+      },
+      {
+        "B": 90,
+        "ok": true,
+        "hit": ""
+      }
+    ],
+    "lever_mm": 76.5,
+    "angular_displacement_0_1deg_um": 133.5176877775662
+  },
+  {
+    "id": "T1",
+    "noseOffset": 45,
+    "n": 392,
+    "inside": 360,
+    "free": 161,
+    "approach": 161,
+    "radial": [
+      {
+        "B": -90,
+        "ok": true,
+        "hit": ""
+      },
+      {
+        "B": 90,
+        "ok": true,
+        "hit": ""
+      }
+    ],
+    "lever_mm": 76.5,
+    "angular_displacement_0_1deg_um": 133.5176877775662
+  },
+  {
+    "id": "T2",
+    "noseOffset": 45,
+    "n": 392,
+    "inside": 360,
+    "free": 197,
+    "approach": 197,
+    "radial": [
+      {
+        "B": -90,
+        "ok": true,
+        "hit": ""
+      },
+      {
+        "B": 90,
+        "ok": true,
+        "hit": ""
+      }
+    ],
+    "lever_mm": 81.5,
+    "angular_displacement_0_1deg_um": 142.24433403753784
+  }
+]

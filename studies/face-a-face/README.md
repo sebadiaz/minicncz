@@ -1,6 +1,6 @@
 # MiniCNCZ — Poupées face à face : architecture basse six axes
 
-**Statut : avant-projet (NOT RUN pour cette variante).** Direction choisie le 30 décembre 2026, voir [ADR-007](../../decisions/ADR-007-face-a-face.md). Le dessin est explicatif, pas une CAO de fabrication. Aucune mesure, aucun maillage structurel et aucune qualification ne sont établis pour cette nouvelle géométrie.
+**Statut : planche initiale d’avant-projet.** La [V2 paramétrique](v2/README.md) contient les premiers contrôles cinématiques et le comparatif de déports, sans validation physique. Direction choisie le 30 décembre 2026, voir [ADR-007](../../decisions/ADR-007-face-a-face.md). Le dessin est explicatif, pas une CAO de fabrication. Aucune mesure, aucun maillage structurel et aucune qualification ne sont établis pour cette nouvelle géométrie.
 
 ![Vue de principe et inclinaison du mandrin](schema.png)
 
