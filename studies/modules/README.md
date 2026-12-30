@@ -44,6 +44,9 @@ Aucun n'est autorisé par ce document : validation qualifiée et accord d'achat 
 | 2 | GT-T1 patins | un échec ne laisse aucun guidage étudié | retour ≤ 10 µm crête à crête ; ≥ 4 N/µm |
 | 3 | GT-T4 frein, avec GT-T5 indexage | un échec ne laisse aucun maintien imprimé de Bp et Bo | glissement ≤ 5 µm en 24 h ; décalage au serrage ≤ 10 µm ; goupille ≤ 10 µm sur 10 poses |
 | 4 | E1 repose ([tête](tete-porte-outil/README.md)) | TPO-1, 3 ou 5 | étendue ≤ 20 µm par axe sur 20 poses |
-| 5 | PP-T1 broche ([porte-pièce](porte-piece/README.md)) | valide la précharge avec PB1 ; PB3 attend la décision sur le nez sous-traité | flèche ≤ 5 µm sous 5 N, mesurée depuis le berceau |
+| 5 | PP-T1 broche ([porte-pièce](porte-piece/README.md)) | valide la précharge avec PB1 ; PB3 attend la décision sur le nez sous-traité | flèche ≤ 5 µm sous 5 N, mesurée depuis le berceau ; **PB1 devrait échouer** (6,8 calculés) |
+
+Protocoles, fiches et matériel : [dossier d'essais](../essais-non-motorises/README.md). Précisions **proposées**, à valider en revue : palier de charge à
+36 N et saut défini à 10 µm (GT-T2) ; pas de PASS si le jeu extrapolé dépasse 10 µm, car le poids peut le cacher (GT-T1).
 
 Frein de Bo : 0,40 N·m de coupe, 0,61 avec le balourd, 1,8 avec la marge de 3.

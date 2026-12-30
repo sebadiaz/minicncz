@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 450" width="760" height="450" font-family="sans-serif" font-size="13">
+<title>PP-T1 : broche PB1 en maquette, axe vertical</title>
+<defs><marker id="f" markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8z" fill="#b00020"/></marker></defs>
+<rect width="760" height="450" fill="#fff"/>
+<text x="14" y="22" font-size="15" font-weight="bold">PP-T1 : broche PB1 en maquette, axe vertical</text>
+<text x="14" y="440" font-size="11" fill="#555">Schéma de principe, hors échelle, cotes en mm. Pour revue qualifiée ; rien n'est autorisé.</text>
+<rect x="180" y="370" width="400" height="24" fill="#999" stroke="#333"/>
+<text x="330" y="387" fill="#111">semelle bridée</text>
+<rect x="270" y="230" width="60" height="140" fill="#ffe2b8" stroke="#333"/>
+<rect x="390" y="230" width="60" height="140" fill="#ffe2b8" stroke="#333"/>
+<text x="170" y="320" fill="#111">bloc-palier</text>
+<text x="170" y="336" fill="#111">imprimé, fendu</text>
+<rect x="330" y="266" width="14" height="34" fill="#ffe2b8" stroke="#333"/>
+<rect x="376" y="266" width="14" height="34" fill="#ffe2b8" stroke="#333"/>
+<rect x="322" y="216" width="76" height="14" fill="#bbb" stroke="#333"/>
+<rect x="338" y="90" width="44" height="275" fill="#ccc" stroke="#333"/>
+<text x="300" y="60" fill="#111">arbre rectifié h6 Ø30</text>
+<rect x="326" y="240" width="16" height="22" fill="#fff" stroke="#333"/>
+<rect x="378" y="240" width="16" height="22" fill="#fff" stroke="#333"/>
+<rect x="326" y="300" width="16" height="22" fill="#fff" stroke="#333"/>
+<rect x="378" y="300" width="16" height="22" fill="#fff" stroke="#333"/>
+<text x="460" y="255" fill="#111">6806 avant</text>
+<text x="460" y="315" fill="#111">6806 arrière</text>
+<rect x="326" y="326" width="68" height="8" fill="#c9b8e8" stroke="#333"/>
+<rect x="320" y="338" width="80" height="16" fill="#bbb" stroke="#333"/>
+<text x="460" y="340" fill="#111">rondelle ondulée puis bague fendue</text>
+<text x="520" y="225" fill="#111">bague fendue avant</text>
+<text x="195" y="262" fill="#111">épaulement</text>
+<text x="195" y="278" fill="#111">des bagues ext.</text>
+<polyline points="610,251 610,311" fill="none" stroke="#0057b8" stroke-width="1.5"/>
+<text x="616" y="285" fill="#0057b8">25</text>
+<polyline points="250,120 250,251" fill="none" stroke="#0057b8" stroke-width="1.5" stroke-dasharray="4 3"/>
+<text x="200" y="190" fill="#0057b8">84,5</text>
+<line x1="338" y1="120" x2="230" y2="120" stroke="#b00020" stroke-width="2.5" marker-end="url(#f)"/>
+<line x1="382" y1="120" x2="480" y2="120" stroke="#b00020" stroke-width="2.5" marker-end="url(#f)"/>
+<polyline points="338,120 110,120" fill="none" stroke="#333" stroke-width="1.5"/>
+<circle cx="90" cy="132" r="14" fill="#fff" stroke="#333"/>
+<polyline points="76,132 76,250" fill="none" stroke="#333" stroke-width="1.5"/>
+<rect x="58" y="250" width="36" height="34" fill="#bbb" stroke="#333"/>
+<text x="62" y="272" fill="#111">−F</text>
+<polyline points="382,120 650,120" fill="none" stroke="#333" stroke-width="1.5"/>
+<circle cx="670" cy="132" r="14" fill="#fff" stroke="#333"/>
+<polyline points="684,132 684,250" fill="none" stroke="#333" stroke-width="1.5"/>
+<rect x="666" y="250" width="36" height="34" fill="#bbb" stroke="#333"/>
+<text x="670" y="272" fill="#111">+F</text>
+<polyline points="382,150 412,150" fill="none" stroke="#0057b8" stroke-width="3"/>
+<circle cx="428" cy="150" r="16" fill="#fff" stroke="#333"/>
+<polyline points="444,150 510,150 510,238 450,238" fill="none" stroke="#333" stroke-width="4"/>
+<text x="522" y="170" fill="#111">levier + comparateur</text>
+<text x="522" y="186" fill="#111">portés par LE BLOC-PALIER</text>
+<text x="180" y="415" fill="#111">Fil et point mesuré à la même hauteur : face de la pièce (+25 du pivot).</text>
+</svg>

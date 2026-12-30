@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 430" width="760" height="430" font-family="sans-serif" font-size="13">
+<title>E1 : repose de la cartouche dans le collier TPO-1</title>
+<defs><marker id="f" markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8z" fill="#b00020"/></marker></defs>
+<rect width="760" height="430" fill="#fff"/>
+<text x="14" y="22" font-size="15" font-weight="bold">E1 : repose de la cartouche dans le collier TPO-1</text>
+<text x="14" y="420" font-size="11" fill="#555">Schéma de principe, hors échelle, cotes en mm. Pour revue qualifiée ; rien n'est autorisé.</text>
+<rect x="60" y="60" width="20" height="320" fill="#999" stroke="#333"/>
+<rect x="80" y="100" width="60" height="150" fill="#ffe2b8" stroke="#333"/>
+<text x="60" y="50" fill="#111">socle bridé</text>
+<rect x="140" y="110" width="150" height="120" fill="#ffe2b8" stroke="#333"/>
+<text x="145" y="85" fill="#111">tête fendue</text>
+<rect x="180" y="90" width="60" height="170" fill="#ccc" stroke="#333"/>
+<text x="186" y="180" fill="#111">Ø40</text>
+<circle cx="275" cy="150" r="7" fill="#c9b8e8" stroke="#333"/>
+<circle cx="275" cy="205" r="7" fill="#c9b8e8" stroke="#333"/>
+<text x="300" y="155" fill="#111">2 vis M5, même couple</text>
+<text x="300" y="205" fill="#111">clavette</text>
+<polyline points="240,200 296,200" fill="none" stroke="#333" stroke-width="1.5"/>
+<rect x="204" y="260" width="12" height="90" fill="#e6e6e6" stroke="#333"/>
+<text x="225" y="300" fill="#111">témoin acier rectifié</text>
+<polyline points="130,150 130,345" fill="none" stroke="#0057b8" stroke-width="1.5" stroke-dasharray="4 3"/>
+<text x="96" y="300" fill="#0057b8">80</text>
+<text x="84" y="372" fill="#111">pivot Bo à pointe : 80</text>
+<polyline points="216,335 330,335" fill="none" stroke="#0057b8" stroke-width="3"/>
+<circle cx="350" cy="335" r="16" fill="#fff" stroke="#333"/>
+<polyline points="366,335 420,335 420,385 80,385" fill="none" stroke="#333" stroke-width="4"/>
+<text x="440" y="320" fill="#111">levier + comparateur :</text>
+<text x="440" y="336" fill="#111">un axe à la fois, X puis Y puis Z</text>
+<text x="440" y="360" fill="#111">potence fixée AU SOCLE,</text>
+<text x="440" y="376" fill="#111">pas à la table</text>
+<text x="440" y="110" fill="#111">À chaque pose :</text>
+<text x="440" y="126" fill="#111">1. desserrer, sortir la cartouche</text>
+<text x="440" y="142" fill="#111">2. essuyer, remettre en butée</text>
+<text x="440" y="158" fill="#111">3. serrer : clé + masse pesée</text>
+<text x="440" y="174" fill="#111">4. lire une fois</text>
+</svg>

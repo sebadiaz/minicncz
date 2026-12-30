@@ -6,6 +6,7 @@ import re
 import sys
 from pathlib import Path
 RACINE = Path(__file__).resolve().parents[1]
+MODULES = ("guidages-transmissions", "metrologie", "porte-piece", "tete-porte-outil")   # format commun FORMAT.md
 STATUTS = ("CANDIDATE", "ECARTEE", "BLOCKED")
 
 
@@ -40,9 +41,7 @@ def controle(etudes, matrice, attendues):
 def main():
     d = RACINE/"studies"/"modules"
     att = colonnes((d/"FORMAT.md").read_text())
-    et = {p.parent.name: list(csv.DictReader(p.open(newline=""))) for p in sorted(d.glob("*/solutions.csv"))}
-    if len(et) != 4:
-        sys.exit(f"quatre modules attendus, {len(et)} trouves")
+    et = {p.parent.name: list(csv.DictReader(p.open(newline=""))) for p in (d/m/"solutions.csv" for m in MODULES)}
     mat = (d/"README.md").read_text()
     err = controle(et, mat, att)
     # defauts injectes : chacun doit etre vu

@@ -65,3 +65,5 @@ Ajouter une entrée par nouveau fichier ; les détails restent dans le fichier d
 | Décision : tolérances provisoires, orientations évolutives, front de compromis | [ADR-004](../decisions/ADR-004-tolerances-angles-convergence.md) |
 | **Lots par module, critères écrits d'avance** | [13-lots](13-lots.md) |
 | Familles d'achat : la caractéristique qui décide | [bom/familles](../bom/familles.md) |
+| Cinq essais non motorisés : protocoles, fiches, matériel (NOT RUN) | [essais-non-motorises](../studies/essais-non-motorises/README.md) |
+| Nez de broche : solutions sans tour, sous conditions | [nez-broche](../studies/modules/nez-broche/README.md) |
