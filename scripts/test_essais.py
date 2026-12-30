@@ -104,8 +104,8 @@ opposes = porte(True)
 opposes.vis = [V("cart_po0", (-28, 0, 0), (1, 0, 0), 3, 8), V("cart_po1", (28, 0, 0), (-1, 0, 0), 3, 8)]
 res["serrages opposes detectes"] = not ok(R.tete(opposes))
 palier = R.Scene(dict(r=disque(20, (0, 0, 115.5))), [])
-res["interface conforme admise"] = ok(R.interfaces(palier, dict(a=("r", 115.5))))
-res["interface fausse detectee"] = not ok(R.interfaces(palier, dict(a=("r", 112.0))))
+res["interface conforme admise"] = ok(R.interfaces(palier, dict(a=(115.5, ["r"], "centre", "z"), b=(40.0, ["r"], "taille", "x"))))
+res["interface fausse detectee"] = not ok(R.interfaces(palier, dict(a=(112.0, ["r"], "centre", "z"))))
 res["selection sans essai non verte"] = muet(E.main, ["integration", "securite"]) != 0
 
 # --- cache : l'empreinte suit le code, les donnees et les versions, pas les commentaires

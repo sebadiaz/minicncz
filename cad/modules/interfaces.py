@@ -27,12 +27,12 @@ BATI = dict(                      # vers guidages, metrologie
     portique_x=P(75.0, "H"), traverse_z=P(365.0, "H", "au-dessus du coulant Z"),
 )
 GUIDAGES = dict(                  # entraxes d'appui des patins
-    x_patins=P((30.0, 35.0), "S", "demi-entraxes x, y ; L10"), x_z=P(18.0, "S"), x_vis_z=P(22.0, "S"),
-    y_patins=P((55.0, 24.0), "S", "demi-entraxes x, y"), y_z=P(8.0, "S"), y_vis_z=P(12.0, "S"),
-    z_patins_x=P(25.0, "S"), z_patins_dz=P((-24.0, 40.0), "S"), z_vis_x=P(62.0, "S"),
+    x_patins=P((30.0, 35.0), "S", "demi-entraxes x, y ; L10"), x_z=P(18.0, "S"), x_vis_z=P(30.0, "S", "axe de vis, repere machine, L10"),
+    y_patins=P((55.0, 24.0), "S", "demi-entraxes x, y"), y_z=P(8.0, "S"), y_vis_z=P(19.0, "S"),
+    z_patins_x=P(25.0, "S"), z_patins_dz=P((-28.0, 35.0), "S", "relatif au pivot Bo"), z_vis_x=P(62.0, "S"),
 )
 PORTE_PIECE = dict(               # vers guidages (montants), transmissions (C, Bp), tete (volume balaye)
-    bp_z=P(175.0, "S", "pivot Bp, L10"), bp_demi_entraxe=P(51.5, "S"),
+    bp_z=P(175.0, "S", "pivot Bp, L10"), bp_demi_entraxe=P(51.25, "S", "centres des 6806 a y = -51 et 51,5"),
     montant_demi_y=P(59.0, "S"), montant_section=P((70.0, 22.0), "S", "x, y"), montant_pied_z=P(43.0, "S"),
     berceau_bras_y=P(40.0, "S"), berceau_bras_section=P((36.0, 12.0), "S", "x, y"),
     berceau_fond_z=P(-72.0, "S", "relatif au pivot Bp"), berceau_fond_section=P((52.0, 32.0), "S", "x, z"),
@@ -43,7 +43,7 @@ PORTE_PIECE = dict(               # vers guidages (montants), transmissions (C, 
 )
 TETE = dict(                      # vers guidages (chariot Z), porte-outil, transmissions (Bo, broche)
     bo_z=P(255.0, "S", "pivot Bo, L10"),
-    bo_paliers_porte_a_faux=P((53.5, 86.5), "S", "y des paliers, tete en porte-a-faux (L10)"),
+    bo_paliers_porte_a_faux=P((51.0, 88.5), "S", "y des centres de paliers, tete en porte-a-faux (L10)"),
     bo_demi_entraxe_berceau=P(46.0, "H", "paliers opposes, de part et d'autre de la cartouche"),
     corps_section=P((56.0, 60.0), "H", "section exterieure"), logement_d=P(40.0, "S", "cartouche"),
     chariot_section=P((56.0, 56.0), "S"), z_guide_y=P(107.0, "S"),

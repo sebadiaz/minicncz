@@ -168,21 +168,52 @@ def bati_guidages(s):
     return res
 
 
-def interfaces(s, valeurs):
-    """valeurs : {nom: (piece, cote z attendue des centres en repere machine)} ; la CAO fait foi."""
+def interfaces(s, valeurs, tol=0.1):
+    """valeurs : {nom: (attendu, pieces, 'centre' ou 'taille', axe)}, repere machine ; la CAO fait foi."""
     res = []
-    for nom, (piece, z) in valeurs.items():
-        reel = float(sum(boite(s.solide(piece)))[2]/2)
-        res.append((abs(reel-z) <= 0.1, f"{nom} : interface {z:.1f}, CAO {reel:.1f} ({piece})"))
+    for nom, (attendu, pieces, grandeur, axe) in valeurs.items():
+        b = [boite(s.solide(n)) for n in pieces]
+        bas, haut = min(x[0]["xyz".index(axe)] for x in b), max(x[1]["xyz".index(axe)] for x in b)
+        reel = float((bas+haut)/2 if grandeur == "centre" else haut-bas)
+        res.append((abs(reel-attendu) <= tol, f"{nom} : interface {attendu:.2f}, CAO {reel:.2f}"))
     return res
 
 
 def valeurs_interfaces():
+    """Interfaces de statut S (reprises de L10) mesurables sur une boite englobante."""
     sys.path.insert(0, str(RACINE/"cad"/"modules"))
     import interfaces as I
     I.controle()
-    z, (a, b) = I.v("porte_piece", "bp_z"), I.v("porte_piece", "broche_paliers_z")
-    return {"palier broche haut": ("roulement_c1", z+a), "palier broche bas": ("roulement_c0", z+b)}
+    v = I.v
+    bp, bo = v("porte_piece", "bp_z"), v("tete", "bo_z")
+    (b1, b2), (o1, o2), (z1, z2) = v("porte_piece", "broche_paliers_z"), v("porte_outil", "broche_paliers"), v("guidages", "z_patins_dz")
+    d = {
+        "pivot Bp z": (bp, ["roulement_bp_av"], "centre", "z"), "pivot Bo z": (bo, ["roulement_bo_av"], "centre", "z"),
+        "palier broche haut": (bp+b1, ["roulement_c1"], "centre", "z"), "palier broche bas": (bp+b2, ["roulement_c0"], "centre", "z"),
+        "palier outil bas": (bo-o1, ["roulement_o0"], "centre", "z"), "palier outil haut": (bo-o2, ["roulement_o1"], "centre", "z"),
+        "palier Bo avant y": (v("tete", "bo_paliers_porte_a_faux")[0], ["roulement_bo_av"], "centre", "y"),
+        "palier Bo arriere y": (v("tete", "bo_paliers_porte_a_faux")[1], ["roulement_bo_ar"], "centre", "y"),
+        "embase z": (v("bati", "embase_z"), ["embase_tube_150x50"], "centre", "z"),
+        "colonne y": (v("bati", "colonne_y"), ["tube_colonne_80x40"], "centre", "y"),
+        "montant arriere y": (v("porte_piece", "montant_demi_y"), ["montant_arriere"], "centre", "y"),
+        "montant largeur": (v("porte_piece", "montant_section")[0], ["montant_arriere"], "taille", "x"),
+        "montant epaisseur": (v("porte_piece", "montant_section")[1], ["montant_arriere"], "taille", "y"),
+        "patins X x": (v("guidages", "x_patins")[0], ["patin_xad"], "centre", "x"),
+        "patins X y": (v("guidages", "x_patins")[1], ["patin_xbd"], "centre", "y"),
+        "patins X z": (v("guidages", "x_z"), ["patin_xad"], "centre", "z"),
+        "vis X z": (v("guidages", "x_vis_z"), ["vis_x"], "centre", "z"),
+        "patins Y x": (v("guidages", "y_patins")[0], ["patin_yda"], "centre", "x"),
+        "patins Y z": (v("guidages", "y_z"), ["patin_yda"], "centre", "z"),
+        "vis Y z": (v("guidages", "y_vis_z"), ["vis_y"], "centre", "z"),
+        "patins Z x": (v("guidages", "z_patins_x"), ["patin_zd_bas"], "centre", "x"),
+        "patin Z bas": (bo+z1, ["patin_zd_bas"], "centre", "z"), "patin Z haut": (bo+z2, ["patin_zd_haut"], "centre", "z"),
+        "vis Z x": (v("guidages", "z_vis_x"), ["vis_z"], "centre", "x"),
+        "logement cartouche": (v("tete", "logement_d"), ["cartouche_outil"], "taille", "x"),
+        "poulie C diametre": (2*v("transmissions", "c_rayon_poulie"), ["poulie_c"], "taille", "x"),
+        "patins Y entraxe": (2*v("guidages", "y_patins")[1]+45.0, ["patin_yda", "patin_ydb"], "taille", "y"),
+        "longueur mandrin": (v("porte_piece", "volume_mandrin")[1], ["mandrin"], "taille", "z"),
+    }
+    return d
 
 
 def juge(lignes):
