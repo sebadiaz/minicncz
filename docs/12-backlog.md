@@ -27,7 +27,7 @@ tension sans validation qualifiée et accord du mainteneur.
 | # | Tâche | Dépend de |
 |---|---|---|
 | 13 | Revue qualifiée des cinq essais de la [matrice](../studies/modules/README.md) | 2 |
-| 14 | Essais T1 broche, T2 écrou, T1 patins, E1, T4, avec données brutes | 13 et accord d'achat |
+| 14 | Essais écrou, patins, frein et indexage, repose, puis broche, dans l'ordre de la matrice, avec données brutes | 13 et accord d'achat ; 3 pour la broche PB3 |
 
 ## P3 : ensuite seulement
 Choix d'architecture (BLOCKED) ; CAO par module ; campagne globale ; commande et FAO ; prototype motorisé (portes G4 à G6).

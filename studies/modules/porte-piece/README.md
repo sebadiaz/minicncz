@@ -140,7 +140,7 @@ Hors énergie, masses ≤ 2 kg retenues, sans outil coupant. Comparateur au 0,00
 | T2 | Idem, axial, deux sens | ±20 N : ≤ 5 µm |
 | T3 | Frein : déplacement de la face au serrage, puis levier 100 mm + 0,92 kg | ≤ 3 µm au serrage ; aucun glissement sous 0,9 N·m |
 | T4 | Mandrin tourné à la main, barreau rectifié, 10 desserrages | FIM réglé ≤ 0,02 mm ; dispersion ≤ 0,02 mm |
-| T5 | Bp : masse équivalente 1,3 N·m, à 0, 45, 90° | glissement ≤ 5 µm à r 40 en 1 h |
+| T5 | Bp : **remplacé par l'essai T4 du [module guidages](../guidages-transmissions/README.md)**, plus sévère (2,6 N·m, 24 h) | un seul essai de frein pour Bp et Bo |
 | T6 | Hauteur de rondelle à 0, 24, 168 h, température notée | perte de précharge ≤ 20 % |
 | T7 | Arbre et bague arrière : diamètres mesurés, puis 200 tours à la main sous 20 N latéraux | jeu ≤ 3 µm ; aucun déplacement d'un repère bague / arbre, aucune trace |
 | T8 | Température de bride du moteur C : fiche d'abord ; essai sous tension **non autorisé** à ce stade | BLOCKED ; seuil à fixer sous la température d'emploi du PLA retenu |

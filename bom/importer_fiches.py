@@ -14,7 +14,9 @@ remplit la grille en lisant la PREUVE : il releve de nouveau titre, prix, vendeu
 caracteristique et a chaque critere de rejet. Statut final : RELEVE_RELU_PAR_SECOND_AGENT, qui porte sur le releve seulement,
 jamais sur l'authenticite de l'annonce, la compatibilite ou la qualite. Une ligne SECURITE n'est jamais validable : au mieux
 RELEVE_RELU_REVUE_QUALIFIEE_REQUISE. Aucun achat n'est autorise.
-Limites : les noms sont declaratifs ; le contenu d'une capture n'est pas lu par le script ; les empreintes decelent une
+Un produit (ASIN) ou une preuve ne sert qu'a un article ; un lot (rails et patins) s'importe sous un seul article.
+Limites : les noms sont declaratifs ; le contenu d'une capture n'est pas lu par le script (une image presque uniforme est
+refusee, mais pas un PDF blanc charge de donnees, ni une image sans rapport avec l'article) ; les empreintes decelent une
 retouche, pas une falsification complete par quelqu'un qui relance le script.
 Codes : 0 = tout accepte ; 1 = au moins un refus ; 2 = usage ou fichier incorrect."""
 import argparse, csv, datetime, hashlib, io, json, math, random, re, shutil, struct, subprocess, sys, tempfile, unicodedata, zlib
@@ -33,9 +35,28 @@ SORTIE = ["id_fiche", "statut", "importateur", "date_import", "verificateur", "d
 GRILLE = ["rubrique", "question", "reponse", "observation"]
 PREUVES = "preuves-amazon"
 TEXTE_MIN = 60
+UNIFORME = 5_000           # octets une fois recompresse ; hypothese : en dessous, image unie ou bourrage
 CAPTURE_MIN = 10_000       # octets ; hypothese : une capture lisible est plus grosse
 AGE_MAX = 30               # jours entre le releve et l'import, puis la validation
 FAUX = re.compile(r"\b(demo|demonstration|exemple|fictif|fictive|factice|lorem|a remplir)\b")
+
+
+FIN_NOM = r"\s*(?:$|\||;|\)|\.(?:\s|$)|(?:et )?(?:vendue?|vendeur|expediee?|expediteur|expedition|retours?|paiement)\b)"
+INDISPONIBLE = re.compile(r"\b(?:indisponible|non disponible|pas disponible|plus disponible|en rupture|rupture de stock|epuisee?)\b")
+LETTRES = set("abcdefghijklmnopqrstuvwxyzàâäæçéèêëîïôöœùûüÿøªºµ")
+
+
+def lettres_etrangeres(s):
+    """Lettres ou chiffres hors latin et accents francais (homoglyphes cyrilliques ou grecs...)."""
+    return sorted({c for c in unicodedata.normalize("NFC", s) if (c.isalpha() or unicodedata.category(c) == "Nd")
+                   and c.lower() not in LETTRES and not c.isascii()})
+
+
+def interdit(mot, titre):
+    """Le motif figure dans le titre, quels que soient les separateurs : C3, C-3, C 3, ZZC3."""
+    corps = r"[\W_]*".join(re.escape(c) for c in serre(mot))
+    avant = "" if re.fullmatch(r"c\d", serre(mot)) else r"(?<![a-z0-9])"
+    return re.search(avant+corps+r"(?![a-z0-9])", plat(titre)) is not None
 
 
 def plat(s):
@@ -143,27 +164,37 @@ def est_securite(art, besoins):
 
 def contradictions(texte, titre, prix, vendeur):
     """Defauts d'un texte copie de la fiche, compare au releve."""
-    t, r = plat(texte), []
-    if plat(titre) not in t:
-        r.append("le texte de preuve ne contient pas le titre")
+    if plat(titre) in plat(texte):
+        r = []
+    else:
+        r = ["le texte de preuve ne contient pas le titre"]
+    t = plat(re.sub(r"[\r\n]+", " | ", texte))
     e, c = f"{prix:.2f}".split(".")
     montant = r"(\d{1,3}(?:[ .]\d{3})+|\d+)(?:(?:[.,]|\s*eur\s*)(\d{2})(?!\d)|(?=\s*eur))"
-    lus = {(re.sub(r"\D", "", a), b or "00") for a, b in re.findall(r"(?<![\d.,])"+montant, t)}
+    valeur = lambda a, b: (re.sub(r"\D", "", a), b or "00")
+    # un nombre a deux decimales suivi d'une unite de mesure n'est pas un montant
+    lus = {valeur(a, b) for a, b in re.findall(r"(?<![\d.,])"+montant+r"(?!\s*(?:mm|cm|m|kg|g|v|a|w|n)\b)", t)}
+    nommes = {valeur(a, b) for a, b in re.findall(r"\bprix(?: ttc| actuel| total)?[\s:|]*"+montant, t)}
     if (e, c) not in lus:
         r.append("le texte de preuve ne contient pas le prix")
-    for a, b in re.findall(r"\bprix(?: ttc| actuel| total)?\s*:?\s*"+montant, t):
-        if (re.sub(r"\D", "", a), b or "00") != (e, c):
-            r.append("le texte de preuve affiche un autre prix")
-    exp = r"(?:expediteur(?:\s*/\s*vendeur)?\s*:?|(?:expediee?|expedition)(?: et vendue?)? par|vendue? et expediee? par)\s+"
-    suites = re.findall(exp+r"(.{1,60})", t)
-    if not suites:
+    elif nommes - {(e, c)}:
+        r.append("le texte de preuve affiche un autre prix")
+    elif len(lus) > 1 and not nommes:
+        r.append("plusieurs montants dans le texte de preuve, aucun libelle 'prix'")
+    amz, v = r"amazon(?:\.fr)?(?: eu(?: s\.?\s?a\.?\s?r\.?\s?l\.?)?)?", re.escape(plat(vendeur))
+    exp = re.findall(r"(?:\bexpediteur(?:\s*/\s*vendeur)?[\s:|]+|(?:\bexpediee?|\bexpedition)(?: et vendue?)? par[\s:|]+)(?=(.{1,120}))", t)
+    if not exp:
         r.append("le texte de preuve ne nomme pas l'expediteur")
-    elif any(not re.match(r"amazon\b", x) for x in suites) or re.search(r"\b(?:non|pas|jamais) (?:expedie|vendu et expedie)", t):
+    elif any(not re.match(amz+FIN_NOM, x) for x in exp) or re.search(r"\b(?:non|pas|jamais) (?:expedie|vendu et expedie)", t):
         r.append("le texte de preuve contredit l'expediteur Amazon")
-    v = plat(vendeur)
-    for x in re.findall(r"(?:vendue?(?: et expediee?)? par|(?<!/ )(?<!/)\bvendeur\s*:|expediteur\s*/\s*vendeur\s*:?)\s*(.{1,80})", t):
-        if not (x.startswith(v) or (amazon(vendeur) and re.match(r"amazon\b", x))):
-            r.append("le texte de preuve contredit le vendeur")
+    ven = re.findall(r"(?:\bvendue?(?: et expediee?)? par[\s:|]+|\bexpediee? et vendue? par[\s:|]+|(?<!/ )(?<!/)\bvendeur\s*[:|][\s:|]*"
+                     r"|\bexpediteur\s*/\s*vendeur[\s:|]+)(?=(.{1,120}))", t)
+    if not ven:
+        r.append("le texte de preuve ne nomme pas le vendeur")
+    elif any(not re.match((amz if amazon(vendeur) else v)+FIN_NOM, x) for x in ven):
+        r.append("le texte de preuve contredit le vendeur")
+    if INDISPONIBLE.search(t):
+        r.append("article indisponible d'apres le texte de preuve")
     return list(dict.fromkeys(r))
 
 
@@ -192,11 +223,10 @@ def controler(l, besoins, articles, base, reference=None):
     if art is not None and l["titre_exact"]:
         mots = {m for m in re.split(r"\W+", plat(art["mots_cles_exacts"]+" "+art["fonction"]))
                 if len(m) >= 4 or re.fullmatch(r"\d{3}|[a-z]+\d+", m)}
-        titre = plat(l["titre_exact"])
-        if not mots & set(re.split(r"\W+", titre)):
+        if not mots & set(re.split(r"\W+", plat(l["titre_exact"]))):
             r.append("titre sans rapport avec les mots-cles de l'article")
         for m in filter(None, art["mots_interdits"].split("/")):
-            if re.search(rf"(?<!\w){re.escape(plat(m))}(?!\w)", titre):
+            if interdit(m, l["titre_exact"]):
                 r.append(f"titre portant un motif de rejet : {m}")
     a = asin(l["url"])
     if not a:
@@ -207,8 +237,17 @@ def controler(l, besoins, articles, base, reference=None):
         r.append("titre absent")
     if any(FAUX.search(plat(l[c])) for c in ("titre_exact", "marque", "vendeur", "preuve_texte", "remarques")):
         r.append("ligne de demonstration")
+    etrangeres = lettres_etrangeres("".join(l[c] for c in MODELE if c not in ("url", "fonction", "preuve_fichier")))
+    if etrangeres:
+        r.append(f"lettres hors alphabet latin francais : {' '.join(etrangeres)}")
+    if manque(l["disponibilite"]):
+        r.append("disponibilite absente")
+    elif INDISPONIBLE.search(plat(l["disponibilite"])):
+        r.append("article indisponible")
     if manque(l["vendeur"]):
         r.append("vendeur absent")
+    elif len(serre(l["vendeur"])) < 2:
+        r.append("vendeur tronque")
     if manque(l["expediteur"]):
         r.append("expediteur absent")
     elif not amazon(l["expediteur"]):
@@ -242,6 +281,10 @@ def controler(l, besoins, articles, base, reference=None):
                 r.append(f"cote exigee manquante : {nom}")
             elif numerique(nom, op, val) and nombre(lues[nom]) is None:
                 r.append(f"cote non numerique : {nom}")
+        for nom, val in lues.items():
+            x = nombre(val)
+            if x is not None and (x < 0 or (x == 0 and not nom.startswith("etendue_min_"))):
+                r.append(f"cote negative ou nulle : {nom}")
     return r
 
 
@@ -249,7 +292,7 @@ def verifier_capture(o):
     """ValueError si ce n'est pas une vraie image PNG ou JPEG, ou un PDF, de taille plausible."""
     if len(o) < CAPTURE_MIN:
         raise ValueError(f"capture de moins de {CAPTURE_MIN} octets")
-    taille = None
+    taille, contenu = None, o
     if o.startswith(b"\x89PNG\r\n\x1a\n"):
         i, fin, donnees = 8, False, b""
         while i+12 <= len(o) and not fin:
@@ -263,7 +306,7 @@ def verifier_capture(o):
                 donnees += corps
             fin, i = nom == b"IEND", i+12+n
         try:
-            zlib.decompress(donnees)
+            contenu = zlib.decompress(donnees)
         except zlib.error:
             fin = False
         if not fin:
@@ -279,11 +322,13 @@ def verifier_capture(o):
     elif o.startswith(b"%PDF-"):
         if b"%%EOF" not in o[-1024:]:
             raise ValueError("PDF incomplet")
-        return
+        taille = (200, 200)     # sans objet
     else:
         raise ValueError("ni PNG, ni JPEG, ni PDF")
     if not taille or min(taille) < 200:
         raise ValueError("image trop petite pour etre lisible")
+    if len(zlib.compress(contenu)) < UNIFORME:
+        raise ValueError("capture uniforme ou presque vide")
 
 
 def preuve(base, nom):
@@ -295,6 +340,24 @@ def preuve(base, nom):
     octets = f.read_bytes()
     verifier_capture(octets)
     return octets
+
+
+def reutilisee(f, autres, base):
+    """Motif de refus si le produit ou la preuve sert deja a une autre fiche non rejetee."""
+    def sceau(x):
+        try:
+            return hashlib.sha256(preuve(base, x["preuve_fichier"])).hexdigest() if x["preuve_fichier"] else None
+        except (OSError, ValueError):
+            return None
+    s, texte = sceau(f), plat(f["preuve_texte"])
+    for x in autres:
+        if (x["id_article"], asin(x["url"])) == (f["id_article"], asin(f["url"])) or x.get("statut") == REJETEE:
+            continue
+        if asin(x["url"]) == asin(f["url"]):
+            return f"produit deja utilise pour {x['id_article']}"
+        if (s and s == sceau(x)) or (texte and texte == plat(x["preuve_texte"])):
+            return f"preuve deja utilisee pour {x['id_article']}"
+    return None
 
 
 def empreinte(f, art, base):
@@ -351,6 +414,9 @@ def importer(base, source, importateur):
         ident = f"{l['id_article']}-{asin(l['url'])}"
         if not motifs and ident in vues:
             motifs = ["fiche en double"]
+        deja = None if motifs else reutilisee(l, fiches.values(), base)
+        if deja:
+            motifs = [deja]
         if motifs:
             refus.append((n, l["id_article"], motifs))
             continue
@@ -361,7 +427,7 @@ def importer(base, source, importateur):
         ancienne = fiches.get(ident)
         if ancienne and ancienne["empreinte"] == empreinte(dict(ancienne, **l), art, base):
             continue            # inchangee : conserver importateur, verificateur et statut ; --controler les juge
-        avert = [f"{c} absent" for c in ("marque", "reference_fabricant", "conditionnement", "disponibilite") if manque(l[c])]
+        avert = [f"{c} absent" for c in ("marque", "reference_fabricant", "conditionnement") if manque(l[c])]
         f = dict(dict.fromkeys(SORTIE, ""), **l, id_fiche=ident, statut=ATTENTE, importateur=importateur.strip(),
                  date_import=datetime.date.today().isoformat(), cotes_exigees=art["cotes_exigees"],
                  vendeur_tiers="non" if amazon(l["vendeur"]) else "oui", avertissements=" ; ".join(avert))
@@ -452,13 +518,16 @@ def controler_fiches(base):
         return {}, []
     besoins, articles = contexte(base)
     valides, erreurs, vus = {}, [], set()
-    for f in lire(cible)[1]:
-        f = {c: f.get(c, "") for c in SORTIE}
+    fiches = [{c: f.get(c, "") for c in SORTIE} for f in lire(cible)[1]]
+    for f in fiches:
         final = f["statut"] in (VALIDEE, SECURITE, REJETEE)
         r = []
         if f["id_fiche"] in vus or f["id_fiche"] != f"{f['id_article']}-{asin(f['url'])}":
             r.append("identifiant en double ou incoherent")
         vus.add(f["id_fiche"])
+        deja = f["statut"] != REJETEE and reutilisee(f, fiches, base)
+        if deja:
+            r.append(deja)
         jour = date(f["date_validation"] if final else f["date_import"])
         if jour is None or jour > datetime.date.today():
             r.append("date d'import ou de validation incorrecte")
@@ -511,13 +580,14 @@ def variantes_incoherentes(articles):
     return r
 
 
-def png(graine=1, cote=300):
-    """Vraie image PNG de bruit, pour l'autotest."""
+def png(graine=1, cote=300, lignes=None):
+    """Vraie image PNG de bruit, pour l'autotest ; avec 'lignes', image donnee stockee sans compression."""
     alea = random.Random(graine)
     bloc = lambda n, c: struct.pack(">I", len(c))+n+c+struct.pack(">I", zlib.crc32(n+c))
-    lignes = b"".join(b"\0"+alea.randbytes(cote) for _ in range(cote))
+    niveau = -1 if lignes is None else 0
+    lignes = lignes or b"".join(b"\0"+alea.randbytes(cote) for _ in range(cote))
     return (b"\x89PNG\r\n\x1a\n"+bloc(b"IHDR", struct.pack(">IIBBBBB", cote, cote, 8, 0, 0, 0, 0))
-            + bloc(b"IDAT", zlib.compress(lignes))+bloc(b"IEND", b""))
+            + bloc(b"IDAT", zlib.compress(lignes, niveau))+bloc(b"IEND", b""))
 
 
 def autotest():
@@ -557,9 +627,13 @@ def autotest():
         ecrire(t/"amazon-a-verifier.csv", list(art), [art, norme, dict(art, id_article="A003", id_besoin="B003")])
         (t/PREUVES).mkdir()
         cap = t/PREUVES
-        jpeg = b"\xff\xd8\xff\xc0\x00\x11\x08\x01\x2c\x01\x2c" + b"\x01"*20_000 + b"\xff\xd9"
+        bruit = random.Random(3).randbytes(20_000).replace(b"\xff", b"\0")
+        uni = b"".join(b"\0"+b"\xff"*400 for _ in range(400))
+        blanc = png(1, 400, uni)
+        jpeg = b"\xff\xd8\xff\xc0\x00\x11\x08\x01\x2c\x01\x2c" + bruit + b"\xff\xd9"
         for n, o in (("c.png", png()), ("octet.png", b"x"), ("vide.png", b""), ("texte.png", b"a"*20_000), ("c.jpg", jpeg),
-                     ("tronque.png", png()[:-3000]), ("petite.png", png()[:8]+png(1, 150)[8:]), ("c.pdf", b"%PDF-1.4"+b"a"*20_000+b"%%EOF"),
+                     ("tronque.png", png()[:-3000]), ("petite.png", png()[:8]+png(1, 150)[8:]), ("c.pdf", b"%PDF-1.4"+bruit+b"%%EOF"), ("blanc.png", blanc), ("vide.pdf", b"%PDF-1.4"+b" "*20_000+b"%%EOF"),
+                     ("blanc.jpg", b"\xff\xd8\xff\xc0\x00\x11\x08\x01\x2c\x01\x2c"+b"\x01"*20_000+b"\xff\xd9"),
                      ("faux.pdf", b"%PDF-1.4"+b"a"*20_000)):
             (cap/n).write_bytes(o)
         bon = dict(id_article="A001", id_besoin="B001", url="https://www.amazon.fr/Truc-12/dp/B0AB12CD34/ref=x?th=1",
@@ -599,7 +673,10 @@ def autotest():
         for k in (dict(date_releve=jour.strftime("%d/%m/%Y")), dict(expediteur="Amazon EU S.à r.l."), dict(expediteur="Amazon.fr"),
                   dict(preuve_fichier="c.jpg"), dict(preuve_fichier="c.pdf"), seul, dict(preuve_texte=texte),
                   dict(seul, preuve_texte=texte.replace("12,50 €", "12€50")),
-                  dict(seul, vendeur="Amazon", preuve_texte=texte.replace("Expedie par Amazon. Vendu par Boutique", "Expéditeur / Vendeur Amazon"))):
+                  dict(seul, vendeur="Amazon", preuve_texte=texte.replace("Expedie par Amazon. Vendu par Boutique", "Expéditeur / Vendeur Amazon")),
+                  dict(seul, preuve_texte=texte.replace("Expedie par Amazon. Vendu par Boutique.", "\nExpéditeur\nAmazon\nVendeur\nBoutique\n")),
+                  dict(seul, preuve_texte=texte.replace("Expedie par Amazon. Vendu par Boutique.", "Vendu par Boutique et expédié par Amazon.")),
+                  dict(seul, preuve_texte=texte+" Livraison 4,90 €"), dict(titre_exact="Roulement 6001-2RS Ø12 à gorge")):
             verifie(f"accepte {k}", len(essai(**k)[0]) == 1)
         cotes = bon["cotes_relevees"]
         futur = (jour+datetime.timedelta(days=2)).isoformat()
@@ -625,6 +702,21 @@ def autotest():
                 (dict(seul, preuve_texte=texte.replace("Vendu par Boutique", "Vendu par Autre")), "contredit le vendeur"),
                 (dict(titre_exact="Roulement 6001 C3"), "motif de rejet : C3"),
                 (dict(date_releve="2001-01-01"), "plus de"), (dict(date_releve=vieux), "plus de"),
+                (dict(expediteur="Amazon-Import GmbH"), "non expedie"),
+                (dict(seul, preuve_texte=texte.replace("par Amazon", "par Amazon-Import GmbH")), "contredit l'expediteur"),
+                (dict(seul, preuve_texte=texte.replace("par Amazon", "par Amazon Import")), "contredit l'expediteur"),
+                (dict(seul, preuve_texte=texte.replace("Prix : 12,50 €", "19,90 € + 12,50 € de livraison")), "plusieurs montants"),
+                (dict(titre_exact="Roulement 6001 C-3"), "motif de rejet : C3"), (dict(titre_exact="Roulement 6001 C 3"), "motif de rejet : C3"),
+                (dict(titre_exact="Roulement 6001ZZC3"), "motif de rejet : C3"), (dict(titre_exact="Roulement 6001 C\u200b3"), "motif de rejet : C3"),
+                (dict(titre_exact="Roulement 6001 \u04213"), "hors alphabet"), (dict(vendeur="B\u043eutique"), "hors alphabet"),
+                (dict(preuve_fichier="blanc.png"), "uniforme"), (dict(preuve_fichier="blanc.jpg"), "uniforme"),
+                (dict(preuve_fichier="vide.pdf"), "uniforme"),
+                (dict(vendeur="B"), "vendeur tronque"), (dict(seul, vendeur="Bout"), "contredit le vendeur"),
+                (dict(seul, preuve_texte=texte.replace("Vendu par Boutique. ", "")), "ne nomme pas le vendeur"),
+                (dict(cotes_relevees=cotes.replace("=350", "=-350")), "cote negative ou nulle : longueur_mm"),
+                (dict(cotes_relevees=cotes.replace("0.4", "0")), "cote negative ou nulle : masse_kg"),
+                (dict(disponibilite="Actuellement indisponible."), "article indisponible"), (dict(disponibilite=""), "disponibilite absente"),
+                (dict(seul, preuve_texte=texte.replace("En stock", "Temporairement en rupture de stock")), "article indisponible"),
                 (dict(expediteur=""), "expediteur absent"), (dict(expediteur="INCONNU"), "expediteur absent"),
                 (dict(expediteur="Boutique"), "non expedie"), (dict(expediteur="Amazonia Tools"), "non expedie"),
                 (dict(vendeur=""), "vendeur absent"), (dict(titre_exact=""), "titre absent"),
@@ -655,6 +747,21 @@ def autotest():
         refuse("importateur vide", lambda: importer(t, t/"in.csv", " "), "importateur absent")
         ecrire(t/"in.csv", MODELE[:-2], [])
         refuse("colonnes absentes", lambda: importer(t, t/"in.csv", "Alice"), "colonnes absentes")
+
+        # --- meme produit ou meme preuve pour deux articles
+        autre = dict(bon, id_article="A003", id_besoin="B003")
+        (cap/"copie.png").write_bytes(png())
+        (cap/"d.png").write_bytes(png(4))
+        url2 = "https://www.amazon.fr/dp/B0ZZ12CD34"
+        for nom, k, motif in (("meme produit", dict(preuve_fichier="d.png"), "produit deja"), ("meme capture recopiee", dict(url=url2, preuve_fichier="copie.png"), "preuve deja"),
+                              ("autre produit, autre capture", dict(url=url2, preuve_fichier="d.png"), "")):
+            imp.unlink()
+            ecrire(t/"in.csv", MODELE, [bon, dict(autre, **k)])
+            ok, refus, _ = importer(t, t/"in.csv", "Alice")
+            verifie(f"{nom} : {refus}", (len(ok) == 1 and motif in refus[0][2][0]) if motif else len(ok) == 2)
+        f1, f2 = lire(imp)[1]
+        ecrire(imp, SORTIE, [f1, dict(f2, url=f1["url"], id_fiche="A003-B0AB12CD34")])
+        verifie("meme produit decele au controle", sum("produit deja" in e for e in controler_fiches(t)[1]) == 2)
 
         # --- validation
         essai()
@@ -772,6 +879,8 @@ def autotest():
     verifie("articles rattaches a des besoins connus", all(i in besoins for a in articles.values() for i in a["id_besoin"].split()))
     prio = [int(a["priorite"]) for a in articles.values()]
     verifie("priorites triees", prio == sorted(prio) and set(prio) <= {1, 2, 3})
+    decisifs = ["A019", "A013", "A051", "A007", "A026", "A124", "A040", "A132", "A133", "A043"]
+    verifie("articles decisifs en tete", list(articles)[:len(decisifs)] == decisifs)
     verifie("identifiants uniques", len(articles) == len(lire(BOM/"amazon-a-verifier.csv")[1]))
     verifie(f"variantes coherentes {variantes_incoherentes(articles)}", not variantes_incoherentes(articles))
     verifie("securite marquee dans le motif", all("SECURITE" in a["motif_blocage"] for a in articles.values() if est_securite(a, besoins)))

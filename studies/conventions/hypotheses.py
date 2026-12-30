@@ -15,6 +15,7 @@ JEU = dict(
 ROULEMENTS = dict(r688=dict(d=8, D=16, b=5, bille=2.0), r6806=dict(d=30, D=42, b=7, bille=3.969),
                   r6805=dict(d=25, D=37, b=7, bille=3.969), r6001=dict(d=12, D=28, b=8, bille=4.762))
 PALIER_VIS = "r688"                      # CAO (cad/grande) et bom B024 ; pas 608
+FREIN = dict(mu=0.15, marge=3.0)          # H, tout frein, pince ou serrage ; valeurs prudentes des deux modules, a mesurer
 EFFORT_FINITION = 5.0                    # N, exigence ADR-002 ; tout effort superieur est une SENSIBILITE, pas un cas admis
 
 

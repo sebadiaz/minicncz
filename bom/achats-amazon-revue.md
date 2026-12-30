@@ -9,6 +9,7 @@ Revue indépendante : **FAIL**. Corrections ci-dessous **non relues** ; aucune f
 | m1 avertissement de coût | Toujours affiché ; totaux machine et hors machine séparés | autotest |
 | M4 cotes | A003, A008, A014, A015, A020, A032, A051, A092 corrigés ; A120 à A123 créés | relecture à faire |
 | M5 variantes rejetées par leurs cotes | Chaque variante porte ses cotes, ou renvoie à un article | autotest |
+| Relecture finale : huit fraudes nouvelles | Nom d'expéditeur et de vendeur entier ; prix libellé si plusieurs montants ; C-3, C 3, lettres non latines ; image unie ; produit ou preuve réutilisés ; cote ≤ 0 ; indisponible | un autotest par cas |
 
-Limites : noms déclaratifs ; contenu des captures non lu par le script ; falsification complète non décelable. Lignes
+Limites : noms déclaratifs ; contenu des captures non lu par le script (PDF blanc ou image sans rapport non décelés) ; falsification complète non décelable. Lignes
 SECURITE jamais validables. Cotes normalisées de mémoire (DIN 433, MGN, BK/BF, RB) : à confirmer sur fiche fabricant.

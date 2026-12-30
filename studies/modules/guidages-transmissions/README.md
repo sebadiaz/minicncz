@@ -88,8 +88,8 @@ broche (31,4) n'ont pas un nombre entier de dents : changer la boucle seule ne s
 - Une minute d'arc vaut 23 µm au bec de Bo (80 mm). La goupille, à R38, doit se répéter à ± 2,4 µm pour ± 5 µm au bec.
 - Bp : balourd 0,73 N·m contre 0,15 N·m de coupe. Bo : 0,21 contre 0,40, donc la coupe renverse le jeu : ne pas compter
   sur le poids.
-- Frein, marge 2, µ = 0,2, sous 5 N : 79 N de serrage sur Bo (1,2 N·m), 91 N sur Bp (1,8 N·m). Sensibilités sur Bo : 268 N à
-  23 N, 383 N à 34 N. Raideur au bec de Bo : 3,5 N/µm (1,1 à 5,3), console d'étrier seule, donc majorant.
+- Frein, marge 3 et µ = 0,15 ([communs](../../conventions/hypotheses.py)), sous 5 N : 159 N de serrage sur Bo (0,61 × 3 = 1,8 N·m), 182 N sur
+  Bp (0,88 × 3 = 2,6 N·m). Sensibilités sur Bo : 537 N à 23 N, 766 N à 34 N. Raideur au bec de Bo : 3,5 N/µm (1,1 à 5,3), console d'étrier seule, donc majorant.
 - Un frein fige l'erreur, il ne l'annule pas : la position au moment du serrage garde le jeu de courroie (79 à 393 µm sur Bo).
   D'où B3 aux angles usuels ; avec B1, re-mesurer l'outil ou la pièce après chaque serrage.
 
@@ -106,7 +106,7 @@ Souplesse centrale en µm/N, Bp = Bo = 0, solutions G2 + V2 + frein B1 + porte-o
 | **Raideur, N/µm** (bas à haut) | **0,83** (0,30 à 1,3) | **1,2** (0,46 à 1,8) | **1,4** (0,51 à 2,1) |
 | Flèche à 5 N, µm (haut à bas) | 6,0 (4,0 à 17) | 4,1 (2,7 à 11) | 3,5 (2,4 à 9,8) |
 
-Chaque module passe 1 N/µm, **la chaîne en x ne le passe pas**. Le premier maillon à raidir est la vis, par ses supports.
+Avec le collier TPO-1 au lieu de TPO-5 : 0,87 / 1,3 / 1,6 N/µm. Chaque module passe 1 N/µm, **la chaîne en x ne le passe pas**. Le premier maillon à raidir est la vis, par ses supports.
 C'est un majorant de raideur : bâti, plateaux, berceau, corps de tête, broches, paliers de Bp et Bo, mandrin, pièce et outil
 (fraise Ø6 : + 0,24 µm/N) sont exclus. L10 sans blocage de Bp et Bo : 74 µm/N en x ; ce n'est pas le cas des
 66 µm de L10, qui supposaient des vis-freins.
@@ -126,7 +126,7 @@ Comparateur 0,001 mm, masses pesées, corde et renvoi ; trois répétitions, don
 | T1 patins | 2 rails, 4 patins à 90 × 90 ; bras à 182 mm ; 0, +50, 0, −50, 0 N ; second comparateur au pied du bras | écart au retour à zéro ≤ 10 µm crête à crête ; ≥ 4 N/µm, bras déduit |
 | T2 écrou | vis verticale bloquée ; écrou chargé par pas de 5 N jusqu'à 60 N, dans les deux sens ; écrou simple, puis double | double : pas de saut avant 36 N, hystérésis ≤ 10 µm ; relever le jeu simple tous les 90° sur 3 positions |
 | T3 courroie | grande poulie imprimée bloquée ; bras de 80 mm sur la petite ; ± 0,5 N·m ; entraxe mesuré | jeu ≤ 0,10 mm par engrènement ; `EA` ≥ 5 000 N ; entraxe à ± 0,5 mm du calcul |
-| T4 frein | disque R43, bras de 80 mm ; 1,8 N·m (Bp) et 1,2 N·m (Bo) pendant 24 h ; 10 serrages à vide | glissement ≤ 5 µm au bec ; décalage au serrage ≤ 10 µm d'étendue |
+| T4 frein | disque R43, bras de 80 mm ; 2,6 N·m (Bp) et 1,8 N·m (Bo) pendant 24 h ; 10 serrages à vide | glissement ≤ 5 µm au bec ; décalage au serrage ≤ 10 µm d'étendue |
 | T5 indexage | 10 remises en place de la goupille par angle | étendue ≤ 10 µm à 80 mm |
 
 ## Ce qui renverserait le classement

@@ -183,7 +183,7 @@ def rayon_utile(axe):
 BRIDE = dict(b=20, t=40, h=25)                 # H  console imprimee portant l'etrier ou la goupille
 
 
-def effort_frein(M, R, mu=0.2, faces=2, marge=2.0):
+def effort_frein(M, R, mu=H.FREIN["mu"], faces=2, marge=H.FREIN["marge"]):
     """Serrage normal (N) d'un disque : marge.M = mu.N.R.faces."""
     return marge*M*1000/(mu*R*faces)
 
@@ -450,7 +450,7 @@ def tableaux(S):
         Ru = rayon_utile(axe)
         print(f"  {axe} : rayon exterieur admissible {Ru+RETRAIT_BORD:.1f} mm (corps moteur, lumiere au retrait, garde 2) ; rayon utile {Ru:.1f}")
         grav, coupe = g["W"]*g["bras"], F*g["d"]/1000
-        print(f"  {axe} : balourd {grav:.2f} N.m, coupe 5 N {coupe:.2f} N.m, moteur 80/16 {0.4*5:.1f} N.m ; serrage frein (marge 2, mu 0,2) :",
+        print(f"  {axe} : balourd {grav:.2f} N.m, coupe 5 N {coupe:.2f} N.m, moteur 80/16 {0.4*5:.1f} N.m ; serrage frein (marge et mu communs, hypotheses.py) :",
               " ; ".join(f"{e:.0f} N -> {effort_frein(moment_max(axe, e), Ru):.0f} N" for e in (F, *SENSIBILITE.values())))
         for id, R, kk in (("frein", Ru, [console(E, **BRIDE) for E in E_PLA]), ("goupille", Ru, [k_goupille(E) for E in E_PLA])):
             print(f"     {id} : raideur au bec {f([au_bec(x, R, g['d']) for x in kk])} N/um")
@@ -476,7 +476,7 @@ def chaine(S, guide, vis, maintien, tete, i):
 def tableau_chaine(S):
     f = lambda a: " / ".join(f"{x:6.3f}" for x in a)
     print("\n(e) Chaine en serie : souplesse um/N selon x / y / z (raideurs SI les precharges sont prouvees)")
-    for nom, cas in (("L10 SANS blocage : G0, V0, moteur seul, TPO-0", ("G0-L10", "V0-L10", "B0-L10", "TPO-0")), ("G2, V2, frein B1, TPO-5", ("G2", "V2", "B1", "TPO-5"))):
+    for nom, cas in (("L10 SANS blocage : G0, V0, moteur seul, TPO-0", ("G0-L10", "V0-L10", "B0-L10", "TPO-0")), ("G2, V2, frein B1, TPO-5", ("G2", "V2", "B1", "TPO-5")), ("G2, V2, frein B1, TPO-1", ("G2", "V2", "B1", "TPO-1"))):
         print(" ", nom)
         for i, n in enumerate(("bas", "central", "haut")):
             t = chaine(S, *cas, i)

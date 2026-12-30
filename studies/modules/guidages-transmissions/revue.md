@@ -11,7 +11,7 @@ Date : 2026-12-30. Revue indépendante de la première version : **FAIL**. Corre
 | D9 : G2 en Y contre la table X | Recouvrement sur une cote publié : 10 mm à Y = −10, 25 mm à Y = −25 | collision 3D NOT RUN ; disposition à trouver |
 | D10 : irréversibilité affirmée | « Non démontrée » : seuil de frottement 0,088 ; retenue de Z chiffrée sans frottement | choix du dispositif, revue qualifiée |
 | D11 : 23 et 74 N présentés comme des cas | 5 N seul cas admis, le reste en sensibilité ; poussée importée du module tête | coefficients de perçage non sourcés |
-| D14 : pas de raideur de chaîne | Tableau en série, par direction : 0,85 N/µm en x au central | maillons des autres modules exclus |
+| D14 : pas de raideur de chaîne | Tableau en série, par direction : 0,83 N/µm en x au central | maillons des autres modules exclus |
 | D15 : T3 calculée à 90 mm | Entraxe réel de Bo, 69 mm | dégagement du secteur NOT RUN |
 | D16 : longueurs de courroie | C 200, Bp 260, Bo 240, broche 180 | formats à vérifier sur fiche |
 

@@ -93,12 +93,12 @@ B4                80 /     160 /     320      0.0745 /   0.245 /   0.372   ECART
 
 (d) Maintien
   Bp : rayon exterieur admissible 53.5 mm (corps moteur, lumiere au retrait, garde 2) ; rayon utile 48.5
-  Bp : balourd 0.73 N.m, coupe 5 N 0.15 N.m, moteur 80/16 2.0 N.m ; serrage frein (marge 2, mu 0,2) : 5 N -> 91 N ; 23 N -> 147 N ; 23 N -> 147 N ; 34 N -> 180 N ; 46 N -> 218 N
+  Bp : balourd 0.73 N.m, coupe 5 N 0.15 N.m, moteur 80/16 2.0 N.m ; serrage frein (marge et mu communs, hypotheses.py) : 5 N -> 182 N ; 23 N -> 293 N ; 23 N -> 294 N ; 34 N -> 361 N ; 46 N -> 436 N
      frein : raideur au bec    12.2 /    40.1 /      61 N/um
      goupille : raideur au bec    7.07 /    21.5 /    31.1 N/um
      1 minute d'arc = 8.7 um ; angle pour 5 um : 0.57 min
   Bo : rayon exterieur admissible 43.1 mm (corps moteur, lumiere au retrait, garde 2) ; rayon utile 38.1
-  Bo : balourd 0.21 N.m, coupe 5 N 0.40 N.m, moteur 80/16 2.0 N.m ; serrage frein (marge 2, mu 0,2) : 5 N -> 79 N ; 23 N -> 268 N ; 23 N -> 269 N ; 34 N -> 383 N ; 46 N -> 512 N
+  Bo : balourd 0.21 N.m, coupe 5 N 0.40 N.m, moteur 80/16 2.0 N.m ; serrage frein (marge et mu communs, hypotheses.py) : 5 N -> 159 N ; 23 N -> 537 N ; 23 N -> 539 N ; 34 N -> 766 N ; 46 N -> 1023 N
      frein : raideur au bec    1.06 /    3.47 /    5.29 N/um
      goupille : raideur au bec   0.613 /    1.87 /    2.69 N/um
      1 minute d'arc = 23.3 um ; angle pour 5 um : 0.21 min
@@ -120,6 +120,14 @@ B4                80 /     160 /     320      0.0745 /   0.245 /   0.372   ECART
      porte-outil         0.091 /  0.091 /  0.091   part en x   8 %, y  11 %, z  13 %
      TOTAL central       1.205 /  0.813 /  0.699 um/N ; raideur  0.830 /  1.230 /  1.430 N/um ; fleche a 5 N  6.024 /  4.066 /  3.497 um
      TOTAL haut          0.799 /  0.543 /  0.471 um/N ; raideur  1.252 /  1.840 /  2.122 N/um ; fleche a 5 N  3.995 /  2.717 /  2.356 um
+  G2, V2, frein B1, TPO-1
+     TOTAL bas           3.176 /  1.991 /  1.763 um/N ; raideur  0.315 /  0.502 /  0.567 N/um ; fleche a 5 N 15.881 /  9.955 /  8.816 um
+     guidages            0.316 /  0.237 /  0.124   part en x  28 %, y  31 %, z  19 %
+     vis                 0.485 /  0.485 /  0.485   part en x  42 %, y  64 %, z  76 %
+     maintien Bp + Bo    0.313 /  0.000 /  0.000   part en x  27 %, y   0 %, z   0 %
+     porte-outil         0.031 /  0.031 /  0.031   part en x   3 %, y   4 %, z   5 %
+     TOTAL central       1.145 /  0.754 /  0.640 um/N ; raideur  0.873 /  1.327 /  1.563 N/um ; fleche a 5 N  5.726 /  3.769 /  3.199 um
+     TOTAL haut          0.760 /  0.504 /  0.432 um/N ; raideur  1.316 /  1.983 /  2.314 N/um ; fleche a 5 N  3.800 /  2.522 /  2.161 um
      fraise Ø6 non comptee : + 0.24 um/N en x et y
 
 autotest geometrie : PASS (17 defauts ou entrees absurdes refuses)
