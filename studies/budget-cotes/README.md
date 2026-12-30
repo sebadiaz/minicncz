@@ -62,12 +62,12 @@ ont une face cachée par l'appui : elles ne se mesurent que pièce démontée, e
 
 | Cote | Sans correction | Corrigée, jeux tenus | Corrigée, jeux libres | Verdict sans / tenus / libres |
 |---|---|---|---|---|
-| Ø25, Ø30, Ø épaulement | 298 / 935 | 36-37 / 126-130 | 303 / 1013 | FAIL / BLOCKED / FAIL |
-| Alésages Ø6, Ø8 | 302 / 942 | 38-39 / 129-133 | 304 / 1015 | FAIL / BLOCKED / FAIL |
-| Longueurs 15, 25 | 133 / 407 | 19-20 / 67-69, plus l'assise inconnue | 139 / 464 | FAIL / BLOCKED / FAIL |
-| Méplat : distance à l'axe | 141 / 461 | 20 / 71 | 146 / 531 | FAIL / BLOCKED / FAIL |
-| Méplat : longueur ; position angulaire | 173 / 628 | 21-23 / 69-72 | 183 / 740 | FAIL / BLOCKED / FAIL |
-| Perçages : position | 174 / 619 | 26 / 77 | 185 / 758 | FAIL / BLOCKED / FAIL |
+| Ø25, Ø30, Ø épaulement | 279 / 883 | 36-37 / 126-130 | 303 / 1013 | FAIL / BLOCKED / FAIL |
+| Alésages Ø6, Ø8 | 282 / 890 | 38-39 / 129-133 | 304 / 1015 | FAIL / BLOCKED / FAIL |
+| Longueurs 15, 25 | 122 / 381 | 19-20 / 67-69, plus l'assise inconnue | 139 / 464 | FAIL / BLOCKED / FAIL |
+| Méplat : distance à l'axe | 131 / 435 | 20 / 71 | 146 / 531 | FAIL / BLOCKED / FAIL |
+| Méplat : longueur ; position angulaire | 165 / 602 | 21-23 / 69-72 | 183 / 740 | FAIL / BLOCKED / FAIL |
+| Perçages : position | 166 / 593 | 26 / 77 | 185 / 758 | FAIL / BLOCKED / FAIL |
 | Coaxialité, même serrage (diamétrale) | 79 / 102 | 14 / 24 | 79 / 102 | BLOCKED |
 | Coaxialité après reprise (diamétrale) | 106 / 172 | 26 / 51 | 106 / 179 | FAIL / BLOCKED / FAIL |
 | Perpendicularité sur 30 mm | 61 / 120 | 14 / 43 | 82 / 196 | BLOCKED |

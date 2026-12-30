@@ -4,7 +4,7 @@ tenus : SI tous les efforts de maintien ci-dessous sont demontres et la prise re
 
 | Cote | Correction | Sans correction | Corrigée, jeux tenus | Corrigée, jeux libres | Inconnus restants | Si ±50 : sans / tenus / libres | Verdict |
 |---|---|---|---|---|---|---|---|
-| T1-D25 Ø25 | passe | 298 / 934 [121 - 2122] | 36 / 126 [14 - 342] | 303 / 1008 [111 - 2541] | flu, vib | FAIL / BLOCKED / FAIL | BLOCKED si jeux tenus, sinon FAIL |
+| T1-D25 Ø25 | passe | 279 / 882 [121 - 2116] | 36 / 126 [14 - 342] | 303 / 1008 [111 - 2541] | flu, vib | FAIL / BLOCKED / FAIL | BLOCKED si jeux tenus, sinon FAIL |
       fl    P      62.2/105.6/219.0  tenus      6.2/21.1/65.7  libres      6.2/21.1/65.7  x1
       vis   C      50.0/150.0/300.0  tenus        0.0/0.0/0.0  libres   50.0/150.0/300.0  x2
       pvis  C        30.8/55.7/93.3  tenus        0.0/0.0/0.0  libres     30.8/55.7/93.3  x2
@@ -18,14 +18,14 @@ tenus : SI tous les efforts de maintien ci-dessous sont demontres et la prise re
       geo   P       40.0/63.2/100.0  tenus        3.8/5.9/9.4  libres        3.8/5.9/9.4  x1
       grav  R        34.0/34.0/34.0  tenus        0.0/0.0/0.0  libres        0.0/0.0/0.0  x1
       pas   P       10.0/31.6/100.0  tenus       2.0/5.0/10.0  libres       2.0/5.0/10.0  x1
-      orig  R      16.0/134.0/282.0  tenus        0.0/0.0/0.0  libres        0.0/0.0/0.0  x1
+      orig  R       12.0/82.0/276.0  tenus        0.0/0.0/0.0  libres        0.0/0.0/0.0  x1
       usure V          4.0/8.9/20.0  tenus       4.0/8.9/20.0  libres       4.0/8.9/20.0  x2
       hpte  R           0.0/0.2/3.2  tenus        0.0/0.0/0.0  libres        0.0/0.0/0.0  x1
       serr  V          0.0/5.0/10.0  tenus       0.0/5.0/10.0  libres       0.0/5.0/10.0  x2
       bav   V          4.0/8.9/20.0  tenus       4.0/8.9/20.0  libres       4.0/8.9/20.0  x2
       mes   M                     -  tenus       3.7/7.3/14.9  libres       3.7/7.3/14.9  x1
       passe M                     -  tenus      4.0/10.0/40.0  libres      4.0/10.0/40.0  x1
-| T1-L15 longueur 15 | passe | 133 / 406 [53 - 860] | 19 / 67 [9 - 169] | 139 / 461 [57 - 1025] | flu, vib, repr_z | FAIL / BLOCKED / FAIL | BLOCKED si jeux tenus, sinon FAIL |
+| T1-L15 longueur 15 | passe | 122 / 380 [53 - 857] | 19 / 67 [9 - 169] | 139 / 461 [57 - 1025] | flu, vib, repr_z | FAIL / BLOCKED / FAIL | BLOCKED si jeux tenus, sinon FAIL |
       fl    P         9.0/15.2/31.3  tenus        0.9/3.0/9.4  libres        0.9/3.0/9.4  x1
       vis   C       25.0/75.0/150.0  tenus        0.0/0.0/0.0  libres    25.0/75.0/150.0  x2
       pvis  C        15.4/27.8/46.6  tenus        0.0/0.0/0.0  libres     15.4/27.8/46.6  x2
@@ -39,13 +39,13 @@ tenus : SI tous les efforts de maintien ci-dessous sont demontres et la prise re
       geo   P        20.0/31.6/50.0  tenus       6.2/9.9/15.6  libres       6.2/9.9/15.6  x1
       grav  R        17.0/17.0/17.0  tenus        0.0/0.0/0.0  libres        0.0/0.0/0.0  x1
       pas   P         5.0/15.8/50.0  tenus        1.0/2.5/5.0  libres        1.0/2.5/5.0  x1
-      orig  R        8.0/67.0/141.0  tenus        0.0/0.0/0.0  libres        0.0/0.0/0.0  x1
+      orig  R        6.0/41.0/138.0  tenus        0.0/0.0/0.0  libres        0.0/0.0/0.0  x1
       usure V          2.0/4.5/10.0  tenus       2.0/4.5/10.0  libres       2.0/4.5/10.0  x2
       serr  V           0.0/2.5/5.0  tenus        0.0/2.5/5.0  libres        0.0/2.5/5.0  x2
       bav   V          2.0/4.5/10.0  tenus       2.0/4.5/10.0  libres       2.0/4.5/10.0  x2
       mes   M                     -  tenus       3.9/8.0/17.4  libres       3.9/8.0/17.4  x1
       passe M                     -  tenus       2.0/5.0/20.0  libres       2.0/5.0/20.0  x1
-| T1-A6 alésage Ø6 | passe | 302 / 942 [126 - 2137] | 38 / 129 [15 - 346] | 303 / 1011 [111 - 2544] | flu, vib | FAIL / BLOCKED / FAIL | BLOCKED si jeux tenus, sinon FAIL |
+| T1-A6 alésage Ø6 | passe | 282 / 890 [126 - 2131] | 38 / 129 [15 - 346] | 303 / 1011 [111 - 2544] | flu, vib | FAIL / BLOCKED / FAIL | BLOCKED si jeux tenus, sinon FAIL |
       fl    P      71.8/114.8/227.6  tenus      7.2/23.0/68.3  libres      7.2/23.0/68.3  x1
       vis   C      50.0/150.0/300.0  tenus        0.0/0.0/0.0  libres   50.0/150.0/300.0  x2
       pvis  C        30.8/55.7/93.3  tenus        0.0/0.0/0.0  libres     30.8/55.7/93.3  x2
@@ -59,14 +59,14 @@ tenus : SI tous les efforts de maintien ci-dessous sont demontres et la prise re
       geo   P       40.0/63.2/100.0  tenus        3.8/5.9/9.4  libres        3.8/5.9/9.4  x1
       grav  R        34.0/34.0/34.0  tenus        0.0/0.0/0.0  libres        0.0/0.0/0.0  x1
       pas   P       10.0/31.6/100.0  tenus       2.0/5.0/10.0  libres       2.0/5.0/10.0  x1
-      orig  R      16.0/134.0/282.0  tenus        0.0/0.0/0.0  libres        0.0/0.0/0.0  x1
+      orig  R       12.0/82.0/276.0  tenus        0.0/0.0/0.0  libres        0.0/0.0/0.0  x1
       usure V          4.0/8.9/20.0  tenus       4.0/8.9/20.0  libres       4.0/8.9/20.0  x2
       hpte  R          0.1/0.8/13.3  tenus        0.0/0.0/0.0  libres        0.0/0.0/0.0  x1
       serr  V          0.0/5.0/10.0  tenus       0.0/5.0/10.0  libres       0.0/5.0/10.0  x2
       bav   V          4.0/8.9/20.0  tenus       4.0/8.9/20.0  libres       4.0/8.9/20.0  x2
       mes   M                     -  tenus       6.2/8.7/17.3  libres       6.2/8.7/17.3  x1
       passe M                     -  tenus      4.0/10.0/40.0  libres      4.0/10.0/40.0  x1
-| T1-ED épaulement, diamètre | passe | 298 / 934 [121 - 2122] | 36 / 126 [14 - 342] | 303 / 1008 [111 - 2541] | flu, vib | FAIL / BLOCKED / FAIL | BLOCKED (tolérance à accepter) |
+| T1-ED épaulement, diamètre | passe | 279 / 882 [121 - 2116] | 36 / 126 [14 - 342] | 303 / 1008 [111 - 2541] | flu, vib | FAIL / BLOCKED / FAIL | BLOCKED (tolérance à accepter) |
       fl    P      62.2/105.6/219.0  tenus      6.2/21.1/65.7  libres      6.2/21.1/65.7  x1
       vis   C      50.0/150.0/300.0  tenus        0.0/0.0/0.0  libres   50.0/150.0/300.0  x2
       pvis  C        30.8/55.7/93.3  tenus        0.0/0.0/0.0  libres     30.8/55.7/93.3  x2
@@ -80,7 +80,7 @@ tenus : SI tous les efforts de maintien ci-dessous sont demontres et la prise re
       geo   P       40.0/63.2/100.0  tenus        3.8/5.9/9.4  libres        3.8/5.9/9.4  x1
       grav  R        34.0/34.0/34.0  tenus        0.0/0.0/0.0  libres        0.0/0.0/0.0  x1
       pas   P       10.0/31.6/100.0  tenus       2.0/5.0/10.0  libres       2.0/5.0/10.0  x1
-      orig  R      16.0/134.0/282.0  tenus        0.0/0.0/0.0  libres        0.0/0.0/0.0  x1
+      orig  R       12.0/82.0/276.0  tenus        0.0/0.0/0.0  libres        0.0/0.0/0.0  x1
       usure V          4.0/8.9/20.0  tenus       4.0/8.9/20.0  libres       4.0/8.9/20.0  x2
       hpte  R           0.0/0.2/3.2  tenus        0.0/0.0/0.0  libres        0.0/0.0/0.0  x1
       serr  V          0.0/5.0/10.0  tenus       0.0/5.0/10.0  libres       0.0/5.0/10.0  x2
@@ -109,7 +109,7 @@ tenus : SI tous les efforts de maintien ci-dessous sont demontres et la prise re
 | T1-ER épaulement, rayon de raccord | aucune | 6 / 9 [3 - 20] | 6 / 9 [3 - 20] | 6 / 9 [3 - 20] | vib, rbec | BLOCKED / BLOCKED / BLOCKED | BLOCKED (tolérance à accepter) |
       usure V          2.0/4.5/10.0  tenus       2.0/4.5/10.0  libres       2.0/4.5/10.0  x1
       bav   V          2.0/4.5/10.0  tenus       2.0/4.5/10.0  libres       2.0/4.5/10.0  x1
-| T2-D30 Ø30 | passe | 298 / 935 [121 - 2124] | 37 / 130 [15 - 350] | 303 / 1013 [111 - 2548] | flu, vib | FAIL / BLOCKED / FAIL | BLOCKED si jeux tenus, sinon FAIL |
+| T2-D30 Ø30 | passe | 279 / 883 [121 - 2118] | 37 / 130 [15 - 350] | 303 / 1013 [111 - 2548] | flu, vib | FAIL / BLOCKED / FAIL | BLOCKED si jeux tenus, sinon FAIL |
       fl    P      62.2/105.6/219.0  tenus      6.2/21.1/65.7  libres      6.2/21.1/65.7  x1
       vis   C      50.0/150.0/300.0  tenus        0.0/0.0/0.0  libres   50.0/150.0/300.0  x2
       pvis  C        30.8/55.7/93.3  tenus        0.0/0.0/0.0  libres     30.8/55.7/93.3  x2
@@ -123,14 +123,14 @@ tenus : SI tous les efforts de maintien ci-dessous sont demontres et la prise re
       geo   P       40.0/63.2/100.0  tenus       6.2/9.9/15.6  libres       6.2/9.9/15.6  x1
       grav  R        34.0/34.0/34.0  tenus        0.0/0.0/0.0  libres        0.0/0.0/0.0  x1
       pas   P       10.0/31.6/100.0  tenus       2.0/5.0/10.0  libres       2.0/5.0/10.0  x1
-      orig  R      16.0/134.0/282.0  tenus        0.0/0.0/0.0  libres        0.0/0.0/0.0  x1
+      orig  R       12.0/82.0/276.0  tenus        0.0/0.0/0.0  libres        0.0/0.0/0.0  x1
       usure V          4.0/8.9/20.0  tenus       4.0/8.9/20.0  libres       4.0/8.9/20.0  x2
       hpte  R           0.0/0.2/2.7  tenus        0.0/0.0/0.0  libres        0.0/0.0/0.0  x1
       serr  V          0.0/5.0/10.0  tenus       0.0/5.0/10.0  libres       0.0/5.0/10.0  x2
       bav   V          4.0/8.9/20.0  tenus       4.0/8.9/20.0  libres       4.0/8.9/20.0  x2
       mes   M                     -  tenus       3.7/7.3/14.9  libres       3.7/7.3/14.9  x1
       passe M                     -  tenus      4.0/10.0/40.0  libres      4.0/10.0/40.0  x1
-| T2-L25 longueur 25 | passe | 133 / 407 [53 - 863] | 20 / 69 [10 - 173] | 139 / 464 [57 - 1029] | flu, vib, repr_z | FAIL / BLOCKED / FAIL | BLOCKED si jeux tenus, sinon FAIL |
+| T2-L25 longueur 25 | passe | 122 / 381 [53 - 860] | 20 / 69 [10 - 173] | 139 / 464 [57 - 1029] | flu, vib, repr_z | FAIL / BLOCKED / FAIL | BLOCKED si jeux tenus, sinon FAIL |
       fl    P         9.0/15.2/31.3  tenus        0.9/3.0/9.4  libres        0.9/3.0/9.4  x1
       vis   C       25.0/75.0/150.0  tenus        0.0/0.0/0.0  libres    25.0/75.0/150.0  x2
       pvis  C        15.4/27.8/46.6  tenus        0.0/0.0/0.0  libres     15.4/27.8/46.6  x2
@@ -144,13 +144,13 @@ tenus : SI tous les efforts de maintien ci-dessous sont demontres et la prise re
       geo   P        20.0/31.6/50.0  tenus      7.5/11.9/18.8  libres      7.5/11.9/18.8  x1
       grav  R        17.0/17.0/17.0  tenus        0.0/0.0/0.0  libres        0.0/0.0/0.0  x1
       pas   P         5.0/15.8/50.0  tenus        1.0/2.5/5.0  libres        1.0/2.5/5.0  x1
-      orig  R        8.0/67.0/141.0  tenus        0.0/0.0/0.0  libres        0.0/0.0/0.0  x1
+      orig  R        6.0/41.0/138.0  tenus        0.0/0.0/0.0  libres        0.0/0.0/0.0  x1
       usure V          2.0/4.5/10.0  tenus       2.0/4.5/10.0  libres       2.0/4.5/10.0  x2
       serr  V           0.0/2.5/5.0  tenus        0.0/2.5/5.0  libres        0.0/2.5/5.0  x2
       bav   V          2.0/4.5/10.0  tenus       2.0/4.5/10.0  libres       2.0/4.5/10.0  x2
       mes   M                     -  tenus       3.9/8.0/17.4  libres       3.9/8.0/17.4  x1
       passe M                     -  tenus       2.0/5.0/20.0  libres       2.0/5.0/20.0  x1
-| T2-A8 alésage Ø8 | passe | 302 / 942 [126 - 2135] | 39 / 133 [16 - 352] | 304 / 1015 [111 - 2551] | flu, vib | FAIL / BLOCKED / FAIL | BLOCKED si jeux tenus, sinon FAIL |
+| T2-A8 alésage Ø8 | passe | 282 / 890 [126 - 2129] | 39 / 133 [16 - 352] | 304 / 1015 [111 - 2551] | flu, vib | FAIL / BLOCKED / FAIL | BLOCKED si jeux tenus, sinon FAIL |
       fl    P      71.8/114.8/227.6  tenus      7.2/23.0/68.3  libres      7.2/23.0/68.3  x1
       vis   C      50.0/150.0/300.0  tenus        0.0/0.0/0.0  libres   50.0/150.0/300.0  x2
       pvis  C        30.8/55.7/93.3  tenus        0.0/0.0/0.0  libres     30.8/55.7/93.3  x2
@@ -164,14 +164,14 @@ tenus : SI tous les efforts de maintien ci-dessous sont demontres et la prise re
       geo   P       40.0/63.2/100.0  tenus       6.2/9.9/15.6  libres       6.2/9.9/15.6  x1
       grav  R        34.0/34.0/34.0  tenus        0.0/0.0/0.0  libres        0.0/0.0/0.0  x1
       pas   P       10.0/31.6/100.0  tenus       2.0/5.0/10.0  libres       2.0/5.0/10.0  x1
-      orig  R      16.0/134.0/282.0  tenus        0.0/0.0/0.0  libres        0.0/0.0/0.0  x1
+      orig  R       12.0/82.0/276.0  tenus        0.0/0.0/0.0  libres        0.0/0.0/0.0  x1
       usure V          4.0/8.9/20.0  tenus       4.0/8.9/20.0  libres       4.0/8.9/20.0  x2
       hpte  R          0.1/0.6/10.0  tenus        0.0/0.0/0.0  libres        0.0/0.0/0.0  x1
       serr  V          0.0/5.0/10.0  tenus       0.0/5.0/10.0  libres       0.0/5.0/10.0  x2
       bav   V          4.0/8.9/20.0  tenus       4.0/8.9/20.0  libres       4.0/8.9/20.0  x2
       mes   M                     -  tenus       6.2/8.7/17.3  libres       6.2/8.7/17.3  x1
       passe M                     -  tenus      4.0/10.0/40.0  libres      4.0/10.0/40.0  x1
-| T2-MD méplats, distance à l'axe | passe | 141 / 461 [58 - 997] | 20 / 71 [10 - 181] | 146 / 531 [59 - 1223] | flu, vib | FAIL / BLOCKED / FAIL | BLOCKED (tolérance à accepter) |
+| T2-MD méplats, distance à l'axe | passe | 131 / 435 [58 - 994] | 20 / 71 [10 - 181] | 146 / 531 [59 - 1223] | flu, vib | FAIL / BLOCKED / FAIL | BLOCKED (tolérance à accepter) |
       fl    P        23.4/37.1/74.3  tenus       2.3/7.4/22.3  libres       2.3/7.4/22.3  x1
       vis   C       25.0/75.0/150.0  tenus        0.0/0.0/0.0  libres    25.0/75.0/150.0  x2
       pvis  C        15.4/27.8/46.6  tenus        0.0/0.0/0.0  libres     15.4/27.8/46.6  x2
@@ -186,13 +186,13 @@ tenus : SI tous les efforts de maintien ci-dessous sont demontres et la prise re
       geo   P        20.0/31.6/50.0  tenus       6.2/9.9/15.6  libres       6.2/9.9/15.6  x1
       grav  R        17.0/17.0/17.0  tenus        0.0/0.0/0.0  libres        0.0/0.0/0.0  x1
       pas   P         5.0/15.8/50.0  tenus        1.0/2.5/5.0  libres        1.0/2.5/5.0  x1
-      orig  R        8.0/67.0/141.0  tenus        0.0/0.0/0.0  libres        0.0/0.0/0.0  x1
+      orig  R        6.0/41.0/138.0  tenus        0.0/0.0/0.0  libres        0.0/0.0/0.0  x1
       usure V          2.0/4.5/10.0  tenus       2.0/4.5/10.0  libres       2.0/4.5/10.0  x2
       serr  V           0.0/2.5/5.0  tenus        0.0/2.5/5.0  libres        0.0/2.5/5.0  x2
       bav   V          2.0/4.5/10.0  tenus       2.0/4.5/10.0  libres       2.0/4.5/10.0  x2
       mes   M                     -  tenus       4.1/8.0/16.2  libres       4.1/8.0/16.2  x1
       passe M                     -  tenus       2.0/5.0/20.0  libres       2.0/5.0/20.0  x1
-| T2-ML méplats, longueur | passe | 155 / 527 [69 - 1147] | 21 / 72 [9 - 191] | 156 / 557 [63 - 1318] | flu, vib | FAIL / BLOCKED / FAIL | BLOCKED (tolérance à accepter) |
+| T2-ML méplats, longueur | passe | 145 / 501 [68 - 1144] | 21 / 72 [9 - 191] | 156 / 557 [63 - 1318] | flu, vib | FAIL / BLOCKED / FAIL | BLOCKED (tolérance à accepter) |
       fl    P       38.0/56.0/104.0  tenus      3.8/11.2/31.2  libres      3.8/11.2/31.2  x1
       vis   C       25.0/75.0/150.0  tenus        0.0/0.0/0.0  libres    25.0/75.0/150.0  x2
       pvis  C        15.4/27.8/46.6  tenus        0.0/0.0/0.0  libres     15.4/27.8/46.6  x2
@@ -208,14 +208,14 @@ tenus : SI tous les efforts de maintien ci-dessous sont demontres et la prise re
       geo   P        20.0/31.6/50.0  tenus        3.8/5.9/9.4  libres        3.8/5.9/9.4  x1
       grav  R        17.0/17.0/17.0  tenus        0.0/0.0/0.0  libres        0.0/0.0/0.0  x1
       pas   P         5.0/15.8/50.0  tenus        1.0/2.5/5.0  libres        1.0/2.5/5.0  x1
-      orig  R        8.0/67.0/141.0  tenus        0.0/0.0/0.0  libres        0.0/0.0/0.0  x1
+      orig  R        6.0/41.0/138.0  tenus        0.0/0.0/0.0  libres        0.0/0.0/0.0  x1
       r_out R         5.0/11.2/25.0  tenus        0.0/0.0/0.0  libres        0.0/0.0/0.0  x1
       usure V          2.0/4.5/10.0  tenus       2.0/4.5/10.0  libres       2.0/4.5/10.0  x2
       serr  V           0.0/2.5/5.0  tenus        0.0/2.5/5.0  libres        0.0/2.5/5.0  x2
       bav   V          2.0/4.5/10.0  tenus       2.0/4.5/10.0  libres       2.0/4.5/10.0  x2
       mes   M                     -  tenus       3.5/8.3/22.1  libres       3.5/8.3/22.1  x1
       passe M                     -  tenus       2.0/5.0/20.0  libres       2.0/5.0/20.0  x1
-| T2-MA méplats, position angulaire (µm à r = 15) | passe | 173 / 628 [80 - 1367] | 23 / 69 [10 - 177] | 183 / 740 [77 - 1722] | flu, vib | FAIL / BLOCKED / FAIL | BLOCKED (tolérance à accepter) |
+| T2-MA méplats, position angulaire (µm à r = 15) | passe | 165 / 602 [80 - 1364] | 23 / 69 [10 - 177] | 183 / 740 [77 - 1722] | flu, vib | FAIL / BLOCKED / FAIL | BLOCKED (tolérance à accepter) |
       fl    P       47.0/69.0/128.0  tenus      4.7/13.8/38.4  libres      4.7/13.8/38.4  x1
       vis   C       25.0/75.0/150.0  tenus        0.0/0.0/0.0  libres    25.0/75.0/150.0  x2
       pvis  C        15.4/27.8/46.6  tenus        0.0/0.0/0.0  libres     15.4/27.8/46.6  x2
@@ -232,7 +232,7 @@ tenus : SI tous les efforts de maintien ci-dessous sont demontres et la prise re
       geo   P        20.0/31.6/50.0  tenus       6.2/9.9/15.6  libres       6.2/9.9/15.6  x1
       grav  R        17.0/17.0/17.0  tenus        0.0/0.0/0.0  libres        0.0/0.0/0.0  x1
       pas   P         5.0/15.8/50.0  tenus        1.0/2.5/5.0  libres        1.0/2.5/5.0  x1
-      orig  R        8.0/67.0/141.0  tenus        0.0/0.0/0.0  libres        0.0/0.0/0.0  x1
+      orig  R        6.0/41.0/138.0  tenus        0.0/0.0/0.0  libres        0.0/0.0/0.0  x1
       r_out R         5.0/11.2/25.0  tenus        0.0/0.0/0.0  libres        0.0/0.0/0.0  x1
       usure V          2.0/4.5/10.0  tenus       2.0/4.5/10.0  libres       2.0/4.5/10.0  x2
       serr  V           0.0/2.5/5.0  tenus        0.0/2.5/5.0  libres        0.0/2.5/5.0  x2
@@ -244,7 +244,7 @@ tenus : SI tous les efforts de maintien ci-dessous sont demontres et la prise re
       fr    R       20.0/44.7/100.0  tenus    20.0/44.7/100.0  libres    20.0/44.7/100.0  x1
       usure V          4.0/8.9/20.0  tenus       4.0/8.9/20.0  libres       4.0/8.9/20.0  x1
       bav   V          4.0/8.9/20.0  tenus       4.0/8.9/20.0  libres       4.0/8.9/20.0  x1
-| T2-PP perçage radial, position | suivante | 174 / 618 [80 - 1349] | 26 / 76 [10 - 206] | 185 / 757 [78 - 1781] | flu, vib, foret | FAIL / BLOCKED / FAIL | BLOCKED (tolérance à accepter) |
+| T2-PP perçage radial, position | suivante | 165 / 592 [80 - 1346] | 26 / 76 [10 - 206] | 185 / 757 [78 - 1781] | flu, vib, foret | FAIL / BLOCKED / FAIL | BLOCKED (tolérance à accepter) |
       fl    P       47.0/69.0/128.0  tenus      4.7/13.8/38.4  libres      4.7/13.8/38.4  x1
       vis   C       25.0/75.0/150.0  tenus        0.0/0.0/0.0  libres    25.0/75.0/150.0  x2
       pvis  C        15.4/27.8/46.6  tenus        0.0/0.0/0.0  libres     15.4/27.8/46.6  x2
@@ -261,10 +261,10 @@ tenus : SI tous les efforts de maintien ci-dessous sont demontres et la prise re
       geo   P        20.0/31.6/50.0  tenus        3.8/5.9/9.4  libres        3.8/5.9/9.4  x1
       grav  R        17.0/17.0/17.0  tenus        0.0/0.0/0.0  libres        0.0/0.0/0.0  x1
       pas   P         5.0/15.8/50.0  tenus        1.0/2.5/5.0  libres        1.0/2.5/5.0  x1
-      orig  V        8.0/67.0/141.0  tenus      4.8/12.0/35.3  libres      4.8/12.0/35.3  x2
+      orig  V        6.0/41.0/138.0  tenus      4.8/12.0/35.3  libres      4.8/12.0/35.3  x2
       serr  V           0.0/2.5/5.0  tenus        0.0/2.5/5.0  libres        0.0/2.5/5.0  x2
       mes   M                     -  tenus       3.8/9.0/19.4  libres       3.8/9.0/19.4  x1
-| T2-PZ perçage radial, profondeur | passe | 140 / 455 [57 - 982] | 18 / 65 [8 - 170] | 146 / 525 [58 - 1212] | flu, vib | FAIL / BLOCKED / FAIL | BLOCKED (tolérance à accepter) |
+| T2-PZ perçage radial, profondeur | passe | 129 / 429 [57 - 979] | 18 / 65 [8 - 170] | 146 / 525 [58 - 1212] | flu, vib | FAIL / BLOCKED / FAIL | BLOCKED (tolérance à accepter) |
       fl    P        20.0/31.4/59.6  tenus       2.0/6.3/17.9  libres       2.0/6.3/17.9  x1
       vis   C       25.0/75.0/150.0  tenus        0.0/0.0/0.0  libres    25.0/75.0/150.0  x2
       pvis  C        15.4/27.8/46.6  tenus        0.0/0.0/0.0  libres     15.4/27.8/46.6  x2
@@ -279,7 +279,7 @@ tenus : SI tous les efforts de maintien ci-dessous sont demontres et la prise re
       geo   P        20.0/31.6/50.0  tenus        2.5/4.0/6.2  libres        2.5/4.0/6.2  x1
       grav  R        17.0/17.0/17.0  tenus        0.0/0.0/0.0  libres        0.0/0.0/0.0  x1
       pas   P         5.0/15.8/50.0  tenus        1.0/2.5/5.0  libres        1.0/2.5/5.0  x1
-      orig  R        8.0/67.0/141.0  tenus        0.0/0.0/0.0  libres        0.0/0.0/0.0  x1
+      orig  R        6.0/41.0/138.0  tenus        0.0/0.0/0.0  libres        0.0/0.0/0.0  x1
       usure V          2.0/4.5/10.0  tenus       2.0/4.5/10.0  libres       2.0/4.5/10.0  x2
       serr  V           0.0/2.5/5.0  tenus        0.0/2.5/5.0  libres        0.0/2.5/5.0  x2
       bav   V          2.0/4.5/10.0  tenus       2.0/4.5/10.0  libres       2.0/4.5/10.0  x2
@@ -301,7 +301,7 @@ tenus : SI tous les efforts de maintien ci-dessous sont demontres et la prise re
       fr    R       20.0/44.7/100.0  tenus    20.0/44.7/100.0  libres    20.0/44.7/100.0  x1
       usure V          4.0/8.9/20.0  tenus       4.0/8.9/20.0  libres       4.0/8.9/20.0  x1
       bav   V          4.0/8.9/20.0  tenus       4.0/8.9/20.0  libres       4.0/8.9/20.0  x1
-| T2b-PP perçage oblique, position | suivante | 174 / 619 [80 - 1354] | 26 / 77 [10 - 207] | 185 / 758 [78 - 1782] | flu, vib, foret, ang | FAIL / BLOCKED / FAIL | BLOCKED (tolérance à accepter) |
+| T2b-PP perçage oblique, position | suivante | 166 / 593 [80 - 1351] | 26 / 77 [10 - 207] | 185 / 758 [78 - 1782] | flu, vib, foret, ang | FAIL / BLOCKED / FAIL | BLOCKED (tolérance à accepter) |
       fl    P       47.0/70.0/133.0  tenus      4.7/14.0/39.9  libres      4.7/14.0/39.9  x1
       vis   C       25.0/75.0/150.0  tenus        0.0/0.0/0.0  libres    25.0/75.0/150.0  x2
       pvis  C        15.4/27.8/46.6  tenus        0.0/0.0/0.0  libres     15.4/27.8/46.6  x2
@@ -318,10 +318,10 @@ tenus : SI tous les efforts de maintien ci-dessous sont demontres et la prise re
       geo   P        20.0/31.6/50.0  tenus        3.8/5.9/9.4  libres        3.8/5.9/9.4  x1
       grav  R        17.0/17.0/17.0  tenus        0.0/0.0/0.0  libres        0.0/0.0/0.0  x1
       pas   P         5.0/15.8/50.0  tenus        1.0/2.5/5.0  libres        1.0/2.5/5.0  x1
-      orig  V        8.0/67.0/141.0  tenus      4.8/12.0/35.3  libres      4.8/12.0/35.3  x2
+      orig  V        6.0/41.0/138.0  tenus      4.8/12.0/35.3  libres      4.8/12.0/35.3  x2
       serr  V           0.0/2.5/5.0  tenus        0.0/2.5/5.0  libres        0.0/2.5/5.0  x2
       mes   M                     -  tenus       3.8/9.0/19.4  libres       3.8/9.0/19.4  x1
-| T2b-PZ perçage oblique, profondeur | passe | 153 / 495 [71 - 1058] | 22 / 74 [9 - 193] | 147 / 533 [59 - 1236] | flu, vib, ang | FAIL / BLOCKED / FAIL | BLOCKED (tolérance à accepter) |
+| T2b-PZ perçage oblique, profondeur | passe | 144 / 469 [71 - 1055] | 22 / 74 [9 - 193] | 147 / 533 [59 - 1236] | flu, vib, ang | FAIL / BLOCKED / FAIL | BLOCKED (tolérance à accepter) |
       fl    P       47.0/70.0/133.0  tenus      4.7/14.0/39.9  libres      4.7/14.0/39.9  x1
       vis   C       25.0/75.0/150.0  tenus        0.0/0.0/0.0  libres    25.0/75.0/150.0  x2
       pvis  C        15.4/27.8/46.6  tenus        0.0/0.0/0.0  libres     15.4/27.8/46.6  x2
@@ -336,7 +336,7 @@ tenus : SI tous les efforts de maintien ci-dessous sont demontres et la prise re
       geo   P        20.0/31.6/50.0  tenus        2.5/4.0/6.2  libres        2.5/4.0/6.2  x1
       grav  R        17.0/17.0/17.0  tenus        0.0/0.0/0.0  libres        0.0/0.0/0.0  x1
       pas   P         5.0/15.8/50.0  tenus        1.0/2.5/5.0  libres        1.0/2.5/5.0  x1
-      orig  R        8.0/67.0/141.0  tenus        0.0/0.0/0.0  libres        0.0/0.0/0.0  x1
+      orig  R        6.0/41.0/138.0  tenus        0.0/0.0/0.0  libres        0.0/0.0/0.0  x1
       usure V          2.0/4.5/10.0  tenus       2.0/4.5/10.0  libres       2.0/4.5/10.0  x2
       serr  V           0.0/2.5/5.0  tenus        0.0/2.5/5.0  libres        0.0/2.5/5.0  x2
       bav   V          2.0/4.5/10.0  tenus       2.0/4.5/10.0  libres       2.0/4.5/10.0  x2
@@ -390,5 +390,5 @@ Effort de maintien a depasser sous 5 N, bas / central / haut (statique ; aucun n
   c    couple de frein C, r = 15 : 0.07 N.m
   c    soit, au rayon primitif de la poulie : 3.93 N
 
-Origine d'outil (um, demi-largeur au bec) : non_refaite 8/67/141 ; refaite 5/12/35
+Origine d'outil (um, demi-largeur au bec) : non_refaite 6/41/138 ; refaite 5/12/35
 Exclusions : 231f4accfd3d436c..., relecture indépendante NON enregistrée (empreinte posée par l'auteur le 2026-12-30)

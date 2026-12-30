@@ -5,7 +5,8 @@ Unites : mm, N, rad ; sorties um. Conventions de jeu : studies/conventions/jeux.
   python3 -B modele.py            calcule, controle les invariants et compare solutions.csv (code 1 si defaut)
   python3 -B modele.py --ecrire   regenere solutions.csv
 Broche : arbre rigide sur deux roulements, equilibre NON LINEAIRE bille par bille (contact de Hertz, jeu, precharge,
-decollement), puis arbre en flexion et portee PLA en serie."""
+decollement), puis en serie : arbre en flexion, berceau PLA entier (EF, ef_berceau.csv) et basculement dans les mors.
+Le TOTAL est une erreur a la piece ; restent hors module table, montants, chariots et outil."""
 import csv
 import io
 import math
@@ -16,6 +17,7 @@ sys.dont_write_bytecode = True
 ICI = Path(__file__).resolve().parent
 sys.path[:0] = [str(ICI.parents[1]/"conventions"), str(ICI.parents[2]/"cad/modules")]
 import jeux as J                # noqa: E402
+import hypotheses as HY         # noqa: E402
 import interfaces as I          # noqa: E402
 
 # ------------------------------------------------------------------ entrees (H = hypothese, S = source du depot)
@@ -24,17 +26,21 @@ C1, C0 = I.v("porte_piece", "broche_paliers_z")           # S, -59,5 / -84,5
 EFFORTS = (I.v("commun", "effort_N"), 10.0, 20.0)         # E, puis cas demandes
 R_PIECE = I.v("commun", "piece_d")/2                      # 15
 FOND = -120.0          # calcul CAO (encombrement_cao.py) : garde 9,6 mm (R25) ; nulle a -130
-JEU = (0.005, 0.010, 0.020)    # S (extrait non verifie, CN alesage 24-30 : 5 a 20 um) ; centre 10 = hypothese L10
+JEU = HY.JEU["roulement_radial"]   # H commune : 0,003 / 0,010 / 0,030
+T_COURROIE = 40.0              # H : 2.T0, effort radial de la courroie C sur l'arbre
 FA = (50.0, 100.0, 200.0)      # H : effort de rondelle elastique, a remplacer par la fiche
 E_PLA = (700.0, 2300.0, 3500.0)  # S (extraits non verifies)
 E_AC, NU = 210e3, 0.3
 MU = 0.15                      # H : acier gras / acier
 SECU = 3.0                     # H : marge sur les couples a tenir, pas un coefficient reglementaire
+K_MORS = (8e6, 2e6, 5e5)       # H (L10) : basculement de la piece dans les mors, N.mm/rad
 JEU_AJUST = (0.0, 0.0015, 0.013)  # C : arbre h6 (0/-13 um) dans alesage (0/-10) ; tolerances de classe, H
 # geometrie interne des roulements : H (Z et Dw non fournis par une fiche) ; dm = moyenne des diametres
 BILLES = {"6806": dict(dm=36.0, D=3.969, Z=16, b=7.0), "6005": dict(dm=36.0, D=6.35, Z=10, b=12.0),
-          "7005": dict(dm=36.0, D=6.35, Z=13, b=12.0, alpha=25.0)}
+          "7005": dict(dm=36.0, D=6.35, Z=13, b=12.0, alpha=25.0),
+          "71806": dict(dm=36.0, D=3.969, Z=16, b=7.0, alpha=15.0)}    # memes billes que 6806 : isole l'angle
 ROULEAUX = {"32005": dict(dm=36.0, Z=17, l=10.0, alpha=16.0, b=15.0)}
+CROISES = {"RB3010": dict(dm=42.5, Z=24, l=3.5, b=10.0)}       # 30 x 55 x 10 ; rouleaux alternes a 45 deg (H)
 
 
 # ------------------------------------------------------------------ contact
@@ -100,6 +106,53 @@ class NonEquilibre(RuntimeError):
     pass
 
 
+def newton(en, q):
+    """Minimise l'energie en(q) -> (u, gradient, hessienne, charges)."""
+    for _ in range(3000):
+        u, g, H, qs = en(q)
+        if np.abs(g).max() < 1e-5:
+            break
+        w, V = np.linalg.eigh(H)
+        pas = -V @ ((V.T @ g)/np.maximum(np.abs(w), 1e-3))
+        m = np.abs(pas).max()
+        pas *= min(1.0, 0.01/m)
+        t = 1.0
+        while t > 1e-9:                         # descente d'energie, ou baisse du residu pres de l'equilibre
+            un, gn, _, _ = en(q+t*pas)
+            if un <= u+1e-4*t*(g @ pas) or (abs(un-u) < 1e-9 and np.abs(gn).max() < np.abs(g).max()):
+                break
+            t *= 0.5
+        else:
+            if np.abs(g).max() < 1e-2:           # residu 0,01 N : arrondi numerique
+                break
+        q = q+t*pas
+    else:
+        raise NonEquilibre("aucun equilibre trouve")
+    return q, qs
+
+
+class Croise:
+    """Un seul roulement a rouleaux croises : reprend le moment de basculement. jeu : jeu radial total."""
+    fa = 0.0
+
+    def __init__(s, nom, z1, jeu):
+        d = CROISES[nom]; s.z1, s.dm, s.jeu = z1, d["dm"], jeu
+        psi = 2*np.pi*(np.arange(d["Z"])+0.5)/d["Z"]
+        sg, c, v = np.where(np.arange(d["Z"]) % 2, 1.0, -1.0), np.cos(psi), math.sqrt(0.5)
+        s.B = np.stack([v*c, v*sg, -v*sg*d["dm"]/2*c/40.0])     # inconnues : x, z, 40.theta
+        s.K, s.n = (d["l"]**0.8/(2*3.84e-5))**(1/0.9), 10/9
+
+    def equilibre(s, charges, axial=0.0):
+        f = np.array([sum(p for p, _ in charges), axial, sum(p*(z-s.z1) for p, z in charges)/40.0])
+
+        def en(q):
+            dp = np.maximum(s.B.T @ q-s.jeu/2*math.sqrt(0.5), 0.0); Q = s.K*dp**s.n
+            kt = s.n*s.K*np.where(dp > 0, np.maximum(dp, 1e-12)**(s.n-1), 0.0)
+            return (s.K*dp**(s.n+1)).sum()/(s.n+1)-f @ q+5e-4*q @ q, s.B @ Q-f+1e-3*q, (s.B*kt) @ s.B.T+1e-3*np.eye(3), [Q]
+        q, qs = newton(en, np.zeros(3))
+        return np.array([q[0], q[1], q[2]/40.0, q[1]]), qs
+
+
 class Broche:
     """mode 'libre' : bagues int. solidaires de l'arbre, bagues ext. tenues (L10, favorable) ;
     'O' ou 'X' : ressort a effort constant fa sur la bague int. du palier arriere ; 'rigide' : cote imposee."""
@@ -132,28 +185,10 @@ class Broche:
             return u, g, H, qs
         q = np.zeros(4)
         q[1], q[3] = 0.01*np.sign(f[1]), 0.01*np.sign(f[3])
-        for _ in range(3000):
-            u, g, H, qs = en(q)
-            if np.abs(g).max() < 1e-5:
-                break
-            w, V = np.linalg.eigh(H)
-            pas = -V @ ((V.T @ g)/np.maximum(np.abs(w), 1e-3))
-            m = np.abs(pas).max()
-            pas *= min(1.0, 0.01/m)
-            t = 1.0
-            while t > 1e-9:                         # descente d'energie, ou baisse du residu pres de l'equilibre
-                un, gn, _, _ = en(q+t*pas)
-                if un <= u+1e-4*t*(g @ pas) or (abs(un-u) < 1e-9 and np.abs(gn).max() < np.abs(g).max()):
-                    break
-                t *= 0.5
-            else:
-                if np.abs(g).max() < 1e-2:           # residu 0,01 N : arrondi numerique
-                    break
-            q = q+t*pas
-        else:
-            raise NonEquilibre("aucun equilibre trouve")
+        q, qs = newton(en, q)
         return np.array([q[0], q[1], q[2]/r, q[3]]), qs
 
+    # methodes communes a Croise
     def face(s, F, autres=(), z=FACE):
         q, _ = s.equilibre([(F, z), *autres])
         return 1000*(q[0]+q[2]*(z-s.z1))
@@ -183,59 +218,80 @@ class Broche:
         return a
 
 
+Croise.face, Croise.ecart, Croise.axial, Croise.seuil = Broche.face, Broche.ecart, Broche.axial, Broche.seuil
+
+
 def bras(z1, z0, z=FACE):
     a, L = z-z1, z1-z0
     return a, L, 1+a/L, a/L
 
 
-def souplesse_serie(z1, z0, b, d_arbre, d_int, i):
-    """um/N a la face : portee PLA (k = E.b, estimation dimensionnelle, H) et arbre acier (poutre)."""
-    a, L, r1, r2 = bras(z1, z0)
-    portee = 1000*(r1**2+r2**2)/(E_PLA[i]*b)
+with open(ICI/"ef_berceau.csv", encoding="utf-8") as _f:         # um a la face sous 5 N, E = 2300 ; pire de x et y
+    EF = {(x["cas"], x["fixation"]): max(float(x["face_um_5N_x"]), float(x["face_um_5N_y"]))
+          for x in csv.DictReader(_f) if x["maille_mm"] == "5.0"}
+
+
+def berceau(cas, i, fix="bp"):
+    """um/N a la face, berceau entier (portees comprises) ou portees seules (fix='local') ; lineaire en 1/E."""
+    return EF[(cas, fix)]/5.0*2300.0/E_PLA[2-i]
+
+
+def mors(i):
+    return 1000*(FACE+10.0)**2/K_MORS[i]
+
+
+def souplesse_arbre(z1, z0, d_arbre, d_int):
+    """um/N a la face : arbre acier en poutre, raide au-dela du dos du mandrin (-50)."""
+    a, L = FACE-z1, (z1-z0 if z0 else 0.0)
     EI = E_AC*math.pi*(d_arbre**4-d_int**4)/64
-    libre = abs(-50.0-z1)                     # du palier avant au dos du mandrin (-50)
-    return portee, 1000*(a**2*L+a**3-(a-libre)**3)/(3*EI)
+    return 1000*(a**2*L+a**3-(a-abs(-50.0-z1))**3)/(3*EI)
 
 
 # ------------------------------------------------------------------ solutions de broche
-B6806, B47, BC = 7.0, 12.0, 15.0
-Z6806 = FOND+8+2+B6806/2                 # ecrou 8, rondelle elastique 2 (H) : palier arriere -106,5
-Z47 = FOND+9+3+B47/2                     # bague fendue 9, rondelle 3 (H)
-Z47C = FOND+9+3+BC/2
-SOL = {   # id : roulement, z1, z0, mode, d arbre, d interieur
-    "PB0": ("6806", C1, C0, "libre", 30.0, 12.0), "PB1": ("6806", C1, C0, "O", 30.0, 12.0),
-    "PB2": ("6806", C1, Z6806, "libre", 30.0, 0.0), "PB3": ("6806", C1, Z6806, "O", 30.0, 0.0),
-    "PB3X": ("6806", C1, Z6806, "X", 30.0, 0.0), "PB4": ("6005", -62.0, Z47, "O", 25.0, 0.0),
-    "PB5": ("7005", -62.0, Z47, "O", 25.0, 0.0), "PB6": ("32005", -63.5, Z47C, "O", 25.0, 0.0)}
+Z6806 = FOND+8+2+7.0/2                   # retenue 8 (ecrou de nez tourne, ou plaque + vis en bout d'arbre), rondelle 2 (H)
+Z47, Z47C = FOND+9+3+12.0/2, FOND+9+3+15.0/2      # retenue 9, rondelle 3 (H)
+BAGUE = 15.0                             # H : largeur d'une bague d'arret fendue Ø30
+SOL = {   # id : roulement, z1, z0, mode, d arbre, d interieur, cas EF
+    "PB0": ("6806", C1, C0, "libre", 30.0, 12.0, "L10"), "PB1": ("6806", C1, C0, "O", 30.0, 12.0, "L10"),
+    "PB2": ("6806", C1, Z6806, "libre", 30.0, 0.0, "6806 L47"), "PB3": ("6806", C1, Z6806, "O", 30.0, 0.0, "6806 L47"),
+    "PB3M": ("6806", C1-15, FOND+BAGUE+2+3.5, "O", 30.0, 0.0, "6806 moyeu L25"),
+    "PB4": ("6005", -62.0, Z47, "O", 25.0, 0.0, "47 L40"), "PB5": ("7005", -62.0, Z47, "O", 25.0, 0.0, "47 L40"),
+    "PB6": ("32005", -63.5, Z47C, "O", 25.0, 0.0, "47 L37"), "PB9": ("71806", C1, Z6806, "O", 30.0, 0.0, "6806 L47"),
+    "PB10": ("RB3010", -61.0, None, "libre", 30.0, 0.0, "RB3010")}
 
 
 def broche(nom, i, fa=None):
-    r, z1, z0, mode, _, _ = SOL[nom]
+    r, z1, z0, mode = SOL[nom][:4]
+    if r in CROISES:
+        return Croise(r, z1, JEU[i])
     return Broche(r, z1, z0, jeu=JEU[i], mode=mode, fa=0.0 if mode == "libre" else (FA[2-i] if fa is None else fa))
 
 
 def bilan_broche(nom):
-    """i = 0 favorable, 1 central, 2 defavorable (jeu haut, precharge basse, PLA mou)."""
-    r, z1, z0, mode, d, di = SOL[nom]
-    a, L, r1, r2 = bras(z1, z0)
-    res = dict(L=L, a=a, jeu=[], err=[], F={}, k=[], crit=[], ajust=[])
+    """i = 0 favorable, 1 central, 2 defavorable (jeu haut, precharge basse, PLA mou, mors souples)."""
+    r, z1, z0, mode, d, di, cas = SOL[nom]
+    a, L = FACE-z1, (z1-z0 if z0 else 0.0)
+    ar = souplesse_arbre(z1, z0, d, di)
+    x = dict(L=L, a=a, jeu=[], err=[], F={}, k=[], crit=[], glisse=[])
     for i in range(3):
         b = broche(nom, i)
-        if mode == "libre":
-            res["jeu"].append(JEU[i]); jeu = J.deux_paliers(JEU[i], L, a)
-        else:                                 # jeu residuel : bague arriere glissante sur l'arbre h6
-            res["jeu"].append(JEU_AJUST[i]); jeu = J.demi(JEU_AJUST[i])*r2
-        res["err"].append(jeu)
-        ps, ar = souplesse_serie(z1, z0, (ROULEAUX | BILLES)[r]["b"], d, di, 2-i)
+        if r in CROISES:                       # contacts : |x| + |theta|.dm/2 <= J/2 -> pire cas en basculement pur
+            jeu = J.demi(JEU[i])*max(1.0, 2*a/CROISES[r]["dm"])
+        else:                                  # precharge : reste le jeu de la bague arriere glissante sur l'arbre h6
+            jeu = J.deux_paliers(JEU[i], L, a) if mode == "libre" else J.demi(JEU_AJUST[i])*a/L
+        x["jeu"].append(JEU[i] if mode == "libre" else JEU_AJUST[i]); x["err"].append(jeu)
+        aj = 0.0 if mode == "libre" else jeu
         for F in EFFORTS:
             e = b.ecart(F)
-            defo = e-(jeu if mode == "libre" else 0)
-            res["F"].setdefault(F, []).append((e, F*ps, F*ar, e+F*(ps+ar)+(0 if mode == "libre" else jeu)))
+            t = (e, F*berceau(cas, i), F*ar, aj, F*mors(i))
+            x["F"].setdefault(F, []).append(t)
             if F == EFFORTS[0]:
-                res["k"].append(F/(defo+F*(ps+ar)))
-        res["crit"].append((b.seuil(1.0), b.seuil(0.5)) if mode != "libre" else (0.0, 0.0))
-        res["ajust"].append(MU*b.fa*L/a)      # effort a la face qui fait glisser la bague arriere dans son jeu
-    return res
+                x["k"].append(F/(sum(t)-jeu))
+        x["crit"].append((b.seuil(1.0), b.seuil(0.5)) if mode != "libre" else (0.0, 0.0))
+        if mode != "libre":                    # glissement de la bague arriere : sans puis avec la tension de courroie
+            zp = -94.5 if nom == "PB1" else (z1+z0)/2
+            x["glisse"].append((MU*b.fa*L/a, (MU*b.fa+T_COURROIE*(z1-zp)/L)*L/a))
+    return x
 
 
 # ------------------------------------------------------------------ poids (CAO L10 : volumes) et Bp
@@ -246,10 +302,10 @@ MASSES = {  # kg, x, z relatifs au pivot ; volumes releves en CAO x masse volumi
 G9 = 9.81
 
 
-def couple_poids(bp):
+def couple_poids(bp, masses=MASSES):
     """N.mm autour de Bp, charge excentree en rotation Ry(bp)."""
     c, s = math.cos(math.radians(bp)), math.sin(math.radians(bp))
-    return sum(m*G9*(x*c+z*s) for m, x, z in MASSES.values())
+    return sum(m*G9*(x*c+z*s) for m, x, z in masses.values())
 
 
 def raideur_c(i, tendue=True):
@@ -272,31 +328,44 @@ def f3(t, n=1):
 
 def main():
     R = {n: bilan_broche(n) for n in SOL}
-    print("== Broche : favorable / central / defavorable ; effort radial a la face ; roulements bille par bille")
-    for n, r in R.items():
-        print(f"{n:5s}{SOL[n][0]:6s}{SOL[n][3]:6s} L {r['L']:.1f} a {r['a']:.1f} | jeu a la piece {f3(r['err'])} um | raideur 5 N {f3(r['k'],2)} N/um")
+    print("== Broche : favorable / central / defavorable ; effort radial a la face ; total = erreur a la piece, um")
+    for n, x in R.items():
+        print(f"{n:5s}{SOL[n][0]:7s}{SOL[n][3]:6s} L {x['L']:.1f} a {x['a']:.1f} | jeu seul {f3(x['err'])} | raideur 5 N {f3(x['k'],2)} N/um")
         for F in EFFORTS:
-            print(f"      {F:4.0f} N : total {f3([x[3] for x in r['F'][F]])} um ; central = roulements {r['F'][F][1][0]:.1f}"
-                  f" + portee PLA {r['F'][F][1][1]:.1f} + arbre {r['F'][F][1][2]:.2f}")
-        if SOL[n][3] != "libre":
-            print(f"      1re bille dechargee {f3([x[0] for x in r['crit']])} N ; moitie dechargee {f3([x[1] for x in r['crit']])} N ;"
-                  f" bague arriere glisse {f3(r['ajust'])} N")
+            t = x["F"][F]; c = t[1]
+            print(f"      {F:4.0f} N : avant mors {f3([sum(q[:4]) for q in t])} ; TOTAL {f3([sum(q) for q in t])} | central : roulements {c[0]:.1f}"
+                  f" + berceau EF {c[1]:.1f} + arbre {c[2]:.2f} + ajustement {c[3]:.1f} + mors {c[4]:.1f}")
+        if x["glisse"]:
+            print(f"      1re bille dechargee {f3([q[0] for q in x['crit']])} N ; moitie {f3([q[1] for q in x['crit']])} N ;"
+                  f" bague arriere : glisse {f3([q[0] for q in x['glisse']])} N, s'inverse contre la courroie {f3([q[1] for q in x['glisse']])} N")
+    av = {n: sum(R[n]["F"][5.0][1][:4]) for n in R}; tot = {n: sum(R[n]["F"][5.0][1]) for n in R}
+    print(f"   gain PB1 / PB3 a 5 N, central : avant mors {av['PB1']/av['PB3']:.2f}, avec mors {tot['PB1']/tot['PB3']:.2f}")
+    b0 = Croise("RB3010", -61.0, 0.0); fx = berceau("RB3010", 1)
+    print(f"   PB10 si livre SANS jeu (classe a prouver) : roulement {b0.ecart(5):.1f}, avant mors {b0.ecart(5)+5*fx+5*souplesse_arbre(-61.0, None, 30, 0):.1f} um a 5 N")
 
+    print("\n== Place axiale entre epaulements de 3 mm, pour poulie (denture 10 + moyeu 7) et bague de frein (15)")
+    for n in ("PB3", "PB3M", "PB4", "PB6"):
+        q = SOL[n]; w = R[n]["L"]-(ROULEAUX | BILLES)[q[0]]["b"]-6
+        print(f"   {n:5s} {w:.0f} mm : poulie {'oui' if w >= 17 else 'NON'}, poulie + frein {'oui' if w >= 32 else 'NON'}")
+    fd = 60*2/math.pi-2*0.254-2*0.75
+    print(f"   poulie 60 dents GT2 : fond de dent Ø{fd:.1f} ; paroi {(fd-30)/2:.1f} mm sur arbre 30, {(fd-25)/2:.1f} sur 25, {(fd-20)/2:.1f} sur 20")
+    print(f"   moyeu imprime fendu Ø30, frottement {MU} : serrage {SECU*EFFORTS[0]*R_PIECE/(2*MU*15):.0f} N par demi a 5 N, {SECU*20*R_PIECE/(2*MU*15):.0f} N a 20 N (marge 3)")
+
+    print("\n== Bague arriere de PB3 : jeu d'ajustement total mm -> um a la face (demi.a/L)")
+    r2 = R["PB3"]["a"]/R["PB3"]["L"]
+    for t, q in (("A ressort sur bague interieure, arbre h6", JEU_AJUST), ("B ressort sur bague exterieure, manchon metal H7 (0/+25, bague 0/-11)", (0.0, .018, .036)),
+                 ("C collee apres reglage", (0.0, 0.0, 0.0))):
+        print(f"   {t:72s} {f3([J.demi(y)*r2 for y in q])}")
     print("\n== PB3, balayage de precharge (jeu 10 um) : Fa ; 1re bille / moitie dechargees ; ecart roulements a 5, 10, 20 N")
     bal = {}
     for fa in (0.5, 25, 50, 100, 150, 200):
         b = broche("PB3", 1, fa); bal[fa] = b
         print(f"   {fa:5.1f} N : {b.seuil(1.0):5.1f} / {b.seuil(.5):5.1f} N ; " + " ".join(f"{b.ecart(F):5.1f}" for F in EFFORTS))
-    print("== PB3, sensibilites centrales (um a 5 N, roulements + portee + arbre)")
-    for t, z1, z0 in (("reference", C1, Z6806), ("moyeu a bride de 15 mm sous le mandrin, fond inchange", C1-15, Z6806),
-                      ("fond releve de 10", C1, Z6806+10)):
-        b = Broche("6806", z1, z0, JEU[1], "O", FA[1]); a, L, r1, r2 = bras(z1, z0)
-        p = 1000*(r1**2+r2**2)/(E_PLA[1]*7)
-        print(f"   {t:62s} {b.ecart(5)+5*p:.1f} ; 1re bille {b.seuil(1.0):.1f} N")
-
     print(f"== Logement L10 dessine Ø42,3 pour une bague Ø42 : jeu total 0,30 mm si la bague n'est pas serree -> {J.deux_paliers(0.30, C1-C0, FACE-C1):.0f} um a la face")
-    rap = lambda n: (lambda x: x[2]/x[0])([R[n]["F"][F][1][3]-(0 if SOL[n][3] == "libre" else R[n]["err"][1]) for F in EFFORTS])
-    print(f"== Rapport des fleches 20 N / 5 N (cas central) : L10 {rap('PB0'):.1f}, PB2 {rap('PB2'):.1f}, PB3 {rap('PB3'):.1f} (4,0 = lineaire, donc non decolle)")
+    print("== Predictions de l'essai T1, um : comparateur porte par le BERCEAU (portees EF locales), hors mandrin")
+    for n in ("PB0", "PB1", "PB3"):
+        lo = [[R[n]["F"][F][i][0]+R[n]["F"][F][i][2]+R[n]["F"][F][i][3]+F*berceau(SOL[n][6], i, "local") for i in range(3)] for F in EFFORTS]
+        print(f"   {n:4s} 5 N {f3(lo[0])} ; 20 N {f3(lo[2])} ; rapport 20/5 hors ajustement {(lo[2][1]-R[n]['F'][20.0][1][3])/(lo[0][1]-R[n]['F'][5.0][1][3]):.1f}")
     W = [(m*G9, z) for k, (m, _, z) in MASSES.items() if k in ("mandrin", "brut")]
     we = sum(p*(z-Z6806)/(FACE-Z6806) for p, z in W)
     print(f"== Bp = 90 : mandrin + brut ({sum(p for p, _ in W):.1f} N) equivalent a {we:.1f} N a la face (moment autour du palier arriere PB3), a retrancher des seuils")
@@ -323,6 +392,8 @@ def main():
         m = (lo+hi)/2; lo, hi = (m, hi) if fa_rigide(m) < FA[1] else (lo, m)
     dil = {dt: (70e-6-12e-6)*(C1-Z6806)*dt for dt in (-10, -5, 5, 10, 20)}      # alpha PLA 70, acier 12 (H)
     rig = {dt: fa_rigide(lo+x) for dt, x in dil.items()}
+    al = {dt: fa_rigide(lo+(23e-6-12e-6)*(C1-Z6806)*dt) for dt in (-10, 10)}
+    print(f"   bague arriere collee = precharge rigide : manchon alu entre bagues ext., dT -10/+10 K -> {al[-10]:.0f} / {al[10]:.0f} N ; manchon acier : inchange")
     print("   100 N a froid ; " + " ; ".join(f"dT {dt:+d} K ({1000*dil[dt]:+.0f} um) -> {rig[dt]:.0f} N" for dt in dil))
 
     print("\n== Frottement et chaleur (M = 0,0015.P.d/2, formule usuelle non sourcee ; joints 5 a 50 N.mm, H)")
@@ -357,7 +428,7 @@ def main():
         d0 = abs(b0.face(1e-3, [(n1, -72.0)])); d3 = abs(b3.face(1e-3, [(n1, -83.0)]))
         n2 = SECU*F*R_PIECE/(2*MU*35.0); n3 = SECU*F*R_PIECE/(2*MU*15.0)
         frein[F] = (n1, d0, d3, n2, n3)
-        print(f"   frein {F:.0f} N, marge {SECU:.0f} : vis laterale L10 {n1:.0f} N -> deplace la face de {d0:.0f} um (L10) ou {d3:.1f} (PB3) ;"
+        print(f"   frein {F:.0f} N, marge {SECU:.0f} : vis laterale L10 {n1:.0f} N -> deplace la face de {d0:.0f} um (L10) ou {d3:.1f} (PB3) ; une seule lame a r 27 : {F*R_PIECE/27:.0f} N lateraux -> {abs(b3.face(1e-3, [(F*R_PIECE/27, -83.0)])):.2f} um, deux lames opposees : 0 ;"
               f" disque r 35 pince des deux cotes {n2:.0f} N, bague fendue Ø30 {n3:.0f} N par demi : 0 net si equilibre")
     kf = (3e7, 1.2e7, 4e6)
     print(f"   frein serre, torsion a 20 N {f3([1000*20*225/k for k in kf],2)} um (raideur H de L10)")
@@ -369,9 +440,10 @@ def main():
     print("\n== Serrage : faux-rond total (FIM, H de serrage-tournage.md) -> excentration a la reprise")
     fim = {"PS0": (.05, .075, .10), "PS1": (.01, .02, .03), "PS2": (.01, .015, .02), "PS3": (.01, .02, .03), "PS4": (.01, .02, .03)}
     ex = {k: [J.demi(x) for x in v] for k, v in fim.items()}
+    print("   ecart sur un diametre raccorde de part et d'autre de la reprise : 2e = FIM")
     for k, x in ex.items():
         print(f"   {k} : {f3(x)} um d'excentration ; diametre fini dans le meme serrage : 0 du au faux-rond de serrage")
-    kr = (8e6, 2e6, 5e5); h = FACE+10.0
+    kr = K_MORS; h = FACE+10.0
     ks = [k/h**2/1000 for k in kr]
     print(f"   basculement dans les mors (H L10) : raideur {f3(ks,2)} N/um ; a 5/10/20 N central {f3([F/ks[1] for F in EFFORTS])} um")
     for F in EFFORTS:
@@ -386,6 +458,9 @@ def main():
     mp = max(map(abs, cp)); d = math.hypot(FACE, R_PIECE)
     print(f"   PI0 6806 libres, entraxe {ent:.0f} : radial {f3(rad)} um, AXIAL (y) {f3(ax)} um")
     print(f"   masse basculee {sum(m[0] for m in MASSES.values()):.2f} kg ; couple de poids Bp 0/45/90 : {cp[0]:.0f}/{cp[45]:.0f}/{cp[90]:.0f} N.mm, extreme {mp:.0f}")
+    lourd = dict(MASSES, mandrin=(0.8, 0, -33.0))
+    m63 = max(abs(couple_poids(q, lourd)) for q in range(91))
+    print(f"   avec mandrin Ø63 (0,8 kg, H) : couple de poids {m63:.0f} N.mm ; pince r 40 a 5 N de coupe, marge 3 : {SECU*(m63+5*d)/(2*MU*40):.0f} N")
     nb = {}
     for F in EFFORTS:
         c = mp+F*d; nb[F] = SECU*c/(MU*16)
@@ -511,7 +586,19 @@ def controles(R, bal, b10):
     q, qs = broche("PB3", 1).equilibre([(20.0, FACE)])
     c("arbre en equilibre et Newton converge", np.isfinite(q).all())
     c("precharge croissante -> seuil de decollement croissant", all(bal[a].seuil(1.0) <= bal[b].seuil(1.0)+1e-9 for a, b in ((25, 50), (50, 100), (100, 200))))
-    c("O plus raide que X a entraxe egal", R["PB3"]["F"][5.0][1][0] < R["PB3X"]["F"][5.0][1][0])
+    X = Broche("6806", C1, Z6806, JEU[1], "X", FA[1])
+    c("O plus raide que X a entraxe egal", R["PB3"]["F"][5.0][1][0] < X.ecart(5.0))
+    x, y = Croise("RB3010", -61.0, JEU[1]).ecart(0.01), R["PB10"]["err"][1]
+    c(f"jeu des rouleaux croises : equilibre {x:.1f} um, formule {y:.1f} um (ecart < 10 %)", abs(x/y-1) < .10)
+    c("EF berceau : L10 plus souple que l'entraxe 47, portees seules < berceau entier",
+      EF[("L10", "bp")] > EF[("6806 L47", "bp")] and all(EF[(k, "local")] < EF[(k, "bp")] for k, _ in EF))
+    with open(ICI/"ef_berceau.csv", encoding="utf-8") as g:
+        m = {}
+        for q in csv.DictReader(g):
+            if q["fixation"] == "bp":
+                m.setdefault(q["cas"], []).append(float(q["face_um_5N_x"]))
+    m = {k: q for k, q in m.items() if len(q) > 1}
+    c(f"EF : trois mailles a moins de 3 % ({', '.join(f'{k} {100*(max(q)/min(q)-1):.1f} %' for k, q in m.items())})", all(max(q)/min(q) < 1.03 for q in m.values()))
     h, p = (10/b.K)**(2/3), 0.00044*(10**2/3.969)**(1/3)
     c(f"ecrasement d'une bille sous 10 N : {1000*h:.2f} um, formule de Palmgren {1000*p:.2f} um (a 5 %)", abs(h/p-1) < .05)
     if not all(ok):

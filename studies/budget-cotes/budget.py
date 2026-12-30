@@ -52,7 +52,15 @@ L10 = dict(th_m=(20, 100), fr=(10, 50), geo=(20, 50), grav=(17, 17), pas=(5, 50)
            usure=(2, 10), bav=(2, 10), repr=(50, 100))
 # Origine et repose de la cartouche au bec (um, demi-largeur), PARAMETRE. Le module tete est en cours de correction : reporter
 # ici ses valeurs quand elles seront fixees (solutions.csv, erreur_piece_um ; une difference est signalee, pas bloquante).
-TPO = {"TPO-1": (8, 67, 141), "TPO-5": (21, 38, 107)}
+def lire_tpo():
+    """Repose de l'outil, lue dans le module tete (aucune recopie)."""
+    with open(ICI.parent/"modules"/"tete-porte-outil"/"solutions.csv", newline="") as f:
+        return {r["id"]: tuple(float(r["erreur_piece_um_"+k]) for k in ("bas", "central", "haut"))
+                for r in csv.DictReader(f) if r["id"] in ("TPO-1", "TPO-5")}
+
+
+TPO = lire_tpo()
+assert len(TPO) == 2, "TPO-1 et TPO-5 attendus dans le module tete"
 ORIGINE = dict(non_refaite=tuple(f(x[i] for x in TPO.values()) for i, f in enumerate((min, max, max))),   # enveloppe
                refaite=metro.triplet("MET-3", "long"))              # palpage : incertitude du contact et de l'etalon
 SERR = (0.0, 2.5, 5.0)
@@ -186,13 +194,6 @@ def empreinte(lignes):
 
 def lire_empreinte():
     return dict(l.split(" : ", 1) for l in (ICI/"exclusions.empreinte").read_text().splitlines() if " : " in l)
-
-
-def ecart_tpo():
-    """Valeurs du module tete changees depuis leur report dans TPO (signale seulement)."""
-    with open(ICI.parent/"modules"/"tete-porte-outil"/"solutions.csv", newline="") as f:
-        la = {r["id"]: tuple(r["erreur_piece_um_"+k] for k in ("bas", "central", "haut")) for r in csv.DictReader(f)}
-    return [f"{k} : module tete {la.get(k)}, budget {x}" for k, x in TPO.items() if la.get(k) != tuple(map(str, x))]
 
 
 def verifier(lignes, cotes=None, termes=None, val=None, res=None):
@@ -426,8 +427,6 @@ def main(argv):
             print(f"  {t:5s}{nom} : " + (f"{x[1]:.2f}" if x[0] == x[2] else " / ".join(f"{a:.1f}" for a in x))+f" {u}")
     print("\nOrigine d'outil (um, demi-largeur au bec) : "
           + " ; ".join(f"{k} "+"/".join(f"{a:.0f}" for a in x) for k, x in ORIGINE.items()))
-    for m in ecart_tpo():
-        print("  ATTENTION "+m)
     print(f"Exclusions : {empreinte(lignes)[:16]}..., {lire_empreinte()['statut']}")
     if "--ecartes" in argv:
         for r in lignes:

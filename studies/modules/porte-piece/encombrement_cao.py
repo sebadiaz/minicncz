@@ -35,8 +35,8 @@ def garde(solides, fixes, pas=7.5):
 fixes = {n: liste(P[n][2]()) for n in FIXES}
 print("L10 tel que dessine, moteur C   :", "garde %.1f mm a Bp %.0f (%s)" % garde(liste(P["moteur_c"][2]()), fixes))
 print("L10 tel que dessine, ecrou/nez  :", "garde %.1f mm a Bp %.0f (%s)" % garde(liste(P["nez"][2]()), fixes))
-for r in (16, 25, 32):
-    for bas in (108, 120, 130, 140):
+for r in (25, 27, 32):
+    for bas in (108, 120, 127, 130):
         c = occ.addCylinder(0, 0, Z-56, 0, 0, 56-bas, r)
         g = garde([(3, c)], fixes)
         print(f"cylindre R{r}, fond a -{bas} : garde %.1f mm a Bp %.0f (%s)" % g)

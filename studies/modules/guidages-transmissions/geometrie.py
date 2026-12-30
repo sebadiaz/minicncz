@@ -68,6 +68,20 @@ def largeur_poulie(m=3.0, courroie=6.0, jeu=1.0, joue=1.0, bord=1.5):
     return 2*joue+denture+2*bord+m, 2*joue+denture+bord+m/2
 
 
+DEMI_MOTEUR = 21.15                            # demi-carre d'un NEMA 17 (42,3)
+
+
+def rayon_admissible(c, retrait, garde=2.0):
+    """Rayon exterieur maximal d'un disque ou secteur coaxial a la poulie menee et place dans la tranche du corps
+    moteur, moteur recule au bout de sa lumiere. Seul obstacle traite : ce corps ; le reste est NOT RUN."""
+    return c-retrait-DEMI_MOTEUR-garde
+
+
+def controle_disque(R, c, retrait, garde=2.0):
+    m = rayon_admissible(c, retrait, garde)
+    return [] if R <= m+1e-9 else [f"rayon {R:.1f} > {m:.1f} : rencontre le corps du moteur"]
+
+
 def controle_courroie(c, z1, z2, L, x_vis, m, lumiere, besoin, joue=1.5, courroie=6.0, joue_l=1.0):
     """Defauts d'un montage : liste vide = coherent. lumiere, besoin : (retrait, avance)."""
     d = []
@@ -204,6 +218,11 @@ def autotest():
     assert any("contact" in t for t in controle_courroie(c2, 40, 12, 92, x, 3.0, (9, 9), (1, 1)))
     c3 = entraxe(158, 60, 12)
     assert any("6 dents" in t for t in controle_courroie(c3, 60, 12, 158, x, 3.0, (9, 9), (1, 1)))
+    # disque R55 et secteur R65 de la premiere version, contre les moteurs de Bo et de Bp : refuses
+    for L, R in ((240, 55.0), (240, 65.0), (240, 45.0), (260, 55.0), (260, 65.0)):
+        cc = entraxe(L, 80, 16)
+        re, _ = course_tendeur(L, 80, 16, 20, 5e3, 0.5, 1.5)
+        assert controle_disque(R, cc, re) and not controle_disque(rayon_admissible(cc, re), cc, re), (L, R)
     for faux in (lambda: rayon(81.68), lambda: entraxe(270.9, 80, 16), lambda: entraxe(110, 80, 16),
                  lambda: Chariot(0, 70, (0, 0, 100), (0, 0, 0)).jeu(0.01), lambda: ch.jeu(-0.01)):
         try:
@@ -211,7 +230,7 @@ def autotest():
         except ValueError:
             continue
         raise AssertionError("entree absurde acceptee")
-    print("autotest geometrie : PASS (12 defauts ou entrees absurdes refuses)")
+    print("autotest geometrie : PASS (17 defauts ou entrees absurdes refuses)")
 
 
 if __name__ == "__main__":

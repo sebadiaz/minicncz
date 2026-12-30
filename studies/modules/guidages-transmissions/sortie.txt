@@ -1,27 +1,28 @@
 CALCUL SUR HYPOTHESES, AUCUNE MESURE. Demi-largeur um et N/um au point de coupe.
 
 Solutions               jeu um (bas/central/haut)      raideur N/um            statut
-G0-L10             0 /    43.6 /     109       0.766 /    1.53 /    2.41   ECARTEE
-G1                 0 /       0 /    32.7       0.766 /    1.53 /    2.41   CANDIDATE
-G2                 0 /       0 /    22.9        1.58 /    3.16 /    4.98   CANDIDATE
-G3                 0 /       0 /    22.9       0.791 /    1.98 /    3.16   BLOCKED
+G0-L10          21.8 /    54.5 /     164       0.766 /    1.53 /    2.41   ECARTEE
+G1                               INCONNU       0.766 /    1.53 /    2.41   BLOCKED
+G2                               INCONNU        1.58 /    3.16 /    4.98   BLOCKED
+G3                               INCONNU       0.791 /    1.98 /    3.16   BLOCKED
 G4              76.2 /     152 /     305      0.0231 /  0.0381 /  0.0696   ECARTEE
 G5               152 /     381 /     762      0.0871 /   0.286 /   0.435   ECARTEE
-V0-L10          35.4 /     102 /     201       0.707 /    2.06 /       3   ECARTEE
+V0-L10          40.8 /     105 /     208       0.707 /    2.06 /       3   ECARTEE
 V1              25.4 /    76.9 /     161       0.707 /    2.06 /       3   ECARTEE
 V1Z              0.4 /    1.94 /    11.3       0.707 /    2.06 /       3   CANDIDATE
 V2               0.4 /    1.94 /    11.3       0.707 /    2.06 /       3   CANDIDATE
 V3             0.491 /    2.25 /    11.9       0.671 /    1.78 /    2.44   ECARTEE
 V4               0.4 /    1.94 /    11.3       0.707 /    2.06 /       3   CANDIDATE
 V5              5.39 /    16.9 /    36.2       0.713 /    2.11 /    3.11   BLOCKED
-T0-L10          61.5 /     154 /     308      0.0106 /   0.016 /  0.0216   ECARTEE
-T1              62.8 /     157 /     314      0.0128 /  0.0221 /  0.0344   CANDIDATE
-T2              62.8 /     157 /     314      0.0128 /  0.0221 /  0.0344   CANDIDATE
-T3                16 /      40 /      80      0.0429 /  0.0752 /    0.12   CANDIDATE
-B0-L10          61.5 /     154 /     308      0.0106 /   0.016 /  0.0216   ECARTEE
-B1                 0 /       0 /       0        1.82 /    5.99 /    9.11   CANDIDATE
-B2              13.3 /    33.3 /    66.7        1.52 /    4.63 /    6.68   ECARTEE
-B3                 0 /       0 /       0        3.34 /    10.6 /    15.8   CANDIDATE
+V6             0.386 /     1.9 /    11.2       0.713 /    2.11 /    3.11   CANDIDATE
+T0-L10          76.9 /     154 /     385      0.0106 /   0.016 /  0.0216   ECARTEE
+T1              78.5 /     157 /     393      0.0128 /  0.0221 /  0.0344   CANDIDATE
+T2              78.5 /     157 /     393      0.0128 /  0.0221 /  0.0344   CANDIDATE
+T3                20 /      40 /     100      0.0598 /  0.0998 /    0.15   CANDIDATE
+B0-L10          76.9 /     154 /     385      0.0106 /   0.016 /  0.0216   ECARTEE
+B1                               INCONNU        1.06 /    3.47 /    5.29   BLOCKED
+B2                21 /    52.5 /     105       0.613 /    1.87 /    2.69   ECARTEE
+B3                               INCONNU        1.67 /    5.34 /    7.98   BLOCKED
 B4                80 /     160 /     320      0.0745 /   0.245 /   0.372   ECARTEE
 
 (a) Effet de l'entraxe longitudinal, axe par axe : jeu pour J = 0,010 et raideur pour k = 40 N/um (pire direction)
@@ -50,45 +51,77 @@ B4                80 /     160 /     320      0.0745 /   0.245 /   0.372   ECART
   X+Y+Z, L10     : jeu x/y/z     109 /      82 /    61.7 ; raideur    1.53 /    1.72 /    3.08
   X+Y+Z, elargis : jeu x/y/z    76.2 /    54.6 /    39.9 ; raideur    3.16 /    4.21 /    8.09
   jeu maximal par patin pour 5 um au point de coupe : L10 0.0005 mm ; elargis 0.0007 mm
+  L10     : SI le jeu commun (0.002, 0.005, 0.015) subsiste :    21.8 /    54.5 /     164 um
+  elargis : SI le jeu commun (0.002, 0.005, 0.015) subsiste :    15.2 /    38.1 /     114 um
+  Y L10       : avant du plateau y = 90.0, table X jusqu'a y = 70 : jeu 10 mm a Y = -10 (poses L10), -5 mm a Y = -25 (interface H) ; collision 3D NOT RUN
+  Y G2, ls 90 : avant du plateau y = 70.0, table X jusqu'a y = 70 : jeu -10 mm a Y = -10 (poses L10), -25 mm a Y = -25 (interface H) ; collision 3D NOT RUN
+  Y elargi vers l'arriere (patins avant L10 gardes) : jeu    78.5 /    54.6 /    42.3 ; raideur    2.98 /    4.21 /    7.01 ; centre de gravite 52 mm derriere le centre, demi-entraxe 45
 
-(b) 608 seul : jeu radial 0,005 / 0,010 / 0,020 -> jeu AXIAL  0.0596 /  0.0839 /   0.118 mm
+(b) 688 seul : jeu radial (0.003, 0.01, 0.03) -> jeu AXIAL  0.0308 /  0.0557 /  0.0933 mm
   support imprime 42 x 20, hauteur de vis 30 mm :     1.6 /    5.26 /    8.01 N/um chacun ; chaine V2 centrale 2.06 N/um
   support imprime 42 x 20, hauteur de vis 20 mm :    4.06 /    13.3 /    20.3 N/um chacun ; chaine V2 centrale 3.92 N/um
   support imprime 42 x 20, hauteur de vis 10 mm :    13.9 /    45.6 /    69.3 N/um chacun ; chaine V2 centrale 6.71 N/um
   raideur ramenee du moteur : pas 2 : 197.4 N/um, pas 4 : 49.3 N/um, pas 8 : 12.3 N/um
-  precharge requise, 5 N (ADR-002)                 : X, Y     6.2 /       9 /      13 N ; Z effort montant tenu par le poids seul : oui
-  precharge requise, crete fraisage ap 0,5 fz 0,02 : X, Y    24.2 /      27 /      31 N ; Z effort montant tenu par le poids seul : NON
-  precharge requise, percage D3 fn 0,05            : X, Y    75.2 /      78 /      82 N ; Z effort montant tenu par le poids seul : NON
-  Tr8x2 : couple ajoute par 40 N de precharge  0.0292 /  0.0438 /  0.0731 N.m ; couple pour DESCENDRE Z 0.000798 / 0.00406 /  0.0105 N.m (negatif : Z tombe hors tension)
-  Tr8x8 : couple ajoute par 40 N de precharge   0.068 /   0.077 /  0.0962 N.m ; couple pour DESCENDRE Z -0.0161 / -0.0126 / -0.00614 N.m (negatif : Z tombe hors tension)
-  1204 (rendement 0,9) : le poids de Z entraine la vis avec 0.0105 N.m : frein exige
+  precharge requise,    5 N ADMIS 5 N (ADR-002)                           : X, Y     6.2 /       9 /      13 N ; Z effort montant tenu par le poids seul : oui
+  precharge requise,   23 N sensib. crete fraisage ap 0,5 fz 0,02         : X, Y    24.2 /      27 /      31 N ; Z effort montant tenu par le poids seul : NON
+  precharge requise,   23 N sensib. percage laiton Ø3 f 0,01, favorable   : X, Y    24.3 /    27.1 /    31.1 N ; Z effort montant tenu par le poids seul : NON
+  precharge requise,   34 N sensib. percage laiton Ø3 f 0,01, central     : X, Y    35.1 /    37.9 /    41.9 N ; Z effort montant tenu par le poids seul : NON
+  precharge requise,   46 N sensib. percage laiton Ø3 f 0,01, defavorable : X, Y    47.4 /    50.2 /    54.2 N ; Z effort montant tenu par le poids seul : NON
+  Tr8x2 : couple ajoute par 40 N de precharge  0.0201 /  0.0438 /  0.0731 N.m ; couple pour DESCENDRE Z -0.0025 / 0.00406 /  0.0105 N.m (negatif : Z tombe hors tension)
+  Tr8x8 : couple ajoute par 40 N de precharge  0.0593 /   0.077 /  0.0962 N.m ; couple pour DESCENDRE Z -0.0196 / -0.0126 / -0.00614 N.m (negatif : Z tombe hors tension)
+  precharge installee 40 N (ecrou ET paire de paliers) : tient a 23 N True (besoin 31 N)
+  Tr8 : seuil de frottement d'irreversibilite : pas 2 : 0.088, pas 8 : 0.351 : NON DEMONTREE
+  retenue de Z sans aucun frottement : pas 2 : 5.8 N.mm ; pas 4 : 11.7 N.mm ; pas 8 : 23.3 N.mm
+  1204 (rendement 0,9) : le poids de Z entraine la vis avec 0.0105 N.m : retenue exigee
   inversion : frottement     1.2 /       4 /       8 N sur chaine   0.707 /    2.06 /       3 N/um : demi-hysteresis     0.4 /    1.94 /    11.3 um
-  glissiere a lardon : frottement 4 x 20 N x mu + poids =    11.1 /    16.6 /    27.8 N ; hysteresis centrale 8.1 um
+  glissiere a lardon : frottement 4 x 20 N x mu + poids =    5.55 /    16.6 /    27.8 N ; hysteresis centrale 8.1 um
 
 (c) Courroies (boucles et poulies : FORMATS SUPPOSES)
   poulie a vis de moyeu hors denture : largeur >= 15.0 mm, vis M3 a 12.0 mm de la joue libre (L10 : 10 a 13 mm)
   C       L10 60.00/16.02 dents -> 60/16 boucle 200 : entraxe 60.368 (L10 60) ; 6.8 dents en prise ; effort 4 N, tension >= 20 N ; tendeur -2.7 / +0.7 mm
           autres : 80/16 L220 c=58.41 ; 80/20 L220 c=56.76 ; 72/16 L220 c=63.48
-          moteur seul au bec (15 mm) : jeu    15.7 /    39.3 /    78.5 um ; raideur   0.226 /   0.383 /   0.586 N/um
+          moteur seul au bec (15 mm) : jeu    19.6 /    39.3 /    98.2 um ; raideur   0.226 /   0.383 /   0.586 N/um
   Bp      L10 81.68/25.13 dents -> 80/16 boucle 260 : entraxe 79.371 (L10 80) ; 6.7 dents en prise ; effort 35 N, tension >= 20 N ; tendeur -2.7 / +0.8 mm
           autres : 60/16 L240 c=80.78 ; 72/16 L250 c=78.98 ; 80/20 L260 c=77.64 ; 72/16 L260 c=84.10 ; 80/16 L250 c=74.18 ; 60/16 L250 c=85.86
-          moteur seul au bec (30 mm) : jeu    23.6 /    58.9 /     118 um ; raideur  0.0803 /    0.14 /   0.224 N/um
+          moteur seul au bec (30 mm) : jeu    29.5 /    58.9 /     147 um ; raideur  0.0803 /    0.14 /   0.224 N/um
   Bo      L10 81.68/25.13 dents -> 80/16 boucle 240 : entraxe 68.969 (L10 70) ; 6.5 dents en prise ; effort 24 N, tension >= 20 N ; tendeur -2.7 / +0.8 mm
           autres : 60/16 L220 c=70.61 ; 80/20 L250 c=72.47 ; 80/20 L240 c=67.27 ; 72/16 L240 c=73.84 ; 80/16 L250 c=74.18
-          moteur seul au bec (80 mm) : jeu    62.8 /     157 /     314 um ; raideur  0.0128 /  0.0221 /  0.0344 N/um
+          moteur seul au bec (80 mm) : jeu    78.5 /     157 /     393 um ; raideur  0.0128 /  0.0221 /  0.0344 N/um
   broche  L10 43.98/31.42 dents -> 44/32 boucle 180 : entraxe 51.859 (L10 52) ; 15.2 dents en prise ; effort 1 N, tension >= 20 N ; tendeur -2.6 / +0.6 mm
           autres : 32/24 L160 c=51.94 ; 44/30 L180 c=52.81 ; 32/24 L158 c=50.94 ; 30/20 L158 c=53.91 ; 36/24 L160 c=49.85 ; 48/32 L180 c=49.74 ; 40/30 L180 c=54.91 ; 30/20 L160 c=54.91 ; 28/20 L158 c=54.94 ; 36/24 L158 c=48.85 ; 40/28 L180 c=55.87 ; 28/20 L160 c=55.94
+  boucles retenues : C 200, Bp 260, Bo 240, broche 180
 
 (d) Maintien
-  Bp : balourd 0.73 N.m, coupe 5 N 0.15 N.m, moteur 80/16 2.0 N.m ; serrage frein (marge 2, mu 0,2) : 5 N -> 88 N ; 23 N -> 142 N ; 74 N -> 295 N
-     frein : raideur au bec      13 /    42.6 /    64.8 N/um
-     goupille : raideur au bec    10.8 /    32.9 /    47.5 N/um
+  Bp : rayon exterieur admissible 53.5 mm (corps moteur, lumiere au retrait, garde 2) ; rayon utile 48.5
+  Bp : balourd 0.73 N.m, coupe 5 N 0.15 N.m, moteur 80/16 2.0 N.m ; serrage frein (marge 2, mu 0,2) : 5 N -> 91 N ; 23 N -> 147 N ; 23 N -> 147 N ; 34 N -> 180 N ; 46 N -> 218 N
+     frein : raideur au bec    12.2 /    40.1 /      61 N/um
+     goupille : raideur au bec    7.07 /    21.5 /    31.1 N/um
      1 minute d'arc = 8.7 um ; angle pour 5 um : 0.57 min
-  Bo : balourd 0.21 N.m, coupe 5 N 0.40 N.m, moteur 80/16 2.0 N.m ; serrage frein (marge 2, mu 0,2) : 5 N -> 61 N ; 23 N -> 205 N ; 74 N -> 613 N
-     frein : raideur au bec    1.82 /    5.99 /    9.11 N/um
-     goupille : raideur au bec    1.52 /    4.63 /    6.68 N/um
+  Bo : rayon exterieur admissible 43.1 mm (corps moteur, lumiere au retrait, garde 2) ; rayon utile 38.1
+  Bo : balourd 0.21 N.m, coupe 5 N 0.40 N.m, moteur 80/16 2.0 N.m ; serrage frein (marge 2, mu 0,2) : 5 N -> 79 N ; 23 N -> 268 N ; 23 N -> 269 N ; 34 N -> 383 N ; 46 N -> 512 N
+     frein : raideur au bec    1.06 /    3.47 /    5.29 N/um
+     goupille : raideur au bec   0.613 /    1.87 /    2.69 N/um
      1 minute d'arc = 23.3 um ; angle pour 5 um : 0.21 min
 
-autotest geometrie : PASS (12 defauts ou entrees absurdes refuses)
-autotest modele : PASS (4 defauts de statut vus)
+(e) Chaine en serie : souplesse um/N selon x / y / z (raideurs SI les precharges sont prouvees)
+  L10 SANS blocage : G0, V0, moteur seul, TPO-0
+     TOTAL bas          114.079 /  4.957 /  4.445 um/N ; raideur  0.009 /  0.202 /  0.225 N/um ; fleche a 5 N 570.393 / 24.784 / 22.227 um
+     guidages            0.653 /  0.581 /  0.325   part en x   1 %, y  30 %, z  19 %
+     vis                 0.485 /  0.485 /  0.485   part en x   1 %, y  25 %, z  29 %
+     maintien Bp + Bo   71.767 /  0.000 /  0.000   part en x  97 %, y   0 %, z   0 %
+     porte-outil         0.885 /  0.885 /  0.885   part en x   1 %, y  45 %, z  52 %
+     TOTAL central      73.790 /  1.951 /  1.695 um/N ; raideur  0.014 /  0.513 /  0.590 N/um ; fleche a 5 N 368.950 /  9.756 /  8.477 um
+     TOTAL haut         54.324 /  1.117 /  0.955 um/N ; raideur  0.018 /  0.895 /  1.047 N/um ; fleche a 5 N 271.622 /  5.585 /  4.773 um
+  G2, V2, frein B1, TPO-5
+     TOTAL bas           3.372 /  2.186 /  1.959 um/N ; raideur  0.297 /  0.457 /  0.511 N/um ; fleche a 5 N 16.859 / 10.932 /  9.794 um
+     guidages            0.316 /  0.237 /  0.124   part en x  26 %, y  29 %, z  18 %
+     vis                 0.485 /  0.485 /  0.485   part en x  40 %, y  60 %, z  69 %
+     maintien Bp + Bo    0.313 /  0.000 /  0.000   part en x  26 %, y   0 %, z   0 %
+     porte-outil         0.091 /  0.091 /  0.091   part en x   8 %, y  11 %, z  13 %
+     TOTAL central       1.205 /  0.813 /  0.699 um/N ; raideur  0.830 /  1.230 /  1.430 N/um ; fleche a 5 N  6.024 /  4.066 /  3.497 um
+     TOTAL haut          0.799 /  0.543 /  0.471 um/N ; raideur  1.252 /  1.840 /  2.122 N/um ; fleche a 5 N  3.995 /  2.717 /  2.356 um
+     fraise Ø6 non comptee : + 0.24 um/N en x et y
+
+autotest geometrie : PASS (17 defauts ou entrees absurdes refuses)
+autotest modele : PASS (7 defauts de statut vus)
 solutions.csv : conforme au modele, aucun champ vide
