@@ -52,6 +52,8 @@ NIVEAUX = dict(
             entrees=["studies/modules/guidages-transmissions/*.py", "studies/conventions/*.py"], modules=("transmissions",)),
        dict(nom="import_fiches", cmd=["bom/importer_fiches.py", "--autotest"], env={},
             entrees=["bom/*.py", "bom/*.csv"], modules=("securite",)),
+       dict(nom="familles_achat", cmd=["bom/familles.py"], env={},
+            entrees=["bom/familles.py", "bom/amazon-a-verifier.csv"], modules=("transmissions",)),
        dict(nom="matrice_modules", cmd=["scripts/check_modules.py"], env={},
             entrees=["scripts/check_modules.py", "studies/modules/*.md", "studies/modules/*/solutions.csv"], modules=MODULES),
        *[dict(nom=f"etude_{d}", cmd=[f"studies/modules/{d}/modele.py"], env={},

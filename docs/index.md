@@ -64,3 +64,4 @@ Ajouter une entrée par nouveau fichier ; les détails restent dans le fichier d
 | **Backlog priorisé** | [12-backlog](12-backlog.md) |
 | Décision : tolérances provisoires, orientations évolutives, front de compromis | [ADR-004](../decisions/ADR-004-tolerances-angles-convergence.md) |
 | **Lots par module, critères écrits d'avance** | [13-lots](13-lots.md) |
+| Familles d'achat : la caractéristique qui décide | [bom/familles](../bom/familles.md) |
