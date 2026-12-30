@@ -32,6 +32,9 @@ Ajouter une entrée par nouveau fichier ; les détails restent dans le fichier d
 | Machine compacte à deux berceaux : simulation et vidéo | [studies/L8](../studies/L8-compacte/README.md) |
 | Machine compacte : pièces dessinées | [cad/compacte](../cad/compacte/README.md) |
 | Machine à deux berceaux agrandie : simulation et vidéo | [studies/L9](../studies/L9-grande/README.md) |
+| Tour-fraiseuse L10 : serrage, tournage, cinématique, raideur, verdicts | [studies/L10](../studies/L10-tour-fraiseuse/README.md) |
+| Nomenclature L10 | [bom/l10-nomenclature](../bom/l10-nomenclature.md) |
+| Axe C : raideur (proposé) | [ADR-003](../decisions/ADR-003-axe-C.md) |
 | Machine agrandie : pièces | [cad/grande](../cad/grande/README.md) |
 | Éprouvette du frein et des logements de roulements | [cad/eprouvette-frein](../cad/eprouvette-frein/README.md) |
 | Décision : effort de coupe 5 N | [ADR-002](../decisions/ADR-002-effort-5N.md) |

@@ -1,0 +1,7 @@
+mode tournage : 89 solides, 162 vis (7 sans objet dans ce mode)
+vis en defaut : 0
+recouvrements au repos : 0 []
+demontage par translation : 80 sorties, 0 coincees []
+pieces sans vis et non captives : 0 []
+vis T8 : 0 defaut []
+VERDICT : PASS
