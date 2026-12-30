@@ -1,5 +1,7 @@
 # ADR-005 : une machine simple, imprimée en ABS, ajustée à la main
 
+> Mise à jour : matière et précision remplacées par l'[ADR-006](ADR-006-maquette-pla-un-axe.md).
+
 Date : 2026-12-30. Statut : **demande du mainteneur** (« trop compliqué… un maximum de pièces en ABS… bidouiller ensuite, quitte à ne pas être ultra précis »).
 
 - La priorité passe à [cad/simple](../cad/simple/README.md) : imprimer, monter, ajuster. Les études fines sont **en pause**, conservées.

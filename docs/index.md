@@ -67,5 +67,10 @@ Ajouter une entrée par nouveau fichier ; les détails restent dans le fichier d
 | Familles d'achat : la caractéristique qui décide | [bom/familles](../bom/familles.md) |
 | Cinq essais non motorisés : protocoles, fiches, matériel (NOT RUN) | [essais-non-motorises](../studies/essais-non-motorises/README.md) |
 | Nez de broche : solutions sans tour, sous conditions | [nez-broche](../studies/modules/nez-broche/README.md) |
-| **Machine simple en ABS : à imprimer et ajuster (priorité actuelle)** | [cad/simple](../cad/simple/README.md) |
-| Décision : simplifier | [ADR-005](../decisions/ADR-005-machine-simple-abs.md) |
+| **Machine simple : à imprimer et ajuster (priorité actuelle)** | [cad/simple](../cad/simple/README.md) |
+| Décisions : simplifier ; maquette PLA, un axe d'abord | [ADR-005](../decisions/ADR-005-machine-simple-abs.md), [ADR-006](../decisions/ADR-006-maquette-pla-un-axe.md) |
+| Machine simple : monter le premier axe | [guide-axe](../cad/simple/guide-axe.md) |
+| Machine simple : banc de contrôle de l'axe | [banc](../cad/simple/banc/README.md) |
+| Machine simple : vérifier l'imprimante ; choisir la matière | [imprimante](../cad/simple/imprimante.md), [materiaux](../cad/simple/materiaux.md) |
+| Machine simple : colonne ; axe Z sans énergie ; bruts Ø25 et Ø30 | [colonne](../cad/simple/colonne.md), [axe-z](../cad/simple/axe-z.md), [mandrin](../cad/simple/mandrin.md) |
+| Machine simple : trois listes de courses | [achats](../cad/simple/achats/README.md) |

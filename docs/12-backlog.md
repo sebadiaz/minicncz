@@ -1,13 +1,15 @@
 # Backlog priorisé
 
-## Maintenant : la machine simple ([dossier](../cad/simple/README.md), [décision](../decisions/ADR-005-machine-simple-abs.md))
+## Maintenant : un seul axe ([dossier](../cad/simple/README.md), [décision](../decisions/ADR-006-maquette-pla-un-axe.md))
 | # | Tâche | Qui |
 |---|---|---|
-| S1 | Vérifier si la Tronxy a un plateau chauffant (ABS) | mainteneur |
-| S2 | Imprimer la pièce de réglage, noter les jeux | mainteneur |
-| S3 | Imprimer et monter un seul axe, sans moteur | mainteneur |
-| S4 | Corriger le dessin selon S2 et S3 | Claude |
-| S5 | Colonne, outil, berceau ; puis moteurs et capot après relecture qualifiée | ensuite |
+| S1 | [Vérifier la Tronxy](../cad/simple/imprimante.md), imprimer la pièce de réglage en PLA | mainteneur |
+| S2 | Ouvrir à la main les fiches Amazon de la [liste de l'axe](../cad/simple/achats/README.md), d'abord vis et écrou **avance 2 mm**, tiges, douilles | mainteneur |
+| S3 | Imprimer et [monter un axe](../cad/simple/guide-axe.md), sans moteur | mainteneur |
+| S4 | Faire valider puis exécuter le [banc](../cad/simple/banc/README.md) | personne qualifiée, puis mainteneur |
+| S5 | Corriger le dessin selon S1 à S4 ; choisir la matière | Claude |
+| S6 | Choisir un mandrin Ø50 réel, mettre ses cotes dans le dessin, relire la [retenue de la pièce](../cad/simple/mandrin.md) | ensuite, revue qualifiée |
+| S7 | Tenue des bagues de [Z](../cad/simple/axe-z.md) à 100 N ; frein avant tout moteur | ensuite, revue qualifiée |
 
 **Tout ce qui suit est en pause.**
 
