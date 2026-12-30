@@ -5,6 +5,7 @@ Reprend le solveur de ../comparaison-architectures/modele.py ; tripodes reecrits
 import os
 import sys
 import time
+from functools import lru_cache
 from multiprocessing import Pool
 from pathlib import Path
 os.environ["OPENBLAS_NUM_THREADS"] = os.environ["OMP_NUM_THREADS"] = "1"
@@ -30,7 +31,7 @@ class Meca(M.Meca):
     """Membres par groupe : echelle de section et classe de materiau ; volume total des membres hors bati."""
     def __init__(s, h, jeu, sec, hyb, ech):
         super().__init__(h, jeu, sec)
-        s.hyb, s.ech, s.vol, s.L_grp = hyb, ech, {}, {}
+        s.hyb, s.ech, s.vol, s.mat = hyb, ech, {}, {}
 
     def ressort(s, grp, a, b, kt, kr=(0, 0, 0), R=np.eye(3), jt=(0, 0, 0), jr=(0, 0, 0)):
         """Direction axiale des roulements : 1 (y) pour Bp et Bo, 0 (repere local) pour les broches ; jeu axial propre."""
@@ -41,7 +42,15 @@ class Meca(M.Meca):
         super().ressort(grp, a, b, kt, kr, R, jt, jr)
 
     def poutre(s, grp, a, b, sec, E, G, haut):
+        L = float(np.linalg.norm(s.pos[b]-s.pos[a]))
+        if s.hyb and grp == "outil:tete (tourillon)":            # tube alu Ø29, paroi 2, colle dans le corps imprime
+            a2 = s.nd(s.pos[a])
+            super().ressort(grp+" (assemblages)", a, a2, kt=(DEMI_ROT,)*3, kr=(s.h["k_pied"]*RIG["membres"],)*3)
+            a, sec, E, G = a2, M.rond(29*s.sec, 29*s.sec-2*PAROI), M.E_AL*RIG["membres"], M.G_AL*RIG["membres"]
         f = RIG["bati"] if grp.startswith("bati:") else 1.0
+        cle = "bati" if grp.startswith("bati:") else "membres" if E in (M.E_AL, s.h["E_pla"]) else None
+        if cle:
+            s.mat[cle] = s.mat.get(cle, 0.0)+sec[0]*L           # matiere reelle, mm3
         super().poutre(grp, a, b, sec, E*f, G*f, haut)
 
     def pla(s, grp, a, b, h, t, haut):
@@ -82,7 +91,19 @@ def partage(pose, incl):
     return (rel-incl)/2, -(rel-incl)/2-incl          # inclinaisons absolues piece, outil
 
 
-def tripode(m, pose, a, L, incl, relmax=90.0, relmin=-30.0):
+@lru_cache(maxsize=None)
+def base_z(a, L, incl, zc, hc, dbase):
+    """Hauteur unique de la base d'outil : la plus haute demandee par les poses. La course Z est dans les tours."""
+    z = []
+    for pose in M.poses():
+        thp, tho = partage(pose, incl)
+        q = M.Ry(thp)@(M.Rz(pose[5])@np.array(pose[2], float)-[0, 0, M.FACE])
+        co = np.array([0, 0, zc])+M.Ry(thp)@[0, 0, hc]+q-M.Ry(tho)@[0.0, 0, -1]*hc
+        z.append(co[2]+dbase*np.cos(np.radians(incl)))
+    return max(z)
+
+
+def tripode(m, pose, a, L, incl, piv=30.0, relmax=90.0, relmin=-30.0):
     mode, _, p, _, _, c, _ = pose
     h = m.h
     hc = 100.0
@@ -108,7 +129,7 @@ def tripode(m, pose, a, L, incl, relmax=90.0, relmin=-30.0):
                           kr=(h["r_patin"],)*3, R=R0, jt=(m.jeu["patin"], m.jeu["patin"], 0))
             m.liaison(f"{nom}:vis", Sl, haut_t, coul, kt=(0, 0, h["k_vis"]), R=R0, jt=(0, 0, m.jeu["vis"]))
             tige, bout = m.nd(Sl), m.nd(B_)
-            for s in (-15, 15):
+            for s in (-piv/2, piv/2):
                 m.liaison(f"{nom}:pivots des jambes", Sl+t*s, coul, tige, kt=(h["k_rlt"],)*3, jt=(m.jeu["rlt"],)*3)
             m.pla(f"{nom}:tiges", tige, bout, 20, 16, t)
             m.ressort(f"{nom}:rotules", bout, m.nd(B_, plateforme), kt=(h["k_rotule"],)*3, jt=(m.jeu["rotule"],)*3)
@@ -130,10 +151,10 @@ def tripode(m, pose, a, L, incl, relmax=90.0, relmin=-30.0):
     co = coupe-at*hc
     R0 = M.Ry(-incl)
     dbase = L+marge
-    b_o = co+R0@[0, 0, dbase]                         # centre de la base d'outil (au-dela des coulisseaux)
-    # hauteur du portique : base la plus haute sur l'ensemble des poses, meme regle pour tous les tripodes
-    zt = zc+hc+hc+dbase+60
-    hx, demi = 130.0, max(120.0, a+75)
+    zb = base_z(a, L, incl, zc, hc, dbase)
+    b_o = co+R0@[0, 0, (zb-co[2])/np.cos(np.radians(incl))]      # base a hauteur fixe ; tours plus ou moins sorties
+    zt = zb+45
+    hx, demi = (-130.0 if incl else 130.0), max(120.0, a+75)
     centre = m.nd((hx, 0, -25))
     m.poutre("bati:embase", sol, centre, M.TUBE_EMB, M.E_AL, M.G_AL, (0, 0, 1))
     mil = m.nd((hx, b_o[1], zt))
@@ -168,8 +189,8 @@ def serie(bati, tete, lo=M.LO):
     return f
 
 
-def trip(a, L, incl):
-    return lambda m, pose: tripode(m, pose, a, L, incl)
+def trip(a, L, incl, piv=30.0):
+    return lambda m, pose: tripode(m, pose, a, L, incl, piv)
 
 
 VAR = {
@@ -178,13 +199,38 @@ VAR = {
     "C": ("portique, tete en porte-a-faux", serie("portique", "porte-a-faux")),
     "D": ("portique, double berceau", serie("portique", "berceau")),
     "E": ("double berceau, pivot a 25 mm du bec", serie("portique", "berceau", M.v("porte_outil", "pointe_sous_pivot_bec"))),
-    "F": ("double tripode 55/110, base droite", trip(55, 110, 0)),
-    "G": ("double tripode 70/150, base droite", trip(70, 150, 0)),
-    "H": ("double tripode 55/110, base outil inclinee 30", trip(55, 110, 30)),
-    "I": ("double tripode 70/150, base outil inclinee 30", trip(70, 150, 30)),
 }
-TRIP = dict(F=(55, 110, 0), G=(70, 150, 0), H=(55, 110, 30), I=(70, 150, 30))
-AXES = {**dict.fromkeys("ABCDE", 6), **dict.fromkeys("FGHI", 9)}
+# double tripodes : (a, L, inclinaison de la base d'outil, ecartement des pivots). F et H : premiere execution ;
+# J : jambe courte prudente ; K : meilleur du balayage (--balayage), en bord de grille, collisions non verifiees.
+TRIP = dict(F=(55, 110, 0, 30), H=(55, 110, 30, 30), J=(55, 80, 30, 60), K=(70, 65, 30, 60))
+for _n, (_a, _l, _i, _p) in TRIP.items():
+    VAR[_n] = (f"double tripode {_a}/{_l}, base {'inclinee 30' if _i else 'droite'}, pivots {_p}", trip(_a, _l, _i, _p))
+AXES = {n: 9 if n in TRIP else 6 for n in VAR}
+
+
+def balayage():
+    """Fleche a sections d'origine, classe HYB et IMP, niveau moyen ; meme liste pour les deux bases."""
+    cas = [(a, L, i, p) for i in (0, 30) for p in (30, 60) for a in (45, 55, 70) for L in (65, 80, 95, 110, 150)]
+    for c in cas:
+        VAR[str(c)] = ("", trip(*c))
+    j = [(str(c), niv(M.RAID, 1), niv(JEUX, 1), y) for c in cas for y in (True, False)]
+    with Pool(4) as pool:
+        r = pool.map(tache, [("essai_geo", x) for x in j], chunksize=2)
+    print("a L inclinaison pivots : fleche HYB / IMP (um) ; demi-cone des rotules ; inclinaison max des jambes (deg)")
+    for n, c in enumerate(cas):
+        a, L, i, _ = c
+        an = [partage(p, i)[0] for p in M.poses()]
+        if r[2*n] is None:
+            print("  ", *c, ": pose inaccessible"); continue
+        tilt = max(np.degrees(np.arccos(abs(((B-S_)/L)[2]))) for t in an for B, S_, _, _ in M.pose_tripode(t, a, a, L, 1)[1])
+        print("  ", *c, f": {r[2*n]:.0f} / {r[2*n+1]:.0f} ; {rot_tripode(an, a, L):.0f} ; {tilt:.0f}")
+
+
+def essai_geo(*x):
+    try:
+        return evalue(*x)["d"]
+    except AssertionError:
+        return None
 
 
 def evalue(n, h, jeu, hyb, ech=None, sec=1.0, complet=False):
@@ -214,6 +260,8 @@ def evalue(n, h, jeu, hyb, ech=None, sec=1.0, complet=False):
                 pire.update(d=d, pose=pose)
         for k, x in m.vol.items():                    # volume d'un groupe : pose la plus longue
             pire.setdefault("volmax", {})[k] = max(pire.get("volmax", {}).get(k, 0), x)
+        for k, x in m.mat.items():
+            pire.setdefault("mat", {})[k] = max(pire.get("mat", {}).get(k, 0), x)
     return pire
 
 
@@ -282,6 +330,20 @@ def controles():
     I_ = (20*30**3-16*26**3)/12
     att = 200**3/(3*M.E_AL*I_)+2/DEMI_ROT+(200**2)/1e15
     assert abs(C[2, 2]/att-1) < 1e-3, (C[2, 2], att)
+    for n in VAR:
+        for y in (False, True):
+            g = set()
+            m = Meca(niv(M.RAID, 1), niv(JEUX, 1), 1.0, y, {})
+            VAR[n][1](m, M.poses()[0])
+            g = {e[0] for e in m.elems if e[0].endswith("(assemblages)")}
+            droits = {k for k in m.vol} | ({"outil:tete (tourillon)"} if n in "AC" else set())
+            assert not y and not g or y and {x[:-14] for x in g} >= droits, (n, y, "membre droit reste en PLA")
+    for n, t in TRIP.items():
+        z = set()
+        for p in M.poses():
+            m = Meca(niv(M.RAID, 1), niv(JEUX, 1), 1.0, True, {})
+            z.add(round(float(VAR[n][1](m, p)[3]["z"]), 3))
+        assert len(z) == 1, (n, "portique ou base a hauteur variable")
     r = evalue("F", niv(M.RAID, 1), niv(JEUX, 1), False)
     assert r["d"] > 0
     for p in M.poses():
@@ -320,11 +382,11 @@ def main(tirages=160):
     bat = {}
     for y in (False, True):
         print(f"\n== Classe {'HYB (membres droits en tube alu, paroi 2)' if y else 'IMP (membres en PLA plein)'} : um, 5 N, pire pose")
-        print("| Var | Principe | Origine | Optimise bas/moyen/haut | Volume cm3 | Jeu demi-larg. fav/centr/defav | P1 | P2 | Tirages med [p5-p95] | X/A med |")
-        print("|---|---|---|---|---|---|---|---|---|---|")
+        print("| Var | Principe | Origine | Optimise bas/moyen/haut | Gabarit cm3 | Matiere membres / bati cm3 | Jeu demi-larg. fav/centr/defav | P1 | P2 | Tirages med [p5-p95] | X/A med |")
+        print("|---|---|---|---|---|---|---|---|---|---|---|")
         for n in N:
             k = (n, y); d = [full[k, i]["d"] for i in range(3)]; t = T[k]
-            print(f"| {n} | {VAR[n][0]} | {R0[k]['d']:.0f} | {d[0]:.0f}/{d[1]:.0f}/{d[2]:.0f} | {sum(full[k, 1]['volmax'].values())/1000:.0f} | "
+            print(f"| {n} | {VAR[n][0]} | {R0[k]['d']:.0f} | {d[0]:.0f}/{d[1]:.0f}/{d[2]:.0f} | {sum(full[k, 1]['volmax'].values())/1000:.0f} | {full[k, 1]['mat'].get('membres', 0)/1000:.0f} / {full[k, 1]['mat']['bati']/1000:.0f} | "
                   f"{J[k][0]:.0f}/{J[k][1]:.0f}/{J[k][2]:.0f} | {'PASS' if d[1] <= 15 else 'FAIL'} | {'PASS' if J[k][1] <= 15 else 'FAIL'} | "
                   f"{np.median(t):.0f} [{np.percentile(t, 5):.0f}-{np.percentile(t, 95):.0f}] | {np.median(t/T['A', y]):.2f} |")
         print("  P(ligne/colonne <= 0,75) :     " + "    ".join(N))
@@ -345,8 +407,8 @@ def main(tirages=160):
     for n in N:
         s = f"  {n} : {AXES[n]} axes motorises, {full[(n, False), 1]['nl']} liaisons a jeu"
         if n in TRIP:
-            a, L, i = TRIP[n]
-            an = [partage(p, i)[0] for p in M.poses()]+[(-30-i)/2, (90-i)/2]
+            a, L, i, _ = TRIP[n]
+            an = [partage(p, i)[0] for p in M.poses()]
             s += f" ; inclinaison de chaque plateforme {min(an):.0f} a {max(an):.0f} deg ; demi-cone des rotules {rot_tripode(an, a, L):.0f} deg"
         print(s)
     print("\n== Borne favorable, hors criteres (um, moyen) : membres rigides ; puis membres et bati rigides (classe HYB)")
@@ -361,4 +423,4 @@ def main(tirages=160):
 
 
 if __name__ == "__main__":
-    controles() if "--controles" in sys.argv else main(int(os.environ.get("TIRAGES", 160)))
+    controles() if "--controles" in sys.argv else balayage() if "--balayage" in sys.argv else main(int(os.environ.get("TIRAGES", 160)))

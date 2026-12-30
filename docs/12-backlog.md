@@ -21,12 +21,13 @@ tension sans validation qualifiée et accord du mainteneur.
 | 9 | Précharge axiale des paliers de Bo (±39 µm au bec sans elle) | rien |
 | 10 | Implantation de G2 en Y contre la table X, freins Bo et Bp, moteur C relevé | rien |
 | 11 | Retenue de l'axe Z hors énergie | revue de sécurité qualifiée |
-| 12 | Relancer la [comparaison](../studies/comparaison-equitable/README.md) avec les raideurs des modules, formes optimisées, tripode à portique bas | 6, 7 |
+| 12 | [Comparaison](../studies/comparaison-equitable/README.md) : raideurs des modules, cotes de A à E balayées comme celles des tripodes, collisions du tripode à jambes courtes, fiche de rotule à ±40° | 6, 7 |
 
 ## P2 : après accord, sans moteur
 | # | Tâche | Dépend de |
 |---|---|---|
 | 13 | Revue qualifiée des cinq essais de la [matrice](../studies/modules/README.md) | 2 |
+| 13b | Faire valider un essai non motorisé : flexion d'un assemblage tube alu et PLA (masse suspendue, comparateur) ; il commande le classement A, B, D | 2 |
 | 14 | Essais écrou, patins, frein et indexage, repose, puis broche, dans l'ordre de la matrice, avec données brutes | 13 et accord d'achat ; 3 pour la broche PB3 |
 
 ## P3 : ensuite seulement

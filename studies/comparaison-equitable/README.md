@@ -1,5 +1,8 @@
 # Comparaison équitable des architectures
 
+> **EN RECALCUL** (2026-12-30) : après [revue](revue.md), la conclusion « tripodes dominés » ci-dessous est **retirée**. Chiffres de la première
+> version ([sortie-v1.txt](sortie-v1.txt)).
+
 Date : 2026-12-30. [Critères](criteres.md) commités avant le modèle, [modèle](modele.py), [sortie](sortie.txt) (160 tirages, graines
 fixes). **Simulation sur hypothèses, aucune mesure. Architecture : BLOCKED.**
 

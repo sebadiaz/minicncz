@@ -50,3 +50,12 @@ leur jeu radial dans toutes les directions : hypothèse **favorable** aux tripod
 
 **2026-12-30, avant l'exécution retenue.** Jeux repris de [hypotheses.py](../conventions/hypotheses.py), communs à toutes les
 études (écrou 0,05/0,15/0,30 mm, palier de vis 688).
+
+**2026-12-30, après [revue indépendante](revue.md), avant la deuxième exécution retenue.** Seuils et règle d'élimination inchangés.
+- Géométrie des tripodes balayée ([balayage.txt](balayage.txt), 60 dessins) : jambe, rayon, écartement des pivots, base. G et I (70/150)
+  sont remplacées par J (55/80) et K (70/65) ; leurs résultats restent dans [sortie-v1.txt](sortie-v1.txt).
+- Tourillon de A et C en tube aluminium dans la classe tube, comme l'exigeait déjà ce fichier.
+- Base d'outil des tripodes à hauteur fixe : la course Z est dans les tours, dont la longueur compte. Portique rapproché de la base inclinée.
+- « Volume identique » s'entend du **gabarit extérieur** ; la matière réelle des membres et du bâti est publiée à côté.
+- La condition de réouverture (flèche/A ≤ 1), plus dure que l'élimination, est supprimée : la règle écrite plus haut vaut pour toutes.
+- Les cotes de A à E restent celles de L10 : l'exploration géométrique favorise désormais les tripodes.
