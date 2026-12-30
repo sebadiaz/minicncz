@@ -74,8 +74,6 @@ cause avant de continuer. L'étendue ≤ 0,05 teste la dispersion, seule part qu
 Toutes les tolérances finales ci-dessus. Accepter seulement si écart mesuré + U ≤ tolérance, avec U ≤ 0,025 mm : pas de pied à coulisse
 ([calcul](../modules/metrologie/README.md)). Trois exemplaires, deux sections, deux azimuts, trois lectures, données brutes publiées.
 
-## À accepter par le mainteneur
-1. Les tolérances **P** du tableau final, dont coaxialité Ø0,05 et angle ±0,3°.
-2. L'exigence d'appairage des alésages.
-3. Les méplats (longueur) et la position du trou de vis sont-ils fonctionnels ?
-4. Les jalons du niveau 2, dont ±0,10 mm sur les diamètres.
+## Réponse du mainteneur (2026-12-30, [ADR-004](../../decisions/ADR-004-tolerances-angles-convergence.md))
+Acceptés **provisoirement** : tolérances **P** du tableau final, appairage des alésages, jalon ±0,10 mm sur les diamètres du premier prototype.
+Ce jalon ne vaut pas conformité finale. Restent à requalifier : longueur des méplats et position du trou de vis (fonctionnelles ou non).
