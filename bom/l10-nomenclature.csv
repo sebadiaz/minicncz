@@ -12,7 +12,7 @@ achat ou sous-traitance,courroie GT2 fermee 200 x 6,1,caoutchouc,"Amazon, extrai
 imprime,couv_x,1,PLA,Tronxy X1,,2x28x24
 imprime,couv_y,1,PLA,Tronxy X1,,28x2x20
 imprime,couv_z,1,PLA,Tronxy X1,,28x22x2
-achat ou sous-traitance,ecrou Tr8x2 a flasque (cotes hypothese),1,acier,"Amazon, extrait",usure,
+achat ou sous-traitance,"ecrou de broche (filetage a definir, ~M20x1)",1,acier,non cherche,retenue axiale,
 achat ou sous-traitance,ecrou Tr8x2 a flasque (cotes hypothese),3,laiton,"Amazon, extrait",usure,
 achat ou sous-traitance,"tube aluminium 150x50x3, 291 mm",1,alu,Castorama/Amazon : non cherche,"raideur, rectitude",
 achat ou sous-traitance,"entretoise de roulements Ø30,2/33 x 18",1,acier,non trouvee : a usiner,retenue axiale,

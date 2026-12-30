@@ -43,6 +43,10 @@ plaque = mf.Manifold.cube((60, 60, 2), True).translate((0.0, 0.0, float(ch["barr
 corps_ = dict(P, plaque=("bati", "pla", plaque))
 T.PIECES.update(corps_)
 res["obstacle sous la cartouche : detecte"] = bool(T.changement_outil(dict(ch, plaque=plaque)))
+# pose de changement : l'ancienne (X=80, Z=62) enfonce le coupleur X dans son ecrou et doit etre refusee
+complet = C.charge("tournage")
+res["pose de changement retenue : admise"] = not T.trajet_outil(complet)
+res["ancienne pose X=80 Z=62 : detectee"] = bool(T.trajet_outil(complet, (80.0, 0.0, 62.0)))
 # piece enfermee : aucune translation ne la sort
 boite = mf.Manifold.cube((10, 10, 10), True) - mf.Manifold.cube((6, 6, 6), True)
 coinces, _ = N.demontage({"boite": boite, "noyau": mf.Manifold.cube((5, 5, 5), True)})

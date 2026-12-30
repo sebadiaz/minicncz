@@ -41,8 +41,8 @@ def berceau():
 def nez():
     """Nez de broche : flasque du mandrin + arbre Ø30 dans deux 6806 (acier ou alu : exception a l'impression)."""
     z = Z
-    return D(U(cyl((0, 0, z-55), "z", 5, 24), cyl((0, 0, z-56), "z", 1, 16), cyl((0, 0, z-63), "z", 7, 15), cyl((0, 0, z-88), "z", 25, 14.5),
-               cyl((0, 0, z-88), "z", 7, 15), cyl((0, 0, z-101), "z", 13, 10),
+    return D(U(cyl((0, 0, z-55), "z", 5, 24), cyl((0, 0, z-56), "z", 1, 16), cyl((0, 0, z-63), "z", 7, 15), cyl((0, 0, z-88), "z", 25, 15),
+               cyl((0, 0, z-101), "z", 13, 10),
                cyl((0, 0, z-108), "z", 7, 9.9)), cyl((0, 0, z-110), "z", 68, 6))
 
 
@@ -148,7 +148,9 @@ def pieces(tetes=True, mode=None):
     neuf = {
         "berceau": ("berceau", "pla", berceau),
         "entretoise_c": ("C", "acier", lambda: M.anneau((0, 0, Z-81), "z", 18, 16.5, 15.1)),
-        "ecrou_nez": ("C", "acier", lambda: D(cyl((0, 0, Z-107), "z", 6, 14), cyl((0, 0, Z-108), "z", 8, 9.9))),
+        # deux plats a 24 sur plats pour une cle ; filetage et couple NON definis
+        "ecrou_nez": ("C", "acier", lambda: D(cyl((0, 0, Z-107), "z", 6, 14), cyl((0, 0, Z-108), "z", 8, 9.9),
+                                              box(-15, 12, Z-108, 15, 15, Z-100), box(-15, -15, Z-108, 15, -12, Z-100))),
         "nez": ("C", "acier", nez), "mandrin": ("C", "acier", mandrin), "brut": ("C", "laiton", brut),
         "roulement_c0": ("berceau", "acier", lambda: M.anneau((0, 0, Z-88), "z", 7, 20.95, 15.1)),
         "roulement_c1": ("berceau", "acier", lambda: M.anneau((0, 0, Z-63), "z", 7, 20.95, 15.1)),
@@ -191,7 +193,7 @@ def pieces(tetes=True, mode=None):
     c_, m_, f_ = P["table_y"]
     P["table_y"] = (c_, m_, lambda: D(U(f_(), box(-14.5, 90, 4.5, 14.5, 104, 23)), cyl((0, 90, 19), "y", 15, 5.2),
                                       cyl((0, 90, 19), "y", 3.5, 11.3), cyl((-8, 90, 19), "y", 11, 1.23),
-                                      cyl((8, 90, 19), "y", 11, 1.23)))       # parois >= 3 mm autour de l'ecrou
+                                      cyl((8, 90, 19), "y", 11, 1.23)))       # 3,2 mm autour de la flasque ; seulement 1,57 mm entre alesage de vis et trous ny0/ny1
     P["ecrou_y"] = ("Y", "laiton", G.percee("ecrou_y", G.ecrou("y", (0, 0, 19), 93.5, -1)))
     evide("montant_arriere", lambda: cyl((0, 55, Z), "y", 1.2, 16.5))  # le tourillon frottait l'epaulement
     evide("montant_arriere", lambda: cyl((0, 55, Z), "y", 16, 15.7))   # et 0,15 mm sur sa longueur

@@ -15,9 +15,24 @@ SOUPLES = ("courroie_", "cable_")          # posees en dernier : hors demontage 
 SERRES = ("brut",)
 PIECES = {}                         # tenu par les mors (frottement), pas par une vis : non prouve ici
 
-def changement_outil(objs, course=100):
-    """Sortie de la cartouche par le BAS, chariots a X=+80 et Z=62 (dans les rails), courroie et vis retirees."""
-    T = C.A.poses(0, 0, 80, 0, 62)
+POSE_OUTIL = (60.0, 0.0, 60.0)      # X, Y, Z de changement d'outil
+
+
+def trajet_outil(pieces, pose=POSE_OUTIL):
+    """Aller a la pose de changement, machine complete : interferences, jeux, guidages et marge de course."""
+    x, y, z = pose
+    e = lambda a, b, c: C.np.array([a, b, c, 0.0, 0.0, 0.0])
+    ctl = C.Controle(pieces)
+    _, courses = ctl.verifie([("depart", False, e(0, 0, C.O.Z_SUR)), ("monter", False, e(0, y, z)),
+                              ("degager", False, e(x, y, z))])
+    genes = sorted(set(ctl.defauts) | set(ctl.proches) | {k for c in courses for k in c[3]}
+                   | set(C.hors_guide(pieces, e(x, y, z))))
+    return genes
+
+
+def changement_outil(objs, course=100, pose=POSE_OUTIL):
+    """Sortie de la cartouche par le BAS a la pose de changement, courroie et vis retirees."""
+    T = C.A.poses(0, 0, *pose)
     P = {n: m.transform(T[PIECES[n][0]][:3].tolist()) for n, m in objs.items() if not n.startswith("courroie_")}
     bloc = [n for n in ("cartouche_outil", "arbre_outil", "fraise", "bague_o0", "bague_o1", "poulie_broche",
                         "roulement_o0", "roulement_o1", "porte_outil", "barreau", "barre") if n in P]
@@ -63,7 +78,9 @@ if __name__ == "__main__":
     ax = N.axes_de_vis(objs)
     print(f"vis T8 : {len(ax)} defaut {ax}")
     ch = changement_outil(objs)
-    print(f"changement d'outil par le bas (X=80, Z=62, 100 mm) : {len(ch)} obstacle {ch[:6]}")
-    ok = not (e or repos or coinces or lib or ax or ch)
+    print(f"changement d'outil par le bas (X={POSE_OUTIL[0]:.0f}, Z={POSE_OUTIL[2]:.0f}, 100 mm) : {len(ch)} obstacle {ch[:6]}")
+    tr = trajet_outil(C.charge(mode))
+    print(f"trajet vers la pose de changement (collisions, jeux, guidages) : {len(tr)} defaut {tr[:6]}")
+    ok = not (e or repos or coinces or lib or ax or ch or tr)
     print("VERDICT :", "PASS" if ok else "FAIL")
     sys.exit(0 if ok else 1)

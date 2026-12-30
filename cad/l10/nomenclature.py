@@ -18,7 +18,7 @@ ACHAT = [
     (r"rail_[xyz]", "rail MGN12 (X 320, Y 150, Z 230)", "Amazon, extrait", "precision de guidage"),
     (r"patin_", "patin MGN12H", "Amazon, extrait", "precision de guidage"),
     (r"vis_[xyz]", "vis Tr8x2, un filet", "Amazon, extrait", "precision, irreversibilite"),
-    (r"ecrou_", "ecrou Tr8x2 a flasque (cotes hypothese)", "Amazon, extrait", "usure"),
+    (r"ecrou_(?!nez)", "ecrou Tr8x2 a flasque (cotes hypothese)", "Amazon, extrait", "usure"),
     (r"rlt_", "roulement 688", "non trouve sur Amazon", "roulement"),
     (r"roulement_(bp|bo_av|c)", "roulement 6806-2RS", "Amazon, extrait", "roulement"),
     (r"roulement_bo_ar", "roulement 6805-2RS", "non trouve sur Amazon", "roulement"),
@@ -90,5 +90,5 @@ if __name__ == "__main__":
     imp = [k for k in g if k[0] == "imprime"]; autres = [k for k in g if k[0] == "achat ou sous-traitance"]
     print(f"{len(imp)} references imprimees, {len(autres)} references achetees/sous-traitees, "
           f"{sum(1 for k in g if k[0] == 'visserie')} references de visserie ({sum(q for k, q in g.items() if k[0] == 'visserie')} vis)")
-    print(f"part de references specifiques imprimees : {100*len(imp)/(len(imp)+4):.0f} % "
-          "(les 4 specifiques non imprimees : platine X, nez de broche, porte-outil, bagues speciales)")
+    print(f"part de references specifiques imprimees : {100*len(imp)/(len(imp)+6):.0f} % "
+          "(les 6 specifiques non imprimees : platine X, nez, porte-outil, bagues speciales, ecrou de nez, entretoise)")
