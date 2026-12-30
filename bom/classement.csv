@@ -117,3 +117,6 @@ B115,CONSOMMABLE,non,"produit d entretien, de montage, d impression ou de coupe"
 B116,COMMUN_MACHINE,oui,assemblage des pieces imprimees ; quantites selon architecture
 B117,COMMUN_MACHINE,oui,"precharge des broches, necessaire dans toute architecture"
 B118,OUTIL_EVENTUELLEMENT_POSSEDE,non,outillage d atelier reutilisable ; possession a confirmer
+B119,PROPRE_ARCHITECTURE,oui,nombres de dents issus des entraxes L10
+B120,COMMUN_MACHINE,oui,interface de tete commune ; principe non choisi
+B121,OUTIL_EVENTUELLEMENT_POSSEDE,non,instrument reutilisable ; possession a confirmer

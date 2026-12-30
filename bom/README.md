@@ -7,5 +7,6 @@ Liste par fonction pour la machine à six tiges (références et prix non vérif
 
 Relevés Amazon à la main (aucune requête automatique vers amazon.fr) : [articles à chercher](amazon-a-verifier.csv), triés par
 priorité ; copier puis remplir le [modèle de fiche](fiches-amazon-modele.csv), captures dans `bom/preuves-amazon/` ; importer et
-faire relire par un second agent avec [importer_fiches.py](importer_fiches.py). [Classement](classement.csv) des besoins : outils,
+faire relire par un second agent avec [importer_fiches.py](importer_fiches.py) (`--grille`, `--valider`, puis `--controler`).
+La relecture porte sur le relevé, jamais sur l'authenticité ni la compatibilité ; suite de la [revue](achats-amazon-revue.md). [Classement](classement.csv) des besoins : outils,
 composants communs, propres à une architecture, protections, consommables.

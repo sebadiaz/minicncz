@@ -2,9 +2,10 @@
 # SPDX-License-Identifier: GPL-3.0-only
 """Produit bom/liste-courses.md depuis besoins.csv, classement.csv, achats-*.csv et l10-nomenclature.csv. Ne compte que
 les references au statut commercial VERIFIEE. Code 1 si un identifiant est inconnu, un besoin mal classe ou un cout verifie
-incoherent."""
+incoherent, ou si une ligne Amazon VERIFIEE ne repose pas sur une fiche relue et intacte (importer_fiches.py)."""
 import collections, csv, sys
 from pathlib import Path
+from importer_fiches import amazon, asin, controler_fiches
 D = Path(__file__).parent
 
 
@@ -30,6 +31,20 @@ mauvais = [i for i, c in classe.items() if c["classe"] not in CLASSES or c["dans
 if mauvais:
     sys.exit(f"classement.csv : lignes invalides {mauvais}")
 ok = [a for a in achats if a["statut_commercial"] == "VERIFIEE" and a["id_besoin"] in besoins]
+fiches, defauts = controler_fiches(D)
+erreurs += [f"fiche Amazon {e}" for e in defauts]
+
+
+def prouvee(a):
+    """Ligne Amazon egale a une fiche relue : meme besoin, produit, prix et vendeur, expedition par Amazon."""
+    return any(asin(a["url_directe"]) == asin(f["url"]) and a["id_besoin"] in f["id_besoin"].split() and amazon(a["expediteur"])
+               and amazon(f["expediteur"]) and a["vendeur"] == f["vendeur"] and a["prix_ttc_eur"]
+               and float(a["prix_ttc_eur"]) == float(f["prix_ttc_eur"]) for f in fiches.values())
+
+
+sans_preuve = [a for a in ok if a["enseigne"] == "amazon" and not prouvee(a)]
+erreurs += [f"ligne Amazon VERIFIEE sans fiche relue valide : {a['id_besoin']}" for a in sans_preuve]
+ok = [a for a in ok if a not in sans_preuve]
 for a in ok:
     if a["cout_total_eur"] and abs(float(a["cout_total_eur"]) - float(a["prix_ttc_eur"])*float(a["nombre_de_lots"])) > 0.011:
         erreurs.append(f"cout incoherent : {a['id_besoin']}")
@@ -57,14 +72,21 @@ def somme(k, attente):
                if classe[a["id_besoin"]]["classe"] == k and (a["attente_architecture"] == "oui") == attente)
 
 
-hors = sum(somme(k, False) for k in CLASSES)
+def total(dans, attente):
+    v = sum(float(a["cout_total_eur"] or 0) for a in ok
+            if classe[a["id_besoin"]]["dans_cout_machine"] == dans and (a["attente_architecture"] == "oui") == attente)
+    return euros(v) if v else "non chiffré"
+
+
 L += ["## Coût de la machine", "",
-      f"**Coût de la machine : {'INCONNU' if len(fait) < len(machine) else 'voir sous-totaux'}.** "
+      f"**Coût de la machine : {'INCONNU' if len(fait) < len(machine) else 'composants tous chiffrés, livraison exclue'}.** "
       f"Composants de la machine chiffrés : **{len(fait)} / {len(machine)}** besoins ([classement](classement.csv), "
-      "colonne `dans_cout_machine`).", ""]
-if not fait:
-    L += [f"Les {euros(hors)} relevés hors attente sont de l'outillage général, des protections et un consommable :",
-          "**ce n'est pas le coût de la machine**. Certains de ces outils sont peut-être déjà possédés.", ""]
+      "colonne `dans_cout_machine`).", "",
+      "L'outillage général, les protections personnelles et les consommables (hors filament) **ne sont jamais le coût de la machine** ;",
+      "leurs totaux restent séparés. Certains de ces outils sont peut-être déjà possédés.", "",
+      "| Total séparé | Hors attente | En attente d'architecture |", "|---|---|---|",
+      f"| Hors machine : outillage, protections personnelles, consommables | {total('non', False)} | {total('non', True)} |",
+      f"| Composants de la machine (partiel) | {total('oui', False)} | {total('oui', True)} |", ""]
 L += ["Le pied à coulisse (B098) sert aux contrôles généraux ; il ne qualifie pas à lui seul une cote à ±0,05 mm.", "",
       "| Classe | Besoins | Dont chiffrés | Sous-total hors attente | Sous-total en attente d'architecture |", "|---|---|---|---|---|"]
 for k, nom_classe in CLASSES.items():
@@ -86,9 +108,12 @@ for titre, filtre in (("Hors attente d'architecture : outillage, consommables, p
     par = collections.defaultdict(float)
     for a in lot:
         par[a["module"]] += float(a["cout_total_eur"] or 0)
-    L += ["", "| Module | Sous-total vérifié (hors coût de la machine) |", "|---|---|"]
+    L += ["", "| Module | Sous-total vérifié |", "|---|---|"]
     L += [f"| {m} | {euros(v)} |" for m, v in sorted(par.items())]
-    L += [f"| **Total du tableau** | **{euros(sum(par.values()))}** |", ""]
+    for nom_total, dans in (("hors machine", "non"), ("composants de la machine", "oui")):
+        v = sum(float(a["cout_total_eur"] or 0) for a in lot if classe[a["id_besoin"]]["dans_cout_machine"] == dans)
+        L.append(f"| **Total {nom_total}** | **{euros(v) if v else 'non chiffré'}** |")
+    L.append("")
 
 nom = lire("l10-nomenclature.csv")
 L += ["## Pièces à imprimer (modèle L10, non validé : ne pas lancer)", "", "| Pièce | Qté | Encombrement mm |", "|---|---|---|"]

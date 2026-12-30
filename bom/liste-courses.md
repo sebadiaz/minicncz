@@ -5,25 +5,30 @@ Sources : [besoins](besoins.csv), [Castorama](achats-castorama.csv) ([contre-vé
 [Amazon](achats-amazon.csv). « Vérifiée » = fiche commerciale seulement : aucune compatibilité n'est prouvée par une
 qualification physique. Prix TTC relevés le 2026-12-30, **livraison non vérifiée**.
 
-Besoins : 118. Avec au moins une référence vérifiée : 14. Sans : 104.
+Besoins : 121. Avec au moins une référence vérifiée : 14. Sans : 107.
 **Aucune référence n'est entièrement vérifiée en CAO** ; qualification physique : NOT RUN.
-7 besoins n'ont encore été recherchés sur aucune enseigne.
+10 besoins n'ont encore été recherchés sur aucune enseigne.
 Amazon.fr interdit aux robots de Claude (`robots.txt`) : aucune fiche ouverte, toutes les lignes Amazon sont BLOQUÉES.
 
 ## Coût de la machine
 
-**Coût de la machine : INCONNU.** Composants de la machine chiffrés : **0 / 91** besoins ([classement](classement.csv), colonne `dans_cout_machine`).
+**Coût de la machine : INCONNU.** Composants de la machine chiffrés : **0 / 93** besoins ([classement](classement.csv), colonne `dans_cout_machine`).
 
-Les 136,80 € relevés hors attente sont de l'outillage général, des protections et un consommable :
-**ce n'est pas le coût de la machine**. Certains de ces outils sont peut-être déjà possédés.
+L'outillage général, les protections personnelles et les consommables (hors filament) **ne sont jamais le coût de la machine** ;
+leurs totaux restent séparés. Certains de ces outils sont peut-être déjà possédés.
+
+| Total séparé | Hors attente | En attente d'architecture |
+|---|---|---|
+| Hors machine : outillage, protections personnelles, consommables | 136,80 € | 59,70 € |
+| Composants de la machine (partiel) | non chiffré | non chiffré |
 
 Le pied à coulisse (B098) sert aux contrôles généraux ; il ne qualifie pas à lui seul une cote à ±0,05 mm.
 
 | Classe | Besoins | Dont chiffrés | Sous-total hors attente | Sous-total en attente d'architecture |
 |---|---|---|---|---|
-| Outil éventuellement possédé | 15 | 4 | 79,92 € | 48,80 € |
-| Composant commun de la machine | 25 | 0 | non chiffré | non chiffré |
-| Propre à une architecture (L10) | 57 | 0 | non chiffré | non chiffré |
+| Outil éventuellement possédé | 16 | 4 | 79,92 € | 48,80 € |
+| Composant commun de la machine | 26 | 0 | non chiffré | non chiffré |
+| Propre à une architecture (L10) | 58 | 0 | non chiffré | non chiffré |
 | Protection | 11 | 2 | 46,99 € | non chiffré |
 | Consommable | 10 | 2 | 9,89 € | 10,90 € |
 
@@ -43,13 +48,14 @@ Fiches Amazon à relever à la main : [amazon-a-verifier.csv](amazon-a-verifier.
 | B113 | sécurité | Protection | [Bouchons d'oreille anti-bruit, 5 pièces](https://www.castorama.fr/bouchons-d-oreille-anti-bruit-5-pieces/3663602604570_CAFR.prd) | 1 | 2,09 € |
 | B114 | sécurité | Protection | [Extincteur polyvalent Kidde 2 kg ABC](https://www.castorama.fr/extincteur-polyvalent-kidde-2-kg-abc/0090008462962_CAFR.prd) | 1 | 44,90 € |
 
-| Module | Sous-total vérifié (hors coût de la machine) |
+| Module | Sous-total vérifié |
 |---|---|
 | guidages | 9,89 € |
 | métrologie | 55,03 € |
 | porte-pièce | 24,89 € |
 | sécurité | 46,99 € |
-| **Total du tableau** | **136,80 €** |
+| **Total hors machine** | **136,80 €** |
+| **Total composants de la machine** | **non chiffré** |
 
 ## En attente d'architecture (ne pas acheter)
 
@@ -68,14 +74,15 @@ Fiches Amazon à relever à la main : [amazon-a-verifier.csv](amazon-a-verifier.
 | B116 | transmissions | Composant commun de la machine | [10 rondelles plates moyennes Diall acier zingué Ø4 mm](https://www.castorama.fr/10-rondelles-plates-moyennes-diall-acier-zingue-4-mm/3101785023769_CAFR.prd) | ? | non chiffré |
 | B116 | transmissions | Composant commun de la machine | [10 rondelles plates moyennes Diall acier zingué Ø5 mm](https://www.castorama.fr/10-rondelles-plates-moyennes-diall-acier-zingue-5-mm/3101785023776_CAFR.prd) | ? | non chiffré |
 
-| Module | Sous-total vérifié (hors coût de la machine) |
+| Module | Sous-total vérifié |
 |---|---|
 | bâti | 48,80 € |
 | commande | 0,00 € |
 | porte-outil | 0,00 € |
 | sécurité | 10,90 € |
 | transmissions | 0,00 € |
-| **Total du tableau** | **59,70 €** |
+| **Total hors machine** | **59,70 €** |
+| **Total composants de la machine** | **non chiffré** |
 
 ## Pièces à imprimer (modèle L10, non validé : ne pas lancer)
 
