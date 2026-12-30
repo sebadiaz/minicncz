@@ -6,7 +6,7 @@ import numpy as np
 import trimesh
 from commun import ICI, stl, solide, T, Ry
 
-QTE = dict(corps_c=1, flasque=2, plateau_b=1, palier_b=1)
+QTE = dict(corps_c=1, flasque=2, plateau_b=1, palier_b=1, potence_a=1)
 
 
 def main():

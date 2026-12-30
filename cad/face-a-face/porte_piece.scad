@@ -43,7 +43,8 @@ module broche_tournante() {                                           // groupe 
 }
 module moteur_c() translate([-34, 0, 60]) rotate([0, -90, 0]) nema(40);
 module groupe_a() { en_s() { color("#83c5b5") corps_c(); color("#3a3d42") moteur_c();
-    color("#8a8f96") for (s = [-1, 1]) translate([SP, s*(YJ+EJ), 0]) rotate([s > 0 ? 90 : -90, 0, 0]) cylinder(d=12, h=YJ+EJ-17);   // tourillons
+    color("#8a8f96") for (s = [-1, 1]) translate([SP, s*(YJ+EJ+(s < 0 ? 14 : 0)), 0]) rotate([s > 0 ? 90 : -90, 0, 0]) cylinder(d=12, h=YJ+EJ-17+(s < 0 ? 14 : 0));   // tourillons
+    color("#8a8f96") translate([-71, 0, 60]) cx(12, 16);                                              // pignon du moteur C
     color("#222222") translate([-70, 0, 0]) difference() { hull() { cx(43, 6); translate([0, 0, 60]) cx(15, 6); } translate([-1, 0, 0]) hull() { cx(39, 8); translate([0, 0, 60]) cx(11, 8); } } } }
 module groupe_c() en_s() color("#b8bcc2") difference() { broche_tournante(); }
 
@@ -63,7 +64,13 @@ module flasque(s=1) difference() {                                    // imprime
   for (x = [-40, 40]) translate([x, s*(YJ+EJ/2), -HA-13]) cylinder(d=5.4, h=30);
 }
 module moteur_a() translate([0, -YJ-EJ-30, -62]) rotate([-90, 0, 0]) translate([0, 0, 2]) nema(34);    // hors du flasque gauche
+module potence_a() translate([0, -YJ-EJ, 0]) difference() {        // imprimee, vissee sur le flasque gauche
+  union() { translate([-31, -28, -90]) cube([62, 6, 56]); for (x = [-31, 24]) translate([x, -28, -90]) cube([7, 28, 56]); }
+  translate([0, -29, -62]) cy(23, 8);
+}
 module groupe_b() {
+  color("#e8893a") potence_a();
+  color("#8a8f96") translate([0, -YJ-EJ-14, -62]) cy(14, 9);                                              // pignon du moteur A
   color("#4f9d8f") plateau_b(); color("#5fb3a4") { flasque(1); flasque(-1); }
   color("#3a3d42") moteur_a();
   color("#8a8f96") for (s = [-1, 1]) translate([0, s*(YJ+3.5), 0]) rotate([s > 0 ? -90 : 90, 0, 0]) difference() { cylinder(d=28, h=8, center=true); cylinder(d=12, h=10, center=true); }
@@ -79,8 +86,9 @@ module palier_b() difference() {                                      // imprime
 }
 module groupe_support_b() {
   color("#e8893a") palier_b();
+  color("#c0c4c8") for (z = [-HA-34, -HA-63]) translate([0, 0, z]) difference() { cylinder(d=42+jeu, h=12); translate([0, 0, -1]) cylinder(d=20, h=14); }  // 6004
   color("#8a8f96") translate([0, 0, -HA-63]) cylinder(d=20, h=62);
-  color("#3a3d42") translate([75, 0, -HA-24]) rotate([180, 0, 0]) nema(34);
+  color("#3a3d42") translate([100, 0, -HA-22]) nema(40);
 }
 
 quoi = "module";  // module | A | B | C | S | corps_c | flasque | plateau_b | palier_b
@@ -94,3 +102,4 @@ if (quoi == "corps_c") corps_c();
 if (quoi == "flasque") flasque(1);
 if (quoi == "plateau_b") plateau_b();
 if (quoi == "palier_b") palier_b();
+if (quoi == "potence_a") potence_a();
