@@ -11,6 +11,8 @@ for m in tournage alesage fraisage; do lance controle_$m python3 -u controle.py 
 for m in fraisage tournage alesage; do lance montage_$m python3 -u montage_l10.py $m; done
 lance controle_tournage_D63 env L10_MANDRIN=63 python3 -u controle.py tournage
 lance controle_tournage_T1 env L10_PIECE=T1 python3 -u controle.py tournage
+for m in alesage fraisage; do lance controle_${m}_T1 env L10_PIECE=T1 python3 -u controle.py $m; done
+for m in alesage fraisage; do lance controle_${m}_D63 env L10_MANDRIN=63 python3 -u controle.py $m; done
 lance raideur python3 -u raideur_l10.py
 cat sortie_codes.txt
 ! grep -qv -e ' 0$' -e '^$' sortie_codes.txt

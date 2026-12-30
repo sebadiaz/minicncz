@@ -35,6 +35,10 @@ CONTACTS = [
     ("poulie_bo", "tete", "calage"), ("rondelle_bo", "roulement_bo", "arret axial"), ("rondelle_bo", "tete", "appui"),
     ("courroie_c", "poulie_c", "courroie"),
     ("roulement_c", "poulie_c", "bossage sur bague interieure"), ("roulement_bo_av", "poulie_bo", "bossage sur bague interieure"), ("courroie_bp", "poulie_bp", "courroie"), ("courroie_bo", "poulie_bo", "courroie"),
+    ("courroie_broche", "poulie_broche", "courroie"), ("courroie_broche", "poulie_775", "courroie"),
+    ("cable_y", "moteur_y", "sortie"), ("cable_z", "moteur_z", "sortie"), ("cable_broche", "moteur_broche", "sortie"),
+    ("entretoise_c", "roulement_c", "appui bague interieure"), ("entretoise_c", "nez", "portee"),
+    ("ecrou_nez", "nez", "filetage"), ("ecrou_nez", "poulie_c", "serrage"),
     ("cable_c", "moteur_c", "sortie de cable"), ("cable_x", "moteur_x", "sortie"), ("cable_bp", "moteur_bp", "sortie"),
     ("cable_bo", "moteur_bo", "sortie"), ("porte_outil", "barreau", "outil serre"), ("porte_outil", "barre", "outil serre"),
     ("porte_outil", "tete", "logement"), ("cartouche_outil", "tete", "logement"),
@@ -126,7 +130,7 @@ class Controle:
             outil = a if a in OUTILS else b if b in OUTILS else None
             en_coupe = coupe and outil and "brut" in (a, b)
             s = self.seuil(a, b)
-            rel = (a, b, np.round(np.linalg.solve(Ts[ca], Ts[cb]), 2).tobytes())
+            rel = (a, b, np.round(np.linalg.solve(Ts[ca], Ts[cb]), 4).tobytes())
             if rel in self.memo:                               # meme position relative : meme resultat
                 g, v = self.memo[rel]
             else:
@@ -189,12 +193,33 @@ class Controle:
             self.pose("butee", True, f, 1e9)
             nouveaux = [k for k in self.defauts if k not in garde[0]]
             self.defauts, self.proches = garde
+            nouveaux += hors_guide(self.p, e, MARGE_COURSE)
             courses.append(("XYZ"[i], "+" if s > 0 else "-", float(e[i]), sorted(nouveaux)))
         return len(lot), courses
 
 
 def _tranche(lot):
     return Controle(_PIECES).parcours(lot)
+
+
+def hors_guide(pieces, e, garde=MARGE_COURSE):
+    """Patins qui sortent de leur rail (ou a moins de garde mm du bout) : aucune collision ne le signalerait."""
+    x, y, z, bp, bo, c = e
+    Ts = A.poses(bp, bo, x, y, z, c)
+
+    def etendue(n):
+        v = np.array(pieces[n][2].transform(Ts[pieces[n][0]][:3].tolist()).bounding_box())
+        return v[:3], v[3:]
+    out = []
+    for n in pieces:
+        if not n.startswith("patin_"):
+            continue
+        rail = "rail_" + n[6:8]
+        i = "xyz".index(n[6])
+        (a, b), (r0, r1) = etendue(n), etendue(rail)
+        if a[i] - garde < r0[i] - 1e-6 or b[i] + garde > r1[i] + 1e-6:
+            out.append((n, rail))
+    return out
 
 
 def bornes(pieces):

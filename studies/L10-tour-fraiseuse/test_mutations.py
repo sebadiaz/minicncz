@@ -42,7 +42,7 @@ resultats["scene saine"] = juge({}, ligne) == (False, False)
 obst = cube("bati", (-2.0 + pose(0)[0]*0, 0, ZO+pose(0)[2]-60))
 resultats["obstacle en cours de trajet"] = juge({"obstacle": obst}, ligne)[0]
 # 2. jeu de 0,5 mm sans penetration
-pres = cube("bati", (0, 4 + 0.5 + 1.0, ZO+pose(0)[2]-66))
+pres = cube("bati", (0, 0.5 + 1.0, ZO+pose(0)[2]-66))          # face de coupe du barreau en y = 0
 d, p = juge({"obstacle": pres}, ligne)
 resultats["jeu de 0,5 mm sans contact"] = p and not d
 # 3. obstacle porte par la piece, atteint seulement quand C tourne
@@ -71,6 +71,12 @@ def course(jeu):
 
 resultats["butee a 1 mm d'un extreme"] = course(1.0)
 resultats["butee a 3 mm : admise"] = not course(3.0)
+# patin qui depasse de son rail
+rail = mf.Manifold.cube((60, 4, 4), True)
+pat = mf.Manifold.cube((20, 4, 4), True)
+court = {"rail_xa": ("bati", "acier", rail), "patin_xag": ("X", "acier", pat)}
+resultats["patin dans son rail : admis"] = not C.hors_guide(court, np.array([10.0, 0, 0, 0, 0, 0]))
+resultats["patin hors de son rail : detecte"] = bool(C.hors_guide(court, np.array([25.0, 0, 0, 0, 0, 0])))
 # 7. convention de C inversee : le modele inverse ne retombe plus sur le point vise
 p = np.array([10.0, 3.0, 5.0])
 x, y, z = inverse(p, 40, 10, -70)

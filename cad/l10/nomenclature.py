@@ -34,7 +34,9 @@ ACHAT = [
     (r"poulie_c$", "poulie GT2 60 dents, alesage 20", "Amazon, extrait (alesage 8 trouve)", "dents, usure"),
     (r"poulie_c_moteur", "poulie GT2 16 dents, alesage 5", "non cherche", "dents, usure"),
     (r"courroie_c", "courroie GT2 fermee 200 x 6", "Amazon, extrait", "courroie"),
-    (r"courroie_(bp|bo)", "courroie GT2 fermee 6 mm (longueur a figer)", "Amazon, extrait", "courroie"),
+    (r"courroie_(bp|bo|broche)", "courroie GT2 fermee 6 mm (longueur a figer)", "Amazon, extrait", "courroie"),
+    (r"ecrou_nez", "ecrou de broche (filetage a definir, ~M20x1)", "non cherche", "retenue axiale"),
+    (r"entretoise_c", "entretoise de roulements Ø30,2/33 x 18", "non trouvee : a usiner", "retenue axiale"),
     (r"porte_outil", "cartouche porte-outil Ø40 (alu)", "piece a sous-traiter", "rigidite, serrage"),
     (r"barreau", "barreau de tournage 8x8", "Amazon (SCLCR 0808), extrait", "outil"),
     (r"barre$", "barre d'alesage carbure Ø4", "Amazon, extrait", "outil"),
@@ -65,6 +67,9 @@ def lignes():
                 break
         else:
             manquants.append(n)
+    for k in list(groupes):                      # deux cartouches : logements de barreau et de barre differents
+        if k[1].startswith("cartouche porte-outil"):
+            groupes[k] = 2
     vis = Counter()
     for v in l10.G.VIS:
         vis[(f"vis {'sans tete ' if v.a is None else ''}M{v.m} x {v.L:g}",)] += 1

@@ -34,7 +34,7 @@ def berceau():
     arriere = [G.portee(46, 70, z, 14.5), G.portee(48, 55, z), G.portee(46, 48, z, 18)]
     corps = U(box(-26, -46, z-88, 26, 46, z-56), box(-18, -46, z-88, 18, -34, z+18), box(-18, 34, z-88, 18, 46, z+18),
               *arriere, box(24, -23, z-88, 84, 23, z-84), box(24, -23, z-88, 28, 23, z-60))
-    return D(corps, cyl((0, 0, z-63), "z", 7, 21.15), cyl((0, 0, z-88), "z", 7, 21.15), cyl((0, 0, z-81), "z", 18, 17),
+    return D(corps, cyl((0, 0, z-63), "z", 7, 21.15), cyl((0, 0, z-88), "z", 7, 21.15), cyl((0, 0, z-81), "z", 18, 17.6),
              cyl((XMOT, 0, z-89), "z", 6, 12), cyl((0, 0, z-57), "z", 2, 25), box(-18.1, -46, z-18.1, 18.1, -40, z+18.1))
 
 
@@ -42,7 +42,8 @@ def nez():
     """Nez de broche : flasque du mandrin + arbre Ø30 dans deux 6806 (acier ou alu : exception a l'impression)."""
     z = Z
     return D(U(cyl((0, 0, z-55), "z", 5, 24), cyl((0, 0, z-56), "z", 1, 16), cyl((0, 0, z-63), "z", 7, 15), cyl((0, 0, z-88), "z", 25, 14.5),
-               cyl((0, 0, z-88), "z", 7, 15), cyl((0, 0, z-101), "z", 13, 10)), cyl((0, 0, z-102), "z", 60, 6))
+               cyl((0, 0, z-88), "z", 7, 15), cyl((0, 0, z-101), "z", 13, 10),
+               cyl((0, 0, z-108), "z", 7, 9.9)), cyl((0, 0, z-110), "z", 68, 6))
 
 
 def mandrin():
@@ -97,11 +98,11 @@ def cable(p, axe, sens):
 
 def porte_outil(logement):
     """Cartouche de tournage : corps Ø40, nez, logement de l'outil (a commander avec le bon logement)."""
-    return D(U(cyl((0, 0, ZO-25), "z", 60, 20), cyl((0, 0, ZO-52), "z", 27, 10)), logement())
+    return D(U(cyl((0, 0, ZO-25), "z", 60, 20), cyl((0, 0, ZO-28), "z", 3, 23), cyl((0, 0, ZO-52), "z", 24, 15)), logement())
 
 
 def barreau():
-    return [box(-8, -4, ZO-80, 0, 4, ZO-37)]          # arete a l'axe, pointe a ZO-80
+    return [box(-8, -8, ZO-80, 0, 0, ZO-37)]          # face de coupe y = 0 (hauteur de pointe), pointe a ZO-80
 
 
 def barre_alesage():
@@ -116,15 +117,16 @@ G.berceau = berceau
 vis = [v for v in G.VIS if v.nom not in RETIRES_VIS]
 for k, (i, j) in enumerate([(i, j) for i in (-1, 1) for j in (-1, 1)]):
     vis.append(Vis(f"mc{k}", (XMOT+15.5*i, 15.5*j, Z-88), (0, 0, 1), 3, 8, "berceau", "moteur_c", None, ("*",), ()))
-vis += [Vis("poulie_c", (-19.1, 0, Z-96), (1, 0, 0), 3, 9.6, None, "poulie_c", "nez", (), ()),
+vis += [Vis("ecrou_nez", (-14, 0, Z-104), (1, 0, 0), 3, 4.1, None, "ecrou_nez", "nez", (), ()),
+        Vis("poulie_c", (-19.1, 0, Z-96), (1, 0, 0), 3, 9.6, None, "poulie_c", "nez", (), ()),
         Vis("poulie_c_moteur", (XMOT, R16, Z-96), (0, -1, 0), 3, 2.6, None, "poulie_c_moteur", "moteur_c", (), ()),
         Vis("frein_c", (-26, 0, Z-72), (1, 0, 0), 5, 11.6, None, "berceau", "nez", (), ())]
 for k, a in enumerate((0, 120, 240)):
     x, y = 19*np.cos(np.radians(a)), 19*np.sin(np.radians(a))
     vis.append(Vis(f"mandrin{k}", (round(x, 3), round(y, 3), Z-51.8), (0, 0, 1), 3, 8, "nez", "mandrin", None, ("*",), ("nez",)))
 for k, zz in enumerate((ZO-48, ZO-41)):
-    vis.append(Vis(f"barreau{k}", (-4, -10, zz), (0, 1, 0), 3, 6, None, "porte_outil", "barreau", ("piece", "brut", "mandrin"), ()))
-    vis.append(Vis(f"barre{k}", (0, -10, zz), (0, 1, 0), 3, 8, None, "porte_outil", "barre", ("piece", "brut", "mandrin"), ()))
+    vis.append(Vis(f"barreau{k}", (-4, -15, zz), (0, 1, 0), 3, 7, None, "porte_outil", "barreau", ("piece", "brut", "mandrin"), ()))
+    vis.append(Vis(f"barre{k}", (0, -15, zz), (0, 1, 0), 3, 13, None, "porte_outil", "barre", ("piece", "brut", "mandrin"), ()))
 # porte-outil bloque dans la tete par deux vis sans tete (memes positions que la cartouche de broche pour la premiere)
 _co = next(v for v in vis if v.nom == "cart_outil")
 for k, dz in enumerate((0, 16)):
@@ -144,6 +146,8 @@ def pieces(tetes=True, mode=None):
     P = {n: p for n, p in _l9(tetes=False).items() if n not in RETIRES}
     neuf = {
         "berceau": ("berceau", "pla", berceau),
+        "entretoise_c": ("C", "acier", lambda: M.anneau((0, 0, Z-81), "z", 18, 16.5, 15.1)),
+        "ecrou_nez": ("C", "acier", lambda: D(cyl((0, 0, Z-107), "z", 6, 14), cyl((0, 0, Z-108), "z", 8, 9.9))),
         "nez": ("C", "acier", nez), "mandrin": ("C", "acier", mandrin), "brut": ("C", "laiton", brut),
         "roulement_c0": ("berceau", "acier", lambda: M.anneau((0, 0, Z-88), "z", 7, 20.95, 15.1)),
         "roulement_c1": ("berceau", "acier", lambda: M.anneau((0, 0, Z-63), "z", 7, 20.95, 15.1)),
@@ -154,11 +158,16 @@ def pieces(tetes=True, mode=None):
         "courroie_c": ("berceau", "caoutchouc", lambda: courroie((0, 0, 0), R60, (XMOT, 0, 0), R16, "z", Z-99)),
         "courroie_bp": ("X", "caoutchouc", lambda: courroie((0, 0, Z), 26, (0, 0, Z-80), 8, "y", -80)),
         "courroie_bo": ("Z", "caoutchouc", lambda: courroie((0, 0, ZO), 26, (0, 0, ZO+70), 8, "y", 39)),
+        "cable_y": ("bati", "cable", lambda: cable((0, 255, 19), "y", 1)),
+        "cable_z": ("Y", "cable", lambda: cable((62, 115, 90), "z", -1)),
+        "cable_broche": ("tete", "cable", lambda: cable((52, 0, 225), "z", -1)),
         "cable_c": ("berceau", "cable", lambda: cable((XMOT, 0, Z-44), "z", 1)),
         "cable_x": ("bati", "cable", lambda: cable((G.XM+40, 0, 30), "x", 1)),
         "cable_bp": ("X", "cable", lambda: cable((0, -128, Z-80), "y", -1)),
         "cable_bo": ("Z", "cable", lambda: cable((21, 86, ZO+70), "x", 1)),     # sortie laterale : moteur a orienter ainsi
     }
+    if mode == "fraisage":
+        neuf["courroie_broche"] = ("tete", "caoutchouc", lambda: courroie((0, 0, 0), 14.0, (52, 0, 0), 10.0, "z", 300))
     if mode == "tournage":
         for n in OUTIL_FRAISE:
             P.pop(n, None)
@@ -178,6 +187,10 @@ def pieces(tetes=True, mode=None):
         P[n] = (c, m, lambda: D(f(), outil()))
     evide("table_y", lambda: cyl((0, 90, 19), "y", 76, 5.2))           # la vis Y frottait sous la table (y 160..165)
     evide("table_y", lambda: cyl((0, 90, 19), "y", 3.5, 11.3))         # logement de la flasque de l'ecrou Y
+    c_, m_, f_ = P["table_y"]
+    P["table_y"] = (c_, m_, lambda: D(U(f_(), box(-14.5, 90, 4.5, 14.5, 104, 23)), cyl((0, 90, 19), "y", 15, 5.2),
+                                      cyl((0, 90, 19), "y", 3.5, 11.3), cyl((-8, 90, 19), "y", 11, 1.23),
+                                      cyl((8, 90, 19), "y", 11, 1.23)))       # parois >= 3 mm autour de l'ecrou
     P["ecrou_y"] = ("Y", "laiton", G.percee("ecrou_y", G.ecrou("y", (0, 0, 19), 93.5, -1)))
     evide("montant_arriere", lambda: cyl((0, 55, Z), "y", 1.2, 16.5))  # le tourillon frottait l'epaulement
     evide("montant_arriere", lambda: cyl((0, 55, Z), "y", 16, 15.7))   # et 0,15 mm sur sa longueur

@@ -8,5 +8,7 @@ ok    outil dans le brut hors coupe
 ok    meme trajet en coupe : admis
 ok    butee a 1 mm d'un extreme
 ok    butee a 3 mm : admise
+ok    patin dans son rail : admis
+ok    patin hors de son rail : detecte
 ok    signe de C inverse detecte
 VERDICT : PASS

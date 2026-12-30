@@ -7,13 +7,15 @@ imprime,berceau,1,PLA,Tronxy X1,,110x116x106
 imprime,cartouche_outil,1,PLA,Tronxy X1,,40x40x60
 imprime,chariot_z,1,PLA,Tronxy X1,,125x78x140
 achat ou sous-traitance,accouplement 5/8,3,alu,"Amazon, extrait",torsion,
-achat ou sous-traitance,courroie GT2 fermee 6 mm (longueur a figer),2,caoutchouc,"Amazon, extrait",courroie,
+achat ou sous-traitance,courroie GT2 fermee 6 mm (longueur a figer),3,caoutchouc,"Amazon, extrait",courroie,
 achat ou sous-traitance,courroie GT2 fermee 200 x 6,1,caoutchouc,"Amazon, extrait",courroie,
 imprime,couv_x,1,PLA,Tronxy X1,,2x28x24
 imprime,couv_y,1,PLA,Tronxy X1,,28x2x20
 imprime,couv_z,1,PLA,Tronxy X1,,28x22x2
+achat ou sous-traitance,ecrou Tr8x2 a flasque (cotes hypothese),1,acier,"Amazon, extrait",usure,
 achat ou sous-traitance,ecrou Tr8x2 a flasque (cotes hypothese),3,laiton,"Amazon, extrait",usure,
 achat ou sous-traitance,"tube aluminium 150x50x3, 291 mm",1,alu,Castorama/Amazon : non cherche,"raideur, rectitude",
+achat ou sous-traitance,"entretoise de roulements Ø30,2/33 x 18",1,acier,non trouvee : a usiner,retenue axiale,
 achat ou sous-traitance,fraise Ø6,1,acier,non cherche,outil,
 achat ou sous-traitance,mandrin 3 mors Ø50 (ou 63),1,acier,"Amazon, extrait ; capacite Ø32 non verifiee",serrage,
 imprime,montant_arriere,1,PLA,Tronxy X1,,70x22x139
@@ -27,7 +29,7 @@ imprime,palier_x,1,PLA,Tronxy X1,,10x50x30
 imprime,palier_y,1,PLA,Tronxy X1,,50x7x30
 achat ou sous-traitance,patin MGN12H,12,acier,"Amazon, extrait",precision de guidage,
 achat ou sous-traitance,plat aluminium 120x326x10 perce,1,alu,non cherche ; percage a faire,portee 326 mm > 140,
-achat ou sous-traitance,cartouche porte-outil Ø40 (alu),1,alu,piece a sous-traiter,"rigidite, serrage",
+achat ou sous-traitance,cartouche porte-outil Ø40 (alu),2,alu,piece a sous-traiter,"rigidite, serrage",
 imprime,poulie_775,1,PLA,Tronxy X1,,20x20x11
 imprime,poulie_bo,1,PLA,Tronxy X1,,52x10x52
 imprime,poulie_bo_moteur,1,PLA,Tronxy X1,,16x10x16
@@ -45,7 +47,7 @@ achat ou sous-traitance,roulement 6001-2RS,2,acier,non cherche,roulement,
 imprime,support_moteur_x,1,PLA,Tronxy X1,,25x57x52
 imprime,support_moteur_y,1,PLA,Tronxy X1,,68x30x70
 imprime,table_x,1,PLA,Tronxy X1,,110x140x43
-imprime,table_y,1,PLA,Tronxy X1,,140x95x58
+imprime,table_y,1,PLA,Tronxy X1,,140x95x60
 imprime,tete,1,PLA,Tronxy X1,,104x120x66
 imprime,tourillon_avant,1,PLA,Tronxy X1,,36x43x36
 achat ou sous-traitance,"tube aluminium 80x40x3, 350 mm",1,alu,Castorama/Amazon : non cherche,"raideur, rectitude",
@@ -63,17 +65,19 @@ visserie,vis M4 x 36,4,acier,Castorama/Amazon : non cherche,assemblage,
 visserie,vis M5 x 16,1,acier,Castorama/Amazon : non cherche,assemblage,
 visserie,vis sans tete M3 x 10.9,1,acier,Castorama/Amazon : non cherche,assemblage,
 visserie,vis sans tete M3 x 11.5,1,acier,Castorama/Amazon : non cherche,assemblage,
+visserie,vis sans tete M3 x 13,2,acier,Castorama/Amazon : non cherche,assemblage,
 visserie,vis sans tete M3 x 2.6,1,acier,Castorama/Amazon : non cherche,assemblage,
 visserie,vis sans tete M3 x 2.95,2,acier,Castorama/Amazon : non cherche,assemblage,
 visserie,vis sans tete M3 x 2.98,6,acier,Castorama/Amazon : non cherche,assemblage,
+visserie,vis sans tete M3 x 4.1,1,acier,Castorama/Amazon : non cherche,assemblage,
 visserie,vis sans tete M3 x 5.4,2,acier,Castorama/Amazon : non cherche,assemblage,
 visserie,vis sans tete M3 x 5.45,3,acier,Castorama/Amazon : non cherche,assemblage,
-visserie,vis sans tete M3 x 6,2,acier,Castorama/Amazon : non cherche,assemblage,
 visserie,vis sans tete M3 x 6.55,1,acier,Castorama/Amazon : non cherche,assemblage,
 visserie,vis sans tete M3 x 6.95,3,acier,Castorama/Amazon : non cherche,assemblage,
+visserie,vis sans tete M3 x 7,2,acier,Castorama/Amazon : non cherche,assemblage,
 visserie,vis sans tete M3 x 7.4,1,acier,Castorama/Amazon : non cherche,assemblage,
 visserie,vis sans tete M3 x 7.9,1,acier,Castorama/Amazon : non cherche,assemblage,
-visserie,vis sans tete M3 x 8,5,acier,Castorama/Amazon : non cherche,assemblage,
+visserie,vis sans tete M3 x 8,3,acier,Castorama/Amazon : non cherche,assemblage,
 visserie,vis sans tete M3 x 9.6,1,acier,Castorama/Amazon : non cherche,assemblage,
 visserie,vis sans tete M5 x 10.5,1,acier,Castorama/Amazon : non cherche,assemblage,
 visserie,vis sans tete M5 x 11.6,1,acier,Castorama/Amazon : non cherche,assemblage,

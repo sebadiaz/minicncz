@@ -42,9 +42,9 @@ def operation(nom, travail):
 
 
 def gamme(mode):
-    bas_outil = max(BAS + 3, l10.MORS + 3)       # 3 mm au-dessus des mors (HYPOTHESE)
+    bas_outil = max(BAS, l10.MORS + 3)           # toute la longueur finie, a 3 mm au moins des mors
     if mode == "tournage":
-        d0, d1 = etape((-RB-1, 0, FACE)), etape((-RA, 0, FACE))
+        d0, d1 = etape((-RB-1, 0, FACE)), etape((0, 0, FACE))      # jusqu'au centre
         h0, h1 = etape((-RF, 0, FACE+1)), etape((-RF, 0, bas_outil))
         dehors = etape((-RB-1, 0, bas_outil))               # degagement radial avant de remonter
         return [("dressage", operation("dressage", [d0, *tours(d0), d1, *tours(d1)])),

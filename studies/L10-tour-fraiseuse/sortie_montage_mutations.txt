@@ -3,4 +3,7 @@ ok    vis de blocage retirees : detecte
 ok    obstacle devant la cle : detecte
 ok    piece sans vis et libre : detectee
 ok    recouvrement au repos : detecte
+ok    changement d'outil libre : admis
+ok    obstacle sous la cartouche : detecte
+ok    piece enfermee : demontage detecte
 VERDICT : PASS

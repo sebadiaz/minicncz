@@ -1,5 +1,5 @@
 berceau : 110 x 116 x 106 mm
-table_y : 140 x 95 x 58 mm
+table_y : 140 x 95 x 61 mm
 chariot_z : 125 x 78 x 140 mm
 montant_arriere : 70 x 22 x 139 mm
 poulie_bo : 52 x 11 x 52 mm

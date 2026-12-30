@@ -12,7 +12,23 @@ import controle as C           # noqa: E402  (puis L10, qui modifie la liste des
 
 l10 = C.l10
 SOUPLES = ("courroie_", "cable_")          # posees en dernier : hors demontage et retenue
-SERRES = ("brut",)                         # tenu par les mors (frottement), pas par une vis : non prouve ici
+SERRES = ("brut",)
+PIECES = {}                         # tenu par les mors (frottement), pas par une vis : non prouve ici
+
+def changement_outil(objs, course=100):
+    """Sortie de la cartouche par le BAS, chariots a X=+80 et Z=62 (dans les rails), courroie et vis retirees."""
+    T = C.A.poses(0, 0, 80, 0, 62)
+    P = {n: m.transform(T[PIECES[n][0]][:3].tolist()) for n, m in objs.items() if not n.startswith("courroie_")}
+    bloc = [n for n in ("cartouche_outil", "arbre_outil", "fraise", "bague_o0", "bague_o1", "poulie_broche",
+                        "roulement_o0", "roulement_o1", "porte_outil", "barreau", "barre") if n in P]
+    autres = [n for n in P if n not in bloc]
+    genes = set()
+    for d in range(1, course+1, 1):
+        for a in bloc:
+            o = P[a].translate((0.0, 0.0, -float(d)))
+            genes |= {(a, b) for b in autres if N.coupe(o, P[b]) > 1}
+    return sorted(genes)
+
 
 def outil_libre(objs, vis):
     """Une cartouche d'outil doit etre bloquee DANS LA TETE : porter les vis de son propre outil ne la retient pas."""
@@ -23,6 +39,7 @@ def outil_libre(objs, vis):
 if __name__ == "__main__":
     mode = sys.argv[1] if len(sys.argv) > 1 else "fraisage"
     P = C.charge(mode, tetes=False)
+    PIECES.update(P)
     objs = {n: p[2] for n, p in P.items()}
     toutes = list(N.V.VIS)
     N.V.VIS[:] = [v for v in toutes if v.b in objs and (v.a is None or v.a in objs) and (v.presse is None or v.presse in objs)]
@@ -45,6 +62,8 @@ if __name__ == "__main__":
     print(f"pieces sans vis et non captives : {len(lib)} {lib}")
     ax = N.axes_de_vis(objs)
     print(f"vis T8 : {len(ax)} defaut {ax}")
-    ok = not (e or repos or coinces or lib or ax)
+    ch = changement_outil(objs)
+    print(f"changement d'outil par le bas (X=80, Z=62, 100 mm) : {len(ch)} obstacle {ch[:6]}")
+    ok = not (e or repos or coinces or lib or ax or ch)
     print("VERDICT :", "PASS" if ok else "FAIL")
     sys.exit(0 if ok else 1)
