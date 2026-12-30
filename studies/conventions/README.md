@@ -30,3 +30,7 @@ avant tout rapprochement avec le budget.
   réellement enlevable.
 
 Statuts des chiffres : exigence, hypothèse, calcul, simulation, mesure, source. Un inconnu n'est jamais zéro.
+
+## Valeurs communes
+[hypotheses.py](hypotheses.py) porte les jeux, les roulements et l'effort communs. La revue avait trouvé trois études avec
+trois jeux d'écrou différents (rapport 7,5) et un roulement de vis erroné (608 au lieu du 688 de la CAO).

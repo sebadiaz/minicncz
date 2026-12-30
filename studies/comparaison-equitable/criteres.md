@@ -40,4 +40,13 @@ Remplace, pour la décision, la [première comparaison](../comparaison-architect
   aux 65,8 µm de L10 (indicatif : les deux modèles partagent leurs hypothèses).
 
 ## Modifications datées
-Aucune.
+**2026-12-30, après une première exécution rejetée.** L'optimiseur retenait comme point de départ des sections dépassant
+le plafond de volume (B 1140, C 1363, D 1003, G 936 et E 1051 cm³ pour 765 admis). Corrigé pour appliquer le critère écrit
+plus haut, avec une assertion ; aucun seuil modifié. Ajout d'une borne favorable (membres rigides), hors décision.
+
+**2026-12-30, avant l'exécution retenue.** Terme oublié signalé par le métrologue : le jeu axial des roulements à gorge
+(environ 8 fois le jeu radial) et celui des paliers de vis. Ajouté à toutes les variantes. Les pivots de jambes gardent
+leur jeu radial dans toutes les directions : hypothèse **favorable** aux tripodes.
+
+**2026-12-30, avant l'exécution retenue.** Jeux repris de [hypotheses.py](../conventions/hypotheses.py), communs à toutes les
+études (écrou 0,05/0,15/0,30 mm, palier de vis 688).
