@@ -47,3 +47,7 @@ Faits (simulation et papier) : budget par cote (diamètres FAIL sans passe d'ess
 (BLOCKED), liste de courses partielle. Ouverts : lecture de ±0,05 et passes d'essai (mainteneur) ; précharge et entraxe de
 broche, anti-jeu des vis ; budget à complétude réelle ; convention de jeu ; relevés Amazon (robots interdits : à relever
 à la main) ; vis, tubes, filament et métrologie absents chez Castorama.
+
+## Modules communs d'abord (2026-12-30)
+±0,05 porte sur la cote finie, passes de correction admises (mainteneur). Architecture toujours BLOCKED : le verrou est dans
+les composants communs. Suite : [backlog priorisé](12-backlog.md), [matrice](../studies/modules/README.md).

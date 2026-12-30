@@ -52,3 +52,13 @@ Ajouter une entrée par nouveau fichier ; les détails restent dans le fichier d
 | Revue de la convergence (architecture, budget, besoins, essais) | [studies/comparaison-architectures/revue](../studies/comparaison-architectures/revue.md) |
 | Liste de courses (références vérifiées, sous-totaux) | [bom/liste-courses](../bom/liste-courses.md) |
 | Contre-vérification des achats Castorama | [bom/achats-castorama-revue](../bom/achats-castorama-revue.md) |
+| Conventions de jeu et hypothèses communes | [studies/conventions](../studies/conventions/README.md) |
+| **Matrice des modules communs** | [studies/modules](../studies/modules/README.md) |
+| Module porte-pièce : solutions comparées | [porte-piece](../studies/modules/porte-piece/README.md) |
+| Module tête et porte-outil : solutions comparées | [tete-porte-outil](../studies/modules/tete-porte-outil/README.md) |
+| Module guidages et transmissions : solutions comparées | [guidages-transmissions](../studies/modules/guidages-transmissions/README.md) |
+| Module métrologie : chaînes d'incertitude | [metrologie](../studies/modules/metrologie/README.md) |
+| Exigences progressives (maquette, prototype, finale) | [exigences-progressives](../studies/budget-cotes/exigences-progressives.md) |
+| Comparaison équitable des architectures | [comparaison-equitable](../studies/comparaison-equitable/README.md) |
+| Achats Amazon à vérifier et import des fiches | [bom/achats-amazon-revue](../bom/achats-amazon-revue.md) |
+| **Backlog priorisé** | [12-backlog](12-backlog.md) |

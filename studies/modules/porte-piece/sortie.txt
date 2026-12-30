@@ -1,42 +1,66 @@
-== Broche : favorable / central / defavorable ; effort radial a la face ; roulements bille par bille
-PB0  6806  libre  L 25.0 a 84.5 | jeu a la piece 19.4 / 38.8 / 77.6 um | raideur 5 N 0.34 / 0.28 / 0.14 N/um
-         5 N : total 34.0 / 56.8 / 114.4 um ; central = roulements 47.2 + portee PLA 9.5 + arbre 0.07
-        10 N : total 44.3 / 70.4 / 150.6 um ; central = roulements 51.2 + portee PLA 19.0 + arbre 0.15
-        20 N : total 63.1 / 95.6 / 219.5 um ; central = roulements 57.3 + portee PLA 38.0 + arbre 0.29
-PB1  6806  O      L 25.0 a 84.5 | jeu a la piece 0.0 / 2.5 / 22.0 um | raideur 5 N 0.73 / 0.49 / 0.16 N/um
-         5 N : total 6.9 / 12.8 / 54.1 um ; central = roulements 0.7 + portee PLA 9.5 + arbre 0.07
-        10 N : total 13.7 / 23.1 / 86.3 um ; central = roulements 1.4 + portee PLA 19.0 + arbre 0.15
-        20 N : total 27.5 / 43.6 / 150.7 um ; central = roulements 2.8 + portee PLA 38.0 + arbre 0.29
-      1re bille dechargee 133.4 / 61.9 / 25.8 N ; moitie dechargee 399.8 / 109.2 / 39.3 N ; bague arriere glisse 8.9 / 4.4 / 2.2 N
-PB2  6806  libre  L 47.0 a 84.5 | jeu a la piece 11.5 / 23.0 / 46.0 um | raideur 5 N 0.79 / 0.63 / 0.32 N/um
-         5 N : total 17.8 / 31.0 / 61.6 um ; central = roulements 27.4 + portee PLA 3.4 + arbre 0.10
-        10 N : total 22.0 / 36.5 / 75.4 um ; central = roulements 29.5 + portee PLA 6.9 + arbre 0.21
-        20 N : total 29.6 / 46.5 / 101.7 um ; central = roulements 32.4 + portee PLA 13.7 + arbre 0.41
-PB3  6806  O      L 47.0 a 84.5 | jeu a la piece 0.0 / 1.3 / 11.7 um | raideur 5 N 1.90 / 1.29 / 0.42 N/um
-         5 N : total 2.6 / 5.2 / 23.5 um ; central = roulements 0.3 + portee PLA 3.4 + arbre 0.10
-        10 N : total 5.3 / 9.1 / 35.4 um ; central = roulements 0.7 + portee PLA 6.9 + arbre 0.21
-        20 N : total 10.5 / 16.9 / 59.1 um ; central = roulements 1.4 + portee PLA 13.7 + arbre 0.41
-      1re bille dechargee 183.4 / 84.2 / 34.0 N ; moitie dechargee 399.8 / 160.9 / 52.5 N ; bague arriere glisse 16.7 / 8.3 / 4.2 N
-PB3X 6806  X      L 47.0 a 84.5 | jeu a la piece 0.0 / 1.3 / 11.7 um | raideur 5 N 1.68 / 1.14 / 0.39 N/um
-         5 N : total 3.0 / 5.7 / 24.5 um ; central = roulements 0.8 + portee PLA 3.4 + arbre 0.10
-        10 N : total 5.9 / 10.1 / 37.4 um ; central = roulements 1.7 + portee PLA 6.9 + arbre 0.21
-        20 N : total 11.9 / 18.9 / 63.4 um ; central = roulements 3.4 + portee PLA 13.7 + arbre 0.41
-      1re bille dechargee 140.2 / 60.0 / 20.9 N ; moitie dechargee 399.8 / 208.4 / 36.1 N ; bague arriere glisse 16.7 / 8.3 / 4.2 N
-PB4  6005  O      L 40.0 a 87.0 | jeu a la piece 0.0 / 1.6 / 14.1 um | raideur 5 N 2.10 / 1.47 / 0.52 N/um
-         5 N : total 2.4 / 5.0 / 23.8 um ; central = roulements 0.5 + portee PLA 2.7 + arbre 0.22
-        10 N : total 4.8 / 8.4 / 33.5 um ; central = roulements 1.0 + portee PLA 5.4 + arbre 0.45
-        20 N : total 9.5 / 15.2 / 52.9 um ; central = roulements 2.0 + portee PLA 10.7 + arbre 0.89
-      1re bille dechargee 193.6 / 91.8 / 38.1 N ; moitie dechargee 368.2 / 145.9 / 54.7 N ; bague arriere glisse 13.8 / 6.9 / 3.4 N
-PB5  7005  O      L 40.0 a 87.0 | jeu a la piece 0.0 / 1.6 / 14.1 um | raideur 5 N 2.14 / 1.50 / 0.52 N/um
-         5 N : total 2.3 / 5.0 / 23.7 um ; central = roulements 0.4 + portee PLA 2.7 + arbre 0.22
-        10 N : total 4.7 / 8.3 / 33.3 um ; central = roulements 0.9 + portee PLA 5.4 + arbre 0.45
-        20 N : total 9.3 / 15.0 / 52.6 um ; central = roulements 1.7 + portee PLA 10.7 + arbre 0.89
-      1re bille dechargee 103.9 / 52.5 / 26.6 N ; moitie dechargee 143.4 / 71.9 / 35.9 N ; bague arriere glisse 13.8 / 6.9 / 3.4 N
-PB6  32005 O      L 37.0 a 88.5 | jeu a la piece 0.0 / 1.8 / 15.5 um | raideur 5 N 2.60 / 1.80 / 0.59 N/um
-         5 N : total 1.9 / 4.6 / 24.0 um ; central = roulements 0.1 + portee PLA 2.5 + arbre 0.23
-        10 N : total 3.8 / 7.4 / 32.5 um ; central = roulements 0.1 + portee PLA 5.0 + arbre 0.46
-        20 N : total 7.7 / 12.9 / 49.5 um ; central = roulements 0.2 + portee PLA 10.0 + arbre 0.93
-      1re bille dechargee 132.8 / 66.4 / 33.2 N ; moitie dechargee 197.1 / 98.4 / 49.2 N ; bague arriere glisse 12.5 / 6.3 / 3.1 N
+== Broche : favorable / central / defavorable ; effort radial a la face ; total = erreur a la piece, um
+PB0  6806   libre  L 25.0 a 84.5 | jeu seul 11.6 / 38.8 / 116.4 | raideur 5 N 0.35 / 0.25 / 0.12 N/um
+         5 N : avant mors 25.3 / 55.8 / 145.1 ; TOTAL 26.1 / 58.9 / 157.3 | central : roulements 47.2 + berceau EF 8.5 + arbre 0.07 + ajustement 0.0 + mors 3.1
+        10 N : avant mors 34.9 / 68.4 / 177.8 ; TOTAL 36.4 / 74.6 / 202.3 | central : roulements 51.2 + berceau EF 17.1 + arbre 0.15 + ajustement 0.0 + mors 6.1
+        20 N : avant mors 52.2 / 91.7 / 241.0 ; TOTAL 55.3 / 104.0 / 290.0 | central : roulements 57.3 + berceau EF 34.1 + arbre 0.29 + ajustement 0.0 + mors 12.2
+PB1  6806   O      L 25.0 a 84.5 | jeu seul 0.0 / 2.5 / 22.0 | raideur 5 N 0.71 / 0.40 / 0.12 N/um
+         5 N : avant mors 6.2 / 11.8 / 50.9 ; TOTAL 7.0 / 14.9 / 63.1 | central : roulements 0.7 + berceau EF 8.5 + arbre 0.07 + ajustement 2.5 + mors 3.1
+        10 N : avant mors 12.5 / 21.1 / 79.8 ; TOTAL 14.0 / 27.2 / 104.3 | central : roulements 1.4 + berceau EF 17.1 + arbre 0.15 + ajustement 2.5 + mors 6.1
+        20 N : avant mors 24.9 / 39.7 / 137.8 ; TOTAL 28.0 / 52.0 / 186.8 | central : roulements 2.8 + berceau EF 34.1 + arbre 0.29 + ajustement 2.5 + mors 12.2
+      1re bille dechargee 141.8 / 61.9 / 22.3 N ; moitie 399.8 / 109.2 / 33.2 N ; bague arriere : glisse 8.9 / 4.4 / 2.2 N, s'inverse contre la courroie 25.4 / 21.0 / 18.8 N
+PB2  6806   libre  L 47.0 a 84.5 | jeu seul 6.9 / 23.0 / 68.9 | raideur 5 N 0.53 / 0.33 / 0.12 N/um
+         5 N : avant mors 15.5 / 34.9 / 96.8 ; TOTAL 16.3 / 38.0 / 109.1 | central : roulements 27.4 + berceau EF 7.3 + arbre 0.10 + ajustement 0.0 + mors 3.1
+        10 N : avant mors 22.2 / 44.4 / 123.5 ; TOTAL 23.8 / 50.5 / 148.0 | central : roulements 29.5 + berceau EF 14.7 + arbre 0.21 + ajustement 0.0 + mors 6.1
+        20 N : avant mors 34.8 / 62.2 / 175.7 ; TOTAL 37.9 / 74.4 / 224.7 | central : roulements 32.4 + berceau EF 29.4 + arbre 0.41 + ajustement 0.0 + mors 12.2
+PB3  6806   O      L 47.0 a 84.5 | jeu seul 0.0 / 1.3 / 11.7 | raideur 5 N 0.84 / 0.46 / 0.14 N/um
+         5 N : avant mors 5.2 / 9.1 / 36.4 ; TOTAL 6.0 / 12.2 / 48.6 | central : roulements 0.3 + berceau EF 7.3 + arbre 0.10 + ajustement 1.3 + mors 3.1
+        10 N : avant mors 10.4 / 16.9 / 61.1 ; TOTAL 11.9 / 23.1 / 85.6 | central : roulements 0.7 + berceau EF 14.7 + arbre 0.21 + ajustement 1.3 + mors 6.1
+        20 N : avant mors 20.8 / 32.5 / 110.6 ; TOTAL 23.9 / 44.8 / 159.6 | central : roulements 1.4 + berceau EF 29.4 + arbre 0.41 + ajustement 1.3 + mors 12.2
+      1re bille dechargee 196.9 / 84.2 / 28.7 N ; moitie 399.8 / 160.9 / 43.0 N ; bague arriere : glisse 16.7 / 8.3 / 4.2 N, s'inverse contre la courroie 27.8 / 19.5 / 15.3 N
+PB3M 6806   O      L 25.0 a 99.5 | jeu seul 0.0 / 3.0 / 25.9 | raideur 5 N 0.60 / 0.35 / 0.11 N/um
+         5 N : avant mors 7.6 / 14.3 / 60.7 ; TOTAL 8.4 / 17.3 / 72.9 | central : roulements 0.9 + berceau EF 10.2 + arbre 0.16 + ajustement 3.0 + mors 3.1
+        10 N : avant mors 15.2 / 25.5 / 95.5 ; TOTAL 16.7 / 31.7 / 120.0 | central : roulements 1.8 + berceau EF 20.4 + arbre 0.32 + ajustement 3.0 + mors 6.1
+        20 N : avant mors 30.4 / 48.1 / 165.4 ; TOTAL 33.5 / 60.4 / 214.4 | central : roulements 3.7 + berceau EF 40.8 + arbre 0.65 + ajustement 3.0 + mors 12.2
+      1re bille dechargee 125.4 / 54.7 / 19.9 N ; moitie 399.8 / 95.7 / 29.5 N ; bague arriere : glisse 7.5 / 3.8 / 1.9 N, s'inverse contre la courroie 12.6 / 8.8 / 6.9 N
+PB4  6005   O      L 40.0 a 87.0 | jeu seul 0.0 / 1.6 / 14.1 | raideur 5 N 0.85 / 0.47 / 0.14 N/um
+         5 N : avant mors 5.1 / 9.2 / 37.6 ; TOTAL 5.9 / 12.3 / 49.9 | central : roulements 0.5 + berceau EF 6.9 + arbre 0.22 + ajustement 1.6 + mors 3.1
+        10 N : avant mors 10.3 / 16.8 / 61.1 ; TOTAL 11.8 / 23.0 / 85.6 | central : roulements 1.0 + berceau EF 13.8 + arbre 0.45 + ajustement 1.6 + mors 6.1
+        20 N : avant mors 20.5 / 32.0 / 108.1 ; TOTAL 23.6 / 44.3 / 157.1 | central : roulements 2.0 + berceau EF 27.5 + arbre 0.89 + ajustement 1.6 + mors 12.2
+      1re bille dechargee 204.9 / 91.8 / 32.6 N ; moitie 399.8 / 145.9 / 45.7 N ; bague arriere : glisse 13.8 / 6.9 / 3.4 N, s'inverse contre la courroie 23.0 / 16.1 / 12.6 N
+PB5  7005   O      L 40.0 a 87.0 | jeu seul 0.0 / 1.6 / 14.1 | raideur 5 N 0.85 / 0.47 / 0.14 N/um
+         5 N : avant mors 5.1 / 9.2 / 37.5 ; TOTAL 5.9 / 12.2 / 49.8 | central : roulements 0.4 + berceau EF 6.9 + arbre 0.22 + ajustement 1.6 + mors 3.1
+        10 N : avant mors 10.2 / 16.7 / 60.9 ; TOTAL 11.7 / 22.8 / 85.4 | central : roulements 0.9 + berceau EF 13.8 + arbre 0.45 + ajustement 1.6 + mors 6.1
+        20 N : avant mors 20.4 / 31.8 / 107.7 ; TOTAL 23.4 / 44.0 / 156.7 | central : roulements 1.7 + berceau EF 27.5 + arbre 0.89 + ajustement 1.6 + mors 12.2
+      1re bille dechargee 103.9 / 52.5 / 26.6 N ; moitie 143.4 / 71.9 / 35.9 N ; bague arriere : glisse 13.8 / 6.9 / 3.4 N, s'inverse contre la courroie 23.0 / 16.1 / 12.6 N
+PB6  32005  O      L 37.0 a 88.5 | jeu seul 0.0 / 1.8 / 15.5 | raideur 5 N 0.90 / 0.49 / 0.14 N/um
+         5 N : avant mors 4.8 / 9.0 / 38.4 ; TOTAL 5.6 / 12.0 / 50.7 | central : roulements 0.1 + berceau EF 6.9 + arbre 0.23 + ajustement 1.8 + mors 3.1
+        10 N : avant mors 9.6 / 16.1 / 61.3 ; TOTAL 11.1 / 22.3 / 85.8 | central : roulements 0.1 + berceau EF 13.8 + arbre 0.46 + ajustement 1.8 + mors 6.1
+        20 N : avant mors 19.2 / 30.5 / 107.1 ; TOTAL 22.3 / 42.7 / 156.1 | central : roulements 0.2 + berceau EF 27.5 + arbre 0.93 + ajustement 1.8 + mors 12.2
+      1re bille dechargee 132.8 / 66.4 / 33.2 N ; moitie 197.1 / 98.4 / 49.2 N ; bague arriere : glisse 12.5 / 6.3 / 3.1 N, s'inverse contre la courroie 20.9 / 14.6 / 11.5 N
+PB9  71806  O      L 47.0 a 84.5 | jeu seul 0.0 / 1.3 / 11.7 | raideur 5 N 0.84 / 0.46 / 0.14 N/um
+         5 N : avant mors 5.2 / 9.1 / 36.4 ; TOTAL 6.0 / 12.2 / 48.6 | central : roulements 0.3 + berceau EF 7.3 + arbre 0.10 + ajustement 1.3 + mors 3.1
+        10 N : avant mors 10.4 / 16.9 / 61.1 ; TOTAL 11.9 / 23.1 / 85.6 | central : roulements 0.7 + berceau EF 14.7 + arbre 0.21 + ajustement 1.3 + mors 6.1
+        20 N : avant mors 20.8 / 32.5 / 110.4 ; TOTAL 23.9 / 44.8 / 159.4 | central : roulements 1.4 + berceau EF 29.4 + arbre 0.41 + ajustement 1.3 + mors 12.2
+      1re bille dechargee 155.5 / 82.2 / 42.8 N ; moitie 336.9 / 152.7 / 72.3 N ; bague arriere : glisse 16.7 / 8.3 / 4.2 N, s'inverse contre la courroie 27.8 / 19.5 / 15.3 N
+PB10 RB3010 libre  L 0.0 a 86.0 | jeu seul 7.6 / 25.2 / 75.7 | raideur 5 N 0.77 / 0.44 / 0.14 N/um
+         5 N : avant mors 13.3 / 33.7 / 99.5 ; TOTAL 14.0 / 36.7 / 111.8 | central : roulements 27.1 + berceau EF 6.6 + arbre 0.04 + ajustement 0.0 + mors 3.1
+        10 N : avant mors 18.5 / 41.4 / 122.5 ; TOTAL 20.0 / 47.5 / 147.0 | central : roulements 28.2 + berceau EF 13.1 + arbre 0.09 + ajustement 0.0 + mors 6.1
+        20 N : avant mors 28.7 / 56.2 / 168.2 ; TOTAL 31.7 / 68.5 / 217.2 | central : roulements 29.9 + berceau EF 26.2 + arbre 0.17 + ajustement 0.0 + mors 12.2
+   gain PB1 / PB3 a 5 N, central : avant mors 1.29, avec mors 1.22
+   PB10 si livre SANS jeu (classe a prouver) : roulement 0.8, avant mors 7.4 um a 5 N
+
+== Place axiale entre epaulements de 3 mm, pour poulie (denture 10 + moyeu 7) et bague de frein (15)
+   PB3   34 mm : poulie oui, poulie + frein oui
+   PB3M  12 mm : poulie NON, poulie + frein NON
+   PB4   22 mm : poulie oui, poulie + frein NON
+   PB6   16 mm : poulie NON, poulie + frein NON
+   poulie 60 dents GT2 : fond de dent Ø36.2 ; paroi 3.1 mm sur arbre 30, 5.6 sur 25, 8.1 sur 20
+   moyeu imprime fendu Ø30, frottement 0.15 : serrage 50 N par demi a 5 N, 200 N a 20 N (marge 3)
+
+== Bague arriere de PB3 : jeu d'ajustement total mm -> um a la face (demi.a/L)
+   A ressort sur bague interieure, arbre h6                                 0.0 / 1.3 / 11.7
+   B ressort sur bague exterieure, manchon metal H7 (0/+25, bague 0/-11)    0.0 / 16.2 / 32.4
+   C collee apres reglage                                                   0.0 / 0.0 / 0.0
 
 == PB3, balayage de precharge (jeu 10 um) : Fa ; 1re bille / moitie dechargees ; ecart roulements a 5, 10, 20 N
      0.5 N :   0.4 /   0.6 N ;  26.9  29.6  32.8
@@ -45,25 +69,27 @@ PB6  32005 O      L 37.0 a 88.5 | jeu a la piece 0.0 / 1.8 / 15.5 um | raideur 5
    100.0 N :  84.2 / 160.9 N ;   0.3   0.7   1.4
    150.0 N : 122.3 / 255.7 N ;   0.3   0.6   1.2
    200.0 N : 158.8 / 362.1 N ;   0.3   0.5   1.1
-== PB3, sensibilites centrales (um a 5 N, roulements + portee + arbre)
-   reference                                                      3.8 ; 1re bille 84.2 N
-   moyeu a bride de 15 mm sous le mandrin, fond inchange          8.9 ; 1re bille 62.1 N
-   fond releve de 10                                              5.4 ; 1re bille 75.0 N
 == Logement L10 dessine Ø42,3 pour une bague Ø42 : jeu total 0,30 mm si la bague n'est pas serree -> 1164 um a la face
-== Rapport des fleches 20 N / 5 N (cas central) : L10 1.7, PB2 1.5, PB3 4.0 (4,0 = lineaire, donc non decolle)
+== Predictions de l'essai T1, um : comparateur porte par le BERCEAU (portees EF locales), hors mandrin
+   PB0  5 N 22.0 / 50.8 / 128.7 ; 20 N 39.1 / 71.8 / 175.4 ; rapport 20/5 hors ajustement 1.4
+   PB1  5 N 3.0 / 6.8 / 34.5 ; 20 N 11.8 / 19.8 / 72.3 ; rapport 20/5 hors ajustement 4.0
+   PB3  5 N 1.5 / 3.5 / 18.0 ; 20 N 6.1 / 10.1 / 36.9 ; rapport 20/5 hors ajustement 4.0
 == Bp = 90 : mandrin + brut (7.0 N) equivalent a 4.7 N a la face (moment autour du palier arriere PB3), a retrancher des seuils
 
-== AXIAL (faces, longueurs), a part du radial : 6806 libre, jeu radial 0.005 / 0.010 / 0.020 mm -> jeu axial total 0.056 / 0.079 / 0.111 mm
-   PB0   jeu +/-28.1 / 39.5 / 55.5 um ; jeu + roulements a 5 | 10 | 20 N : 29.4 / 40.3 / 55.9 | 30.2 / 40.8 / 56.2 | 31.3 / 41.5 / 56.6 um
-   PB1   jeu +/-0 (precharge) um ; jeu + roulements a 5 | 10 | 20 N : 0.2 / 0.2 / 0.2 | 0.4 / 0.4 / 0.4 | 0.7 / 0.9 / 0.8 um
-   PB2   jeu +/-28.1 / 39.5 / 55.5 um ; jeu + roulements a 5 | 10 | 20 N : 29.4 / 40.3 / 55.9 | 30.2 / 40.8 / 56.2 | 31.3 / 41.5 / 56.6 um
-   PB3   jeu +/-0 (precharge) um ; jeu + roulements a 5 | 10 | 20 N : 0.2 / 0.2 / 0.2 | 0.4 / 0.4 / 0.4 | 0.7 / 0.9 / 0.8 um
-   PB3X  jeu +/-0 (precharge) um ; jeu + roulements a 5 | 10 | 20 N : 0.2 / 0.2 / 0.2 | 0.4 / 0.4 / 0.4 | 0.7 / 0.9 / 0.8 um
-   PB4   jeu +/-0 (precharge) um ; jeu + roulements a 5 | 10 | 20 N : 0.3 / 0.3 / 0.3 | 0.6 / 0.7 / 0.7 | 1.1 / 1.4 / 1.4 um
+== AXIAL (faces, longueurs), a part du radial : 6806 libre, jeu radial 0.003 / 0.010 / 0.030 mm -> jeu axial total 0.044 / 0.079 / 0.135 mm
+   PB0   jeu +/-21.8 / 39.5 / 67.4 um ; jeu + roulements a 5 | 10 | 20 N : 23.8 / 40.3 / 67.7 | 24.8 / 40.8 / 67.9 | 26.3 / 41.5 / 68.2 um
+   PB1   jeu +/-0 (precharge) um ; jeu + roulements a 5 | 10 | 20 N : 0.2 / 0.2 / 0.2 | 0.4 / 0.4 / 0.3 | 0.8 / 0.9 / 0.6 um
+   PB2   jeu +/-21.8 / 39.5 / 67.4 um ; jeu + roulements a 5 | 10 | 20 N : 23.8 / 40.3 / 67.7 | 24.8 / 40.8 / 67.9 | 26.3 / 41.5 / 68.2 um
+   PB3   jeu +/-0 (precharge) um ; jeu + roulements a 5 | 10 | 20 N : 0.2 / 0.2 / 0.2 | 0.4 / 0.4 / 0.3 | 0.8 / 0.9 / 0.6 um
+   PB3M  jeu +/-0 (precharge) um ; jeu + roulements a 5 | 10 | 20 N : 0.2 / 0.2 / 0.2 | 0.4 / 0.4 / 0.3 | 0.8 / 0.9 / 0.6 um
+   PB4   jeu +/-0 (precharge) um ; jeu + roulements a 5 | 10 | 20 N : 0.3 / 0.3 / 0.3 | 0.6 / 0.7 / 0.5 | 1.2 / 1.4 / 1.1 um
    PB5   jeu +/-0 (precharge) um ; jeu + roulements a 5 | 10 | 20 N : 0.1 / 0.1 / 0.2 | 0.2 / 0.2 / 0.3 | 0.4 / 0.5 / 0.6 um
    PB6   jeu +/-0 (precharge) um ; jeu + roulements a 5 | 10 | 20 N : 0.0 / 0.0 / 0.0 | 0.1 / 0.1 / 0.1 | 0.1 / 0.1 / 0.1 um
+   PB9   jeu +/-0 (precharge) um ; jeu + roulements a 5 | 10 | 20 N : 0.1 / 0.2 / 0.3 | 0.3 / 0.4 / 0.6 | 0.6 / 0.9 / 1.2 um
+   PB10  jeu +/-1.5 / 5.0 / 15.0 um ; jeu + roulements a 5 | 10 | 20 N : 1.5 / 5.0 / 15.0 | 1.5 / 5.0 / 15.0 | 1.6 / 5.1 / 15.1 um
    ressort : decolle axialement a Fa = 50 / 100 / 200 N ; sans precharge, a Bp 0, seul le poids tournant (9.4 N) plaque le jeu axial ; a Bp 90 rien
 == Precharge par cote rigide (sans ressort), corps PLA entre bagues ext., PB3 : derive thermique
+   bague arriere collee = precharge rigide : manchon alu entre bagues ext., dT -10/+10 K -> 50 / 167 N ; manchon acier : inchange
    100 N a froid ; dT -10 K (-27 um) -> 0 N ; dT -5 K (-14 um) -> 4 N ; dT +5 K (+14 um) -> 318 N ; dT +10 K (+27 um) -> 686 N ; dT +20 K (+55 um) -> 1999 N
 
 == Frottement et chaleur (M = 0,0015.P.d/2, formule usuelle non sourcee ; joints 5 a 50 N.mm, H)
@@ -81,14 +107,15 @@ PB6  32005 O      L 37.0 a 88.5 | jeu a la piece 0.0 / 1.8 / 15.5 um | raideur 5
    10 N : couple 0.150 N.m, brin 7.9 N ; courroie tendue, torsion 21.7 / 31.5 / 51.5 um
    20 N : couple 0.300 N.m, brin 15.7 N ; courroie tendue, torsion 43.3 / 62.9 / 103.0 um
    T0 = 20 N par brin (H) : frottement seul tient 15.2 N -> dents traversent leur jeu a 19.4 N a la piece ; radial 2T0 = 40 N
-   frein 5 N, marge 3 : vis laterale L10 91 N -> deplace la face de 7 um (L10) ou 0.4 (PB3) ; disque r 35 pince des deux cotes 21 N, bague fendue Ø30 50 N par demi : 0 net si equilibre
-   frein 10 N, marge 3 : vis laterale L10 182 N -> deplace la face de 8 um (L10) ou 0.9 (PB3) ; disque r 35 pince des deux cotes 43 N, bague fendue Ø30 100 N par demi : 0 net si equilibre
-   frein 20 N, marge 3 : vis laterale L10 364 N -> deplace la face de 10 um (L10) ou 1.8 (PB3) ; disque r 35 pince des deux cotes 86 N, bague fendue Ø30 200 N par demi : 0 net si equilibre
+   frein 5 N, marge 3 : vis laterale L10 91 N -> deplace la face de 7 um (L10) ou 0.4 (PB3) ; une seule lame a r 27 : 3 N lateraux -> 0.01 um, deux lames opposees : 0 ; disque r 35 pince des deux cotes 21 N, bague fendue Ø30 50 N par demi : 0 net si equilibre
+   frein 10 N, marge 3 : vis laterale L10 182 N -> deplace la face de 8 um (L10) ou 0.9 (PB3) ; une seule lame a r 27 : 6 N lateraux -> 0.03 um, deux lames opposees : 0 ; disque r 35 pince des deux cotes 43 N, bague fendue Ø30 100 N par demi : 0 net si equilibre
+   frein 20 N, marge 3 : vis laterale L10 364 N -> deplace la face de 10 um (L10) ou 1.8 (PB3) ; une seule lame a r 27 : 11 N lateraux -> 0.05 um, deux lames opposees : 0 ; disque r 35 pince des deux cotes 86 N, bague fendue Ø30 200 N par demi : 0 net si equilibre
    frein serre, torsion a 20 N 0.15 / 0.38 / 1.12 um (raideur H de L10)
    doigt d'indexage r 35, jeu 10/20/50 um : 2.1 / 4.3 / 10.7 um, couple par obstacle
    reduction 14:1 a demeure : 500 a 1300 tr/min broche = 7031 a 18281 tr/min moteur
 
 == Serrage : faux-rond total (FIM, H de serrage-tournage.md) -> excentration a la reprise
+   ecart sur un diametre raccorde de part et d'autre de la reprise : 2e = FIM
    PS0 : 25.0 / 37.5 / 50.0 um d'excentration ; diametre fini dans le meme serrage : 0 du au faux-rond de serrage
    PS1 : 5.0 / 10.0 / 15.0 um d'excentration ; diametre fini dans le meme serrage : 0 du au faux-rond de serrage
    PS2 : 5.0 / 7.5 / 10.0 um d'excentration ; diametre fini dans le meme serrage : 0 du au faux-rond de serrage
@@ -101,8 +128,9 @@ PB6  32005 O      L 37.0 a 88.5 | jeu a la piece 0.0 / 1.8 / 15.5 um | raideur 5
    balourd 0,5 kg excentre de 50 um : 500 tr/min 0.07 N, 1300 tr/min 0.46 N, 3000 tr/min 2.47 N
 
 == Inclinaison Bp
-   PI0 6806 libres, entraxe 102 : radial 2.5 / 5.0 / 10.0 um, AXIAL (y) 28.1 / 39.5 / 55.5 um
+   PI0 6806 libres, entraxe 102 : radial 1.5 / 5.0 / 15.0 um, AXIAL (y) 21.8 / 39.5 / 67.4 um
    masse basculee 1.61 kg ; couple de poids Bp 0/45/90 : 201/-368/-721 N.mm, extreme 721
+   avec mandrin Ø63 (0,8 kg, H) : couple de poids 845 N.mm ; pince r 40 a 5 N de coupe, marge 3 : 248 N
    5 N : couple a tenir 867 N.mm ; vis de frein sur Ø32 1084 N ; pince des deux cotes sur r 40 : 217 N
    10 N : couple a tenir 1013 N.mm ; vis de frein sur Ø32 1266 N ; pince des deux cotes sur r 40 : 253 N
    20 N : couple a tenir 1304 N.mm ; vis de frein sur Ø32 1630 N ; pince des deux cotes sur r 40 : 326 N
@@ -122,6 +150,10 @@ autotest conventions : PASS
    ok  arbre en equilibre et Newton converge
    ok  precharge croissante -> seuil de decollement croissant
    ok  O plus raide que X a entraxe egal
+   ok  jeu des rouleaux croises (480 rouleaux, sans effet de pas) : equilibre 25.2 um, formule 25.2 um (ecart < 10 %)
+   ok  EF berceau : L10 plus souple que l'entraxe 47, portees seules < berceau entier
+   ok  EF : trois mailles a moins de 3 % (L10 1.8 %, 6806 L47 0.7 %, RB3010 0.9 %)
    ok  ecrasement d'une bille sous 10 N : 1.30 um, formule de Palmgren 1.29 um (a 5 %)
    ok  solutions.csv identique au calcul
    ok  erreurs_axiales.csv identique au calcul
+   ok  erreurs_totales.csv identique au calcul

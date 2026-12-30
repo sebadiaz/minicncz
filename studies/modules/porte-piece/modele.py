@@ -135,10 +135,11 @@ class Croise:
     """Un seul roulement a rouleaux croises : reprend le moment de basculement. jeu : jeu radial total."""
     fa = 0.0
 
-    def __init__(s, nom, z1, jeu):
+    def __init__(s, nom, z1, jeu, Z=None):
         d = CROISES[nom]; s.z1, s.dm, s.jeu = z1, d["dm"], jeu
-        psi = 2*np.pi*(np.arange(d["Z"])+0.5)/d["Z"]
-        sg, c, v = np.where(np.arange(d["Z"]) % 2, 1.0, -1.0), np.cos(psi), math.sqrt(0.5)
+        Z = Z or d["Z"]
+        psi = 2*np.pi*(np.arange(Z)+0.5)/Z
+        sg, c, v = np.where(np.arange(Z) % 2, 1.0, -1.0), np.cos(psi), math.sqrt(0.5)
         s.B = np.stack([v*c, v*sg, -v*sg*d["dm"]/2*c/40.0])     # inconnues : x, z, 40.theta
         s.K, s.n = (d["l"]**0.8/(2*3.84e-5))**(1/0.9), 10/9
 
@@ -275,8 +276,8 @@ def bilan_broche(nom):
     x = dict(L=L, a=a, jeu=[], err=[], F={}, k=[], crit=[], glisse=[])
     for i in range(3):
         b = broche(nom, i)
-        if r in CROISES:                       # contacts : |x| + |theta|.dm/2 <= J/2 -> pire cas en basculement pur
-            jeu = J.demi(JEU[i])*max(1.0, 2*a/CROISES[r]["dm"])
+        if r in CROISES:                       # deux rangees a 45 deg : |x-+theta.dm/2| +- z <= J/2, z libre
+            jeu = J.demi(JEU[i])*(1.0+2*a/CROISES[r]["dm"])
         else:                                  # precharge : reste le jeu de la bague arriere glissante sur l'arbre h6
             jeu = J.deux_paliers(JEU[i], L, a) if mode == "libre" else J.demi(JEU_AJUST[i])*a/L
         x["jeu"].append(JEU[i] if mode == "libre" else JEU_AJUST[i]); x["err"].append(jeu)
@@ -376,7 +377,7 @@ def main():
     AX = {}
     for n in SOL:
         AX[n] = [[broche(n, i).axial(F) for i in range(3)] for F in EFFORTS]
-        print(f"   {n:5s} jeu +/-{f3(ax) if SOL[n][3] == 'libre' else '0 (precharge)'} um ; jeu + roulements a 5 | 10 | 20 N : " + " | ".join(f3(x) for x in AX[n]) + " um")
+        print(f"   {n:5s} jeu +/-{f3([J.demi(q) for q in JEU] if SOL[n][0] in CROISES else ax) if SOL[n][3] == 'libre' else '0 (precharge)'} um ; jeu + roulements a 5 | 10 | 20 N : " + " | ".join(f3(x) for x in AX[n]) + " um")
     tour = sum(MASSES[k][0] for k in ("mandrin", "brut", "nez"))*G9
     print(f"   ressort : decolle axialement a Fa = {f3(FA, 0)} N ; sans precharge, a Bp 0, seul le poids tournant ({tour:.1f} N) plaque le jeu axial ; a Bp 90 rien")
 
@@ -477,7 +478,8 @@ def main():
     print(f"   raideur laterale d'un bras 36x12, porte-a-faux 56 : {kbr:.2f} N/um -> 50 N de precharge ouvrent un bras de {50/kbr/1000:.2f} mm (fluage)")
 
     controles(R, bal, b10)
-    t = {"solutions.csv": tableau(R, ec, kc, ex, gp, rad, ind, kbp, d), "erreurs_axiales.csv": tableau_axial(AX, ax, axial)}
+    t = {"solutions.csv": tableau(R, ec, kc, ex, gp, rad, ind, kbp, d), "erreurs_axiales.csv": tableau_axial(AX, ax, axial),
+         "erreurs_totales.csv": tableau_total(R)}
     for nom, texte in t.items():
         lignes = list(csv.reader(io.StringIO(texte)))
         assert all(len(x) == len(lignes[0]) and all(x) for x in lignes), f"{nom} : colonne vide ou manquante"
@@ -502,13 +504,25 @@ def tableau_axial(AX, ax, axial):
                 *(f"jeu_plus_roulements_um_{F:.0f}N_central" for F in EFFORTS), "part_variable"])
     for n in AX:
         lib = SOL[n][3] == "libre"
-        w.writerow([n, "axe C", *(f"{x:.3f}" for x in (axial if lib else (0, 0, 0))), *(f"{x:.1f}" for x in (ax if lib else (0, 0, 0))),
+        ja = JEU if SOL[n][0] in CROISES else axial          # contact a 45 deg : jeu axial = jeu radial
+        w.writerow([n, "axe C", *(f"{x:.3f}" for x in (ja if lib else (0, 0, 0))), *(f"{x:.1f}" for x in ([J.demi(q) for q in ja] if lib else (0, 0, 0))),
                     *(f"{x[1]:.1f}" for x in AX[n]), "1.0"])
     for n in ("PB7", "PB8"):
         w.writerow([n, "axe C", *["INCONNU"]*9, "INCONNU"])
     w.writerow(["PI0", "axe Bp (y)", *(f"{x:.3f}" for x in axial), *(f"{x:.1f}" for x in ax), *["INCONNU"]*3, "1.0"])
     for n in ("PI1", "PI2", "PI3"):
         w.writerow([n, "axe Bp (y)", *["INCONNU"]*9, "INCONNU"])
+    return out.getvalue()
+
+
+def tableau_total(R):
+    """Erreur radiale TOTALE a la piece, par effort et par contribution (um)."""
+    out = io.StringIO(); w = csv.writer(out, lineterminator="\n")
+    w.writerow("id,effort_N,cas,roulements_jeu_compris,berceau_EF,arbre,ajustement_bague,mors_H,total_avant_mors,total".split(","))
+    for n, x in R.items():
+        for F in EFFORTS:
+            for cas, t in zip(("favorable", "central", "defavorable"), x["F"][F]):
+                w.writerow([n, f"{F:.0f}", cas, *(f"{q:.2f}" for q in t), f"{sum(t[:4]):.1f}", f"{sum(t):.1f}"])
     return out.getvalue()
 
 
@@ -523,22 +537,28 @@ def tableau(R, ec, kc, ex, gp, rad, ind, kbp, d):
     kb = n(sorted(k/d**2/1000 for k in kbp), 2)
     calc = "calcul sur hypotheses (modele.py)"
     e2 = lambda k: f"{2*R[k]['err'][1]:.0f}"
-    z2 = "fond a -120, garde CAO 7,8 a 9,6 ; moteur C a relever d'environ 20 (NOT RUN)"
-    elarg = z2+" ; berceau a elargir (bague 47)"
+    z2 = "fond a -120, garde CAO 7,8 a 9,6 ; moteur C releve de 20 : garde 25,7 (CAO relecteur), outil NOT RUN"
+    elarg = z2+" ; berceau elargi a 60 (bague 47)"
+    tot = lambda k: f"{calc} ; total central a 5 N {sum(R[k]['F'][5.0][1]):.1f} um dont mors 3,1 (H)"
     L = [
      ("PB0", "L10 : 2 x 6806 entraxe 25 sans precharge", *pb("PB0"), "fond a -108, garde CAO 23,6", "corps oui ; nez non", maint, "2 x 6806 ; GT2 60 dents", "B011;B016;B026", "nez et entretoise tournes", "nez par le haut ; ecrou et poulie par le bas", "jeu radial et axial variables ; logement dessine 0,30 mm trop grand", "ECARTEE", calc+f" : jeu seul {e2('PB0')} um sur un diametre (> 50)"),
-     ("PB1", "2 x 6806 entraxe 25 en O, rondelle elastique sur bague interieure arriere", *pb("PB1"), "fond a -110 environ", "corps oui ; arbre non", maint, "2 x 6806 ; rondelle elastique pour arbre 30", "B016;B026;B117", "comme L10 sans l'entretoise interieure", "comme L10 ; precharge lue a la hauteur de rondelle", "bras de levier 3,4 : la portee PLA domine", "CANDIDATE", calc),
+     ("PB1", "2 x 6806 entraxe 25 en O, rondelle elastique sur bague interieure arriere", *pb("PB1"), "fond a -110 environ", "corps oui ; nez non", maint, "2 x 6806 ; rondelle elastique pour arbre 30", "B016;B026;B117", "nez tourne, sans l'entretoise interieure", "comme L10 ; precharge lue a la hauteur de rondelle", "bague arriere glissante sur arbre tournant (roulage) ; glisse a 4,4 N", "CANDIDATE", tot("PB1")),
      ("PB2", "2 x 6806 ecartes a 47, poulie entre paliers, sans precharge", *pb("PB2"), z2, "corps oui ; arbre non", maint, "2 x 6806 ; GT2 60 dents", "B016;B026", "arbre rectifie 30 h6 possible", "sortir l'arbre pour changer la courroie", "jeu encore variable ; jeu axial inchange", "ECARTEE", calc+f" : jeu seul {e2('PB2')} um sur un diametre et 40 um sur une face"),
-     ("PB3", "2 x 6806 ecartes a 47 en O, rondelle elastique, poulie entre paliers", *pb("PB3"), z2, "corps oui ; arbre non", maint, "2 x 6806 ; rondelle elastique ; arbre rectifie 30 h6 ; bague d'arret fendue 30", "B016;B026;B117", "arbre standard ; moyeu a bride a trouver", "sortir l'arbre pour changer la courroie", "portee PLA et ajustement de la bague arriere", "CANDIDATE", calc),
-     ("PB4", "2 x 6005 en O a ressort sur arbre 25, entraxe 40", *pb("PB4"), elarg, "corps oui ; arbre non", maint, "2 x 6005 ; arbre rectifie 25 h6 ; rondelle elastique", "B016;B026;B117", "arbre standard", "idem PB3", "berceau elargi", "CANDIDATE", calc),
-     ("PB5", "2 x 7005 a contact oblique en O a ressort, entraxe 40", *pb("PB5"), elarg, "corps oui ; arbre non", maint, "2 x 7005 ; arbre rectifie 25 h6", "B016;B026;B117", "sens de montage impose", "idem PB3 ; roulements ouverts : pollution", "gain < 1 um a 5 N sur PB4 ; etancheite a creer", "CANDIDATE", calc),
-     ("PB6", "2 x 32005 coniques en O a ressort, entraxe 37", *pb("PB6"), elarg, "corps oui ; arbre non", maint, "2 x 32005 ; arbre rectifie 25 h6", "B016;B026;B117", "sens de montage impose ; graissage", "bague exterieure separable", "gain noye dans la portee PLA ; frottement de collet non calcule", "CANDIDATE", calc),
-     ("PB7", "axe rotatif ou poupee du commerce avec mandrin", INC, INC, "INCONNU", INC, "INCONNU ; Bp 0-90 non verifie", "support oui ; poupee non", maint, "axe rotatif a mandrin 63 a 80 (format a confirmer)", "B013;B016;B026", "aucun usinage attendu", "echange complet", "aucune fiche", "BLOCKED", "manquent : plan cote ; jeux radial et axial ; vitesse continue ; masse ; capacite Ø32"),
+     ("PB3", "2 x 6806 entraxe 47 en O a ressort ; nez-arbre acier SOUS-TRAITE (bride et retenue <= 8 mm integrees)", *pb("PB3"), z2, "corps oui ; nez-arbre non", maint, "2 x 6806 ; rondelle elastique pour arbre 30", "B016;B026;B117", "nez-arbre tourne et filete : sous-traitance", "sortir l'arbre pour changer la courroie", "souplesse du berceau ; bague arriere glissante sur arbre tournant (roulage)", "CANDIDATE", tot("PB3")),
+     ("PB3T", "2 x 6806 entraxe 47 en O a ressort ; arbre du commerce taraude aux deux bouts, plaque et vis (<= 8 mm), disque avant 5 mm a vis centrale fraisee", *pb("PB3"), z2, "corps oui ; arbre, disque et plaque non", maint, "2 x 6806 ; arbre rectifie 30 h6 taraude ; rondelle plate ; vis fraisee ; rondelle elastique", "B016;B026;B117", "disque perce et fraise sous gabarit ; aucun tournage si l'arbre taraude existe a la longueur", "vis de bout ; hauteur calee", "vis centrale unique sans anti-rotation positive ; battement du disque", "BLOCKED", "manque : fiche d'arbre taraude (longueur d'environ 57) ; tenue ; anti-rotation ; battement ; valeurs = PB3 si l'assemblage est rigide"),
+     ("PB3M", "2 x 6806 en O a ressort ; moyeu a bride 15 mm et bague fendue 15 mm du commerce : entraxe 25", *pb("PB3M"), "fond a -120 ; a -127 (entraxe 32) garde 2,2 (CAO relecteur)", "corps oui ; arbre et moyeu non", maint, "2 x 6806 ; arbre 30 h6 ; moyeu a bride 30 ; bague fendue 30", "B016;B026;B117", "aucun tournage", "bagues a desserrer", "plus souple que PB1 ; 12 mm entre epaulements : ni poulie ni frein", "ECARTEE", tot("PB3M")+" ; place insuffisante"),
+     ("PB4", "2 x 6005 en O a ressort sur arbre 25, entraxe 40", *pb("PB4"), elarg, "corps oui ; arbre non", maint, "2 x 6005 ; arbre rectifie 25 h6 ; rondelle elastique", "B016;B026;B117", "arbre standard", "idem PB3", "berceau elargi ; 22 mm entre epaulements : frein a loger ailleurs", "CANDIDATE", tot("PB4")),
+     ("PB5", "2 x 7005 a contact oblique en O a ressort, entraxe 40", *pb("PB5"), elarg, "corps oui ; arbre non", maint, "2 x 7005 ; arbre rectifie 25 h6", "B016;B026;B117", "sens de montage impose", "idem PB3 ; roulements ouverts : pollution", "gain nul sur PB4 a la piece ; etancheite a creer ; frein a loger ailleurs", "CANDIDATE", tot("PB5")),
+     ("PB6", "2 x 32005 coniques en O a ressort, entraxe 37", *pb("PB6"), elarg, "corps oui ; arbre non", maint, "2 x 32005 ; arbre rectifie 25 h6", "B016;B026;B117", "sens de montage impose ; graissage", "bague exterieure separable", "gain noye dans le berceau ; frottement de collet non calcule ; 16 mm entre epaulements : poulie et frein a loger ailleurs", "CANDIDATE", tot("PB6")),
+     ("PB7", "axe rotatif ou poupee du commerce avec mandrin", INC, INC, "INCONNU", INC, "INCONNU ; Bp 0-90 non verifie", "support oui ; poupee non", maint, "axe rotatif a mandrin 63 a 80 (format a confirmer)", "B013;B016;B026", "aucun usinage attendu", "echange complet", "aucune fiche", "BLOCKED", "manquent : plan cote (longueur <= 64) ; jeux radial et axial ; vitesse continue ; masse ; capacite Ø32"),
+     ("PB9", "2 x 71806 a contact oblique 15 deg, entraxe 47 en O a ressort (memes billes supposees que 6806)", *pb("PB9"), z2, "corps oui ; nez-arbre non", maint, "2 x 71806 ; rondelle elastique", "B016;B026;B117", "comme PB3 ; sens de montage impose", "comme PB3", "aucun gain a la piece sur PB3 ; meme bague glissante", "CANDIDATE", tot("PB9")),
+     ("PB10", "un seul roulement a rouleaux croises RB3010 (30 x 55 x 10)", *pb("PB10"), "Ø55 x 10 ; libere environ 35 mm de hauteur", "corps oui ; nez et brides de serrage non", maint, "RB3010 ; classe de jeu a exiger", "B016;B026", "bague exterieure bridee sur toute la face ; nez court", "un palier ; brides vissees", "avec le jeu commun : 34 um avant mors ; SANS jeu 7,4 um avant mors, sans bague glissante", "BLOCKED", "manque : fiche (classe de jeu, moment, prix) ; bridage dans le PLA ; EF optimiste (bague collee)"),
      ("PB8", "porte-pince ER40 a queue cylindrique 25 h6 servant d'arbre sur 2 x 6005 a ressort", INC, INC, "INCONNU", INC, "tete Ø63 : 2,5 par cote entre bras (±34)", "corps oui ; broche non", maint, "C25-ER40 ; 2 x 6005 ; bague fendue 25", "B013;B016;B026;B117", "aucun usinage", "idem PB4", "bruts Ø28 et Ø32 refuses", "ECARTEE", "capacite ER40 <= 26 (serrage-tournage.md, extrait) ; possible pour T1 si brut <= 26"),
      ("PC0", "L10 : courroie GT2 60/16 sans tendeur, vis de frein laterale", ("0.050", "0.100", "0.250"), n(ec, 1), "1.0", kt, "berceau L10", "supports oui ; courroie non", "courroie armee du commerce", "GT2 60 et 16 dents ; largeur 6", "B007;B018;B019;B060", "direct", "courroie en place", "jeu variable ; la vis pousse la broche", "ECARTEE", calc+" : 39 um a r 15"),
      ("PC1", "courroie GT2 60/16, moteur sur lumieres (T0 20 N par brin)", ("0.050", "0.100", "0.250"), ("0.0", "0.0", f"{ec[2]:.1f}"), "1.0", kt, "course de tension 2 a 3 (H)", "platine oui ; courroie non", "courroie armee du commerce", "GT2 200 mm ; 60 et 16 dents", "B007;B018;B019;B072", "platine imprimee a lumieres", "detendre le moteur", "torsion : insuffisante seule en indexage", "CANDIDATE", calc+" : jeu des dents non traverse sous 19 N a la piece si T0 tient ; haut = tension perdue"),
      ("PC2", "reduction 14:1 sans jeu a demeure", INC, INC, "INCONNU", INC, "INCONNU", "supports oui ; engrenage de precision non", "jeu et usure non qualifies en FDM", "INCONNU", "B007;B072", "INCONNU", "a debrayer pour tourner", "500 tr/min broche = 7000 tr/min moteur", "ECARTEE", "calcul de vitesse (modele.py) ; a rouvrir si debrayable"),
-     ("PC3", "PC1 plus bague d'arbre fendue ancree au berceau par lame souple en radial (frein equilibre)", SO, INC, "INCONNU", kf, "Ø54 x 15 (H) entre les paliers de PB3", "ancrage oui ; bague et lame non", "maintien en coupe ; fluage du PLA sous serrage", "bague d'arret fendue en deux parties 30", "B060;B072", "lame acier percee sous gabarit imprime", "deux vis", "deplacement au serrage non calculable", "BLOCKED", "manque : essai T3 ; couple calcule ; raideur = hypothese L10"),
+     ("PC3", "PC1 plus bague d'arbre fendue ancree au berceau par DEUX lames opposees, souples en radial (couple pur)", SO, INC, "INCONNU", kf, "Ø54 x 15 (H) ; tient dans les 34 mm de PB3 avec une poulie de 17 (reste 2)", "ancrages oui ; bague et lames non", "maintien en coupe ; fluage du PLA sous serrage", "bague d'arret fendue en deux parties 30", "B060;B072", "lames acier percees sous gabarit imprime", "quatre vis", "deplacement au serrage non calculable ; 2 mm de reste axial", "BLOCKED", "manque : essai T3 ; couple calcule ; raideur = hypothese L10"),
+     ("PC6", "poulie 60 dents de C : imprimee, moyeu fendu serrant l'arbre de 30", SO, INC, "INCONNU", INC, "17 mm axial ; paroi 3,1 sous denture", "oui : entrainement seul, ne retient ni piece ni mandrin", "SANS_OBJET", "vis M3 ; ecrous", "B018", "FDM 0,12 a 0,16 ; battement a mesurer", "enfilee avec la courroie avant le palier arriere", "fluage du serrage ; battement ; dents", "CANDIDATE", "calcul : 50 N par demi a 5 N ; repli : nez etage 30/20 et poulie alesee 20 (fiche manquante)"),
      ("PC4", "PC1 plus disque Ø80 pince des deux cotes, etrier flottant", SO, INC, "INCONNU", INC, "Ø80 maxi entre montants (±48)", "etrier a qualifier ; disque et garnitures non", "frottement et maintien", "disque acier Ø80 (format a trouver)", "B060;B072", "etrier flottant", "etrier demontable", "pousse axialement si non flottant", "BLOCKED", "manque : disque et garnitures ; essai T3"),
      ("PC5", "PC1 plus doigt d'indexage dans un disque divise r 35", ("0.010", "0.020", "0.050"), n(gp, 1), "1.0", INC, "disque Ø80", "support oui ; doigt et canon non", "usure du trou", "doigt d'indexage M8 ; canons de percage", "B060", "percage sous gabarit imprime : justesse INCONNUE", "direct", "angles discrets ; justesse du percage", "CANDIDATE", calc+" : blocage positif en complement"),
      ("PS0", "mandrin 3 mors avec centrage", ("0.050", "0.075", "0.100"), n(ex["PS0"], 1), "INCONNU", basc, "Ø50 x 45 a Ø63 x 55", "non", maint, "mandrin 3 mors 50 ou 63", "B013;B016", "faux-plateau a centrage : tournage", "3 vis arriere", "excentration a la reprise ; capacite Ø32 inconnue", "BLOCKED", "manque : fiche (capacite, centrage, vitesse)"),
@@ -546,7 +566,7 @@ def tableau(R, ec, kc, ex, gp, rad, ind, kbp, d):
      ("PS2", "pince ER40", ("0.010", "0.015", "0.020"), n(ex["PS2"], 1), "1.0", basc, "ecrou Ø63 x 25", "non", maint, "ER40", "B013;B016", "aucun", "ecrou et cle", "diametre <= 26 : T2 refuse", "ECARTEE", "capacite (serrage-tournage.md, extrait) : FAIL pour Ø30"),
      ("PS3", "3 mors a mors doux usines en place", ("0.010", "0.020", "0.030"), n(ex["PS3"], 1), "1.0", basc, "comme PS0", "non ; mors doux FDM exclus", maint, "mors doux aluminium ou acier", "B013;B016", "mors usines par la machine au diametre de reprise", "mors repris a chaque lot", "suppose une machine deja capable de tourner", "BLOCKED", "manque : mors doux en 50 a 63 ; repetabilite T4"),
      ("PS4", "3 mors sur moyeu a bride, jeu radial de fixation regle au comparateur", ("0.010", "0.020", "0.030"), n(ex["PS4"], 1), "1.0", basc, "PS0 plus moyeu d'environ 15 (H)", "non", maint, "moyeu a bride 30 ; mandrin 50 a 63", "B013;B016;B093", "trous de passage perces sous gabarit, pas de tournage", "regler puis serrer", "tenue par frottement des vis ; reglage par diametre", "BLOCKED", "manque : moyeu a bride ; tenue ; revue qualifiee"),
-     ("PI0", "L10 : 2 x 6806 libres entraxe 103, courroie, vis de frein d'un cote", n(JEU, 3), n(rad, 1), "1.0", kb, "berceau L10", "corps et poulie oui", "roulements du commerce", "2 x 6806 ; GT2", "B006;B026;B061", "direct", "berceau entre montants", "jeu AXIAL ±40 um en y ; vis de frein > 1000 N", "ECARTEE", calc+" ; erreurs_axiales.csv ; raideur = courroie seule"),
+     ("PI0", "L10 : 2 x 6806 libres entraxe 103, courroie, vis de frein d'un cote", n(JEU, 3), n(rad, 1), "1.0", kb, "berceau L10", "corps et poulie oui", "roulements du commerce", "2 x 6806 ; GT2", "B006;B026;B061", "direct", "berceau entre montants", "jeu AXIAL ±40 um en y (22 a 67) ; vis de frein > 1000 N", "ECARTEE", calc+" ; erreurs_axiales.csv ; raideur = courroie seule"),
      ("PI1", "un cote a deux roulements precharges, l'autre libre axialement, pince des deux cotes sur secteur r 40", SO, INC, "INCONNU", INC, "secteur r 40 le long du bras (NOT RUN)", "secteur a qualifier ; pince non", "maintien d'orientation en coupe", "3 x 6806 ; rondelle elastique ; vis M6", "B026;B061;B111;B117", "direct", "berceau entre montants", "fluage sous serrage permanent", "BLOCKED", "manque : essai T5 ; couple calcule"),
      ("PI2", "PI1 plus doigt a 0/45/90 deg sur r 40", ("0.010", "0.020", "0.050"), n(ind, 1), "1.0", INC, "r 40", "support oui ; doigt et canon non", "usure et maintien", "doigt d'indexage ; canons de percage", "B111", "position des canons a mesurer", "direct", "trois angles ; mouvement combine exclu", "CANDIDATE", calc+" : blocage positif en complement"),
      ("PI3", "vis sans fin rattrapee par ressort", INC, INC, "INCONNU", INC, "INCONNU", "roue a qualifier", "maintien d'orientation", "INCONNU", "B111", "INCONNU", "INCONNU", "effort et jeu sans fiche", "BLOCKED", "manque : module ; jeu ; irreversibilite"),
@@ -588,8 +608,8 @@ def controles(R, bal, b10):
     c("precharge croissante -> seuil de decollement croissant", all(bal[a].seuil(1.0) <= bal[b].seuil(1.0)+1e-9 for a, b in ((25, 50), (50, 100), (100, 200))))
     X = Broche("6806", C1, Z6806, JEU[1], "X", FA[1])
     c("O plus raide que X a entraxe egal", R["PB3"]["F"][5.0][1][0] < X.ecart(5.0))
-    x, y = Croise("RB3010", -61.0, JEU[1]).ecart(0.01), R["PB10"]["err"][1]
-    c(f"jeu des rouleaux croises : equilibre {x:.1f} um, formule {y:.1f} um (ecart < 10 %)", abs(x/y-1) < .10)
+    x, y = Croise("RB3010", -61.0, JEU[1], Z=480).ecart(0.01), R["PB10"]["err"][1]
+    c(f"jeu des rouleaux croises (480 rouleaux, sans effet de pas) : equilibre {x:.1f} um, formule {y:.1f} um (ecart < 10 %)", abs(x/y-1) < .10)
     c("EF berceau : L10 plus souple que l'entraxe 47, portees seules < berceau entier",
       EF[("L10", "bp")] > EF[("6806 L47", "bp")] and all(EF[(k, "local")] < EF[(k, "bp")] for k, _ in EF))
     with open(ICI/"ef_berceau.csv", encoding="utf-8") as g:

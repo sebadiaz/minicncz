@@ -1,0 +1,35 @@
+# Backlog priorisé
+
+Date : 2026-12-30. Règle : une tâche n'entre en CAO détaillée que si sa preuve existe. Rien n'est acheté, fabriqué ni mis sous
+tension sans validation qualifiée et accord du mainteneur.
+
+## P0 : débloque le plus, sans matériel
+| # | Tâche | Qui | Fait quand |
+|---|---|---|---|
+| 1 | Relever à la main les fiches Amazon de priorité 1 ([liste](../bom/amazon-a-verifier.csv)) : d'abord RB3010 (A019), mandrin (A013), patins préchargés (A051), broche compacte (A007), écrou anti-jeu (A027), boucles GT2 | mainteneur | `importer_fiches.py` accepte la fiche, un second agent la relit |
+| 2 | Accepter ou refuser les tolérances et jalons **proposés** ([exigences](../studies/budget-cotes/exigences-progressives.md)) | mainteneur | réponse notée dans [11](11-pieces-temoins.md) |
+| 3 | Nez de broche acier sous-traité : oui ou non | mainteneur | sinon ne garder que PB10 et PB3T |
+| 4 | Relire les 287 exclusions du budget | revue-independante | empreinte signée |
+| 5 | Sourcer frottements, module du PLA, raideurs de patin, billes, efforts de coupe | veille-scientifique | page ouverte et citée, pas un extrait |
+
+## P1 : conception, sans CAO détaillée
+| # | Tâche | Dépend de |
+|---|---|---|
+| 6 | Raidir le berceau : nervures, caisson, tubes alu ; éléments finis à 5 N | rien |
+| 7 | Rapprocher les vis de la semelle (raideur ×2 à ×3 calculée) | rien |
+| 8 | Supprimer la bague arrière glissante : manchon acier ou RB3010 | 1, 3 |
+| 9 | Précharge axiale des paliers de Bo (±39 µm au bec sans elle) | rien |
+| 10 | Implantation de G2 en Y contre la table X, freins Bo et Bp, moteur C relevé | rien |
+| 11 | Retenue de l'axe Z hors énergie | revue de sécurité qualifiée |
+| 12 | Relancer la [comparaison](../studies/comparaison-equitable/README.md) avec les raideurs des modules, formes optimisées, tripode à portique bas | 6, 7 |
+
+## P2 : après accord, sans moteur
+| # | Tâche | Dépend de |
+|---|---|---|
+| 13 | Revue qualifiée des cinq essais de la [matrice](../studies/modules/README.md) | 2 |
+| 14 | Essais T1 broche, T2 écrou, T1 patins, E1, T4, avec données brutes | 13 et accord d'achat |
+
+## P3 : ensuite seulement
+Choix d'architecture (BLOCKED) ; CAO par module ; campagne globale ; commande et FAO ; prototype motorisé (portes G4 à G6).
+
+L10 reste figée comme référence non validée.

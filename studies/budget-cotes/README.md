@@ -98,8 +98,8 @@ Statique, 5 N, sans choc ; calcul `chaine.maintien()`. Aucun n'est mesuré ; à 
 - **Jeux** : importés de [hypotheses.py](../conventions/hypotheses.py), rien n'est recopié. L'écrou passe de 0,02 à 0,15 mm
   central : c'est la première cause de la hausse des chiffres. Paliers de vis : 688, bille 2,0 mm (H, à sourcer), jeu axial de
   0,056 mm. L'ancien `comparaison-architectures/modele.py` garde ses valeurs : ne plus en tirer de jeu.
-- **Origine d'outil** : paramètre `ORIGINE`. Non refaite : 8 / 67 / 141 µm, enveloppe de TPO-1 et TPO-5 du
-  [module tête](../modules/tete-porte-outil/README.md), en cours de correction ; un écart avec son tableau est signalé. Refaite : 5 / 12 / 35 µm,
+- **Origine d'outil** : paramètre `ORIGINE`. Non refaite : 6 / 41 / 138 µm, enveloppe de TPO-1 et TPO-5 lue dans le
+  [module tête](../modules/tete-porte-outil/README.md). Refaite : 5 / 12 / 35 µm,
   incertitude de MET-3, principe lui-même BLOCKED. Elle ne compte après correction que si l'outil est reposé.
 - **Reprise** : 50 à 100 µm est le faux-rond total. L'excentration en est la moitié, 25 à 50 µm, et la coaxialité diamétrale vaut deux fois
   l'excentration, donc 50 à 100 µm : le terme est cohérent, sans facteur supplémentaire. Le module porte-pièce donne l'excentration.

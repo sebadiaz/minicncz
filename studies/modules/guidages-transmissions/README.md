@@ -101,10 +101,10 @@ Souplesse centrale en µm/N, Bp = Bo = 0, solutions G2 + V2 + frein B1 + porte-o
 | Guidages | 0,32 | 0,24 | 0,12 |
 | Vis (supports imprimés compris) | 0,49 | 0,49 | 0,49 |
 | Maintien Bp + Bo | 0,31 | 0 | 0 |
-| Porte-outil | 0,07 | 0,07 | 0,07 |
-| **Total** | **1,18** | **0,79** | **0,68** |
-| **Raideur, N/µm** (bas à haut) | **0,85** (0,30 à 1,3) | **1,3** (0,47 à 1,9) | **1,5** (0,53 à 2,2) |
-| Flèche à 5 N, µm (haut à bas) | 5,9 (3,9 à 16) | 3,9 (2,6 à 11) | 3,4 (2,3 à 9,4) |
+| Porte-outil | 0,09 | 0,09 | 0,09 |
+| **Total** | **1,20** | **0,81** | **0,70** |
+| **Raideur, N/µm** (bas à haut) | **0,83** (0,30 à 1,3) | **1,2** (0,46 à 1,8) | **1,4** (0,51 à 2,1) |
+| Flèche à 5 N, µm (haut à bas) | 6,0 (4,0 à 17) | 4,1 (2,7 à 11) | 3,5 (2,4 à 9,8) |
 
 Chaque module passe 1 N/µm, **la chaîne en x ne le passe pas**. Le premier maillon à raidir est la vis, par ses supports.
 C'est un majorant de raideur : bâti, plateaux, berceau, corps de tête, broches, paliers de Bp et Bo, mandrin, pièce et outil

@@ -1,5 +1,8 @@
 # Comparaison d'architectures sur modèle simplifié
 
+> **Remplacée pour la décision** par la [comparaison équitable](../comparaison-equitable/README.md) (2026-12-30) : matériaux, volume et
+> jeux y sont identiques. Les chiffres ci-dessous datent d'interfaces depuis corrigées et ne se reproduisent plus à l'identique.
+
 Date : 2026-12-30. Modèle : [modele.py](modele.py) (poutres 3D, ressorts de liaison, boucle d'effort fermée), sortie
 [sortie.txt](sortie.txt), critères écrits avant exécution : [criteres.md](criteres.md), interfaces :
 [cad/modules/interfaces.py](../../cad/modules/interfaces.py). **Calcul sur hypothèses, aucune mesure, aucune CAO.**
