@@ -1,0 +1,25 @@
+dessin,jeu,mode,min_5N_um,median_5N_um,max_5N_um,premier_mode_min_Hz,equilibre
+actuelle,raide,fraisage,55,67,82,20.8,4e-10
+actuelle,raide,tournage,58,67,77,22.2,3e-10
+actuelle,nominal,fraisage,82,101,124,16.2,1e-09
+actuelle,nominal,tournage,93,106,122,17.8,7e-10
+actuelle,souple,fraisage,182,229,282,10.0,2e-09
+actuelle,souple,tournage,222,251,287,11.6,9e-10
+"200, sans cage",raide,fraisage,58,96,242,8.1,4e-10
+"200, sans cage",raide,tournage,60,93,202,8.4,4e-10
+"200, sans cage",nominal,fraisage,86,143,347,6.8,4e-10
+"200, sans cage",nominal,tournage,95,141,296,7.2,4e-10
+"200, sans cage",souple,fraisage,194,362,930,4.0,1e-09
+"200, sans cage",souple,tournage,227,363,792,4.4,4e-10
+"200, cage",raide,fraisage,54,73,111,16.8,1e-10
+"200, cage",raide,tournage,59,77,107,17.6,2e-10
+"200, cage",nominal,fraisage,79,108,169,13.0,7e-10
+"200, cage",nominal,tournage,93,117,167,13.9,4e-10
+"200, cage",souple,fraisage,176,255,416,8.1,7e-10
+"200, cage",souple,tournage,223,292,425,9.0,6e-10
+"200, cage rigide",raide,fraisage,50,65,87,25.5,1e-10
+"200, cage rigide",raide,tournage,58,70,91,26.7,9e-11
+"200, cage rigide",nominal,fraisage,72,94,122,20.9,2e-10
+"200, cage rigide",nominal,tournage,92,108,135,22.5,8e-11
+"200, cage rigide",souple,fraisage,158,210,291,14.0,2e-10
+"200, cage rigide",souple,tournage,220,260,339,15.8,1e-10
