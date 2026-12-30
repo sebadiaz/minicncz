@@ -3,6 +3,7 @@
 """Ordres de grandeur a la main sous 5 N : axe seul, machine, colonne en deux troncons avec ses joints. CALCUL sur HYPOTHESES,
 aucune mesure. Unites N, mm, MPa. Limite : ni trous, ni jeu des guidages, ni fluage dans le temps."""
 import math
+import numpy as np
 F = 5.0
 E_ACIER = 2e5
 # E apparent de l'imprime : (haut = presque plein, bas = remplissage partiel, couches). HYPOTHESES a remplacer par le banc.
@@ -37,6 +38,29 @@ def colonne(e, tau, zf=170, contact=0.1):
     return flex, rot, ouvre/M0, 4*tau/(contact*A_JOINT)
 
 
+def portique(b, h, pied=14.2):
+    """Deux tirants encastres, plat, bout libre : (fleche au bout, moment du tirant proche) pour 1 N."""
+    xy = np.array([[0, -pied], [67.08, -pied], [0, 0], [67.08, 0], [67.08+96.15, 0]])
+    K, el = np.zeros((15, 15)), []
+    for i, j, A, I in ((0, 2, 36.6, math.pi*6.47**4/64), (1, 3, 36.6, math.pi*6.47**4/64), (2, 3, b*h, b*h**3/12), (3, 4, b*h, b*h**3/12)):
+        L = math.hypot(*(xy[j]-xy[i]))
+        c, s = (xy[j]-xy[i])/L
+        a, e = 2e5*A/L, 2e5*I/L**3
+        k = np.array([[a, 0, 0, -a, 0, 0], [0, 12*e, 6*e*L, 0, -12*e, 6*e*L], [0, 6*e*L, 4*e*L*L, 0, -6*e*L, 2*e*L*L],
+                      [-a, 0, 0, a, 0, 0], [0, -12*e, -6*e*L, 0, 12*e, -6*e*L], [0, 6*e*L, 2*e*L*L, 0, -6*e*L, 4*e*L*L]])
+        R = np.kron(np.eye(2), [[c, s, 0], [-s, c, 0], [0, 0, 1]])
+        d = [3*i, 3*i+1, 3*i+2, 3*j, 3*j+1, 3*j+2]
+        K[np.ix_(d, d)] += R.T@k@R
+        el.append((k, R, d))
+    u = np.zeros(15)
+    f = np.zeros(15)
+    f[13] = -1
+    u[6:] = np.linalg.solve(K[6:, 6:], f[6:])
+    k, R, d = el[1]
+    F = k@R@u[d]
+    return -u[13], max(abs(F[2]), abs(F[5]))
+
+
 def main():
     assert abs(tiges(100, 0, 8, 1)-F*100**3/(48*2*E_ACIER*math.pi*8**4/64)) < 1e-7    # bras nul = deux tiges paralleles
     print(f"AXE SEUL (banc) sous {F:.0f} N, tiges Ø12, 200 mm libres, au milieu :")
@@ -58,7 +82,17 @@ def main():
         f1 = [math.sqrt(F/(d/1000)/M)/(2*math.pi) for d, M in zip(tot, M_TETE)]
         print(f"MACHINE {m:5} {tot[0]:.2f} a {tot[1]:.2f} mm sous 5 N, sans les jeux ; premier mode vers {f1[1]:.0f} a {f1[0]:.0f} Hz")
     print("mini-perceuse 5000 a 20000 tr/min = 83 a 333 Hz : peut croiser ce mode. Broche piece 300 tr/min = 5 Hz")
-    # retenue de Z hors energie
+    # retenue acier de Z : plat sur deux tirants M8 (ecart 67), barre 96 plus loin ; methode de l'agent securite
+    P = 4.5*9.81
+    for nom, b, h in (("30 x 5, abandonne", 30, 5), ("40 x 8", 40, 8)):
+        d1, m = portique(b, h)
+        for tampon, dc in (("sans tampon", 0), ("tampon 30 N/mm", P/30)):
+            r = []
+            for c in (0, 1, 3, 10):
+                Q = P*(1+math.sqrt(1+2*c/(d1*P+dc)))
+                r.append(f"{c} mm : {Q:.0f} N, {Q*96.15/((b-9)*h*h/6):.0f}, {Q*(m/(math.pi*6.47**3/32)+2.2/36.6):.0f}")
+            print(f"RETENUE Z plat {nom}, {tampon} (chute : effort, MPa au trou du plat, MPa du tirant) | "+" | ".join(r))
+    # vis Tr8 seule
     lam = math.atan(2/(math.pi*7))
     mu = math.tan(lam)*math.cos(math.radians(15))
     for d in (0.05, 0.10, 0.20):

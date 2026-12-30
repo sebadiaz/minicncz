@@ -11,7 +11,7 @@ Petite imprimante ancienne : la fiche commerciale annonce 150 × 150 × 150 mm, 
 | 4 | Courses réelles X, Y, Z sans forcer | ≥ 142 mm (pièce de 140) | |
 | 5 | Cube de 20 mm en PLA, 3 côtes au pied à coulisse | 20 ± 0,2 | |
 | 6 | Carré de 100 mm, 1 couche : 2 diagonales | écart < 0,3 | |
-| 7 | [`piece_de_reglage`](stl/piece_de_reglage.stl) : tige Ø12, douille Ø21, 608 | entre à la main, sans jeu sensible ; sinon changer `jeu` | |
-| 8 | `bout_palier` (72 g plein) : première vraie pièce | plate, pas décollée | |
+| 7 | [`piece_de_reglage`](stl/piece_de_reglage.stl), **imprimée debout** comme les vrais logements, avec une bordure : essayer tige Ø12 et douille Ø21 dans les 4 jeux | noter le jeu où elles entrent à la main sans ballotter ; le reporter dans `jeu` | |
+| 8 | `bout_palier` (85 g plein) : première vraie pièce | plate, pas décollée ; le **608** y entre à la main | |
 
 **S'arrêter au premier échec** : corriger avant d'imprimer plus grand. Réglage de départ PLA (hypothèse) : 200–210 °C, couche 0,2, 4 parois, 30 %, 40 mm/s.

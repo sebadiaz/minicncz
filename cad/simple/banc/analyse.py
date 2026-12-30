@@ -11,7 +11,7 @@ import sys
 from pathlib import Path
 FICHE = Path(__file__).resolve().parent/"fiche.csv"
 COL = ["essai", "position_mm", "repetition", "condition", "lecture_um", "remarque"]
-SEUIL = dict(jeu=50, repetabilite=50, equerrage=100, rectitude=100, rigidite=60, retour=20)
+SEUIL = dict(jeu=50, repetabilite=50, deplacement=50, equerrage=100, rectitude=100, rigidite=60, retour=20)
 U = 10          # um, un pas du comparateur 0,01 mm : jamais mieux que cela
 CHARGES = (0, 500, 1000, 2000, 1000, 500, 0)      # grammes, bras de 100 mm
 
@@ -19,7 +19,8 @@ CHARGES = (0, 500, 1000, 2000, 1000, 500, 0)      # grammes, bras de 100 mm
 def plan():
     L = [("jeu", p, r, c) for p in (20, 58, 97) for r in range(1, 6) for c in ("vers+", "vers-")]
     L += [("repetabilite", 58, r, "vers+") for r in range(1, 11)]
-    L += [("rectitude", p, 1, "regle") for p in range(0, 111, 10)]
+    L += [("deplacement", p, k, f"{k-1} tours") for p in (10, 50, 90) for k in range(1, 6)]     # 0 a 4 tours, 2 mm par tour
+    L += [("rectitude", p, 1, "regle") for p in range(0, 101, 10)]
     L += [("equerrage", p, r, "equerre") for r in (1, 2) for p in (0, 60)]
     L += [("rigidite", 58, r, f"{k}:{g}g") for r in (1, 2, 3) for k, g in enumerate(CHARGES)]
     return L
@@ -31,7 +32,9 @@ def calcule(R):
     d = {"jeu": max(abs(st.mean(v("jeu", position_mm=p, condition="vers+"))-st.mean(v("jeu", position_mm=p, condition="vers-"))) for p in (20, 58, 97))}
     t = v("repetabilite")
     d["repetabilite"] = max(t)-min(t)
-    x = list(range(0, 111, 10))
+    # ecart entre deplacement lu et 2 mm par tour, depuis le premier point de chaque serie
+    d["deplacement"] = max(abs(v("deplacement", position_mm=p, repetition=k)[0]-v("deplacement", position_mm=p, repetition=1)[0]-2000*(k-1)) for p in (10, 50, 90) for k in range(2, 6))
+    x = list(range(0, 101, 10))
     y = [v("rectitude", position_mm=p)[0] for p in x]
     a = pente(x, y)
     e = [b-a*c for b, c in zip(y, x)]
@@ -65,10 +68,12 @@ def lire(p):
     return R, vide
 
 
-def synthese(jeu=20, raide=20):
+def synthese(jeu=20, raide=20, pas=5):
     R = []
     for e, p, n, c in plan():
         x = {"jeu": jeu if c == "vers+" else 0, "repetabilite": n % 3*5, "rectitude": 0.4*p, "equerrage": p*(0.5 if n == 1 else 0.1)}.get(e, 0)
+        if e == "deplacement":
+            x = 2000*(n-1)+pas*(n-1)
         if e == "rigidite":
             x = raide*int(c.split(":")[1][:-1])/2000
         R.append(dict(essai=e, position_mm=p, repetition=n, condition=c, lecture_um=float(x)))
@@ -80,7 +85,8 @@ def main():
     if a[0] == "--autotest":
         d = calcule(synthese())
         assert abs(d["jeu"]-20) < 1e-6 and abs(d["rigidite"]-20) < 1e-6 and d["rectitude"] < 1e-6 and abs(d["equerrage"]-20/60*50*1.2/1) < 1e-6, d
-        assert verdict(d) == 0 and verdict(calcule(synthese(jeu=120))) == 1 and verdict(calcule(synthese(raide=200))) == 1
+        assert verdict(d) == 0 and verdict(calcule(synthese(jeu=120))) == 1 and verdict(calcule(synthese(raide=200))) == 1 and verdict(calcule(synthese(pas=40))) == 1
+        assert abs(d["deplacement"]-20) < 1e-6
         print("autotest PASS (donnees synthetiques)")
         return 0
     if a[0] == "--vide":

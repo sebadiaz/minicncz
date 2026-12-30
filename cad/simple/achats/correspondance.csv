@@ -18,15 +18,15 @@ jeu de pinces ER32,
 mini-perceuse a col cylindrique,C20
 moteur NEMA 17 (40 mm),D01
 "panneau bois 18 mm, 350 x 200 au moins",A15
-"panneau bois 18 mm, 350 x 420 au moins",
+"panneau bois 18 mm, 400 x 420 au moins",A15
 poulie GT2 16 dents alesage 5,D04
-"ressort 10,6 x 13, 12 mm comprime a 15-30 N",A05
+"petit ressort int. 3,2 mini, ext. 5,5 maxi, 8-16 N a 12 mm",A05
 "rondelle M3 large (9 x 0,8)",A13b
 rondelle M5,C12
 rondelle M8,C03
 rondelle M8 etroite (15),C03
 rondelle de calage 20 x 28 x 1,C17
-rondelle de calage 8 x 14 x 1,A08
+rondelle de calage 8 x 12 x 1,A08
 roulement 6004 (20 x 42 x 12),C14
 roulement 608 (8 x 22 x 7),A06
 tige filetee M8 x 340,C01
@@ -52,3 +52,13 @@ vis Tr8x2 x 240,A03
 vis Tr8x2 x 270,A03
 vis Tr8x2 x 300,A03
 vis a bois 5 x 50,A14
+rondelle M5 (Ø10) sous vis a bois,C12
+plat acier 40 x 8 x 210,A17b
+ecrou M8 a frein,
+"corniere acier 30 x 30 x 3, 90 de long",
+"cable acier 2 mm et serre-cables, 2 liens de Z",
+tampon caoutchouc de la butee Z (30 N par mm environ),
+tige filetee M8 x 300,C01
+tige filetee M8 x 369,C01
+tige filetee M8 x 405,C01
+vis M8 x 60,

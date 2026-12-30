@@ -1,30 +1,45 @@
 # Listes de courses
 
-**Rien n'est commandé. Aucun panier.** Quantités comptées dans le dessin par [nomenclature.py](nomenclature.py) ; relevé du 2026-12-30.
+**Rien n'est commandé. Aucun panier. Aucun total complet n'est connu** : les prix Amazon n'ont pas été vérifiés. Relevé du 2026-12-30.
 
-| Liste | Articles | Vérifié chez Castorama | Reste |
+## Premier axe : [fiches-axe.csv](fiches-axe.csv)
+Pour chaque besoin : quantité, cotes, formats acceptés et refusés, lot, prix, référence, mots-clés. Quantités comparées au dessin par [nomenclature.py](nomenclature.py).
+
+| Groupe | Lignes | Vérifié chez Castorama, par lots entiers | Encore sans prix vérifié |
 |---|---|---|---|
-| [1. Un axe manuel](1-axe-manuel.csv) | 21 | **59,57 €**, dont 18,90 de vis M8 pour le banc | 14 articles **non validés ou sans référence** |
-| [2. Toute la machine manuelle](2-machine-manuelle.csv), axe compris | 43 | **111,38 €** | le reste non validé, 3 sans référence |
-| [3. Motorisation](3-motorisation.csv), en plus | 6 | 0 € | tout ; ni pilotes, ni alimentation, ni sécurité électrique |
-| Outils et mesure, lignes B de [references.csv](references.csv) | 15 | **106,05 €**, ou 78,78 € | comparateur, support, équerre, balance, frein-filet, plaque |
+| **Composants** de l'axe | 19 | 56,93 € | **8 lignes : tiges, douilles, vis, écrous, 608, bagues, rondelles, ressorts** |
+| **Consommables** | 4 | 0 € (29,29 facultatifs) | filament |
+| **Banc** de mesure | 9 | 38,58 € | comparateur, support, équerre, balance, plaque (inutile si le socle est bridé) |
+| **Outillage**, si tu ne l'as pas | 11 | 84,86 € (32,16 facultatifs) | rien |
 
-- 106,05 € descend à 78,78 € : la perceuse B11 contient déjà embouts et forets.
-- **Pas de total complet** : les prix Amazon sont inconnus ou lus dans un extrait de recherche. Amazon interdit la lecture automatique de ses pages ; elles n'ont pas été ouvertes.
-- Castorama : vendu par Castorama et en vente le jour du relevé. Livraison et stock de magasin non vérifiés.
+Ces sommes **ne sont pas un budget** : les pièces les plus importantes n'y sont pas. L'ancien « 59,57 € » mélangeait axe et banc, il est abandonné.
+« Vérifié » : fiche ouverte, vendu par Castorama, en vente ce jour. Stock de magasin et livraison non vérifiés.
 
-## Première commande : ouvrir ces fiches à la main, dans cet ordre
-Accepter seulement si « Expédié par Amazon » est écrit.
-| | Il faut lire | Refuser |
-|---|---|---|
-| Vis et écrous Tr8 (A03, A04) | Tr8x2, **avance 2 mm**, 300 mm, 2 écrous à bride Ø22 | avance 8 mm (« lead 8 »), la plus courante |
-| Tiges Ø12 (A01) | h6 ou g6, coupe à 250 mm | rond étiré ; 400 mm trempé, dur à recouper |
-| Douilles (A02) | LM12UU, 12 × 21 × 30, lot de 4 | LM12LUU (57 mm) |
-| Ressort (A05) | intérieur ≥ 10,5, extérieur ≤ 13, 15 à 30 N à 12 mm | force non écrite : en essayer plusieurs |
-| Bagues Ø8, 608, vis M3, M4×35 | cotes de la liste | |
+## À ouvrir à la main sur Amazon
+Amazon interdit la lecture automatique : je n'ai pas ouvert ces pages. **Accepter seulement si « Expédié par Amazon » est écrit.** Les numéros viennent d'extraits de recherche.
 
-Attendre d'avoir **vérifié l'imprimante** avant de payer quoi que ce soit : si elle ne marche pas, le reste ne sert à rien.
+| Besoin | Fiche à essayer | Il faut lire | Refuser |
+|---|---|---|---|
+| vis et 2 écrous Tr8 | B08JLWHG9H (2 vis de 400, à recouper) | Tr8x2, **avance 2 mm**, bride Ø22 | avance 8, la plus courante |
+| 2 tiges Ø12 × 249 | mots-clés de la liste | h6 ou g6, 248 à 250 mm | rond étiré, 12,7 mm |
+| 4 douilles | B07DK5H8MV | LM12UU, 12 × 21 × 30 | LME12UU (22 × 32), LM12LUU |
+| 3 roulements | mots-clés de la liste | 608, 8 × 22 × 7 | F608 à bride |
+| 2 bagues Ø8 | B0D22T3782 | Ø extérieur ≤ 20, largeur 5 à 8 | plus large |
+| 2 rondelles | mots-clés de la liste | 8 × 12 × 1 | rondelle M8 ordinaire |
+| vis M3 | B0CLCZZR5K (coffret) | M3 × 8 ou 10, 16, 30 | |
+| équerre | B0BNQRS9P8 | 150 × 100, DIN 875 | 100 × 70, trop courte |
+
+**Aucune référence trouvée** : les 2 petits ressorts. Chercher « ressort de compression fil 0,6 diamètre extérieur 5 longueur 20 », ou un coffret assorti. Il faut 8 à 16 N comprimé à 12 mm :
+à la balance de cuisine, 0,8 à 1,6 kg.
+
+Vis M3 de Castorama : possibles, mais à recouper. Le coffret évite ce travail.
+
+## Ensuite seulement
+| Liste | Articles | Vérifié chez Castorama | Sans référence |
+|---|---|---|---|
+| [2. Machine manuelle](2-machine-manuelle.csv), axe compris | 50 | 125,79 €, **très partiel** | câbles acier, tampon caoutchouc, cornière 30 × 30 × 3, écrou M8 à frein, vis M8×60, écrou M3, pinces ER32 ; plat 40 × 8 à relire |
+| [3. Motorisation](3-motorisation.csv), en plus | 8 | 2,99 €, **très partiel** | presque tout ; ni pilotes, ni alimentation, ni sécurité électrique |
 
 ## À mesurer à la réception
-Têtes des vis à bois (≤ 10) et M5×50 (≤ 10), rondelles M3 (Ø9) et M8 (Ø15 sous la vis de pivot de l'outil), écrous laiton (bride 22, 4 trous sur Ø16).
-Vis M8×45 : seule une tête hexagonale est en vente chez Castorama ; vérifier qu'elle entre dans le lamage Ø17 avec sa douille, sinon tête cylindrique ailleurs.
+Têtes des vis à bois et M5×50 (≤ 10), rondelles M3 (Ø9) et M8 (Ø15 sous la vis de pivot de l'outil), écrous laiton (bride 22, 4 trous sur Ø16).
+Vis M8×45 : vérifier que la tête hexagonale entre dans le lamage Ø17 avec sa douille, sinon tête cylindrique.

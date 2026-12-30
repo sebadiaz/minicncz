@@ -18,17 +18,15 @@ CACHE = ICI/"cache"
 QTE = dict(piece_de_reglage=1, bout_moteur=3, bout_palier=3, chariot=3, molette=3, berceau=1, corps_broche=1, poulie_c=1,
            colonne=2, support_outil=1, collier_outil=1, bague_reduction=1, porte_barreau=1)
 CONFIGS = {"fraisage": {}, "tournage": dict(mode="tournage"), "motorise": dict(motorise="true"),
-           "ER40": dict(serrage="ER40"), "mandrin50": dict(serrage="mandrin50"), "mandrin80": dict(serrage="mandrin80", pz=250)}
+           "ER40": dict(serrage="ER40"), "mandrin50": dict(serrage="mandrin50")}
 COMMUN = ("bout_moteur bout_palier chariot tiges vis roulements bagues douilles ecrous ressort visserie visserie_c molette vis_molette "
           "butees accouplement moteur").split()
-OBJ = [t+"_"+n for t in "xyz" for n in COMMUN if n != "butees" or t == "z"]+(
+OBJ = [t+"_"+n for t in "xyz" for n in COMMUN if n != "butees"]+(
     "berceau vis_berceau corps_broche poulie_c roulements_c bague_c porte_pince brut vis_pivot_bp vis_blocage_c vis_poulie c_moteur c_pignon c_courroie goupille_bp "
-    "colonne0 colonne1 tirants support_outil vis_support goupille_bo collier_outil vis_collier bague perceuse outil porte_barreau vis_barreau planche").split()
-OBJ_Z = ["porte_pince", "brut", *(o for o in OBJ if o.startswith("z_") or "outil" in o or "support" in o or "collier" in o or o in ("bague", "perceuse", "goupille_bo"))]
+    "colonne0 colonne1 tirants support_outil retenue_fixe retenue_ecrous retenue_corniere vis_support goupille_bo collier_outil vis_collier bague perceuse outil porte_barreau vis_barreau planche").split()
 # objets qui changent avec la configuration ; les autres sont repris de "fraisage"
-PROPRES = {"tournage": ("outil", "porte_barreau", "vis_barreau"), "motorise": ("z_vis",), "mandrin50": ("porte_pince", "brut"),
-           "ER40": ("corps_broche", "poulie_c", "vis_poulie", "vis_blocage_c", "roulements_c", "bague_c", "porte_pince", "brut"),
-           "mandrin80": OBJ_Z}
+PROPRES = {"tournage": ("outil", "porte_barreau", "vis_barreau"), "motorise": ("z_vis", "tirants", "retenue_fixe"), "mandrin50": ("porte_pince", "brut"),
+           "ER40": ("corps_broche", "poulie_c", "vis_poulie", "vis_blocage_c", "roulements_c", "bague_c", "porte_pince", "brut")}
 MOTEURS = tuple(t+n for t in "xyz" for n in ("_accouplement", "_moteur"))+("c_moteur", "c_pignon", "c_courroie")
 # seuls contacts admis : vis a bois dans la planche, courroie sur ses poulies, outil dans le brut
 VOULUS = [("_visserie", "planche"), ("c_courroie", "poulie_c"), ("c_courroie", "c_pignon"), ("outil", "brut")]

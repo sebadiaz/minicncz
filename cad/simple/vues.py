@@ -49,7 +49,8 @@ def main():
     L = [("eclate", "60,0,-40", 1600, dict(axe, eclate=1))]
     L += [(f"etape{n}", "60,0,-40", 800, dict(axe, etape=n)) for n in range(1, 8)]
     L += [("fraisage", "68,0,-35", 900, {}), ("tournage", "68,0,-35", 900, dict(mode="tournage", px=-90, pz=225)),
-          ("incline", "68,0,-20", 900, dict(bp=45, bo=-30, px=-60, pz=270))]
+          ("incline", "68,0,-20", 900, dict(bp=45, bo=-30, px=-60, pz=270)),
+          ("retenue_z", "72,0,40", 900, {})]
     with ThreadPoolExecutor(4) as ex:
         list(ex.map(vue, L))
     numeros()

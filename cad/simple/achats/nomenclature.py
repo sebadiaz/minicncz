@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: GPL-3.0-only
-"""Trois listes, comptees dans le dessin lui-meme : 1-axe-manuel.csv, 2-machine-manuelle.csv (tout, axe compris),
-3-motorisation.csv (en plus). References : references.csv. Arret si un article du dessin est inconnu de
+"""Premier axe : fiches-axe.csv, tenue a la main, est comparee au dessin (code 1 si une quantite differe). Ensuite :
+2-machine-manuelle.csv (tout, axe compris) et 3-motorisation.csv (en plus), comptees dans le dessin, references.csv. Arret si un article du dessin est inconnu de
 correspondance.csv ; les articles sans reference trouvee sont affiches."""
 import csv
 import re
@@ -14,10 +14,29 @@ ICI = Path(__file__).resolve().parent
 REF = {r["dessin"]: r["ids"].split() for r in csv.DictReader(open(ICI/"correspondance.csv"))}
 RF = {r["id"]: r for r in csv.DictReader(open(ICI/"references.csv"))}
 # non dessine mais necessaire
-PLUS = {"axe": {"vis M8 x 50, pour le banc": 2, "ecrou M8, fourni avec les vis M8 x 50": 4,
+PLUS = {"axe": {"rondelle M5 (Ø10) sous vis a bois": 6, "vis M8 x 50, pour le banc": 2, "ecrou M8, fourni avec les vis M8 x 50": 4,
                 "plat acier ou alu 200 x 30 x 5 a 10, pour le banc": 1, "panneau bois 18 mm, 350 x 200 au moins": 1, "filament PLA, kg": 1},
-        "machine": {"panneau bois 18 mm, 350 x 420 au moins": 1, "filament PLA, kg": 3, "jeu de pinces ER32": 1},
+        "machine": {"rondelle M5 (Ø10) sous vis a bois": 12, "cable acier 2 mm et serre-cables, 2 liens de Z": 1, "tampon caoutchouc de la butee Z (30 N par mm environ)": 1, "panneau bois 18 mm, 400 x 420 au moins": 1, "filament PLA, kg": 3, "jeu de pinces ER32": 1},
         "moteurs": {"vis M3 x 10": 16}}
+
+
+def fiches_axe(c):
+    """Quantites de fiches-axe.csv contre le dessin, puis sous-totaux verifies par groupe."""
+    F = {r["id"]: r for r in csv.DictReader(open(ICI/"fiches-axe.csv"))}
+    ecarts, vu = [], Counter()
+    for a, q in c.items():
+        for i in REF.get(a, []):
+            vu[i] += q
+    for i, q in vu.items():
+        if i != "C06" and i != "A16" and (i not in F or int(F[i]["quantite"]) != q):
+            ecarts.append(f"{i} : dessin {q}, fiche {F[i]['quantite'] if i in F else 'absente'}")
+    for g in ("COMPOSANT", "CONSOMMABLE", "BANC", "OUTIL"):
+        L = [r for r in F.values() if r["groupe"] == g]
+        ok = [r for r in L if r["statut"] == "VERIFIE_CASTORAMA"]
+        n = sum(float(r["prix_lot_eur"].split()[0]) for r in ok if r["besoin"] == "necessaire")
+        f = sum(float(r["prix_lot_eur"].split()[0]) for r in ok if r["besoin"] != "necessaire")
+        print(f"axe, {g:11} {len(L):2} lignes, {len(ok):2} verifiees : {n:6.2f} EUR necessaires, {f:5.2f} facultatifs ; {len(L)-len(ok):2} lignes sans prix verifie")
+    return ecarts
 
 
 LOTS = {("2-machine-manuelle.csv", "C01"): 2, ("2-machine-manuelle.csv", "A13b"): 2}     # sinon un lot suffit
@@ -55,10 +74,13 @@ def ecrit(nom, c):
 def main():
     axe = compte(piece="axe")+Counter(PLUS["axe"])
     a, b, m = compte(), compte(mode="tournage"), compte(motorise="true")
-    manque = ecrit("1-axe-manuel.csv", axe)+ecrit("2-machine-manuelle.csv", (a | b)+Counter(PLUS["machine"]))+ecrit("3-motorisation.csv", (m-a)+Counter(PLUS["moteurs"]))
+    ecarts = fiches_axe(axe)
+    manque = ecrit("2-machine-manuelle.csv", (a | b)+Counter(PLUS["machine"]))+ecrit("3-motorisation.csv", (m-a)+Counter(PLUS["moteurs"]))
     if manque:
         print("sans reference :", " ; ".join(sorted(set(manque))))
-    return 0
+    if ecarts:
+        print("ECART dessin / fiches :", " ; ".join(ecarts))
+    return bool(ecarts)
 
 
 if __name__ == "__main__":

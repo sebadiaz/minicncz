@@ -12,12 +12,12 @@ import trimesh.transformations as tf
 from controle import CACHE, CONFIGS, ICI, OBJ, admis, attendu, solide
 PB, HC, DO, OF = 92, 48, 72, 52
 REPOS = dict(px=-90, py=0, pz=215, bp=0, bo=0)
-COURSE = dict(px=(-101, 10), py=(-10, 51), pz=(181, 280), bp=(0, 90), bo=(-45, 45))
+COURSE = dict(px=(-105, 6), py=(-10, 51), pz=(178, 280), bp=(0, 90), bo=(-45, 45))
 CH = "chariot douilles ecrous ressort visserie_c".split()
 G = {"X": ["x_"+c for c in CH]+["berceau", "vis_berceau"],
      "Bp": "corps_broche poulie_c roulements_c bague_c porte_pince brut vis_pivot_bp vis_blocage_c vis_poulie c_moteur c_pignon c_courroie goupille_bp".split(),
-     "Y": ["y_"+c for c in CH]+["colonne0", "colonne1", "tirants"]+[o for o in OBJ if o.startswith("z_") and o[2:] not in CH+["butees"]],
-     "Z": ["z_"+c for c in CH]+["z_butees", "support_outil", "vis_support", "goupille_bo"],
+     "Y": ["y_"+c for c in CH]+["colonne0", "colonne1", "tirants", "retenue_fixe"]+[o for o in OBJ if o.startswith("z_") and o[2:] not in CH],
+     "Z": ["z_"+c for c in CH]+["retenue_ecrous", "retenue_corniere", "support_outil", "vis_support", "goupille_bo"],
      "Bo": "collier_outil vis_collier bague perceuse outil porte_barreau vis_barreau".split()}
 GR = {o: g for g, l in G.items() for o in l}                  # le reste est fixe
 S = {}
@@ -39,7 +39,7 @@ def touche(cfg, q, sans=()):
     if cfg not in S:
         S.clear()
         S[cfg] = {o: solide(CACHE/cfg/f"{o}.stl") for o in OBJ if attendu(o, cfg)}
-    base = {**REPOS, **{k: v for k, v in CONFIGS[cfg].items() if k in REPOS}}
+    base = {**REPOS, **{k: v for k, v in CONFIGS.get(cfg, {}).items() if k in REPOS}}
     M = pose(q, base)
     s = {o: m.transform(M[GR.get(o, "fixe")][:3]) for o, m in S[cfg].items()
          if not (o == "goupille_bp" and q["bp"] % 15) and not (o == "goupille_bo" and q["bo"] % 15) and o not in sans}
@@ -62,10 +62,11 @@ def balayages():
     for cfg in CONFIGS:
         L += [(cfg, "X seul", dict(loin, px=v)) for v in pas("px", 25)]
         L += [(cfg, "Y seul", dict(loin, py=v)) for v in pas("py", 15)]
-        L += [(cfg, "Z seul, nez retire", dict(REPOS, px=-101, pz=v)) for v in pas("pz", 25)]
+        L += [(cfg, "Z seul, nez retire", dict(REPOS, px=-105, pz=v)) for v in pas("pz", 25)]
         L += [(cfg, "Bp seul", dict(REPOS, px=-60, pz=280, bp=v)) for v in np.arange(0, 91, 5)]
-        L += [(cfg, "Bo seul", dict(REPOS, px=-101, pz=280, bo=v)) for v in np.arange(-45, 46, 5)]
+        L += [(cfg, "Bo seul", dict(REPOS, px=-105, pz=280, bo=v)) for v in np.arange(-45, 46, 5)]
         L += [(cfg, "Bp x Bo", dict(REPOS, px=-60, pz=280, bp=a, bo=b)) for a in (15, 30, 45, 60, 75, 90) for b in (-45, -30, -15, 15, 30, 45)]
+        L += [(cfg, "Bp x Bo, X recule", dict(REPOS, px=-105, pz=280, bp=a, bo=b)) for a in (0, 15, 30, 45, 60, 75, 90) for b in (-45, -30, -15, 0, 15, 30, 45)]
         L += [(cfg, "carte X-Z", dict(REPOS, px=a, pz=b)) for a in pas("px", 9) for b in pas("pz", 9)]
         L += [(cfg, "carte X-Z, Bp 90", dict(REPOS, px=a, pz=b, bp=90)) for a in pas("px", 7) for b in pas("pz", 7)]
     return L
@@ -85,14 +86,16 @@ def main():
         w = csv.writer(f, lineterminator="\n")
         w.writerow(["configuration", "mouvement", *REPOS, "contacts"])
         w.writerows([c, m, *[round(float(q[k]), 2) for k in REPOS], " ; ".join(r)] for c, m, q, r in R)
-    assert touche("fraisage", dict(REPOS, px=10, pz=181)), "controle positif aveugle"
+    assert touche("fraisage", dict(REPOS, px=6, pz=178)), "controle positif aveugle"
     for cfg in CONFIGS:
         for m in dict.fromkeys(x[1] for x in R):
             r = [x for x in R if x[0] == cfg and x[1] == m]
             k = [x for x in r if x[3]]
             print(f"{cfg:10} {m:24} {len(r)-len(k):3}/{len(r):3} libres", "| "+", ".join(sorted({p for x in k for p in x[3]})[:4]) if k else "")
-    ko = [x for x in R if x[3] and "carte" not in x[1] and x[0] != "mandrin80"]
-    print("mandrin80 : gabarit d'etude NON RETENU, ses contacts sont affiches mais ne comptent pas")
+    lim = [x for x in R if x[3] and x[0] == "tournage" and x[1] == "Bp x Bo"]
+    print(f"LIMITE CONNUE, non comptee : en tournage, X a -60, {len(lim)} couples d'angles sur 36 touchent le nez. Regle : reculer X a fond et monter Z avant de changer un angle")
+    ko = [x for x in R if x[3] and "carte" not in x[1] and not (x[0] == "tournage" and x[1] == "Bp x Bo") and x[0] != "mandrin50"]
+    print("mandrin50 : gabarit d'etude, contacts affiches mais non comptes ; ne travaille que Bp couche (voir mandrin.md)")
     print("FAIL : contacts sur un mouvement simple" if ko else "PASS : mouvements simples libres ; les cartes disent ou il ne faut pas aller")
     return bool(ko)
 

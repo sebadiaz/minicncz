@@ -9,14 +9,17 @@ Machine manuelle, imprimée, qui pourra évoluer. **Dessin et calcul seulement :
 2. Ouvrir à la main les fiches de la [liste du premier axe](achats/README.md).
 3. Imprimer et [monter un axe](guide-axe.md).
 4. Faire valider puis passer le [banc de contrôle](banc/README.md).
-5. **S'arrêter là** et corriger le dessin avant d'imprimer le reste.
+
+Tout est repris pas à pas dans la **[check-list](checklist.md)**. État de chaque contrôle : **[PASS / FAIL / BLOCKED / NOT RUN](etat.md)**.
+
+**S'arrêter là** et corriger le dessin avant d'imprimer le reste.
 
 ## Le reste, un sujet par fiche
 | Sujet | Fiche |
 |---|---|
 | Quelle matière pour quelle pièce | [materiaux](materiaux.md) |
 | Colonne en deux tronçons : raideur, serrage, vibrations | [colonne](colonne.md) |
-| Axe Z sans énergie | [axe-z](axe-z.md) |
+| Axe Z : retenue acier, **pas encore acceptée** | [axe-z](axe-z.md) |
 | Bruts Ø25 et Ø30 | [mandrin](mandrin.md) |
 | Ce que l'ordinateur vérifie, et ce qu'il ne vérifie pas | [controles](controles.md) |
 

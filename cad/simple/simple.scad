@@ -4,12 +4,13 @@
 piece = "machine";
 bp = 0;        // inclinaison de la piece, 0 a 90
 bo = 0;        // inclinaison de l'outil, -45 a 45
-px = -90;      // position du pivot de la piece en X (-101 a 10)
+px = -90;      // position du pivot de la piece en X (-105 a 6)
 py = 0;        // position de l'outil en Y (-10 a 51)
-pz = 215;      // hauteur du pivot de l'outil (181 a 280)
+pz = 215;      // hauteur du pivot de l'outil (178 a 280)
 achats = true; // montrer aussi ce qui ne s'imprime pas
 mode = "fraisage";   // "fraisage" (mini-perceuse) ou "tournage" (barreau 8 x 8)
-serrage = "ER32";    // "ER32" bruts <= 20 ; "ER40" <= 26 ; "mandrin50", "mandrin80" : gabarits d'etude, voir mandrin.md
+cote_barreau = 1;    // tournage : 1 barreau cote bout de la piece, -1 cote mandrin (tourner le porte-barreau d'un demi-tour)
+serrage = "ER32";    // "ER32" bruts <= 20 ; "ER40" <= 26 ; "mandrin50" : gabarit d'etude, voir mandrin.md
 motorise = false;    // moteurs, accouplements, courroie : plus tard, apres revue qualifiee
 eclate = 0;          // piece = "axe" : 0 monte, 1 eclate
 etape = 0;           // piece = "axe" : 0 tout, 1 a 7 etapes du guide de montage
@@ -55,7 +56,7 @@ module bout_moteur() difference() {                                  // x : mote
   translate([65, 0, ZT]) cylinder(d=7, h=40);                          // cle de la bague cote chariot
   for (s = [-1, 1]) {
     translate([37.8, s*YT, ZT]) cx(d_tige+jeu, 40);
-    translate([57, s*YT, ZT]) { cylinder(d=3.4, h=40); translate([0, 0, 16]) cylinder(d=7.3, h=40); }  // vis M4 x 12 qui bloque la tige
+    translate([58, s*YT, ZT]) { cylinder(d=3.4, h=40); translate([0, 0, 16]) cylinder(d=7.3, h=40); }  // vis M4 x 12 qui bloque la tige
     for (p = [[22, 38], [55, 22.4]]) translate([p[0], s*p[1], -1]) { cylinder(d=5.2, h=60); translate([0, 0, 37]) cylinder(d=10.2, h=60); }
   }
 }
@@ -66,7 +67,7 @@ module bout_palier() difference() {
   for (z = [-14.5, 14.5]) translate([BP_-10, 0, ZT+z]) cx(2.6, 20);    // 2 vis M3 x 8 et rondelles : gardent le 608
   for (s = [-1, 1]) {
     translate([-1, s*YT, ZT]) cx(d_tige+jeu, 19);                     // fond de 2 mm : la tige de Z ne peut pas descendre
-    translate([10, s*YT, ZT]) { cylinder(d=3.4, h=40); translate([0, 0, 16]) cylinder(d=7.3, h=40); }
+    translate([13, s*YT, ZT]) { cylinder(d=3.4, h=40); translate([0, 0, 16]) cylinder(d=7.3, h=40); }
     translate([10, s*22.4, -1]) { cylinder(d=5.2, h=60); translate([0, 0, 37]) cylinder(d=10.2, h=60); }
   }
 }
@@ -76,7 +77,7 @@ module chariot() { chariot_plein();
 }
 module chariot_plein() difference() {                                       // centre en x ; ecrou fixe en -x, ecrou a ressort en +x
   translate([-LC/2, -LT/2, 6]) bloc(LC, LT, HC-6);
-  translate([-LC/2-1, 0, ZT]) cx(12, LC/2+1);
+  translate([-LC/2-1, 0, ZT]) cx(11, LC/2+1);
   translate([-1, 0, ZT]) cx(11, LC);
   translate([-LC/2-1, 0, ZT]) cx(22.8, 5);
   translate([LC/2-17, 0, ZT]) cx(22.8, 30);
@@ -160,9 +161,11 @@ module colonne() difference() {                                       // x : 96,
   for (z = [ZB+10, 40, HCOL-40, HCOL-ZB-10], s = [-1, 1]) translate([s*22.4, -50, z]) cy(4.3, 25);
   for (z = [7, HCOL-7], s = [-1, 1]) translate([s*38, -50, z]) cy(4.3, 25);
 }
+XR = 58;  YR = -116;                       // barre de retenue de Z, dans le repere de la colonne, sur la ligne de deux tirants
 module support_outil() difference() {                                 // plan xz ; dos en y = 0, avance vers -y ; z = 0 au centre du chariot Z
   translate([0, 0, 0]) rotate([90, 0, 0]) linear_extrude(EP) hull() { translate([-48, -39]) square([96, 63]); translate([0, OF]) circle(48); }
   for (x = [-15, 15], z = [-30, 30]) translate([x, -EP-1, z]) { cy(8.6, 40); cy(14.5, 1+EP-8); }
+  translate([-26, -EP-1, -60]) cube([90, 13, 46]);                     // logement de la corniere acier : fond de 10
   translate([0, -EP-1, OF]) { cy(8.4, 40); translate([0, 13, 0]) rotate([-90, 0, 0]) hexa(13.4, 20); }
   for (s = [-1, 1]) translate([s*40, -EP-1, OF]) { cy(5.4, 40); translate([0, 13, 0]) rotate([-90, 0, 0]) hexa(8.3, 20); }
   for (x = [-47, 47], z = [-25, 25]) translate([x, -EP-1, z]) cy(8, EP+2);   // cle de 3 : reglage des douilles de Z
@@ -188,10 +191,11 @@ module bague_reduction() difference() {
   translate([0, 0, -1]) cylinder(d=d_col+jeu, h=60);
   translate([0, -1, -1]) cube([60, 2, 60]);
 }
+EB = 12;                                   // excentration du barreau
 module porte_barreau() difference() {                                 // barreau carre 8 x 8 ; les vis sortent sous le collier
-  union() { cylinder(d=d_outil, h=70); cylinder(d=d_outil+6, h=3); }
-  translate([-4.15, -4.15, -1]) cube([8.3, 8.3, 80]);
-  for (z = [45, 61]) translate([0, 0, z]) { rotate([0, 90, 0]) cylinder(d=5.4, h=40); translate([10, -4.15, -4.8]) cube([4.6, 8.3, 40]); }
+  union() { cylinder(d=d_outil, h=62); cylinder(d=d_outil+6, h=3); }
+  translate([-EB-4.15, -4.15, -1]) cube([8.3, 8.3, 80]);
+  for (z = [43, 55]) translate([0, 0, z]) { translate([-EB, 0, 0]) rotate([0, 90, 0]) cylinder(d=5.4, h=50); translate([10, -4.15, -4.8]) cube([4.6, 8.3, 40]); }
 }
 module piece_de_reglage() difference() {                              // a imprimer EN PREMIER : 4 jeux pour chaque logement
   bloc(120, 66, 10);
@@ -213,6 +217,7 @@ module noir(n)  if (achats) o(n) color("#3a3d42") children();
 module std(t, a) { echo(str("STD;", t, ";", a)); children(); }
 module tube(d1, d2, l) difference() { cx(d1, l); translate([-1, 0, 0]) cx(d2, l+2); }
 module ecrou_bride(l) difference() { union() { tube(22, 8.1, 3.5); translate([l < 0 ? l : 0, 0, 0]) tube(10.2, 8.1, abs(l)); } for (a = [45:90:315]) rotate([a, 0, 0]) translate([-1, 8, 0]) cx(3.5, 6); }
+module ecr_frein() difference() { hexa(13, 8); translate([0, 0, -1]) cylinder(d=8.05, h=11); }
 module ecr(d) difference() { hexa(d == 8 ? 13 : d == 5 ? 8 : 7, d == 8 ? 6.5 : d == 5 ? 4 : 3.2); translate([0, 0, -1]) cylinder(d=d+0.05, h=9); }
 module vis_v(d, l, tete) { cylinder(d=d-0.25, h=l); translate([0, 0, l]) cylinder(d=tete, h=max(3.6, d*0.9)); }                    // debout, tete en haut
 module et(n) if (piece != "axe" || etape == 0 || n <= etape) { if (piece == "axe" && etape > 0 && n < etape) color("#c9ced4") children(); else children(); }
@@ -229,15 +234,15 @@ module axe(L, c, t, manche=true, LV=300, X0=20, bagues=false) {  // c : centre d
     et(6) ec(195) std(t, "roulement 608 (8 x 22 x 7)") translate([E+BP_-7, 0, ZT]) tube(22, 8.1, 6.95);
   }
   acier(str(t, "_bagues")) for (x = [34.9, 61.1]) et(5) { ec(x < 50 ? -275 : -50) std(t, "bague d'arret Ø8 a vis (16 x 8)") translate([x, 0, ZT]) tube(16, 8.1, 8);
-    ec(x < 50 ? -250 : -62) std(t, "rondelle de calage 8 x 14 x 1") translate([x < 50 ? 43 : 60.05, 0, ZT]) tube(13, 8.1, 0.95); }
+    ec(x < 50 ? -250 : -62) std(t, "rondelle de calage 8 x 12 x 1") translate([x < 50 ? 43 : 60.05, 0, ZT]) tube(12, 8.1, 0.95); }
   acier(str(t, "_douilles")) for (s = [-1, 1], m = [-1, 1]) et(1) ec(m*50) std(t, "douille a billes LM12UU (12 x 21 x 30)")
     translate([C+(m > 0 ? LC/2-30.1 : 0.1-LC/2), s*YT, ZT]) tube(21, 12.1, 30);
   color("#d6a93a") o(str(t, "_ecrous")) if (achats) {
     et(2) ec(-70) std(t, "ecrou laiton Tr8x2 a bride Ø22") translate([C-LC/2, 0, ZT]) ecrou_bride(13.5);
     et(3) ec(100) std(t, "ecrou laiton Tr8x2 a bride Ø22") translate([C+LC/2-5, 0, ZT]) ecrou_bride(-10);
   }
-  color("#5f7f9f") o(str(t, "_ressort")) if (achats) et(3) ec(75) std(t, "ressort 10,6 x 13, 12 mm comprime a 15-30 N")
-    translate([C+LC/2-16.9, 0, ZT]) for (i = [0:3]) translate([i*3.3, 0, 0]) tube(13, 10.6, 1.2);
+  color("#5f7f9f") o(str(t, "_ressort")) if (achats) for (a = [45, 225]) et(3) ec(75) std(t, "petit ressort int. 3,2 mini, ext. 5,5 maxi, 8-16 N a 12 mm")   // un par vis guide
+    translate([C+LC/2-16.9, 0, ZT]) rotate([a, 0, 0]) translate([0, 8, 0]) for (i = [0:3]) translate([i*3.5, 0, 0]) tube(5.4, 3.3, 1);
   acier(str(t, "_visserie_c")) {
     for (a = [45:90:315]) et(2) ec(-98) std(t, "vis M3 x 16") translate([C-LC/2-0.05, 0, ZT]) rotate([a, 0, 0]) translate([0, 8, 0]) { cx(2.5, 16); translate([-3, 0, 0]) cx(5.5, 3); }
     for (a = [45, 225]) et(3) ec(125) std(t, "vis M3 x 30") translate([C+LC/2-1.4, 0, ZT]) rotate([a, 0, 0]) translate([-30, 8, 0]) { cx(2.5, 30); translate([30, 0, 0]) cx(5.5, 3); }
@@ -248,7 +253,7 @@ module axe(L, c, t, manche=true, LV=300, X0=20, bagues=false) {  // c : centre d
       ec(0, 0, -35) std(t, "ecrou M4") translate([0, 0, 6.7]) ecr(4); }
   }
   acier(str(t, "_visserie")) {
-    for (s = [-1, 1], m = [0, 1]) et(m ? 6 : 5) translate([m ? E+10 : 57, s*YT, 0]) ec(m ? 150 : -150, 0, 50) std(t, "vis M4 x 12") translate([0, 0, ZT+6.1]) vis_v(3.6, 12, 7);
+    for (s = [-1, 1], m = [0, 1]) et(m ? 6 : 5) translate([m ? E+13 : 58, s*YT, 0]) ec(m ? 150 : -150, 0, 50) std(t, "vis M4 x 12") translate([0, 0, ZT+6.1]) vis_v(3.6, 12, 7);
     for (z = [-14.5, 14.5]) et(6) ec(235) translate([E+BP_, 0, ZT+z]) { std(t, "vis M3 x 8") translate([-7.4, 0, 0]) { cx(2.5, 8); translate([8, 0, 0]) cx(5.5, 3); } std(t, "rondelle M3 large (9 x 0,8)") translate([0.05, 0, 0]) tube(9, 3.2, 0.5); }
     for (p = [[22, 38], [55, 22.4], [E+10, 22.4]], s = [-1, 1]) et(7) ec(p[0] > 100 ? 150 : -150, 0, 75) std(t, manche ? "vis a bois 5 x 50" : "vis M5 x 50") translate([p[0], s*p[1], 36.1-50]) vis_v(manche ? 5 : 4.4, 50, 9);
   }
@@ -260,16 +265,15 @@ module axe(L, c, t, manche=true, LV=300, X0=20, bagues=false) {  // c : centre d
   if (manche) { translate([E+BP_+4, 0, ZT]) et(6) ec(265) rotate([0, 90, 0]) imp("#7a8794", str(t, "_molette"), "molette") molette();
     acier(str(t, "_vis_molette")) et(6) ec(265, 0, 25) std(t, "vis M4 x 12") translate([E+BP_+4+5, 0, ZT+4.1]) vis_v(3.6, 12, 7); }
 }
-module axe_x() translate([-145-BM, 0, 0]) axe(LX, px+145, "x");
+module axe_x() translate([-149-BM, 0, 0]) axe(LX, px+149, "x");
 module nez() {                                                        // maintien du brut : acier du commerce, jamais imprime
-  L = serrage == "mandrin80" ? 42 : 22;
-  translate([-78, 0, 0]) cx(d_broche, L+78);
-  if (serrage == "ER32") { translate([22, 0, 0]) cx(40, 20); translate([42, 0, 0]) cx(50, 24); }
-  if (serrage == "ER40") { translate([22, 0, 0]) cx(50, 22); translate([44, 0, 0]) cx(63, 26); }
-  if (serrage == "mandrin50") { translate([22, 0, 0]) cx(50, 53.9); translate([76, 0, 0]) tube(46, DB+0.1, 12); }
-  if (serrage == "mandrin80") { translate([42, 0, 0]) cx(80, 61.9); translate([104, 0, 0]) tube(74, DB+0.1, 14); }
+  // C20-ER32-100 : queue 20 x 100, tete 54 x Ø50 ; C25-ER40-100 : queue 25 x 100, tete 60 x Ø63 (cotes Accu, lues en extrait)
+  translate([-78, 0, 0]) cx(d_broche, 100);
+  if (serrage == "ER40") { translate([22, 0, 0]) cx(50, 34); translate([56, 0, 0]) cx(63, 26); }
+  else { translate([22, 0, 0]) cx(40, 30); translate([52, 0, 0]) cx(50, 24); }
+  if (serrage == "mandrin50") { translate([76, 0, 0]) cx(16, 6); translate([82, 0, 0]) cx(50, 37.9); translate([120, 0, 0]) tube(46, DB+0.1, 12); }  // mandrin M14x1 sur queue Ø16 serree dans la pince
 }
-FN = serrage == "ER32" ? 66 : serrage == "ER40" ? 70 : serrage == "mandrin50" ? 76 : 104;   // ou commence le brut
+FN = serrage == "ER40" ? 82 : serrage == "mandrin50" ? 120 : 76;     // ou commence le brut
 DB = serrage == "ER32" ? 18 : serrage == "ER40" ? 25 : 30;
 module cote_piece() translate([px, 0, HC]) {
   imp("#4f9d8f", "berceau", "berceau") berceau();
@@ -303,18 +307,35 @@ YC = DO+HC+40;                                                        // centre 
 module axe_y() translate([0, YC-75, 0]) translate([0, BM+LY+BP_, 0]) rotate(-90) axe(LY, LY-55-py, "y", LV=240);
 module cote_outil() translate([0, YC+py, HC]) {
   for (i = [0, 1]) translate([0, 0, i*HCOL]) imp(i ? "#8c7bb5" : "#a797cf", str("colonne", i), "colonne") colonne();
-  acier("tirants") for (x = [-15, 15], y = [-30, 30]) translate([x, y, 0]) { std("colonne", "tige filetee M8 x 340") translate([0, 0, -41.5]) cylinder(d=8, h=340);
-    std("colonne", "ecrou M8") translate([0, 0, 6.4-HC]) rotate(90) ecr(8); std("colonne", "ecrou M8") translate([0, 0, 2*HCOL+1.8]) ecr(8); std("colonne", "rondelle M8") translate([0, 0, 2*HCOL+0.05]) difference() { cylinder(d=16, h=1.6); translate([0, 0, -1]) cylinder(d=8.4, h=4); } }
+  ZR = motorise ? 345 : 309;                                           // barre plate au-dessus de la molette ou du moteur Z
+  acier("tirants") for (x = [-15, 15], y = [-30, 30]) translate([x, y, 0]) {
+    long = x*y < 0; std("colonne", long ? str("tige filetee M8 x ", ZR+60) : "tige filetee M8 x 340") translate([0, 0, -41.5]) cylinder(d=8, h=long ? ZR+60 : 340);
+    std("colonne", "ecrou M8") translate([0, 0, 6.4-HC]) rotate(90) ecr(8); std("colonne", "ecrou M8") translate([0, 0, 2*HCOL+1.8]) ecr(8); std("colonne", "rondelle M8") translate([0, 0, 2*HCOL+0.05]) difference() { cylinder(d=16, h=1.6); translate([0, 0, -1]) cylinder(d=8.4, h=4); }
+    if (long) { std("retenue Z", "ecrou M8") translate([0, 0, ZR-6.55]) ecr(8); std("retenue Z", "ecrou M8 a frein") translate([0, 0, ZR+8.05]) ecr_frein(); } }
+  acier("retenue_fixe") {
+    std("retenue Z", "plat acier 40 x 8 x 210") translate([0, 0, ZR]) difference() {
+      rotate(atan2(YR+30, XR-15)) translate([-88, -20, 0]) cube([210, 40, 8]);
+      for (p = [[-15, 30], [15, -30], [XR, YR]]) translate([p[0], p[1], -1]) cylinder(d=9, h=12); }
+    std("retenue Z", str("tige filetee M8 x ", motorise ? 340 : 300)) translate([XR, YR, ZR+18-(motorise ? 340 : 300)]) cylinder(d=8, h=motorise ? 340 : 300);
+    std("retenue Z", "ecrou M8") translate([XR, YR, ZR-6.55]) ecr(8);
+    std("retenue Z", "ecrou M8 a frein") translate([XR, YR, ZR+8.05]) ecr_frein(); }
+  acier("retenue_ecrous") { for (k = [1, 2]) std("retenue Z", "ecrou M8") translate([XR, YR, pz-OF-HC-19-1-k*6.6]) ecr(8);
+    std("retenue Z", "rondelle M8") translate([XR, YR, pz-OF-HC-19-0.9]) difference() { cylinder(d=16, h=0.8); translate([0, 0, -1]) cylinder(d=8.4, h=4); } }
   c = pz-OF-HC-BP_-ZB;                                                    // centre du chariot Z dans la partie libre
-  translate([0, -40.02, 0]) rotate([90, 0, 0]) rotate(90) translate([ZB+BP_+LZ+BM, 0, 0]) mirror([1, 0, 0]) axe(LZ, LZ-c, "z", false, motorise ? 270 : 300, motorise ? 20 : -10, true);
+  translate([0, -40.02, 0]) rotate([90, 0, 0]) rotate(90) translate([ZB+BP_+LZ+BM, 0, 0]) mirror([1, 0, 0]) axe(LZ, LZ-c, "z", false, motorise ? 270 : 300, motorise ? 20 : -10);
   if (!motorise) translate([0, -40-ZT, ZB+BP_+LZ+BM]) { translate([0, 0, 12]) mirror([0, 0, 1]) imp("#7a8794", "z_molette", "molette") molette();
     acier("z_vis_molette") std("z", "vis M4 x 12") translate([-4.1, 0, 7]) rotate([0, -90, 0]) vis_v(3.6, 12, 7); }
   translate([0, -40-HC-0.05, pz-OF-HC]) {
     imp("#4a78a8", "support_outil", "support_outil") support_outil();
     acier("vis_support") {
-      for (x = [-15, 15], z = [-30, 30]) translate([x, 0, z]) { std("outil", "vis M8 x 50") translate([0, -8.1, 0]) { cy(7.7, 50); translate([0, -8, 0]) cy(13, 8); } std("outil", "ecrou M8") translate([0, HC-12.9, 0]) rotate([-90, 0, 0]) rotate(90) ecr(8); }
+      for (x = [-15, 15], z = [-30, 30]) translate([x, 0, z]) { std("outil", z > 0 ? "vis M8 x 50" : "vis M8 x 60") translate([0, z > 0 ? -8.1 : -13.2, 0]) { cy(7.7, z > 0 ? 50 : 60); translate([0, -8, 0]) cy(13, 8); } std("outil", "ecrou M8") translate([0, HC-12.9, 0]) rotate([-90, 0, 0]) rotate(90) ecr(8); }
       for (s = [-1, 1]) translate([s*40, -EP-10.1, OF]) { std("outil", "vis M5 x 30") translate([0, -1, 0]) cy(4.8, 30); translate([0, -6, 0]) cy(8.5, 5); std("outil", "rondelle M5") translate([0, -1, 0]) cy(10, 0.95);
         std("outil", "ecrou M5") translate([0, 22.3, 0]) rotate([-90, 0, 0]) ecr(5); } }
+    acier("retenue_corniere") std("retenue Z", "corniere acier 30 x 30 x 3, 90 de long") difference() {
+      translate([-24, 0, -46]) { translate([0, -13.1, 0]) cube([90, 3, 30]); translate([70, -40.1, 27]) cube([20, 30, 3]); }
+      for (x = [-15, 15]) translate([x, -20, -30]) cy(9, 20);
+      translate([47, -20, -25]) cy(9, 20);                             // passage de la cle de 3
+      translate([XR, YR+40+HC, -30]) cylinder(d=10, h=30); }
     if (bo % 15 == 0) acier("goupille_bo") std("outil", "goupille Ø5 x 40") translate([0, -EP-26, OF+32]) cy(4.9, 40);
     translate([0, -EP-0.05, OF]) rotate([0, bo, 0]) {
       imp("#86aed4", "collier_outil", "collier_outil") collier_outil();
@@ -326,13 +347,15 @@ module cote_outil() translate([0, YC+py, HC]) {
         noir("perceuse") std("outil", "mini-perceuse a col cylindrique") { translate([0, -BR, -15]) cylinder(d=d_col, h=36); translate([0, -BR, 20.2]) cylinder(d=36, h=90); }
         acier("outil") { translate([0, -BR, -25]) cylinder(d=9, h=9.9); translate([0, -BR, -45]) cylinder(d=3, h=20); }
       } else {
-        translate([0, -BR, 20.1]) mirror([0, 0, 1]) imp("#7a8794", "porte_barreau", "porte_barreau") porte_barreau();
-        acier("outil") std("outil", "barreau HSS 8 x 8 x 100") translate([-4, -BR-4, -70]) { cube([8, 8, 98]); }
-        acier("vis_barreau") for (z = [20.1-45, 20.1-61]) translate([0, -BR, z]) { std("outil", "vis M5 x 20") translate([4.3, 0, 0]) cx(4.8, 20); translate([24.3, 0, 0]) cx(8.5, 5); std("outil", "ecrou M5") translate([10.2, 0, 0]) rotate([0, 90, 0]) ecr(5); }
+        translate([0, -BR, 20.1]) rotate(cote_barreau > 0 ? 0 : 180) mirror([0, 0, 1]) rotate(180) {
+          imp("#7a8794", "porte_barreau", "porte_barreau") porte_barreau();
+          acier("outil") std("outil", "barreau HSS 8 x 8 x 100") translate([-EB-4, -4, 7]) cube([8, 8, 98]);
+          acier("vis_barreau") for (z = [43, 55]) translate([0, 0, z]) { std("outil", "vis M5 x 30") translate([-EB+4.3, 0, 0]) cx(4.8, 30); translate([-EB+34.3, 0, 0]) cx(8.5, 5);
+            std("outil", "ecrou M5") translate([10.2, 0, 0]) rotate([0, 90, 0]) ecr(5); } }
       } }
   }
 }
-module planche() o("planche") color("#d9c4a0") translate([-255, -65, -18]) cube([350, 420, 18]);
+module planche() o("planche") color("#d9c4a0") translate([-305, -65, -18]) cube([400, 420, 18]);
 
 if (piece == "axe") axe(LX, 100, "x");
 if (piece == "machine") { planche(); axe_x(); cote_piece(); axe_y(); cote_outil(); }
@@ -345,6 +368,6 @@ module natif(f) { if (f == "bout_moteur") bout_moteur(); if (f == "bout_palier")
   if (f == "bague_reduction") bague_reduction(); if (f == "porte_barreau") porte_barreau(); if (f == "piece_de_reglage") piece_de_reglage(); }
 // orientation d'impression : la face sans surplomb sur le plateau
 module a_plat(f) translate([0, 0, f == "chariot" ? HC : f == "corps_broche" ? 42 : 0])
-  rotate(f == "chariot" ? [180, 0, 0] : f == "corps_broche" ? [0, -90, 0] : f == "support_outil" ? [-90, 0, 0] : f == "collier_outil" ? [-90, 0, 0] : [0, 0, 0]) p(f) natif(f);
+  rotate(f == "chariot" ? [180, 0, 0] : f == "corps_broche" ? [0, -90, 0] : f == "support_outil" ? [-90, 0, 0] : f == "collier_outil" ? [-90, 0, 0] : f == "piece_de_reglage" ? [90, 0, 0] : [0, 0, 0]) p(f) natif(f);
 sens = "plateau";  // "natif" : reserve au controle
 if (sens == "natif") natif(piece); else a_plat(piece);

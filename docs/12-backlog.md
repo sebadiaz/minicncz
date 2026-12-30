@@ -4,12 +4,12 @@
 | # | Tâche | Qui |
 |---|---|---|
 | S1 | [Vérifier la Tronxy](../cad/simple/imprimante.md), imprimer la pièce de réglage en PLA | mainteneur |
-| S2 | Ouvrir à la main les fiches Amazon de la [liste de l'axe](../cad/simple/achats/README.md), d'abord vis et écrou **avance 2 mm**, tiges, douilles | mainteneur |
-| S3 | Imprimer et [monter un axe](../cad/simple/guide-axe.md), sans moteur | mainteneur |
+| S2 | Ouvrir à la main les fiches Amazon de la [liste de l'axe](../cad/simple/achats/README.md), d'abord vis et écrou **avance 2 mm**, tiges, douilles ; trouver les 2 petits ressorts | mainteneur |
+| S3 | Imprimer et [monter un axe](../cad/simple/guide-axe.md), en suivant la [check-list](../cad/simple/checklist.md), sans moteur | mainteneur |
 | S4 | Faire valider puis exécuter le [banc](../cad/simple/banc/README.md) | personne qualifiée, puis mainteneur |
 | S5 | Corriger le dessin selon S1 à S4 ; choisir la matière | Claude |
-| S6 | Choisir un mandrin Ø50 réel, mettre ses cotes dans le dessin, relire la [retenue de la pièce](../cad/simple/mandrin.md) | ensuite, revue qualifiée |
-| S7 | Tenue des bagues de [Z](../cad/simple/axe-z.md) à 100 N ; frein avant tout moteur | ensuite, revue qualifiée |
+| S6 | [Tenue des bruts](../cad/simple/mandrin.md) : essayer à la main la pince ER32 et un arbre à vis ; mandrin Ø50 **non confirmé**, seulement si une fiche complète est lue | ensuite, revue qualifiée |
+| S7 | [Retenue acier de Z](../cad/simple/axe-z.md) : essai statique, câble de la mini-perceuse ; frein avant tout moteur | ensuite, revue qualifiée |
 
 **Tout ce qui suit est en pause.**
 

@@ -69,6 +69,7 @@ Ajouter une entrée par nouveau fichier ; les détails restent dans le fichier d
 | Nez de broche : solutions sans tour, sous conditions | [nez-broche](../studies/modules/nez-broche/README.md) |
 | **Machine simple : à imprimer et ajuster (priorité actuelle)** | [cad/simple](../cad/simple/README.md) |
 | Décisions : simplifier ; maquette PLA, un axe d'abord | [ADR-005](../decisions/ADR-005-machine-simple-abs.md), [ADR-006](../decisions/ADR-006-maquette-pla-un-axe.md) |
+| **Machine simple : check-list illustrée ; tableau PASS / FAIL / BLOCKED / NOT RUN** | [checklist](../cad/simple/checklist.md), [etat](../cad/simple/etat.md) |
 | Machine simple : monter le premier axe | [guide-axe](../cad/simple/guide-axe.md) |
 | Machine simple : banc de contrôle de l'axe | [banc](../cad/simple/banc/README.md) |
 | Machine simple : vérifier l'imprimante ; choisir la matière | [imprimante](../cad/simple/imprimante.md), [materiaux](../cad/simple/materiaux.md) |
