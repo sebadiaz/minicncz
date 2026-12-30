@@ -1,0 +1,8 @@
+cas,grandeur,ecart_pct
+bout_palier,deplacement,0.0000
+bout_palier,"von Mises, 99,9e centile",0.000
+collier_outil,deplacement,0.0000
+collier_outil,"von Mises, 99,9e centile",0.020
+support_outil,deplacement,0.0000
+support_outil,"von Mises, 99,9e centile",0.000
+poutre 10x10x100,fleche contre theorie de Timoshenko,1.321

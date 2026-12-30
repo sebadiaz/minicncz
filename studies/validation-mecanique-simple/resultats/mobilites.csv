@@ -1,0 +1,17 @@
+etat,mobilites_calculees,voulues,liaisons_surabondantes,Q5,corps_mobiles
+"tout regle, trois molettes tenues",0,0,51,PASS,
+molette X lachee : seul X bouge,1,1,51,PASS,X.chariot X.ecrou mobile X.vis berceau broche corps_broche piece usinee
+molette Y lachee,1,1,51,PASS,14 corps
+molette Z lachee,1,1,51,PASS,Z.chariot Z.ecrou mobile Z.vis collier_outil outil support_outil
+trois molettes libres,3,3,51,PASS,21 corps
+X : ecrous otes (chariot coulisse ; ecrou mobile aussi),2,2,51,PASS,X.chariot X.ecrou mobile berceau broche corps_broche piece usinee
+X : ecrous et douilles otes = chariot libre (6) + ecrou mobile,7,7,48,PASS,X.chariot X.ecrou mobile berceau broche corps_broche piece usinee
+articulation de la piece desserree,1,1,51,PASS,broche corps_broche piece usinee
+articulation de l'outil desserree,1,1,51,PASS,collier_outil outil
+broche debloquee : seule la piece tourne,1,1,51,PASS,broche piece usinee
+bagues X desserrees : la vis et le chariot X filent en long,1,1,51,PASS,X.chariot X.ecrou mobile X.vis berceau broche corps_broche piece usinee
+une extremite des tiges X desserree : rien ne bouge,0,0,39,PASS,
+"Z : ecrous rompus = la tete tombe, guidee (1) + ecrou mobile",2,2,51,PASS,Z.chariot Z.ecrou mobile collier_outil outil support_outil
+Z : bagues desserrees = la tete tombe avec la vis,1,1,51,PASS,Z.chariot Z.ecrou mobile Z.vis collier_outil outil support_outil
+Z : chariot detache = tete libre (6) + ecrou mobile,7,7,48,PASS,Z.chariot Z.ecrou mobile collier_outil outil support_outil
+collier d'outil ouvert : l'outil est libre,6,6,51,PASS,outil

@@ -2,17 +2,25 @@
 
 Cocher dans l'ordre. **Un échec arrête la suite.** Sans CNC, sans moteur, sans coupe. Seuils = propositions, à confirmer par la personne qui relit.
 
-## A. Imprimante
+## A. Imprimante seule, sans aucun composant acheté
 Détail et réglages : [imprimante](imprimante.md).
-- [ ] Câbles et prise sains ; elle s'arrête si la sonde de température est absente. **Sinon ne pas l'utiliser.**
+- [ ] Câbles et prise sains, regardés débranchés
+- [ ] Protection contre la surchauffe **confirmée par la documentation** de sa version. **Sinon : arrêt ici, aucune chauffe.** On ne touche jamais à la sonde de température.
 - [ ] Courses réelles ≥ 142 mm ; cube de 20 à ± 0,2 ; diagonales de 100 mm à 0,3 près
-- [ ] Pièce de réglage **imprimée debout** : jeu choisi = ______ mm, reporté dans `jeu`
-- [ ] `bout_palier` plat, un 608 y entre à la main
+- [ ] Pièce de réglage **imprimée debout** : trous ronds, pas de couche ouverte
+- [ ] `bout_palier` plat, pas décollé
 
-*Trop serré :* augmenter `jeu` de 0,1. *Trop lâche :* le baisser. *Ovale ou penché :* courroies et équerrage de l'imprimante.
+*Ovale ou penché :* courroies et équerrage de l'imprimante.
 
-## B. Achats
-[Liste](achats/README.md), à ouvrir à la main. **Rien avant A.**
+## B1. Trois composants témoins, pour l'ajustement
+**Rien avant A.** Une tige Ø12, une douille LM12UU, un roulement 608 : [liste](achats/README.md), à ouvrir à la main.
+- [ ] Tige et douille essayées dans les 4 jeux de la pièce de réglage : entrent à la main sans ballotter. Jeu choisi = ______ mm, reporté dans `jeu`
+- [ ] Le 608 entre à la main dans `bout_palier`
+
+*Trop serré :* augmenter `jeu` de 0,1. *Trop lâche :* le baisser. Puis réimprimer `bout_palier` et réessayer.
+
+## B2. Le reste des achats
+**Rien avant B1.**
 - [ ] Vis Tr8x2 : 10 tours avancent l'écrou de **20 mm**. *80 mm : c'est une avance 8, à rendre.*
 - [ ] Tige Ø12 : 11,98 à 12,00 au pied à coulisse, roule sans sauter sur une vitre
 - [ ] Douilles 12 × 21 × 30 ; bride d'écrou Ø22, 4 trous

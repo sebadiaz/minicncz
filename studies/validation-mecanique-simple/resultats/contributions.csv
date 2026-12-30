@@ -1,0 +1,91 @@
+jeu,mode,module,part_moyenne_pct,part_maxi_pct
+raide,fraisage,axe Y,19.3,26.9
+raide,fraisage,axe X,19.1,29.6
+raide,fraisage,outil (acier),18.4,24.9
+raide,fraisage,colonne,11.5,14.5
+raide,fraisage,axe Z,7.3,12.2
+raide,fraisage,planche,6.5,8.0
+raide,fraisage,berceau,6.3,7.7
+raide,fraisage,collier d'outil,5.2,7.0
+raide,fraisage,broche et brut,1.8,2.2
+raide,fraisage,support d'outil,1.6,2.4
+raide,fraisage,corps de broche,1.3,2.0
+raide,fraisage,serrage de l'outil,0.9,1.2
+raide,fraisage,joints de colonne,0.6,0.8
+raide,fraisage,articulation piece,0.1,0.1
+raide,fraisage,articulation outil,0.0,0.0
+raide,tournage,collier d'outil,18.3,19.1
+raide,tournage,axe Y,14.3,17.2
+raide,tournage,serrage de l'outil,14.2,15.0
+raide,tournage,axe Z,11.9,13.2
+raide,tournage,axe X,11.1,14.4
+raide,tournage,colonne,8.4,9.7
+raide,tournage,outil (acier),5.7,5.9
+raide,tournage,berceau,5.4,7.2
+raide,tournage,planche,3.9,4.5
+raide,tournage,support d'outil,3.8,4.1
+raide,tournage,corps de broche,1.3,2.0
+raide,tournage,broche et brut,1.2,1.8
+raide,tournage,joints de colonne,0.4,0.5
+raide,tournage,articulation piece,0.1,0.1
+raide,tournage,articulation outil,0.0,0.0
+nominal,fraisage,axe Y,24.4,30.3
+nominal,fraisage,axe X,18.6,28.9
+nominal,fraisage,outil (acier),12.0,16.7
+nominal,fraisage,colonne,11.6,13.8
+nominal,fraisage,axe Z,8.6,12.5
+nominal,fraisage,berceau,6.3,7.0
+nominal,fraisage,planche,5.6,7.1
+nominal,fraisage,collier d'outil,5.3,6.8
+nominal,fraisage,broche et brut,1.9,2.2
+nominal,fraisage,support d'outil,1.8,2.5
+nominal,fraisage,serrage de l'outil,1.4,1.9
+nominal,fraisage,joints de colonne,1.2,1.5
+nominal,fraisage,corps de broche,1.2,1.8
+nominal,fraisage,articulation piece,0.2,0.2
+nominal,fraisage,articulation outil,0.0,0.0
+nominal,tournage,collier d'outil,17.2,18.0
+nominal,tournage,axe Y,17.0,19.6
+nominal,tournage,serrage de l'outil,15.0,15.6
+nominal,tournage,axe Z,12.0,13.3
+nominal,tournage,axe X,11.6,14.5
+nominal,tournage,colonne,8.0,9.1
+nominal,tournage,berceau,5.1,6.9
+nominal,tournage,outil (acier),3.7,3.8
+nominal,tournage,support d'outil,3.6,3.9
+nominal,tournage,planche,3.5,4.0
+nominal,tournage,broche et brut,1.2,1.9
+nominal,tournage,corps de broche,1.1,1.8
+nominal,tournage,joints de colonne,0.8,1.0
+nominal,tournage,articulation piece,0.1,0.2
+nominal,tournage,articulation outil,0.1,0.1
+souple,fraisage,axe X,25.6,37.6
+souple,fraisage,axe Y,21.8,29.4
+souple,fraisage,planche,9.7,13.4
+souple,fraisage,colonne,9.6,12.4
+souple,fraisage,berceau,7.0,8.4
+souple,fraisage,axe Z,6.9,13.9
+souple,fraisage,outil (acier),5.2,7.5
+souple,fraisage,collier d'outil,4.0,5.8
+souple,fraisage,serrage de l'outil,3.0,4.2
+souple,fraisage,joints de colonne,2.2,3.2
+souple,fraisage,broche et brut,1.9,2.4
+souple,fraisage,support d'outil,1.4,2.7
+souple,fraisage,corps de broche,1.1,1.8
+souple,fraisage,articulation piece,0.4,0.6
+souple,fraisage,articulation outil,0.1,0.1
+souple,tournage,serrage de l'outil,18.3,19.1
+souple,tournage,axe Y,16.2,19.2
+souple,tournage,collier d'outil,13.9,14.6
+souple,tournage,axe X,13.0,16.1
+souple,tournage,axe Z,11.7,13.8
+souple,tournage,colonne,6.5,7.7
+souple,tournage,berceau,5.7,7.0
+souple,tournage,planche,5.4,5.9
+souple,tournage,support d'outil,3.3,3.5
+souple,tournage,joints de colonne,1.7,2.0
+souple,tournage,outil (acier),1.5,1.6
+souple,tournage,broche et brut,1.3,1.8
+souple,tournage,corps de broche,1.0,1.4
+souple,tournage,articulation piece,0.3,0.5
+souple,tournage,articulation outil,0.2,0.2

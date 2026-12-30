@@ -1,0 +1,108 @@
+scenario,critere,grandeur,valeurs,jeux,seuil,verdict,remarque,fonction
+SC02,R1,"axe seul, 5 N, sur le chariot",5.6 / 14.4 / 75.3,raide / nominal / souple,<= 50 um,FAIL,non tenu : souple,SC02
+SC02,R3,"axe seul, rotation, 5 N, sur le chariot",0.04 / 0.11 / 0.59,raide / nominal / souple,<= 0.5 mrad,FAIL,non tenu : souple,SC02
+SC02,R1,"axe seul, 5 N, au bout d'un bras de 92 mm",22.6 / 45.5 / 192.1,raide / nominal / souple,<= 50 um,FAIL,non tenu : souple,SC02
+SC02,R3,"axe seul, rotation, 5 N, au bout d'un bras de 92 mm",0.17 / 0.31 / 1.15,raide / nominal / souple,<= 0.5 mrad,FAIL,non tenu : souple,SC02
+SC03,-,fleche relative piece-outil sous le poids (compensable au reglage),47 / 100 / 409,raide / nominal / souple,"sans seuil, um",INFO,,SC03
+SC03,S1,"poids seul, von Mises, pire piece : Z/bout_moteur",0.41,nominal,<= 5 MPa,PASS,,SC03
+SC03,S1,"poids seul, traction entre couches, pire : Z/bout_moteur",0.20,nominal,<= 1.5 MPa,PASS,,SC03
+SC04,R1,"bati seul (planche, axe Y, colonne), 5 N en haut de colonne",55.2 / 88.3 / 235.3,raide / nominal / souple,<= 50 um,FAIL,"non tenu : raide, nominal, souple",SC04
+SC05,R1,"porte-piece et axe X, bp = 0, 5 N",28.7 / 44.7 / 112.7,raide / nominal / souple,<= 50 um,FAIL,non tenu : souple,SC05
+SC05,R3,"porte-piece et axe X, bp = 0, rotation",0.16 / 0.24 / 0.62,raide / nominal / souple,<= 0.5 mrad,FAIL,non tenu : souple,SC05
+SC05,R1,"porte-piece et axe X, bp = 45, 5 N",45.4 / 69.7 / 188.2,raide / nominal / souple,<= 50 um,FAIL,"non tenu : nominal, souple",SC05
+SC05,R3,"porte-piece et axe X, bp = 45, rotation",0.21 / 0.33 / 0.88,raide / nominal / souple,<= 0.5 mrad,FAIL,non tenu : souple,SC05
+SC05,R1,"porte-piece et axe X, bp = 90, 5 N",53.0 / 80.9 / 223.6,raide / nominal / souple,<= 50 um,FAIL,"non tenu : raide, nominal, souple",SC05
+SC05,R3,"porte-piece et axe X, bp = 90, rotation",0.24 / 0.36 / 0.99,raide / nominal / souple,<= 0.5 mrad,FAIL,non tenu : souple,SC05
+SC06,R1,"tete seule (fraisage), bo = -45, 5 N",33.9 / 58.7 / 236.4,raide / nominal / souple,<= 50 um,FAIL,"non tenu : nominal, souple",SC05
+SC06,R3,"tete seule (fraisage), bo = -45, rotation",1.35 / 1.38 / 1.53,raide / nominal / souple,<= 0.5 mrad,FAIL,"non tenu : raide, nominal, souple",SC05
+SC06,R1,"tete seule (tournage), bo = -45, 5 N",41.9 / 76.1 / 264.8,raide / nominal / souple,<= 50 um,FAIL,"non tenu : nominal, souple",SC05
+SC06,R3,"tete seule (tournage), bo = -45, rotation",0.47 / 0.66 / 1.49,raide / nominal / souple,<= 0.5 mrad,FAIL,"non tenu : nominal, souple",SC05
+SC06,R1,"tete seule (fraisage), bo = 0, 5 N",35.8 / 60.7 / 222.6,raide / nominal / souple,<= 50 um,FAIL,"non tenu : nominal, souple",SC05
+SC06,R3,"tete seule (fraisage), bo = 0, rotation",1.33 / 1.31 / 0.97,raide / nominal / souple,<= 0.5 mrad,FAIL,"non tenu : raide, nominal, souple",SC05
+SC06,R1,"tete seule (tournage), bo = 0, 5 N",37.1 / 63.1 / 199.5,raide / nominal / souple,<= 50 um,FAIL,"non tenu : nominal, souple",SC05
+SC06,R3,"tete seule (tournage), bo = 0, rotation",0.45 / 0.60 / 0.96,raide / nominal / souple,<= 0.5 mrad,FAIL,"non tenu : nominal, souple",SC05
+SC06,R1,"tete seule (fraisage), bo = 45, 5 N",33.9 / 58.7 / 236.5,raide / nominal / souple,<= 50 um,FAIL,"non tenu : nominal, souple",SC05
+SC06,R3,"tete seule (fraisage), bo = 45, rotation",1.35 / 1.38 / 1.52,raide / nominal / souple,<= 0.5 mrad,FAIL,"non tenu : raide, nominal, souple",SC05
+SC06,R1,"tete seule (tournage), bo = 45, 5 N",38.6 / 68.1 / 224.8,raide / nominal / souple,<= 50 um,FAIL,"non tenu : nominal, souple",SC05
+SC06,R3,"tete seule (tournage), bo = 45, rotation",0.47 / 0.67 / 1.49,raide / nominal / souple,<= 0.5 mrad,FAIL,"non tenu : nominal, souple",SC05
+SC07,-,"douille la plus chargee, 20 N et poids",96,nominal,charge dynamique annoncee 412 a 510 N (extraits contradictoires),INFO,les tiges et douilles ne manquent pas de resistance,REACTIONS
+SC07,Q1,equilibre des 1101 calculs,1.3e-06,tous,<= 0.1 %,PASS,,SC07
+SC07,R1,"fraisage, poses utiles, 5 N, pire direction",106 / 162 / 384,raide / nominal / souple,<= 50 um,FAIL,"non tenu : raide, nominal, souple",SC07
+SC07,R2,"fraisage, poses utiles, 5 N, pire direction",106 / 162 / 384,raide / nominal / souple,<= 12.5 um,FAIL,"non tenu : raide, nominal, souple",SC07
+SC07,R1,"fraisage, poses utiles, 10 N, pire direction",213 / 323 / 769,raide / nominal / souple,<= 50 um,FAIL,"non tenu : raide, nominal, souple",SC07
+SC07,R2,"fraisage, poses utiles, 10 N, pire direction",213 / 323 / 769,raide / nominal / souple,<= 12.5 um,FAIL,"non tenu : raide, nominal, souple",SC07
+SC07,R1,"fraisage, poses utiles, 20 N, pire direction",425 / 646 / 1538,raide / nominal / souple,<= 50 um,FAIL,"non tenu : raide, nominal, souple",SC07
+SC07,R2,"fraisage, poses utiles, 20 N, pire direction",425 / 646 / 1538,raide / nominal / souple,<= 12.5 um,FAIL,"non tenu : raide, nominal, souple",SC07
+SC07,R3,"fraisage, poses utiles, 5 N, rotation",1.32 / 1.40 / 1.93,raide / nominal / souple,<= 0.5 mrad,FAIL,"non tenu : raide, nominal, souple",SC07
+SC07,R1,"fraisage, extremites des courses, 5 N, pire direction",111 / 168 / 405,raide / nominal / souple,<= 50 um,FAIL,"non tenu : raide, nominal, souple",SC07
+SC07,R1,"fraisage, extremites des courses, 10 N, pire direction",221 / 336 / 810,raide / nominal / souple,<= 50 um,FAIL,"non tenu : raide, nominal, souple",SC07
+SC07,R1,"fraisage, extremites des courses, 20 N, pire direction",442 / 672 / 1619,raide / nominal / souple,<= 50 um,FAIL,"non tenu : raide, nominal, souple",SC07
+SC07,R3,"fraisage, extremites des courses, 5 N, rotation",1.41 / 1.52 / 2.10,raide / nominal / souple,<= 0.5 mrad,FAIL,"non tenu : raide, nominal, souple",SC07
+SC07,R1,"tournage, poses utiles, 5 N, pire direction",75 / 118 / 282,raide / nominal / souple,<= 50 um,FAIL,"non tenu : raide, nominal, souple",SC07
+SC07,R2,"tournage, poses utiles, 5 N, pire direction",75 / 118 / 282,raide / nominal / souple,<= 12.5 um,FAIL,"non tenu : raide, nominal, souple",SC07
+SC07,R1,"tournage, poses utiles, 10 N, pire direction",151 / 236 / 563,raide / nominal / souple,<= 50 um,FAIL,"non tenu : raide, nominal, souple",SC07
+SC07,R2,"tournage, poses utiles, 10 N, pire direction",151 / 236 / 563,raide / nominal / souple,<= 12.5 um,FAIL,"non tenu : raide, nominal, souple",SC07
+SC07,R1,"tournage, poses utiles, 20 N, pire direction",302 / 472 / 1126,raide / nominal / souple,<= 50 um,FAIL,"non tenu : raide, nominal, souple",SC07
+SC07,R2,"tournage, poses utiles, 20 N, pire direction",302 / 472 / 1126,raide / nominal / souple,<= 12.5 um,FAIL,"non tenu : raide, nominal, souple",SC07
+SC07,R3,"tournage, poses utiles, 5 N, rotation",0.45 / 0.66 / 1.46,raide / nominal / souple,<= 0.5 mrad,FAIL,"non tenu : nominal, souple",SC07
+SC07,R1,"tournage, extremites des courses, 5 N, pire direction",99 / 157 / 373,raide / nominal / souple,<= 50 um,FAIL,"non tenu : raide, nominal, souple",SC07
+SC07,R1,"tournage, extremites des courses, 10 N, pire direction",198 / 314 / 746,raide / nominal / souple,<= 50 um,FAIL,"non tenu : raide, nominal, souple",SC07
+SC07,R1,"tournage, extremites des courses, 20 N, pire direction",397 / 628 / 1492,raide / nominal / souple,<= 50 um,FAIL,"non tenu : raide, nominal, souple",SC07
+SC07,R3,"tournage, extremites des courses, 5 N, rotation",0.59 / 0.89 / 2.04,raide / nominal / souple,<= 0.5 mrad,FAIL,"non tenu : raide, nominal, souple",SC07
+SC07,S2,"20 N et poids, von Mises, pire piece : porte_barreau",1.38,nominal,<= 15 MPa,PASS,,SC07S
+SC07,S2,"20 N et poids, traction entre couches, pire : porte_barreau",0.48,nominal,<= 4 MPa,PASS,,SC07S
+SC08,couple,"molette Z, monter la tete de 4,5 kg",0.12 / 0.06 / 0.04,raide / nominal / souple,<= 0.5 N.m,PASS,"0,1 N.m = 5 N au bord de la molette",SC08
+SC08,couple,"molette Z, idem avec 20 N",0.14 / 0.08 / 0.05,raide / nominal / souple,<= 0.5 N.m,PASS,,SC08
+SC09,M2,"inversion de +5 a -5 N, poids compris (fraisage)",0.0 / 97.0 / 294.9,raide / nominal / souple,<= 50 um,FAIL,"non tenu : nominal, souple; part des douilles calees par le poids : 50 % (nominal)",SC09
+SC09,M2,"inversion de +5 a -5 N, poids compris (tournage)",0.0 / 122.9 / 387.0,raide / nominal / souple,<= 50 um,FAIL,"non tenu : nominal, souple; part des douilles calees par le poids : 17 % (nominal)",SC09
+SC09,M2,"inversion de +20 a -20 N, poids compris (fraisage)",0.0 / 276.8 / 676.5,raide / nominal / souple,<= 50 um,FAIL,"non tenu : nominal, souple; part des douilles calees par le poids : 0 % (nominal)",SC09
+SC09,M2,"inversion de +20 a -20 N, poids compris (tournage)",0.0 / 282.1 / 757.3,raide / nominal / souple,<= 50 um,FAIL,"non tenu : nominal, souple; part des douilles calees par le poids : 0 % (nominal)",SC09
+SC09,M2,pire empilement des jeux des 12 douilles (fraisage),0.0 / 198.6 / 546.2,raide / nominal / souple,<= 50 um,FAIL,"non tenu : nominal, souple; borne haute : tous les jeux s'ajoutent ; le poids en rattrape une partie",SC09
+SC09,M2,pire empilement des jeux des 12 douilles (tournage),0.0 / 188.2 / 498.0,raide / nominal / souple,<= 50 um,FAIL,"non tenu : nominal, souple; borne haute : tous les jeux s'ajoutent ; le poids en rattrape une partie",SC09
+SC09,M2,"inversion : precharge des 2 ressorts de l'ecrou, a comparer a 20 N",32 / 24 / 16,raide / nominal / souple,>= 20 N,FAIL,"non tenu : souple; sous 20 N, l'ecrou decolle avec les ressorts faibles : jeu du filet (0,05 a 0,2 mm, hypothese)",SC09
+SC10,M1,frottement minimal qui retient la tete sans main ni frein,0.088,calcul,<= 0.025 ,FAIL,"non tenu : calcul; la vis se devisse seule si le frottement descend sous cette valeur : filet gras, vibration. X et Y : pas de charge permanente",SC10
+SC11,glissement,"outil : M8 a 500 N et deux M5 a 300 N, reste apres tassement 100 / 70 / 30 %",6.0 / 3.0 / 0.8,raide / nominal / souple,>= 1 x le couple de 20 N,FAIL,non tenu : souple,SC11
+SC11,glissement,"piece : idem deux cotes, moins l'effort qui plie les joues du berceau",3.1 / 1.6 / 0.4,raide / nominal / souple,>= 1 x le couple de 20 N,FAIL,non tenu : souple,SC11
+SC11,R1,goupille d'indexage seule : jeu d'angle ramene au bout du barreau,0.0 / 128.8 / 257.6,raide / nominal / souple,<= 50 um,FAIL,"non tenu : nominal, souple; si les vis glissent, la goupille retient mais avec ce jeu",SC11
+SC12,R1,"tiges seulement posees dans leurs bouts, le reste nominal",111.9 / 132.7,nominal / souple,<= 50 um,FAIL,"non tenu : nominal, souple",SC12
+SC12,R1,joints rugueux : 5 % de la face porte,111.9 / 128.4,nominal / souple,<= 50 um,FAIL,"non tenu : nominal, souple",SC12
+SC12,R1,articulations qui ne portent qu'autour de la vis M8,111.9 / 131.6,nominal / souple,<= 50 um,FAIL,"non tenu : nominal, souple",SC12
+SC13,A1,20 N lateraux et poids : precharge restante du tirant le plus soulage,92 / 86 / 48,raide / nominal / souple,>= 50 %,FAIL,non tenu : souple; traction par tirant 64 / 68 / 78 N ; precharge 800 / 500 / 150 N,SC13
+SC14,R1,douilles laches dans la fente (M4 desserrees),111.9 / 198.8,nominal / souple,<= 50 um,FAIL,"non tenu : nominal, souple",SC12
+SC14,A1,precharge au-dessous de laquelle un joint de colonne s'ouvre a moitie,129 / 135 / 155,raide / nominal / souple,N par tirant,INFO,a controler au serrage et apres 7 jours,SC13
+SC15,R1,"machine entiere en PLA, 5 N",75 / 112 / 256,raide / nominal / souple,<= 50 um,FAIL,"non tenu : raide, nominal, souple",SC12
+SC15,R1,"machine entiere en PETG, 5 N",100 / 149 / 338,raide / nominal / souple,<= 50 um,FAIL,"non tenu : raide, nominal, souple",SC12
+SC15,R1,"machine entiere en ABS, 5 N",94 / 143 / 317,raide / nominal / souple,<= 50 um,FAIL,"non tenu : raide, nominal, souple",SC12
+SC16,D1,"modes dans la plage 0,7 a 1,4 x l'excitation : mini-perceuse, 5000 a 20000 tr/min, 1x",20 / 22 / 27,raide / nominal / souple,<= 0 mode,FAIL,"non tenu : raide, nominal, souple",SC16
+SC16,D1,"modes dans la plage 0,7 a 1,4 x l'excitation : broche a 300 tr/min, 1x",0 / 0 / 0,raide / nominal / souple,<= 0 mode,PASS,,SC16
+SC16,-,premier mode propre,20.2 / 15.9 / 9.4,raide / nominal / souple,Hz,INFO,"vitesse de broche qui reste sous 0,7 x ce mode : 848 / 666 / 397 tr/min",SC16
+SC17,T1,"vis ou ecrou Z rompu, tete de 4,5 kg, chute de 1 mm, deux butees : descente",2.0 / 2.4 / 3.5,raide / nominal / souple,<= 5 mm,PASS,,SC17
+SC17,T2,"vis ou ecrou Z rompu, tete de 4,5 kg, chute de 1 mm, deux butees : acier de la chaine",56 / 48 / 40,raide / nominal / souple,<= 157 MPa,PASS,,SC17
+SC17,T2,"vis ou ecrou Z rompu, tete de 4,5 kg, chute de 1 mm, deux butees : plastique, von Mises",1.5,nominal,<= 15 MPa,PASS,,SC17
+SC17,T2,"vis ou ecrou Z rompu, tete de 4,5 kg, chute de 1 mm, deux butees : plastique, entre couches",0.8,nominal,<= 4 MPa,PASS,,SC17
+SC17,T1,"vis ou ecrou Z rompu, tete de 4,5 kg, chute de 1 mm, butee droite seule (gauche oubliee) : descente",2.5 / 3.1 / 4.8,raide / nominal / souple,<= 5 mm,PASS,,SC17
+SC17,T2,"vis ou ecrou Z rompu, tete de 4,5 kg, chute de 1 mm, butee droite seule (gauche oubliee) : acier de la chaine",61 / 55 / 49,raide / nominal / souple,<= 157 MPa,PASS,,SC17
+SC17,T2,"vis ou ecrou Z rompu, tete de 4,5 kg, chute de 1 mm, butee droite seule (gauche oubliee) : plastique, von Mises",4.8,nominal,<= 15 MPa,PASS,,SC17
+SC17,T2,"vis ou ecrou Z rompu, tete de 4,5 kg, chute de 1 mm, butee droite seule (gauche oubliee) : plastique, entre couches",2.4,nominal,<= 4 MPa,PASS,,SC17
+SC17,T1,"ecrous de butee oublies, ou colonne / support d'outil / chariot Y casses",chute libre,-,<= 5 mm,FAIL,la chaine passe toute par ces pieces imprimees : aucune seconde voie,SC17
+SC18,T1,"bout ou chariot Z casse, tete de 4,5 kg, chute de 1 mm, deux butees : descente",2.2 / 2.6 / 3.8,raide / nominal / souple,<= 5 mm,PASS,,SC17
+SC18,T2,"bout ou chariot Z casse, tete de 4,5 kg, chute de 1 mm, deux butees : acier de la chaine",59 / 55 / 50,raide / nominal / souple,<= 157 MPa,PASS,,SC17
+SC18,T2,"bout ou chariot Z casse, tete de 4,5 kg, chute de 1 mm, deux butees : plastique, von Mises",3.3,nominal,<= 15 MPa,PASS,,SC17
+SC18,T2,"bout ou chariot Z casse, tete de 4,5 kg, chute de 1 mm, deux butees : plastique, entre couches",2.5,nominal,<= 4 MPa,PASS,,SC17
+SC18,T1,"bout ou chariot Z casse, tete de 4,5 kg, chute de 1 mm, butee droite seule (gauche oubliee) : descente",3.1 / 3.8 / 5.3,raide / nominal / souple,<= 5 mm,FAIL,non tenu : souple,SC17
+SC18,T2,"bout ou chariot Z casse, tete de 4,5 kg, chute de 1 mm, butee droite seule (gauche oubliee) : acier de la chaine",123 / 117 / 109,raide / nominal / souple,<= 157 MPa,PASS,,SC17
+SC18,T2,"bout ou chariot Z casse, tete de 4,5 kg, chute de 1 mm, butee droite seule (gauche oubliee) : plastique, von Mises",2.6,nominal,<= 15 MPa,PASS,,SC17
+SC18,T2,"bout ou chariot Z casse, tete de 4,5 kg, chute de 1 mm, butee droite seule (gauche oubliee) : plastique, entre couches",2.0,nominal,<= 4 MPa,PASS,,SC17
+SC19,T2,"collier casse : cable du porte-barreau, vis a droite / a gauche",301 / 345,droite / gauche,<= 313.333 N,FAIL,"non tenu : gauche; rupture 940 N, fiche ; serre-cables non verifies",SC19
+SC19,T2,collier casse : corniere D / montant E sous ce cable,211 / 185,D / E,<= 157 MPa,FAIL,"non tenu : D, E",SC19
+SC19,T2,"collier casse : cable de la mini-perceuse, mou 3 mm",756,calcul,<= 313.333 N,FAIL,non tenu : calcul; ce cable n'est PAS une protection,SC19
+SC19,T2,porte-barreau fendu ou ses vis desserrees : barreau seul,aucune retenue,-,retenu,FAIL,50 g,SC19
+SC20,S1,fermer 1 mm de vide par cote entre berceau et corps de broche : von Mises,7.7 / 5.0 / 2.3,raide / nominal / souple,<= 5 MPa,FAIL,non tenu : raide; effort par vis M8 : 159 / 98 / 36 N,SC20
+SC20,S1,"idem, traction entre couches",7.2 / 4.5 / 1.4,raide / nominal / souple,<= 1.5 MPa,FAIL,"non tenu : raide, nominal",SC20
+SC20,S1,"4 M4 x 35 des douilles, tete Ø7 sans rondelle, trou 4,4 : pression sous la tete, serrage leger de 0.3 N.m",16.1,calcul,<= 5 MPa,FAIL,"non tenu : calcul; 5 MPa atteints a 0.09 N.m ; pression moyenne, a comparer au seuil de fluage",SC20
+SC20,S1,"4 M8 des tirants, ecrou dans son logement (chariot Y) : pression sous la tete, serrage leger de 0.8 N.m",5.7,calcul,<= 5 MPa,FAIL,"non tenu : calcul; 5 MPa atteints a 0.70 N.m ; pression moyenne, a comparer au seuil de fluage",SC20
+SC20,S1,"4 M8 du berceau, tete Ø13, trou 8,6 : pression sous la tete, serrage leger de 0.8 N.m",6.7,calcul,<= 5 MPa,FAIL,"non tenu : calcul; 5 MPa atteints a 0.60 N.m ; pression moyenne, a comparer au seuil de fluage",SC20
+SC20,S1,"M8 du pivot de la piece, rondelle Ø16 : pression sous la tete, serrage leger de 0.8 N.m",3.4,calcul,<= 5 MPa,PASS,"5 MPa atteints a 1.17 N.m ; pression moyenne, a comparer au seuil de fluage",SC20
+SC20,S1,"2 M5 du collier d'outil, tete Ø8,5, trou 5,4 : pression sous la tete, serrage leger de 0.5 N.m",14.8,calcul,<= 5 MPa,FAIL,"non tenu : calcul; 5 MPa atteints a 0.17 N.m ; pression moyenne, a comparer au seuil de fluage",SC20
+SC20,S1,"6 vis a bois par axe, tete Ø9 : pression sous la tete, serrage leger de 0.5 N.m",11.8,calcul,<= 5 MPa,FAIL,"non tenu : calcul; 5 MPa atteints a 0.21 N.m ; pression moyenne, a comparer au seuil de fluage",SC20
+SC20,S1,"4 M3 de l'ecrou laiton, bride metal, filets dans le plastique (12 mm) : pression sous la tete, serrage leger de 0.15 N.m",5.1,calcul,<= 5 MPa,FAIL,"non tenu : calcul; 5 MPa atteints a 0.15 N.m ; pression moyenne, a comparer au seuil de fluage",SC20

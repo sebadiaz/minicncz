@@ -11,7 +11,7 @@ import sys
 from pathlib import Path
 FICHE = Path(__file__).resolve().parent/"fiche.csv"
 COL = ["essai", "position_mm", "repetition", "condition", "lecture_um", "remarque"]
-SEUIL = dict(jeu=50, repetabilite=50, deplacement=50, equerrage=100, rectitude=100, rigidite=60, retour=20)
+SEUIL = dict(jeu=50, jeu_dispersion=50, repetabilite=50, deplacement=50, equerrage=100, rectitude=100, rigidite=60, retour=20)
 U = 10          # um, un pas du comparateur 0,01 mm : jamais mieux que cela
 CHARGES = (0, 500, 1000, 2000, 1000, 500, 0)      # grammes, bras de 100 mm
 
@@ -29,7 +29,9 @@ def plan():
 def calcule(R):
     v = lambda e, **k: [r["lecture_um"] for r in R if r["essai"] == e and all(str(r[a]) == str(b) for a, b in k.items())]
     pente = lambda x, y: (sum((a-st.mean(x))*(b-st.mean(y)) for a, b in zip(x, y))/sum((a-st.mean(x))**2 for a in x))
-    d = {"jeu": max(abs(st.mean(v("jeu", position_mm=p, condition="vers+"))-st.mean(v("jeu", position_mm=p, condition="vers-"))) for p in (20, 58, 97))}
+    # jamais de moyenne ici : une seule inversion ratee doit se voir. Pire paire (meme position, meme repetition), puis etendue des paires a une position
+    paires = {p: [v("jeu", position_mm=p, repetition=r, condition="vers+")[0]-v("jeu", position_mm=p, repetition=r, condition="vers-")[0] for r in range(1, 6)] for p in (20, 58, 97)}
+    d = {"jeu": max(abs(e) for L in paires.values() for e in L), "jeu_dispersion": max(max(L)-min(L) for L in paires.values())}
     t = v("repetabilite")
     d["repetabilite"] = max(t)-min(t)
     # ecart entre deplacement lu et 2 mm par tour, depuis le premier point de chaque serie
@@ -68,10 +70,12 @@ def lire(p):
     return R, vide
 
 
-def synthese(jeu=20, raide=20, pas=5):
+def synthese(jeu=20, raide=20, pas=5, inversions=None):
     R = []
     for e, p, n, c in plan():
         x = {"jeu": jeu if c == "vers+" else 0, "repetabilite": n % 3*5, "rectitude": 0.4*p, "equerrage": p*(0.5 if n == 1 else 0.1)}.get(e, 0)
+        if e == "jeu" and inversions and p == 58:                    # cinq ecarts imposes a une seule position
+            x = inversions[n-1] if c == "vers+" else 0
         if e == "deplacement":
             x = 2000*(n-1)+pas*(n-1)
         if e == "rigidite":
@@ -87,6 +91,14 @@ def main():
         assert abs(d["jeu"]-20) < 1e-6 and abs(d["rigidite"]-20) < 1e-6 and d["rectitude"] < 1e-6 and abs(d["equerrage"]-20/60*50*1.2/1) < 1e-6, d
         assert verdict(d) == 0 and verdict(calcule(synthese(jeu=120))) == 1 and verdict(calcule(synthese(raide=200))) == 1 and verdict(calcule(synthese(pas=40))) == 1
         assert abs(d["deplacement"]-20) < 1e-6
+        # une inversion a 150 um parmi quatre a zero : la moyenne (30 um) la cachait
+        for cas in ([150, 0, 0, 0, 0], [0, 0, -150, 0, 0]):
+            d = calcule(synthese(jeu=0, inversions=cas))
+            assert d["jeu"] == 150 and d["jeu_dispersion"] == 150 and verdict(d) == 1, d
+        d = calcule(synthese(jeu=0, inversions=[35, -35, 35, -35, 0]))     # chaque paire est bonne, la dispersion non
+        assert d["jeu"] == 35 and d["jeu_dispersion"] == 70 and verdict(d) == 1, d
+        d = calcule(synthese(jeu=0, inversions=[30, 32, 28, 30, 31]))
+        assert verdict(d) == 0, d
         print("autotest PASS (donnees synthetiques)")
         return 0
     if a[0] == "--vide":

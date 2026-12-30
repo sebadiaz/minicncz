@@ -23,7 +23,7 @@ de 200 × 30 × 5 à 10 mm percé de deux trous Ø8,5 à 30 mm d'écart, 2 vis M
 ## Mesures : remplir [fiche.csv](fiche.csv), en µm. Position 0 = chariot contre le bout moteur, puis 1 tour = 2 mm
 | Essai | Geste | Résultat |
 |---|---|---|
-| jeu | palpeur contre la face avant du chariot. Arriver à 20, 58 et 97 mm **en tournant dans un sens**, lire ; dépasser de 4 mm, revenir au même repère de molette, lire ; 5 fois | écart entre les deux sens |
+| jeu | palpeur contre la face avant du chariot. Arriver à 20, 58 et 97 mm **en tournant dans un sens**, lire ; dépasser de 4 mm, revenir au même repère de molette, lire ; 5 fois | **pire** écart entre les deux sens, sans moyenne ; et dispersion des 5 écarts |
 | répétabilité | reculer de 10 mm, revenir à 58 mm par le même sens, 10 fois | étendue |
 | déplacement | comparateur contre le chariot, à 10, 50 et 90 mm : avancer d'exactement 1, 2, 3 puis 4 tours, **toujours dans le même sens**, lire à chaque tour | écart à 2 mm par tour |
 | rectitude | équerre posée à plat, grand bord le long de la course ; palper ce bord tous les 10 mm | écart à la droite. Contient le défaut de l'équerre |
@@ -33,7 +33,7 @@ de 200 × 30 × 5 à 10 mm percé de deux trous Ø8,5 à 30 mm d'écart, 2 vis M
 Équerrage : sur un seul axe, on contrôle la face du chariot par rapport à la course. L'équerrage X/Y/Z demande les trois axes.
 
 ## Résultat
-`python3 banc/analyse.py banc/fiche.csv` donne PASS, FAIL ou INDÉTERMINÉ. Seuils **proposés**, pour décider si l'on imprime la suite : jeu 50, répétabilité 50, déplacement 50, rectitude 100,
+`python3 banc/analyse.py banc/fiche.csv` donne PASS, FAIL ou INDÉTERMINÉ. Seuils **proposés**, pour décider si l'on imprime la suite : jeu 50 (pire des 15 paires), dispersion du jeu 50, répétabilité 50, déplacement 50, rectitude 100,
 équerrage 100 (pour 100 mm), rigidité 60, retour 20 µm. Le calcul attend 10 à 50 µm en rigidité : un comparateur à 10 µm dit « bon ou mauvais », pas la valeur exacte.
 **Un PASS ne démontre ni ±0,2 mm sur une pièce, ni l'aptitude à usiner.**
 
