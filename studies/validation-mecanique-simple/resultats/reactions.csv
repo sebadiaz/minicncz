@@ -1,17 +1,17 @@
 mode,pose,charge,liaison,nombre,effort_axial_mini_N,effort_axial_maxi_N,effort_transversal_maxi_N,moment_maxi_N.mm
-fraisage,px=-90 py=0 pz=215 bp=0 bo=0,poids seul,appui de la planche,12,-21.8,-4.5,30.0,1654
-fraisage,px=-90 py=0 pz=215 bp=0 bo=0,poids seul,X/bouts de tige,4,-2.2,2.2,8.1,360
-fraisage,px=-90 py=0 pz=215 bp=0 bo=0,poids seul,X/douilles,4,-0.0,-0.0,7.3,15
-fraisage,px=-90 py=0 pz=215 bp=0 bo=0,poids seul,"X/vis, ecrou, butee",1,-0.0,-0.0,0.0,0
-fraisage,px=-90 py=0 pz=215 bp=0 bo=0,poids seul,X/pieds sur planche,6,-16.3,7.0,3.4,63
-fraisage,px=-90 py=0 pz=215 bp=0 bo=0,poids seul,joint berceau,8,-4.4,-0.3,1.1,5
-fraisage,px=-90 py=0 pz=215 bp=0 bo=0,poids seul,articulation berceau,2,-0.2,0.2,5.7,111
-fraisage,px=-90 py=0 pz=215 bp=0 bo=0,poids seul,roulements broche,2,-0.0,-0.0,11.8,0
-fraisage,px=-90 py=0 pz=215 bp=0 bo=0,poids seul,Y/bouts de tige,4,-7.0,7.0,29.9,301
-fraisage,px=-90 py=0 pz=215 bp=0 bo=0,poids seul,Y/douilles,4,-0.0,-0.0,47.6,115
+fraisage,px=-90 py=0 pz=215 bp=0 bo=0,poids seul,appui de la planche,12,-31.3,0.8,5.5,58
+fraisage,px=-90 py=0 pz=215 bp=0 bo=0,poids seul,X/bouts de tige,4,-4.6,4.6,7.5,294
+fraisage,px=-90 py=0 pz=215 bp=0 bo=0,poids seul,X/douilles,4,0.0,0.0,6.8,14
+fraisage,px=-90 py=0 pz=215 bp=0 bo=0,poids seul,"X/vis, ecrou, butee",1,0.0,0.0,0.0,0
+fraisage,px=-90 py=0 pz=215 bp=0 bo=0,poids seul,X/pieds sur planche,6,-12.5,3.8,4.7,18
+fraisage,px=-90 py=0 pz=215 bp=0 bo=0,poids seul,joint berceau,8,-3.5,-0.4,1.4,9
+fraisage,px=-90 py=0 pz=215 bp=0 bo=0,poids seul,articulation berceau,2,-0.3,0.3,5.6,111
+fraisage,px=-90 py=0 pz=215 bp=0 bo=0,poids seul,roulements broche,2,-0.0,0.0,11.8,0
+fraisage,px=-90 py=0 pz=215 bp=0 bo=0,poids seul,Y/bouts de tige,4,-6.8,6.8,30.1,234
+fraisage,px=-90 py=0 pz=215 bp=0 bo=0,poids seul,Y/douilles,4,-0.0,-0.0,47.3,114
 fraisage,px=-90 py=0 pz=215 bp=0 bo=0,poids seul,"Y/vis, ecrou, butee",1,0.0,0.0,0.0,0
-fraisage,px=-90 py=0 pz=215 bp=0 bo=0,poids seul,Y/pieds sur planche,6,-31.0,2.5,8.4,23
-fraisage,px=-90 py=0 pz=215 bp=0 bo=0,poids seul,joint chariot Y / colonne,4,-40.7,11.7,6.7,131
+fraisage,px=-90 py=0 pz=215 bp=0 bo=0,poids seul,Y/pieds sur planche,6,-30.8,1.2,8.0,29
+fraisage,px=-90 py=0 pz=215 bp=0 bo=0,poids seul,joint chariot Y / colonne,4,-40.6,11.6,6.7,130
 fraisage,px=-90 py=0 pz=215 bp=0 bo=0,poids seul,joint entre troncons,4,-16.5,2.2,2.9,69
 fraisage,px=-90 py=0 pz=215 bp=0 bo=0,poids seul,Z/bouts de tige,4,-10.5,12.1,4.4,242
 fraisage,px=-90 py=0 pz=215 bp=0 bo=0,poids seul,Z/douilles,4,0.0,0.0,10.3,36
@@ -20,85 +20,85 @@ fraisage,px=-90 py=0 pz=215 bp=0 bo=0,poids seul,Z/pieds sur colonne,6,-5.8,4.2,
 fraisage,px=-90 py=0 pz=215 bp=0 bo=0,poids seul,joint support d'outil,4,-5.4,5.4,7.3,30
 fraisage,px=-90 py=0 pz=215 bp=0 bo=0,poids seul,articulation outil,1,-0.0,-0.0,8.7,404
 fraisage,px=-90 py=0 pz=215 bp=0 bo=0,poids seul,serrage outil,2,-7.3,-6.9,0.0,2
-fraisage,px=-90 py=0 pz=215 bp=0 bo=0,poids seul,"TOTAL sur la table (x, y, z)",,0.00,0.00,112.88,
-fraisage,px=-90 py=0 pz=215 bp=0 bo=0,poids et +20 N en x,appui de la planche,12,-20.0,-4.2,25.8,1750
-fraisage,px=-90 py=0 pz=215 bp=0 bo=0,poids et +20 N en x,X/bouts de tige,4,-6.1,6.1,13.7,284
-fraisage,px=-90 py=0 pz=215 bp=0 bo=0,poids et +20 N en x,X/douilles,4,-0.0,-0.0,24.9,57
+fraisage,px=-90 py=0 pz=215 bp=0 bo=0,poids seul,"TOTAL sur la table (x, y, z)",,-0.00,0.00,112.88,
+fraisage,px=-90 py=0 pz=215 bp=0 bo=0,poids et +20 N en x,appui de la planche,12,-79.9,18.2,15.9,68
+fraisage,px=-90 py=0 pz=215 bp=0 bo=0,poids et +20 N en x,X/bouts de tige,4,-1.5,1.5,12.8,182
+fraisage,px=-90 py=0 pz=215 bp=0 bo=0,poids et +20 N en x,X/douilles,4,-0.0,-0.0,23.9,58
 fraisage,px=-90 py=0 pz=215 bp=0 bo=0,poids et +20 N en x,"X/vis, ecrou, butee",1,-20.0,-20.0,0.0,0
-fraisage,px=-90 py=0 pz=215 bp=0 bo=0,poids et +20 N en x,X/pieds sur planche,6,-17.3,3.3,7.3,75
-fraisage,px=-90 py=0 pz=215 bp=0 bo=0,poids et +20 N en x,joint berceau,8,-15.0,9.7,5.0,22
-fraisage,px=-90 py=0 pz=215 bp=0 bo=0,poids et +20 N en x,articulation berceau,2,-0.1,0.1,11.5,152
+fraisage,px=-90 py=0 pz=215 bp=0 bo=0,poids et +20 N en x,X/pieds sur planche,6,-11.7,0.9,5.2,8
+fraisage,px=-90 py=0 pz=215 bp=0 bo=0,poids et +20 N en x,joint berceau,8,-11.7,7.2,6.5,35
+fraisage,px=-90 py=0 pz=215 bp=0 bo=0,poids et +20 N en x,articulation berceau,2,-0.3,0.3,11.5,156
 fraisage,px=-90 py=0 pz=215 bp=0 bo=0,poids et +20 N en x,roulements broche,2,-20.0,-0.0,11.8,0
-fraisage,px=-90 py=0 pz=215 bp=0 bo=0,poids et +20 N en x,Y/bouts de tige,4,-16.7,16.7,59.0,1075
-fraisage,px=-90 py=0 pz=215 bp=0 bo=0,poids et +20 N en x,Y/douilles,4,-0.0,-0.0,83.0,164
+fraisage,px=-90 py=0 pz=215 bp=0 bo=0,poids et +20 N en x,Y/bouts de tige,4,-16.5,16.5,59.7,1010
+fraisage,px=-90 py=0 pz=215 bp=0 bo=0,poids et +20 N en x,Y/douilles,4,-0.0,-0.0,83.3,165
 fraisage,px=-90 py=0 pz=215 bp=0 bo=0,poids et +20 N en x,"Y/vis, ecrou, butee",1,0.0,0.0,0.0,0
-fraisage,px=-90 py=0 pz=215 bp=0 bo=0,poids et +20 N en x,Y/pieds sur planche,6,-78.9,18.2,20.8,131
-fraisage,px=-90 py=0 pz=215 bp=0 bo=0,poids et +20 N en x,joint chariot Y / colonne,4,-81.6,34.7,36.3,266
+fraisage,px=-90 py=0 pz=215 bp=0 bo=0,poids et +20 N en x,Y/pieds sur planche,6,-80.9,19.3,21.4,129
+fraisage,px=-90 py=0 pz=215 bp=0 bo=0,poids et +20 N en x,joint chariot Y / colonne,4,-81.7,34.6,36.3,266
 fraisage,px=-90 py=0 pz=215 bp=0 bo=0,poids et +20 N en x,joint entre troncons,4,-18.4,6.1,12.9,102
-fraisage,px=-90 py=0 pz=215 bp=0 bo=0,poids et +20 N en x,Z/bouts de tige,4,-16.8,18.3,21.4,790
+fraisage,px=-90 py=0 pz=215 bp=0 bo=0,poids et +20 N en x,Z/bouts de tige,4,-16.8,18.3,21.5,790
 fraisage,px=-90 py=0 pz=215 bp=0 bo=0,poids et +20 N en x,Z/douilles,4,0.0,0.0,28.2,80
 fraisage,px=-90 py=0 pz=215 bp=0 bo=0,poids et +20 N en x,"Z/vis, ecrou, butee",1,23.4,23.4,0.0,0
 fraisage,px=-90 py=0 pz=215 bp=0 bo=0,poids et +20 N en x,Z/pieds sur colonne,6,-24.9,33.3,30.5,122
 fraisage,px=-90 py=0 pz=215 bp=0 bo=0,poids et +20 N en x,joint support d'outil,4,-37.8,27.0,15.0,85
-fraisage,px=-90 py=0 pz=215 bp=0 bo=0,poids et +20 N en x,articulation outil,1,0.0,0.0,21.8,1419
+fraisage,px=-90 py=0 pz=215 bp=0 bo=0,poids et +20 N en x,articulation outil,1,-0.0,-0.0,21.8,1419
 fraisage,px=-90 py=0 pz=215 bp=0 bo=0,poids et +20 N en x,serrage outil,2,-7.3,-6.9,20.0,960
 fraisage,px=-90 py=0 pz=215 bp=0 bo=0,poids et +20 N en x,"TOTAL sur la table (x, y, z)",,0.00,0.00,112.88,
-fraisage,px=-90 py=0 pz=215 bp=0 bo=0,poids et -20 N en x,appui de la planche,12,-23.9,-3.9,34.2,1854
-fraisage,px=-90 py=0 pz=215 bp=0 bo=0,poids et -20 N en x,X/bouts de tige,4,-8.8,8.8,8.9,458
-fraisage,px=-90 py=0 pz=215 bp=0 bo=0,poids et -20 N en x,X/douilles,4,0.0,0.0,28.0,73
+fraisage,px=-90 py=0 pz=215 bp=0 bo=0,poids et -20 N en x,appui de la planche,12,-80.8,18.3,15.6,70
+fraisage,px=-90 py=0 pz=215 bp=0 bo=0,poids et -20 N en x,X/bouts de tige,4,-10.7,10.7,9.0,424
+fraisage,px=-90 py=0 pz=215 bp=0 bo=0,poids et -20 N en x,X/douilles,4,0.0,0.0,27.9,75
 fraisage,px=-90 py=0 pz=215 bp=0 bo=0,poids et -20 N en x,"X/vis, ecrou, butee",1,20.0,20.0,0.0,0
-fraisage,px=-90 py=0 pz=215 bp=0 bo=0,poids et -20 N en x,X/pieds sur planche,6,-15.9,12.1,9.1,55
-fraisage,px=-90 py=0 pz=215 bp=0 bo=0,poids et -20 N en x,joint berceau,8,-18.0,12.8,6.0,27
-fraisage,px=-90 py=0 pz=215 bp=0 bo=0,poids et -20 N en x,articulation berceau,2,-0.2,0.2,11.5,132
+fraisage,px=-90 py=0 pz=215 bp=0 bo=0,poids et -20 N en x,X/pieds sur planche,6,-13.3,9.9,10.8,32
+fraisage,px=-90 py=0 pz=215 bp=0 bo=0,poids et -20 N en x,joint berceau,8,-14.2,9.8,7.5,45
+fraisage,px=-90 py=0 pz=215 bp=0 bo=0,poids et -20 N en x,articulation berceau,2,-0.4,0.4,11.5,145
 fraisage,px=-90 py=0 pz=215 bp=0 bo=0,poids et -20 N en x,roulements broche,2,0.0,20.0,11.8,0
-fraisage,px=-90 py=0 pz=215 bp=0 bo=0,poids et -20 N en x,Y/bouts de tige,4,-16.9,16.9,58.7,1096
-fraisage,px=-90 py=0 pz=215 bp=0 bo=0,poids et -20 N en x,Y/douilles,4,0.0,0.0,82.4,162
-fraisage,px=-90 py=0 pz=215 bp=0 bo=0,poids et -20 N en x,"Y/vis, ecrou, butee",1,-0.0,-0.0,0.0,0
-fraisage,px=-90 py=0 pz=215 bp=0 bo=0,poids et -20 N en x,Y/pieds sur planche,6,-77.7,16.9,21.0,140
-fraisage,px=-90 py=0 pz=215 bp=0 bo=0,poids et -20 N en x,joint chariot Y / colonne,4,-81.5,34.9,36.3,264
+fraisage,px=-90 py=0 pz=215 bp=0 bo=0,poids et -20 N en x,Y/bouts de tige,4,-16.5,16.5,59.8,1009
+fraisage,px=-90 py=0 pz=215 bp=0 bo=0,poids et -20 N en x,Y/douilles,4,0.0,0.0,83.3,165
+fraisage,px=-90 py=0 pz=215 bp=0 bo=0,poids et -20 N en x,"Y/vis, ecrou, butee",1,0.0,0.0,0.0,0
+fraisage,px=-90 py=0 pz=215 bp=0 bo=0,poids et -20 N en x,Y/pieds sur planche,6,-81.0,19.3,21.4,129
+fraisage,px=-90 py=0 pz=215 bp=0 bo=0,poids et -20 N en x,joint chariot Y / colonne,4,-81.7,34.6,36.3,266
 fraisage,px=-90 py=0 pz=215 bp=0 bo=0,poids et -20 N en x,joint entre troncons,4,-18.5,6.1,12.9,102
 fraisage,px=-90 py=0 pz=215 bp=0 bo=0,poids et -20 N en x,Z/bouts de tige,4,-16.7,18.3,21.4,790
 fraisage,px=-90 py=0 pz=215 bp=0 bo=0,poids et -20 N en x,Z/douilles,4,0.0,0.0,28.2,80
 fraisage,px=-90 py=0 pz=215 bp=0 bo=0,poids et -20 N en x,"Z/vis, ecrou, butee",1,23.4,23.4,0.0,0
 fraisage,px=-90 py=0 pz=215 bp=0 bo=0,poids et -20 N en x,Z/pieds sur colonne,6,-24.9,33.3,30.5,122
 fraisage,px=-90 py=0 pz=215 bp=0 bo=0,poids et -20 N en x,joint support d'outil,4,-37.8,27.0,15.0,85
-fraisage,px=-90 py=0 pz=215 bp=0 bo=0,poids et -20 N en x,articulation outil,1,0.0,0.0,21.8,1419
+fraisage,px=-90 py=0 pz=215 bp=0 bo=0,poids et -20 N en x,articulation outil,1,-0.0,-0.0,21.8,1419
 fraisage,px=-90 py=0 pz=215 bp=0 bo=0,poids et -20 N en x,serrage outil,2,-7.3,-6.9,20.0,964
 fraisage,px=-90 py=0 pz=215 bp=0 bo=0,poids et -20 N en x,"TOTAL sur la table (x, y, z)",,-0.00,0.00,112.88,
-fraisage,px=-90 py=0 pz=215 bp=0 bo=0,poids et +20 N en y,appui de la planche,12,-17.0,-5.3,49.0,1874
-fraisage,px=-90 py=0 pz=215 bp=0 bo=0,poids et +20 N en y,X/bouts de tige,4,-4.4,4.4,37.5,1276
-fraisage,px=-90 py=0 pz=215 bp=0 bo=0,poids et +20 N en y,X/douilles,4,0.0,0.0,34.9,66
-fraisage,px=-90 py=0 pz=215 bp=0 bo=0,poids et +20 N en y,"X/vis, ecrou, butee",1,-0.0,-0.0,0.0,0
-fraisage,px=-90 py=0 pz=215 bp=0 bo=0,poids et +20 N en y,X/pieds sur planche,6,-48.4,15.7,13.4,97
-fraisage,px=-90 py=0 pz=215 bp=0 bo=0,poids et +20 N en y,joint berceau,8,-27.8,25.8,19.3,64
-fraisage,px=-90 py=0 pz=215 bp=0 bo=0,poids et +20 N en y,articulation berceau,2,-10.2,-9.8,26.6,918
-fraisage,px=-90 py=0 pz=215 bp=0 bo=0,poids et +20 N en y,roulements broche,2,-0.0,-0.0,55.7,0
-fraisage,px=-90 py=0 pz=215 bp=0 bo=0,poids et +20 N en y,Y/bouts de tige,4,-7.5,7.5,20.9,513
-fraisage,px=-90 py=0 pz=215 bp=0 bo=0,poids et +20 N en y,Y/douilles,4,-0.0,-0.0,21.7,39
+fraisage,px=-90 py=0 pz=215 bp=0 bo=0,poids et +20 N en y,appui de la planche,12,-44.8,21.7,12.3,60
+fraisage,px=-90 py=0 pz=215 bp=0 bo=0,poids et +20 N en y,X/bouts de tige,4,-6.5,6.5,37.4,1260
+fraisage,px=-90 py=0 pz=215 bp=0 bo=0,poids et +20 N en y,X/douilles,4,0.0,0.0,34.6,71
+fraisage,px=-90 py=0 pz=215 bp=0 bo=0,poids et +20 N en y,"X/vis, ecrou, butee",1,0.0,0.0,0.0,0
+fraisage,px=-90 py=0 pz=215 bp=0 bo=0,poids et +20 N en y,X/pieds sur planche,6,-48.5,23.6,15.1,83
+fraisage,px=-90 py=0 pz=215 bp=0 bo=0,poids et +20 N en y,joint berceau,8,-23.6,21.7,20.0,73
+fraisage,px=-90 py=0 pz=215 bp=0 bo=0,poids et +20 N en y,articulation berceau,2,-10.3,-9.7,26.5,958
+fraisage,px=-90 py=0 pz=215 bp=0 bo=0,poids et +20 N en y,roulements broche,2,-0.0,0.0,55.7,0
+fraisage,px=-90 py=0 pz=215 bp=0 bo=0,poids et +20 N en y,Y/bouts de tige,4,-7.3,7.3,20.2,538
+fraisage,px=-90 py=0 pz=215 bp=0 bo=0,poids et +20 N en y,Y/douilles,4,-0.0,-0.0,21.2,38
 fraisage,px=-90 py=0 pz=215 bp=0 bo=0,poids et +20 N en y,"Y/vis, ecrou, butee",1,-20.0,-20.0,0.0,0
-fraisage,px=-90 py=0 pz=215 bp=0 bo=0,poids et +20 N en y,Y/pieds sur planche,6,-22.2,0.8,10.6,41
-fraisage,px=-90 py=0 pz=215 bp=0 bo=0,poids et +20 N en y,joint chariot Y / colonne,4,-23.7,-5.3,9.4,42
-fraisage,px=-90 py=0 pz=215 bp=0 bo=0,poids et +20 N en y,joint entre troncons,4,-10.3,-2.9,1.0,30
-fraisage,px=-90 py=0 pz=215 bp=0 bo=0,poids et +20 N en y,Z/bouts de tige,4,-11.6,13.1,9.0,297
+fraisage,px=-90 py=0 pz=215 bp=0 bo=0,poids et +20 N en y,Y/pieds sur planche,6,-20.9,2.1,10.7,26
+fraisage,px=-90 py=0 pz=215 bp=0 bo=0,poids et +20 N en y,joint chariot Y / colonne,4,-23.5,-5.5,9.4,42
+fraisage,px=-90 py=0 pz=215 bp=0 bo=0,poids et +20 N en y,joint entre troncons,4,-10.3,-3.0,1.0,30
+fraisage,px=-90 py=0 pz=215 bp=0 bo=0,poids et +20 N en y,Z/bouts de tige,4,-11.6,13.1,9.0,296
 fraisage,px=-90 py=0 pz=215 bp=0 bo=0,poids et +20 N en y,Z/douilles,4,0.0,0.0,14.0,39
 fraisage,px=-90 py=0 pz=215 bp=0 bo=0,poids et +20 N en y,"Z/vis, ecrou, butee",1,23.4,23.4,0.0,0
-fraisage,px=-90 py=0 pz=215 bp=0 bo=0,poids et +20 N en y,Z/pieds sur colonne,6,-1.6,8.9,14.0,37
+fraisage,px=-90 py=0 pz=215 bp=0 bo=0,poids et +20 N en y,Z/pieds sur colonne,6,-1.6,8.9,13.9,37
 fraisage,px=-90 py=0 pz=215 bp=0 bo=0,poids et +20 N en y,joint support d'outil,4,0.9,9.1,9.6,60
 fraisage,px=-90 py=0 pz=215 bp=0 bo=0,poids et +20 N en y,articulation outil,1,20.0,20.0,8.7,1325
 fraisage,px=-90 py=0 pz=215 bp=0 bo=0,poids et +20 N en y,serrage outil,2,-7.3,-6.9,20.0,962
-fraisage,px=-90 py=0 pz=215 bp=0 bo=0,poids et +20 N en y,"TOTAL sur la table (x, y, z)",,-0.00,0.00,112.88,
-fraisage,px=-90 py=0 pz=215 bp=0 bo=0,poids et -20 N en y,appui de la planche,12,-26.6,-2.7,26.7,1657
-fraisage,px=-90 py=0 pz=215 bp=0 bo=0,poids et -20 N en y,X/bouts de tige,4,-3.3,3.3,37.9,1294
-fraisage,px=-90 py=0 pz=215 bp=0 bo=0,poids et -20 N en y,X/douilles,4,-0.0,-0.0,35.8,69
-fraisage,px=-90 py=0 pz=215 bp=0 bo=0,poids et -20 N en y,"X/vis, ecrou, butee",1,-0.0,-0.0,0.0,0
-fraisage,px=-90 py=0 pz=215 bp=0 bo=0,poids et -20 N en y,X/pieds sur planche,6,-48.3,17.0,11.4,111
-fraisage,px=-90 py=0 pz=215 bp=0 bo=0,poids et -20 N en y,joint berceau,8,-28.0,26.1,19.1,65
-fraisage,px=-90 py=0 pz=215 bp=0 bo=0,poids et -20 N en y,articulation berceau,2,9.8,10.2,26.6,914
-fraisage,px=-90 py=0 pz=215 bp=0 bo=0,poids et -20 N en y,roulements broche,2,-0.0,-0.0,55.7,0
-fraisage,px=-90 py=0 pz=215 bp=0 bo=0,poids et -20 N en y,Y/bouts de tige,4,-6.5,6.5,38.9,116
-fraisage,px=-90 py=0 pz=215 bp=0 bo=0,poids et -20 N en y,Y/douilles,4,0.0,0.0,73.6,191
+fraisage,px=-90 py=0 pz=215 bp=0 bo=0,poids et +20 N en y,"TOTAL sur la table (x, y, z)",,0.00,-0.00,112.88,
+fraisage,px=-90 py=0 pz=215 bp=0 bo=0,poids et -20 N en y,appui de la planche,12,-43.7,21.6,11.1,57
+fraisage,px=-90 py=0 pz=215 bp=0 bo=0,poids et -20 N en y,X/bouts de tige,4,-6.5,6.5,37.4,1260
+fraisage,px=-90 py=0 pz=215 bp=0 bo=0,poids et -20 N en y,X/douilles,4,-0.0,-0.0,34.6,71
+fraisage,px=-90 py=0 pz=215 bp=0 bo=0,poids et -20 N en y,"X/vis, ecrou, butee",1,0.0,0.0,0.0,0
+fraisage,px=-90 py=0 pz=215 bp=0 bo=0,poids et -20 N en y,X/pieds sur planche,6,-48.6,23.6,15.1,83
+fraisage,px=-90 py=0 pz=215 bp=0 bo=0,poids et -20 N en y,joint berceau,8,-23.6,21.7,20.0,74
+fraisage,px=-90 py=0 pz=215 bp=0 bo=0,poids et -20 N en y,articulation berceau,2,9.7,10.3,26.5,958
+fraisage,px=-90 py=0 pz=215 bp=0 bo=0,poids et -20 N en y,roulements broche,2,-0.0,0.0,55.7,0
+fraisage,px=-90 py=0 pz=215 bp=0 bo=0,poids et -20 N en y,Y/bouts de tige,4,-6.3,6.3,40.1,132
+fraisage,px=-90 py=0 pz=215 bp=0 bo=0,poids et -20 N en y,Y/douilles,4,0.0,0.0,73.5,191
 fraisage,px=-90 py=0 pz=215 bp=0 bo=0,poids et -20 N en y,"Y/vis, ecrou, butee",1,20.0,20.0,0.0,0
-fraisage,px=-90 py=0 pz=215 bp=0 bo=0,poids et -20 N en y,Y/pieds sur planche,6,-39.8,4.4,8.7,65
+fraisage,px=-90 py=0 pz=215 bp=0 bo=0,poids et -20 N en y,Y/pieds sur planche,6,-40.8,5.9,8.3,33
 fraisage,px=-90 py=0 pz=215 bp=0 bo=0,poids et -20 N en y,joint chariot Y / colonne,4,-57.7,28.7,15.1,242
 fraisage,px=-90 py=0 pz=215 bp=0 bo=0,poids et -20 N en y,joint entre troncons,4,-22.8,7.4,6.8,124
 fraisage,px=-90 py=0 pz=215 bp=0 bo=0,poids et -20 N en y,Z/bouts de tige,4,-9.5,11.0,9.5,336
@@ -108,20 +108,20 @@ fraisage,px=-90 py=0 pz=215 bp=0 bo=0,poids et -20 N en y,Z/pieds sur colonne,6,
 fraisage,px=-90 py=0 pz=215 bp=0 bo=0,poids et -20 N en y,joint support d'outil,4,-11.8,1.8,5.1,13
 fraisage,px=-90 py=0 pz=215 bp=0 bo=0,poids et -20 N en y,articulation outil,1,-20.0,-20.0,8.7,517
 fraisage,px=-90 py=0 pz=215 bp=0 bo=0,poids et -20 N en y,serrage outil,2,-7.3,-6.9,20.0,962
-fraisage,px=-90 py=0 pz=215 bp=0 bo=0,poids et -20 N en y,"TOTAL sur la table (x, y, z)",,0.00,0.00,112.88,
-fraisage,px=-90 py=0 pz=215 bp=0 bo=0,poids et +20 N en z,appui de la planche,12,-18.4,-5.2,42.3,1511
-fraisage,px=-90 py=0 pz=215 bp=0 bo=0,poids et +20 N en z,X/bouts de tige,4,-9.4,9.4,11.3,759
-fraisage,px=-90 py=0 pz=215 bp=0 bo=0,poids et +20 N en z,X/douilles,4,-0.0,-0.0,30.5,69
+fraisage,px=-90 py=0 pz=215 bp=0 bo=0,poids et -20 N en y,"TOTAL sur la table (x, y, z)",,-0.00,0.00,112.88,
+fraisage,px=-90 py=0 pz=215 bp=0 bo=0,poids et +20 N en z,appui de la planche,12,-20.5,6.4,10.4,60
+fraisage,px=-90 py=0 pz=215 bp=0 bo=0,poids et +20 N en z,X/bouts de tige,4,-12.1,12.1,10.8,700
+fraisage,px=-90 py=0 pz=215 bp=0 bo=0,poids et +20 N en z,X/douilles,4,-0.0,-0.0,30.0,71
 fraisage,px=-90 py=0 pz=215 bp=0 bo=0,poids et +20 N en z,"X/vis, ecrou, butee",1,0.0,0.0,0.0,0
-fraisage,px=-90 py=0 pz=215 bp=0 bo=0,poids et +20 N en z,X/pieds sur planche,6,-25.5,13.1,10.0,83
-fraisage,px=-90 py=0 pz=215 bp=0 bo=0,poids et +20 N en z,joint berceau,8,-23.3,10.4,6.5,33
-fraisage,px=-90 py=0 pz=215 bp=0 bo=0,poids et +20 N en z,articulation berceau,2,-0.5,0.5,15.7,1092
+fraisage,px=-90 py=0 pz=215 bp=0 bo=0,poids et +20 N en z,X/pieds sur planche,6,-21.7,9.8,12.2,36
+fraisage,px=-90 py=0 pz=215 bp=0 bo=0,poids et +20 N en z,joint berceau,8,-18.7,7.7,7.9,56
+fraisage,px=-90 py=0 pz=215 bp=0 bo=0,poids et +20 N en z,articulation berceau,2,-0.9,0.9,15.7,1093
 fraisage,px=-90 py=0 pz=215 bp=0 bo=0,poids et +20 N en z,roulements broche,2,0.0,0.0,66.2,0
-fraisage,px=-90 py=0 pz=215 bp=0 bo=0,poids et +20 N en z,Y/bouts de tige,4,-6.7,6.7,14.5,325
-fraisage,px=-90 py=0 pz=215 bp=0 bo=0,poids et +20 N en z,Y/douilles,4,0.0,0.0,13.9,26
+fraisage,px=-90 py=0 pz=215 bp=0 bo=0,poids et +20 N en z,Y/bouts de tige,4,-6.6,6.6,14.1,339
+fraisage,px=-90 py=0 pz=215 bp=0 bo=0,poids et +20 N en z,Y/douilles,4,0.0,0.0,13.5,25
 fraisage,px=-90 py=0 pz=215 bp=0 bo=0,poids et +20 N en z,"Y/vis, ecrou, butee",1,-0.0,-0.0,0.0,0
-fraisage,px=-90 py=0 pz=215 bp=0 bo=0,poids et +20 N en z,Y/pieds sur planche,6,-15.6,3.0,7.5,22
-fraisage,px=-90 py=0 pz=215 bp=0 bo=0,poids et +20 N en z,joint chariot Y / colonne,4,-12.3,-6.7,3.0,35
+fraisage,px=-90 py=0 pz=215 bp=0 bo=0,poids et +20 N en z,Y/pieds sur planche,6,-14.7,3.8,6.9,19
+fraisage,px=-90 py=0 pz=215 bp=0 bo=0,poids et +20 N en z,joint chariot Y / colonne,4,-12.2,-6.8,2.9,35
 fraisage,px=-90 py=0 pz=215 bp=0 bo=0,poids et +20 N en z,joint entre troncons,4,-8.5,-4.1,1.2,41
 fraisage,px=-90 py=0 pz=215 bp=0 bo=0,poids et +20 N en z,Z/bouts de tige,4,-2.2,3.8,1.4,96
 fraisage,px=-90 py=0 pz=215 bp=0 bo=0,poids et +20 N en z,Z/douilles,4,0.0,0.0,7.0,22
@@ -130,195 +130,195 @@ fraisage,px=-90 py=0 pz=215 bp=0 bo=0,poids et +20 N en z,Z/pieds sur colonne,6,
 fraisage,px=-90 py=0 pz=215 bp=0 bo=0,poids et +20 N en z,joint support d'outil,4,-6.0,6.0,4.8,49
 fraisage,px=-90 py=0 pz=215 bp=0 bo=0,poids et +20 N en z,articulation outil,1,0.0,0.0,11.3,597
 fraisage,px=-90 py=0 pz=215 bp=0 bo=0,poids et +20 N en z,serrage outil,2,12.7,13.1,0.0,4
-fraisage,px=-90 py=0 pz=215 bp=0 bo=0,poids et +20 N en z,"TOTAL sur la table (x, y, z)",,-0.00,0.00,112.88,
-fraisage,px=-90 py=0 pz=215 bp=0 bo=0,poids et -20 N en z,appui de la planche,12,-28.1,-3.8,18.8,1898
-fraisage,px=-90 py=0 pz=215 bp=0 bo=0,poids et -20 N en z,X/bouts de tige,4,-6.2,6.2,5.0,114
-fraisage,px=-90 py=0 pz=215 bp=0 bo=0,poids et -20 N en z,X/douilles,4,-0.0,-0.0,17.2,45
+fraisage,px=-90 py=0 pz=215 bp=0 bo=0,poids et +20 N en z,"TOTAL sur la table (x, y, z)",,-0.00,-0.00,112.88,
+fraisage,px=-90 py=0 pz=215 bp=0 bo=0,poids et -20 N en z,appui de la planche,12,-47.2,4.2,6.0,57
+fraisage,px=-90 py=0 pz=215 bp=0 bo=0,poids et -20 N en z,X/bouts de tige,4,-2.9,2.9,4.3,113
+fraisage,px=-90 py=0 pz=215 bp=0 bo=0,poids et -20 N en z,X/douilles,4,0.0,0.0,16.4,43
 fraisage,px=-90 py=0 pz=215 bp=0 bo=0,poids et -20 N en z,"X/vis, ecrou, butee",1,-0.0,-0.0,0.0,0
-fraisage,px=-90 py=0 pz=215 bp=0 bo=0,poids et -20 N en z,X/pieds sur planche,6,-7.0,4.3,7.0,47
-fraisage,px=-90 py=0 pz=215 bp=0 bo=0,poids et -20 N en z,joint berceau,8,-12.5,14.9,4.5,23
-fraisage,px=-90 py=0 pz=215 bp=0 bo=0,poids et -20 N en z,articulation berceau,2,-0.1,0.1,4.4,888
+fraisage,px=-90 py=0 pz=215 bp=0 bo=0,poids et -20 N en z,X/pieds sur planche,6,-3.4,2.4,2.9,11
+fraisage,px=-90 py=0 pz=215 bp=0 bo=0,poids et -20 N en z,joint berceau,8,-9.6,11.6,5.1,38
+fraisage,px=-90 py=0 pz=215 bp=0 bo=0,poids et -20 N en z,articulation berceau,2,-0.3,0.3,4.4,887
 fraisage,px=-90 py=0 pz=215 bp=0 bo=0,poids et -20 N en z,roulements broche,2,-0.0,-0.0,42.6,0
-fraisage,px=-90 py=0 pz=215 bp=0 bo=0,poids et -20 N en z,Y/bouts de tige,4,-7.3,7.3,45.3,278
-fraisage,px=-90 py=0 pz=215 bp=0 bo=0,poids et -20 N en z,Y/douilles,4,-0.0,-0.0,81.4,204
+fraisage,px=-90 py=0 pz=215 bp=0 bo=0,poids et -20 N en z,Y/bouts de tige,4,-7.1,7.1,46.2,157
+fraisage,px=-90 py=0 pz=215 bp=0 bo=0,poids et -20 N en z,Y/douilles,4,-0.0,-0.0,81.1,203
 fraisage,px=-90 py=0 pz=215 bp=0 bo=0,poids et -20 N en z,"Y/vis, ecrou, butee",1,0.0,0.0,0.0,0
-fraisage,px=-90 py=0 pz=215 bp=0 bo=0,poids et -20 N en z,Y/pieds sur planche,6,-46.5,2.1,9.4,49
+fraisage,px=-90 py=0 pz=215 bp=0 bo=0,poids et -20 N en z,Y/pieds sur planche,6,-46.9,3.8,9.4,43
 fraisage,px=-90 py=0 pz=215 bp=0 bo=0,poids et -20 N en z,joint chariot Y / colonne,4,-69.1,30.1,15.5,246
-fraisage,px=-90 py=0 pz=215 bp=0 bo=0,poids et -20 N en z,joint entre troncons,4,-24.6,8.6,7.0,133
+fraisage,px=-90 py=0 pz=215 bp=0 bo=0,poids et -20 N en z,joint entre troncons,4,-24.6,8.5,7.0,133
 fraisage,px=-90 py=0 pz=215 bp=0 bo=0,poids et -20 N en z,Z/bouts de tige,4,-18.8,20.4,10.0,388
 fraisage,px=-90 py=0 pz=215 bp=0 bo=0,poids et -20 N en z,Z/douilles,4,0.0,0.0,27.5,90
 fraisage,px=-90 py=0 pz=215 bp=0 bo=0,poids et -20 N en z,"Z/vis, ecrou, butee",1,43.4,43.4,0.0,0
 fraisage,px=-90 py=0 pz=215 bp=0 bo=0,poids et -20 N en z,Z/pieds sur colonne,6,-13.4,9.8,21.1,126
 fraisage,px=-90 py=0 pz=215 bp=0 bo=0,poids et -20 N en z,joint support d'outil,4,-16.8,16.8,19.4,108
-fraisage,px=-90 py=0 pz=215 bp=0 bo=0,poids et -20 N en z,articulation outil,1,-0.0,-0.0,28.7,1405
+fraisage,px=-90 py=0 pz=215 bp=0 bo=0,poids et -20 N en z,articulation outil,1,0.0,0.0,28.7,1405
 fraisage,px=-90 py=0 pz=215 bp=0 bo=0,poids et -20 N en z,serrage outil,2,-27.3,-26.9,0.0,9
 fraisage,px=-90 py=0 pz=215 bp=0 bo=0,poids et -20 N en z,"TOTAL sur la table (x, y, z)",,0.00,0.00,112.88,
-fraisage,px=6 py=-10 pz=280 bp=90 bo=0,poids seul,appui de la planche,12,-22.1,-4.0,28.9,1603
-fraisage,px=6 py=-10 pz=280 bp=90 bo=0,poids seul,X/bouts de tige,4,-1.4,1.4,7.6,266
-fraisage,px=6 py=-10 pz=280 bp=90 bo=0,poids seul,X/douilles,4,-0.0,-0.0,5.3,11
-fraisage,px=6 py=-10 pz=280 bp=90 bo=0,poids seul,"X/vis, ecrou, butee",1,0.0,0.0,0.0,0
-fraisage,px=6 py=-10 pz=280 bp=90 bo=0,poids seul,X/pieds sur planche,6,-10.4,5.2,3.2,67
-fraisage,px=6 py=-10 pz=280 bp=90 bo=0,poids seul,joint berceau,8,-2.8,-0.9,0.6,3
-fraisage,px=6 py=-10 pz=280 bp=90 bo=0,poids seul,articulation berceau,2,-0.1,0.1,5.7,45
+fraisage,px=6 py=-10 pz=280 bp=90 bo=0,poids seul,appui de la planche,12,-33.3,-1.2,4.3,58
+fraisage,px=6 py=-10 pz=280 bp=90 bo=0,poids seul,X/bouts de tige,4,-4.1,4.1,7.7,192
+fraisage,px=6 py=-10 pz=280 bp=90 bo=0,poids seul,X/douilles,4,0.0,0.0,4.9,9
+fraisage,px=6 py=-10 pz=280 bp=90 bo=0,poids seul,"X/vis, ecrou, butee",1,-0.0,-0.0,0.0,0
+fraisage,px=6 py=-10 pz=280 bp=90 bo=0,poids seul,X/pieds sur planche,6,-8.4,1.7,4.2,11
+fraisage,px=6 py=-10 pz=280 bp=90 bo=0,poids seul,joint berceau,8,-2.3,-1.3,0.8,5
+fraisage,px=6 py=-10 pz=280 bp=90 bo=0,poids seul,articulation berceau,2,-0.3,0.3,5.6,48
 fraisage,px=6 py=-10 pz=280 bp=90 bo=0,poids seul,roulements broche,2,-9.8,-0.0,0.0,0
-fraisage,px=6 py=-10 pz=280 bp=90 bo=0,poids seul,Y/bouts de tige,4,-4.2,4.2,31.6,197
-fraisage,px=6 py=-10 pz=280 bp=90 bo=0,poids seul,Y/douilles,4,-0.0,-0.0,47.4,109
+fraisage,px=6 py=-10 pz=280 bp=90 bo=0,poids seul,Y/bouts de tige,4,-4.1,4.1,32.2,117
+fraisage,px=6 py=-10 pz=280 bp=90 bo=0,poids seul,Y/douilles,4,-0.0,-0.0,47.3,109
 fraisage,px=6 py=-10 pz=280 bp=90 bo=0,poids seul,"Y/vis, ecrou, butee",1,0.0,0.0,0.0,0
-fraisage,px=6 py=-10 pz=280 bp=90 bo=0,poids seul,Y/pieds sur planche,6,-32.5,1.9,6.2,29
-fraisage,px=6 py=-10 pz=280 bp=90 bo=0,poids seul,joint chariot Y / colonne,4,-40.6,11.6,6.7,133
+fraisage,px=6 py=-10 pz=280 bp=90 bo=0,poids seul,Y/pieds sur planche,6,-32.9,-0.0,6.0,26
+fraisage,px=6 py=-10 pz=280 bp=90 bo=0,poids seul,joint chariot Y / colonne,4,-40.6,11.6,6.7,132
 fraisage,px=6 py=-10 pz=280 bp=90 bo=0,poids seul,joint entre troncons,4,-14.8,2.8,2.6,64
 fraisage,px=6 py=-10 pz=280 bp=90 bo=0,poids seul,Z/bouts de tige,4,-12.8,14.4,4.4,299
 fraisage,px=6 py=-10 pz=280 bp=90 bo=0,poids seul,Z/douilles,4,0.0,0.0,10.4,34
 fraisage,px=6 py=-10 pz=280 bp=90 bo=0,poids seul,"Z/vis, ecrou, butee",1,23.4,23.4,0.0,0
 fraisage,px=6 py=-10 pz=280 bp=90 bo=0,poids seul,Z/pieds sur colonne,6,-3.0,3.8,15.1,67
 fraisage,px=6 py=-10 pz=280 bp=90 bo=0,poids seul,joint support d'outil,4,-5.4,5.4,7.4,30
-fraisage,px=6 py=-10 pz=280 bp=90 bo=0,poids seul,articulation outil,1,0.0,0.0,8.7,404
+fraisage,px=6 py=-10 pz=280 bp=90 bo=0,poids seul,articulation outil,1,-0.0,-0.0,8.7,404
 fraisage,px=6 py=-10 pz=280 bp=90 bo=0,poids seul,serrage outil,2,-7.3,-6.9,0.0,2
-fraisage,px=6 py=-10 pz=280 bp=90 bo=0,poids seul,"TOTAL sur la table (x, y, z)",,-0.00,0.00,112.88,
-fraisage,px=6 py=-10 pz=280 bp=90 bo=0,poids et +20 N en x,appui de la planche,12,-21.1,-3.7,32.9,1829
-fraisage,px=6 py=-10 pz=280 bp=90 bo=0,poids et +20 N en x,X/bouts de tige,4,-9.0,9.0,16.0,944
-fraisage,px=6 py=-10 pz=280 bp=90 bo=0,poids et +20 N en x,X/douilles,4,-0.0,-0.0,45.4,127
+fraisage,px=6 py=-10 pz=280 bp=90 bo=0,poids seul,"TOTAL sur la table (x, y, z)",,0.00,0.00,112.88,
+fraisage,px=6 py=-10 pz=280 bp=90 bo=0,poids et +20 N en x,appui de la planche,12,-103.7,38.1,17.1,93
+fraisage,px=6 py=-10 pz=280 bp=90 bo=0,poids et +20 N en x,X/bouts de tige,4,-11.9,11.9,15.1,844
+fraisage,px=6 py=-10 pz=280 bp=90 bo=0,poids et +20 N en x,X/douilles,4,-0.0,-0.0,44.2,125
 fraisage,px=6 py=-10 pz=280 bp=90 bo=0,poids et +20 N en x,"X/vis, ecrou, butee",1,-20.0,-20.0,0.0,0
-fraisage,px=6 py=-10 pz=280 bp=90 bo=0,poids et +20 N en x,X/pieds sur planche,6,-28.0,10.2,12.5,92
-fraisage,px=6 py=-10 pz=280 bp=90 bo=0,poids et +20 N en x,joint berceau,8,-32.0,26.5,10.0,49
-fraisage,px=6 py=-10 pz=280 bp=90 bo=0,poids et +20 N en x,articulation berceau,2,-0.0,0.0,11.5,1012
+fraisage,px=6 py=-10 pz=280 bp=90 bo=0,poids et +20 N en x,X/pieds sur planche,6,-23.5,7.3,14.1,33
+fraisage,px=6 py=-10 pz=280 bp=90 bo=0,poids et +20 N en x,joint berceau,8,-25.0,20.2,12.0,80
+fraisage,px=6 py=-10 pz=280 bp=90 bo=0,poids et +20 N en x,articulation berceau,2,-0.1,0.1,11.5,1013
 fraisage,px=6 py=-10 pz=280 bp=90 bo=0,poids et +20 N en x,roulements broche,2,-9.8,-0.0,54.4,0
-fraisage,px=6 py=-10 pz=280 bp=90 bo=0,poids et +20 N en x,Y/bouts de tige,4,-19.0,19.0,77.7,1188
-fraisage,px=6 py=-10 pz=280 bp=90 bo=0,poids et +20 N en x,Y/douilles,4,-0.0,-0.0,96.2,179
+fraisage,px=6 py=-10 pz=280 bp=90 bo=0,poids et +20 N en x,Y/bouts de tige,4,-18.6,18.6,78.9,1083
+fraisage,px=6 py=-10 pz=280 bp=90 bo=0,poids et +20 N en x,Y/douilles,4,-0.0,-0.0,97.0,181
 fraisage,px=6 py=-10 pz=280 bp=90 bo=0,poids et +20 N en x,"Y/vis, ecrou, butee",1,0.0,0.0,0.0,0
-fraisage,px=6 py=-10 pz=280 bp=90 bo=0,poids et +20 N en x,Y/pieds sur planche,6,-102.4,37.9,22.9,178
-fraisage,px=6 py=-10 pz=280 bp=90 bo=0,poids et +20 N en x,joint chariot Y / colonne,4,-100.3,49.6,37.2,325
+fraisage,px=6 py=-10 pz=280 bp=90 bo=0,poids et +20 N en x,Y/pieds sur planche,6,-105.8,40.0,22.6,166
+fraisage,px=6 py=-10 pz=280 bp=90 bo=0,poids et +20 N en x,joint chariot Y / colonne,4,-100.5,49.4,37.1,326
 fraisage,px=6 py=-10 pz=280 bp=90 bo=0,poids et +20 N en x,joint entre troncons,4,-24.6,11.9,18.7,143
-fraisage,px=6 py=-10 pz=280 bp=90 bo=0,poids et +20 N en x,Z/bouts de tige,4,-22.0,23.6,28.0,708
+fraisage,px=6 py=-10 pz=280 bp=90 bo=0,poids et +20 N en x,Z/bouts de tige,4,-22.0,23.6,28.0,709
 fraisage,px=6 py=-10 pz=280 bp=90 bo=0,poids et +20 N en x,Z/douilles,4,0.0,0.0,29.8,58
 fraisage,px=6 py=-10 pz=280 bp=90 bo=0,poids et +20 N en x,"Z/vis, ecrou, butee",1,23.4,23.4,0.0,0
-fraisage,px=6 py=-10 pz=280 bp=90 bo=0,poids et +20 N en x,Z/pieds sur colonne,6,-20.4,21.7,36.0,125
+fraisage,px=6 py=-10 pz=280 bp=90 bo=0,poids et +20 N en x,Z/pieds sur colonne,6,-20.4,21.7,36.1,125
 fraisage,px=6 py=-10 pz=280 bp=90 bo=0,poids et +20 N en x,joint support d'outil,4,-39.1,28.3,13.2,89
-fraisage,px=6 py=-10 pz=280 bp=90 bo=0,poids et +20 N en x,articulation outil,1,0.0,0.0,21.8,1419
+fraisage,px=6 py=-10 pz=280 bp=90 bo=0,poids et +20 N en x,articulation outil,1,-0.0,-0.0,21.8,1419
 fraisage,px=6 py=-10 pz=280 bp=90 bo=0,poids et +20 N en x,serrage outil,2,-7.3,-6.9,20.0,960
-fraisage,px=6 py=-10 pz=280 bp=90 bo=0,poids et +20 N en x,"TOTAL sur la table (x, y, z)",,0.00,0.00,112.88,
-fraisage,px=6 py=-10 pz=280 bp=90 bo=0,poids et -20 N en x,appui de la planche,12,-25.1,-1.2,24.9,1867
-fraisage,px=6 py=-10 pz=280 bp=90 bo=0,poids et -20 N en x,X/bouts de tige,4,-7.4,7.4,19.0,412
-fraisage,px=6 py=-10 pz=280 bp=90 bo=0,poids et -20 N en x,X/douilles,4,0.0,0.0,44.6,105
+fraisage,px=6 py=-10 pz=280 bp=90 bo=0,poids et +20 N en x,"TOTAL sur la table (x, y, z)",,-0.00,0.00,112.88,
+fraisage,px=6 py=-10 pz=280 bp=90 bo=0,poids et -20 N en x,appui de la planche,12,-104.7,37.9,16.9,94
+fraisage,px=6 py=-10 pz=280 bp=90 bo=0,poids et -20 N en x,X/bouts de tige,4,-3.7,3.7,19.3,463
+fraisage,px=6 py=-10 pz=280 bp=90 bo=0,poids et -20 N en x,X/douilles,4,0.0,0.0,44.1,107
 fraisage,px=6 py=-10 pz=280 bp=90 bo=0,poids et -20 N en x,"X/vis, ecrou, butee",1,20.0,20.0,0.0,0
-fraisage,px=6 py=-10 pz=280 bp=90 bo=0,poids et -20 N en x,X/pieds sur planche,6,-19.9,7.3,10.1,48
-fraisage,px=6 py=-10 pz=280 bp=90 bo=0,poids et -20 N en x,joint berceau,8,-31.4,26.3,9.9,49
-fraisage,px=6 py=-10 pz=280 bp=90 bo=0,poids et -20 N en x,articulation berceau,2,-0.2,0.2,11.5,979
+fraisage,px=6 py=-10 pz=280 bp=90 bo=0,poids et -20 N en x,X/pieds sur planche,6,-20.0,10.7,8.6,19
+fraisage,px=6 py=-10 pz=280 bp=90 bo=0,poids et -20 N en x,joint berceau,8,-24.6,20.4,11.8,80
+fraisage,px=6 py=-10 pz=280 bp=90 bo=0,poids et -20 N en x,articulation berceau,2,-0.4,0.4,11.5,983
 fraisage,px=6 py=-10 pz=280 bp=90 bo=0,poids et -20 N en x,roulements broche,2,-9.8,-0.0,54.4,0
-fraisage,px=6 py=-10 pz=280 bp=90 bo=0,poids et -20 N en x,Y/bouts de tige,4,-19.1,19.1,77.6,1194
-fraisage,px=6 py=-10 pz=280 bp=90 bo=0,poids et -20 N en x,Y/douilles,4,0.0,0.0,96.0,179
-fraisage,px=6 py=-10 pz=280 bp=90 bo=0,poids et -20 N en x,"Y/vis, ecrou, butee",1,-0.0,-0.0,0.0,0
-fraisage,px=6 py=-10 pz=280 bp=90 bo=0,poids et -20 N en x,Y/pieds sur planche,6,-101.9,37.3,21.6,186
-fraisage,px=6 py=-10 pz=280 bp=90 bo=0,poids et -20 N en x,joint chariot Y / colonne,4,-100.2,49.7,37.1,324
-fraisage,px=6 py=-10 pz=280 bp=90 bo=0,poids et -20 N en x,joint entre troncons,4,-24.7,11.9,18.7,144
-fraisage,px=6 py=-10 pz=280 bp=90 bo=0,poids et -20 N en x,Z/bouts de tige,4,-22.0,23.5,28.0,708
-fraisage,px=6 py=-10 pz=280 bp=90 bo=0,poids et -20 N en x,Z/douilles,4,0.0,0.0,29.9,58
+fraisage,px=6 py=-10 pz=280 bp=90 bo=0,poids et -20 N en x,Y/bouts de tige,4,-18.6,18.6,78.9,1082
+fraisage,px=6 py=-10 pz=280 bp=90 bo=0,poids et -20 N en x,Y/douilles,4,0.0,0.0,97.0,181
+fraisage,px=6 py=-10 pz=280 bp=90 bo=0,poids et -20 N en x,"Y/vis, ecrou, butee",1,0.0,0.0,0.0,0
+fraisage,px=6 py=-10 pz=280 bp=90 bo=0,poids et -20 N en x,Y/pieds sur planche,6,-105.8,40.0,22.5,166
+fraisage,px=6 py=-10 pz=280 bp=90 bo=0,poids et -20 N en x,joint chariot Y / colonne,4,-100.5,49.4,37.1,326
+fraisage,px=6 py=-10 pz=280 bp=90 bo=0,poids et -20 N en x,joint entre troncons,4,-24.7,11.9,18.7,143
+fraisage,px=6 py=-10 pz=280 bp=90 bo=0,poids et -20 N en x,Z/bouts de tige,4,-22.0,23.6,28.0,708
+fraisage,px=6 py=-10 pz=280 bp=90 bo=0,poids et -20 N en x,Z/douilles,4,0.0,0.0,29.8,58
 fraisage,px=6 py=-10 pz=280 bp=90 bo=0,poids et -20 N en x,"Z/vis, ecrou, butee",1,23.4,23.4,0.0,0
 fraisage,px=6 py=-10 pz=280 bp=90 bo=0,poids et -20 N en x,Z/pieds sur colonne,6,-20.4,21.7,36.0,124
 fraisage,px=6 py=-10 pz=280 bp=90 bo=0,poids et -20 N en x,joint support d'outil,4,-39.1,28.3,13.2,89
-fraisage,px=6 py=-10 pz=280 bp=90 bo=0,poids et -20 N en x,articulation outil,1,0.0,0.0,21.8,1419
+fraisage,px=6 py=-10 pz=280 bp=90 bo=0,poids et -20 N en x,articulation outil,1,-0.0,-0.0,21.8,1419
 fraisage,px=6 py=-10 pz=280 bp=90 bo=0,poids et -20 N en x,serrage outil,2,-7.3,-6.9,20.0,964
-fraisage,px=6 py=-10 pz=280 bp=90 bo=0,poids et -20 N en x,"TOTAL sur la table (x, y, z)",,-0.00,-0.00,112.88,
-fraisage,px=6 py=-10 pz=280 bp=90 bo=0,poids et +20 N en y,appui de la planche,12,-24.2,-4.0,78.0,1905
-fraisage,px=6 py=-10 pz=280 bp=90 bo=0,poids et +20 N en y,X/bouts de tige,4,-13.8,13.8,60.8,1237
-fraisage,px=6 py=-10 pz=280 bp=90 bo=0,poids et +20 N en y,X/douilles,4,0.0,0.0,54.5,97
-fraisage,px=6 py=-10 pz=280 bp=90 bo=0,poids et +20 N en y,"X/vis, ecrou, butee",1,0.0,0.0,0.0,0
-fraisage,px=6 py=-10 pz=280 bp=90 bo=0,poids et +20 N en y,X/pieds sur planche,6,-80.7,64.6,20.7,204
-fraisage,px=6 py=-10 pz=280 bp=90 bo=0,poids et +20 N en y,joint berceau,8,-33.4,28.3,12.8,43
-fraisage,px=6 py=-10 pz=280 bp=90 bo=0,poids et +20 N en y,articulation berceau,2,-10.1,-9.9,44.6,241
+fraisage,px=6 py=-10 pz=280 bp=90 bo=0,poids et -20 N en x,"TOTAL sur la table (x, y, z)",,0.00,0.00,112.88,
+fraisage,px=6 py=-10 pz=280 bp=90 bo=0,poids et +20 N en y,appui de la planche,12,-84.9,65.1,18.2,108
+fraisage,px=6 py=-10 pz=280 bp=90 bo=0,poids et +20 N en y,X/bouts de tige,4,-16.0,16.0,61.7,1116
+fraisage,px=6 py=-10 pz=280 bp=90 bo=0,poids et +20 N en y,X/douilles,4,-0.0,-0.0,55.5,102
+fraisage,px=6 py=-10 pz=280 bp=90 bo=0,poids et +20 N en y,"X/vis, ecrou, butee",1,-0.0,-0.0,0.0,0
+fraisage,px=6 py=-10 pz=280 bp=90 bo=0,poids et +20 N en y,X/pieds sur planche,6,-84.4,67.5,22.3,153
+fraisage,px=6 py=-10 pz=280 bp=90 bo=0,poids et +20 N en y,joint berceau,8,-31.0,26.6,10.9,21
+fraisage,px=6 py=-10 pz=280 bp=90 bo=0,poids et +20 N en y,articulation berceau,2,-10.3,-9.7,45.2,257
 fraisage,px=6 py=-10 pz=280 bp=90 bo=0,poids et +20 N en y,roulements broche,2,-9.8,-0.0,54.4,0
-fraisage,px=6 py=-10 pz=280 bp=90 bo=0,poids et +20 N en y,Y/bouts de tige,4,-8.4,8.4,19.1,552
-fraisage,px=6 py=-10 pz=280 bp=90 bo=0,poids et +20 N en y,Y/douilles,4,-0.0,-0.0,22.7,51
+fraisage,px=6 py=-10 pz=280 bp=90 bo=0,poids et +20 N en y,Y/bouts de tige,4,-8.2,8.2,18.0,612
+fraisage,px=6 py=-10 pz=280 bp=90 bo=0,poids et +20 N en y,Y/douilles,4,-0.0,-0.0,22.1,48
 fraisage,px=6 py=-10 pz=280 bp=90 bo=0,poids et +20 N en y,"Y/vis, ecrou, butee",1,-20.0,-20.0,0.0,0
-fraisage,px=6 py=-10 pz=280 bp=90 bo=0,poids et +20 N en y,Y/pieds sur planche,6,-20.7,1.0,11.1,57
-fraisage,px=6 py=-10 pz=280 bp=90 bo=0,poids et +20 N en y,joint chariot Y / colonne,4,-15.1,-13.9,8.9,95
+fraisage,px=6 py=-10 pz=280 bp=90 bo=0,poids et +20 N en y,Y/pieds sur planche,6,-19.2,3.4,11.3,26
+fraisage,px=6 py=-10 pz=280 bp=90 bo=0,poids et +20 N en y,joint chariot Y / colonne,4,-14.9,-14.1,8.9,94
 fraisage,px=6 py=-10 pz=280 bp=90 bo=0,poids et +20 N en y,joint entre troncons,4,-8.0,-5.9,3.4,65
 fraisage,px=6 py=-10 pz=280 bp=90 bo=0,poids et +20 N en y,Z/bouts de tige,4,-10.9,12.4,5.7,300
 fraisage,px=6 py=-10 pz=280 bp=90 bo=0,poids et +20 N en y,Z/douilles,4,0.0,0.0,14.0,42
 fraisage,px=6 py=-10 pz=280 bp=90 bo=0,poids et +20 N en y,"Z/vis, ecrou, butee",1,23.4,23.4,0.0,0
-fraisage,px=6 py=-10 pz=280 bp=90 bo=0,poids et +20 N en y,Z/pieds sur colonne,6,-3.7,8.0,13.3,35
+fraisage,px=6 py=-10 pz=280 bp=90 bo=0,poids et +20 N en y,Z/pieds sur colonne,6,-3.7,8.0,13.2,35
 fraisage,px=6 py=-10 pz=280 bp=90 bo=0,poids et +20 N en y,joint support d'outil,4,0.9,9.1,9.6,60
 fraisage,px=6 py=-10 pz=280 bp=90 bo=0,poids et +20 N en y,articulation outil,1,20.0,20.0,8.7,1325
 fraisage,px=6 py=-10 pz=280 bp=90 bo=0,poids et +20 N en y,serrage outil,2,-7.3,-6.9,20.0,962
-fraisage,px=6 py=-10 pz=280 bp=90 bo=0,poids et +20 N en y,"TOTAL sur la table (x, y, z)",,-0.00,-0.00,112.88,
-fraisage,px=6 py=-10 pz=280 bp=90 bo=0,poids et -20 N en y,appui de la planche,12,-31.2,-1.6,50.6,1776
-fraisage,px=6 py=-10 pz=280 bp=90 bo=0,poids et -20 N en y,X/bouts de tige,4,-13.5,13.5,60.5,1255
-fraisage,px=6 py=-10 pz=280 bp=90 bo=0,poids et -20 N en y,X/douilles,4,-0.0,-0.0,53.7,96
-fraisage,px=6 py=-10 pz=280 bp=90 bo=0,poids et -20 N en y,"X/vis, ecrou, butee",1,0.0,0.0,0.0,0
-fraisage,px=6 py=-10 pz=280 bp=90 bo=0,poids et -20 N en y,X/pieds sur planche,6,-78.7,62.4,18.2,205
-fraisage,px=6 py=-10 pz=280 bp=90 bo=0,poids et -20 N en y,joint berceau,8,-33.3,28.1,12.6,43
-fraisage,px=6 py=-10 pz=280 bp=90 bo=0,poids et -20 N en y,articulation berceau,2,9.9,10.1,44.6,239
+fraisage,px=6 py=-10 pz=280 bp=90 bo=0,poids et +20 N en y,"TOTAL sur la table (x, y, z)",,0.00,-0.00,112.88,
+fraisage,px=6 py=-10 pz=280 bp=90 bo=0,poids et -20 N en y,appui de la planche,12,-83.6,66.7,16.1,102
+fraisage,px=6 py=-10 pz=280 bp=90 bo=0,poids et -20 N en y,X/bouts de tige,4,-16.0,16.0,61.7,1116
+fraisage,px=6 py=-10 pz=280 bp=90 bo=0,poids et -20 N en y,X/douilles,4,0.0,0.0,55.5,102
+fraisage,px=6 py=-10 pz=280 bp=90 bo=0,poids et -20 N en y,"X/vis, ecrou, butee",1,-0.0,-0.0,0.0,0
+fraisage,px=6 py=-10 pz=280 bp=90 bo=0,poids et -20 N en y,X/pieds sur planche,6,-84.4,67.5,22.4,154
+fraisage,px=6 py=-10 pz=280 bp=90 bo=0,poids et -20 N en y,joint berceau,8,-31.0,26.6,10.9,20
+fraisage,px=6 py=-10 pz=280 bp=90 bo=0,poids et -20 N en y,articulation berceau,2,9.7,10.3,45.2,257
 fraisage,px=6 py=-10 pz=280 bp=90 bo=0,poids et -20 N en y,roulements broche,2,-9.8,-0.0,54.4,0
-fraisage,px=6 py=-10 pz=280 bp=90 bo=0,poids et -20 N en y,Y/bouts de tige,4,-0.1,0.1,44.7,174
-fraisage,px=6 py=-10 pz=280 bp=90 bo=0,poids et -20 N en y,Y/douilles,4,0.0,0.0,85.5,217
+fraisage,px=6 py=-10 pz=280 bp=90 bo=0,poids et -20 N en y,Y/bouts de tige,4,-0.0,0.0,46.4,384
+fraisage,px=6 py=-10 pz=280 bp=90 bo=0,poids et -20 N en y,Y/douilles,4,0.0,0.0,85.2,215
 fraisage,px=6 py=-10 pz=280 bp=90 bo=0,poids et -20 N en y,"Y/vis, ecrou, butee",1,20.0,20.0,0.0,0
-fraisage,px=6 py=-10 pz=280 bp=90 bo=0,poids et -20 N en y,Y/pieds sur planche,6,-45.8,8.0,6.8,103
-fraisage,px=6 py=-10 pz=280 bp=90 bo=0,poids et -20 N en y,joint chariot Y / colonne,4,-67.2,38.2,19.4,291
+fraisage,px=6 py=-10 pz=280 bp=90 bo=0,poids et -20 N en y,Y/pieds sur planche,6,-47.1,16.1,6.5,32
+fraisage,px=6 py=-10 pz=280 bp=90 bo=0,poids et -20 N en y,joint chariot Y / colonne,4,-67.1,38.1,19.4,291
 fraisage,px=6 py=-10 pz=280 bp=90 bo=0,poids et -20 N en y,joint entre troncons,4,-21.7,11.6,8.6,143
 fraisage,px=6 py=-10 pz=280 bp=90 bo=0,poids et -20 N en y,Z/bouts de tige,4,-14.7,16.3,12.0,299
 fraisage,px=6 py=-10 pz=280 bp=90 bo=0,poids et -20 N en y,Z/douilles,4,0.0,0.0,16.5,43
 fraisage,px=6 py=-10 pz=280 bp=90 bo=0,poids et -20 N en y,"Z/vis, ecrou, butee",1,23.4,23.4,0.0,0
-fraisage,px=6 py=-10 pz=280 bp=90 bo=0,poids et -20 N en y,Z/pieds sur colonne,6,-13.9,2.1,16.9,119
+fraisage,px=6 py=-10 pz=280 bp=90 bo=0,poids et -20 N en y,Z/pieds sur colonne,6,-13.9,2.1,16.9,120
 fraisage,px=6 py=-10 pz=280 bp=90 bo=0,poids et -20 N en y,joint support d'outil,4,-11.8,1.8,5.1,13
 fraisage,px=6 py=-10 pz=280 bp=90 bo=0,poids et -20 N en y,articulation outil,1,-20.0,-20.0,8.7,517
 fraisage,px=6 py=-10 pz=280 bp=90 bo=0,poids et -20 N en y,serrage outil,2,-7.3,-6.9,20.0,962
 fraisage,px=6 py=-10 pz=280 bp=90 bo=0,poids et -20 N en y,"TOTAL sur la table (x, y, z)",,0.00,0.00,112.88,
-fraisage,px=6 py=-10 pz=280 bp=90 bo=0,poids et +20 N en z,appui de la planche,12,-22.1,-4.8,39.1,1417
-fraisage,px=6 py=-10 pz=280 bp=90 bo=0,poids et +20 N en z,X/bouts de tige,4,-4.7,4.7,14.8,434
-fraisage,px=6 py=-10 pz=280 bp=90 bo=0,poids et +20 N en z,X/douilles,4,0.0,0.0,10.1,18
-fraisage,px=6 py=-10 pz=280 bp=90 bo=0,poids et +20 N en z,"X/vis, ecrou, butee",1,0.0,0.0,0.0,0
-fraisage,px=6 py=-10 pz=280 bp=90 bo=0,poids et +20 N en z,X/pieds sur planche,6,-15.9,7.9,5.8,84
-fraisage,px=6 py=-10 pz=280 bp=90 bo=0,poids et +20 N en z,joint berceau,8,-6.7,-1.9,1.5,8
-fraisage,px=6 py=-10 pz=280 bp=90 bo=0,poids et +20 N en z,articulation berceau,2,-0.3,0.3,15.6,112
+fraisage,px=6 py=-10 pz=280 bp=90 bo=0,poids et +20 N en z,appui de la planche,12,-16.7,1.4,7.0,60
+fraisage,px=6 py=-10 pz=280 bp=90 bo=0,poids et +20 N en z,X/bouts de tige,4,-7.8,7.8,15.0,362
+fraisage,px=6 py=-10 pz=280 bp=90 bo=0,poids et +20 N en z,X/douilles,4,0.0,0.0,9.9,18
+fraisage,px=6 py=-10 pz=280 bp=90 bo=0,poids et +20 N en z,"X/vis, ecrou, butee",1,-0.0,-0.0,0.0,0
+fraisage,px=6 py=-10 pz=280 bp=90 bo=0,poids et +20 N en z,X/pieds sur planche,6,-15.7,3.7,8.1,21
+fraisage,px=6 py=-10 pz=280 bp=90 bo=0,poids et +20 N en z,joint berceau,8,-5.7,-2.9,2.1,13
+fraisage,px=6 py=-10 pz=280 bp=90 bo=0,poids et +20 N en z,articulation berceau,2,-0.6,0.6,15.6,121
 fraisage,px=6 py=-10 pz=280 bp=90 bo=0,poids et +20 N en z,roulements broche,2,-29.8,-0.0,0.0,0
-fraisage,px=6 py=-10 pz=280 bp=90 bo=0,poids et +20 N en z,Y/bouts de tige,4,-6.0,6.0,15.6,292
-fraisage,px=6 py=-10 pz=280 bp=90 bo=0,poids et +20 N en z,Y/douilles,4,0.0,0.0,13.7,23
+fraisage,px=6 py=-10 pz=280 bp=90 bo=0,poids et +20 N en z,Y/bouts de tige,4,-5.9,5.9,15.4,301
+fraisage,px=6 py=-10 pz=280 bp=90 bo=0,poids et +20 N en z,Y/douilles,4,0.0,0.0,13.6,23
 fraisage,px=6 py=-10 pz=280 bp=90 bo=0,poids et +20 N en z,"Y/vis, ecrou, butee",1,-0.0,-0.0,0.0,0
-fraisage,px=6 py=-10 pz=280 bp=90 bo=0,poids et +20 N en z,Y/pieds sur planche,6,-16.5,2.8,6.9,17
-fraisage,px=6 py=-10 pz=280 bp=90 bo=0,poids et +20 N en z,joint chariot Y / colonne,4,-12.3,-6.7,3.0,35
+fraisage,px=6 py=-10 pz=280 bp=90 bo=0,poids et +20 N en z,Y/pieds sur planche,6,-16.1,3.3,6.3,17
+fraisage,px=6 py=-10 pz=280 bp=90 bo=0,poids et +20 N en z,joint chariot Y / colonne,4,-12.2,-6.8,3.0,35
 fraisage,px=6 py=-10 pz=280 bp=90 bo=0,poids et +20 N en z,joint entre troncons,4,-9.8,-4.5,1.0,44
-fraisage,px=6 py=-10 pz=280 bp=90 bo=0,poids et +20 N en z,Z/bouts de tige,4,-0.5,2.0,1.1,108
+fraisage,px=6 py=-10 pz=280 bp=90 bo=0,poids et +20 N en z,Z/bouts de tige,4,-0.5,2.0,1.1,107
 fraisage,px=6 py=-10 pz=280 bp=90 bo=0,poids et +20 N en z,Z/douilles,4,0.0,0.0,7.0,22
 fraisage,px=6 py=-10 pz=280 bp=90 bo=0,poids et +20 N en z,"Z/vis, ecrou, butee",1,3.4,3.4,0.0,0
 fraisage,px=6 py=-10 pz=280 bp=90 bo=0,poids et +20 N en z,Z/pieds sur colonne,6,-1.0,1.4,2.8,17
 fraisage,px=6 py=-10 pz=280 bp=90 bo=0,poids et +20 N en z,joint support d'outil,4,-6.0,6.0,4.8,49
-fraisage,px=6 py=-10 pz=280 bp=90 bo=0,poids et +20 N en z,articulation outil,1,-0.0,-0.0,11.3,597
+fraisage,px=6 py=-10 pz=280 bp=90 bo=0,poids et +20 N en z,articulation outil,1,0.0,0.0,11.3,597
 fraisage,px=6 py=-10 pz=280 bp=90 bo=0,poids et +20 N en z,serrage outil,2,12.7,13.1,0.0,4
-fraisage,px=6 py=-10 pz=280 bp=90 bo=0,poids et +20 N en z,"TOTAL sur la table (x, y, z)",,-0.00,-0.00,112.88,
-fraisage,px=6 py=-10 pz=280 bp=90 bo=0,poids et -20 N en z,appui de la planche,12,-28.5,-3.2,22.5,1837
-fraisage,px=6 py=-10 pz=280 bp=90 bo=0,poids et -20 N en z,X/bouts de tige,4,-2.5,2.5,1.4,101
-fraisage,px=6 py=-10 pz=280 bp=90 bo=0,poids et -20 N en z,X/douilles,4,-0.0,-0.0,0.9,4
-fraisage,px=6 py=-10 pz=280 bp=90 bo=0,poids et -20 N en z,"X/vis, ecrou, butee",1,0.0,0.0,0.0,0
-fraisage,px=6 py=-10 pz=280 bp=90 bo=0,poids et -20 N en z,X/pieds sur planche,6,-4.9,2.9,3.9,51
-fraisage,px=6 py=-10 pz=280 bp=90 bo=0,poids et -20 N en z,joint berceau,8,0.1,1.5,0.4,2
-fraisage,px=6 py=-10 pz=280 bp=90 bo=0,poids et -20 N en z,articulation berceau,2,-0.0,0.0,4.4,25
+fraisage,px=6 py=-10 pz=280 bp=90 bo=0,poids et +20 N en z,"TOTAL sur la table (x, y, z)",,0.00,-0.00,112.88,
+fraisage,px=6 py=-10 pz=280 bp=90 bo=0,poids et -20 N en z,appui de la planche,12,-50.0,8.7,4.5,58
+fraisage,px=6 py=-10 pz=280 bp=90 bo=0,poids et -20 N en z,X/bouts de tige,4,-0.3,0.3,0.8,22
+fraisage,px=6 py=-10 pz=280 bp=90 bo=0,poids et -20 N en z,X/douilles,4,-0.0,-0.0,0.3,1
+fraisage,px=6 py=-10 pz=280 bp=90 bo=0,poids et -20 N en z,"X/vis, ecrou, butee",1,-0.0,-0.0,0.0,0
+fraisage,px=6 py=-10 pz=280 bp=90 bo=0,poids et -20 N en z,X/pieds sur planche,6,-1.7,-0.2,0.4,3
+fraisage,px=6 py=-10 pz=280 bp=90 bo=0,poids et -20 N en z,joint berceau,8,0.3,1.2,0.5,3
+fraisage,px=6 py=-10 pz=280 bp=90 bo=0,poids et -20 N en z,articulation berceau,2,-0.1,0.1,4.4,27
 fraisage,px=6 py=-10 pz=280 bp=90 bo=0,poids et -20 N en z,roulements broche,2,0.0,10.2,0.0,0
-fraisage,px=6 py=-10 pz=280 bp=90 bo=0,poids et -20 N en z,Y/bouts de tige,4,-2.4,2.4,47.7,102
-fraisage,px=6 py=-10 pz=280 bp=90 bo=0,poids et -20 N en z,Y/douilles,4,-0.0,-0.0,81.2,195
+fraisage,px=6 py=-10 pz=280 bp=90 bo=0,poids et -20 N en z,Y/bouts de tige,4,-2.3,2.3,49.0,70
+fraisage,px=6 py=-10 pz=280 bp=90 bo=0,poids et -20 N en z,Y/douilles,4,-0.0,-0.0,81.1,195
 fraisage,px=6 py=-10 pz=280 bp=90 bo=0,poids et -20 N en z,"Y/vis, ecrou, butee",1,0.0,0.0,0.0,0
-fraisage,px=6 py=-10 pz=280 bp=90 bo=0,poids et -20 N en z,Y/pieds sur planche,6,-48.6,3.3,6.3,64
-fraisage,px=6 py=-10 pz=280 bp=90 bo=0,poids et -20 N en z,joint chariot Y / colonne,4,-69.0,30.0,15.5,253
+fraisage,px=6 py=-10 pz=280 bp=90 bo=0,poids et -20 N en z,Y/pieds sur planche,6,-49.7,8.6,7.0,38
+fraisage,px=6 py=-10 pz=280 bp=90 bo=0,poids et -20 N en z,joint chariot Y / colonne,4,-69.0,30.0,15.5,252
 fraisage,px=6 py=-10 pz=280 bp=90 bo=0,poids et -20 N en z,joint entre troncons,4,-19.9,10.2,6.2,119
 fraisage,px=6 py=-10 pz=280 bp=90 bo=0,poids et -20 N en z,Z/bouts de tige,4,-25.1,26.7,9.6,548
 fraisage,px=6 py=-10 pz=280 bp=90 bo=0,poids et -20 N en z,Z/douilles,4,0.0,0.0,27.6,90
 fraisage,px=6 py=-10 pz=280 bp=90 bo=0,poids et -20 N en z,"Z/vis, ecrou, butee",1,43.4,43.4,0.0,0
 fraisage,px=6 py=-10 pz=280 bp=90 bo=0,poids et -20 N en z,Z/pieds sur colonne,6,-5.6,8.6,27.4,119
 fraisage,px=6 py=-10 pz=280 bp=90 bo=0,poids et -20 N en z,joint support d'outil,4,-16.8,16.8,19.4,108
-fraisage,px=6 py=-10 pz=280 bp=90 bo=0,poids et -20 N en z,articulation outil,1,0.0,0.0,28.7,1405
+fraisage,px=6 py=-10 pz=280 bp=90 bo=0,poids et -20 N en z,articulation outil,1,-0.0,-0.0,28.7,1405
 fraisage,px=6 py=-10 pz=280 bp=90 bo=0,poids et -20 N en z,serrage outil,2,-27.3,-26.9,0.0,9
-fraisage,px=6 py=-10 pz=280 bp=90 bo=0,poids et -20 N en z,"TOTAL sur la table (x, y, z)",,-0.00,0.00,112.88,
-tournage,px=-49 py=0 pz=247 bp=0 bo=0,poids seul,appui de la planche,12,-19.4,-4.7,30.7,1554
-tournage,px=-49 py=0 pz=247 bp=0 bo=0,poids seul,X/bouts de tige,4,-2.7,2.7,6.2,343
-tournage,px=-49 py=0 pz=247 bp=0 bo=0,poids seul,X/douilles,4,-0.0,-0.0,7.4,18
+fraisage,px=6 py=-10 pz=280 bp=90 bo=0,poids et -20 N en z,"TOTAL sur la table (x, y, z)",,0.00,0.00,112.88,
+tournage,px=-49 py=0 pz=247 bp=0 bo=0,poids seul,appui de la planche,12,-26.5,0.2,5.3,59
+tournage,px=-49 py=0 pz=247 bp=0 bo=0,poids seul,X/bouts de tige,4,-5.1,5.1,5.6,274
+tournage,px=-49 py=0 pz=247 bp=0 bo=0,poids seul,X/douilles,4,0.0,0.0,6.8,17
 tournage,px=-49 py=0 pz=247 bp=0 bo=0,poids seul,"X/vis, ecrou, butee",1,0.0,0.0,0.0,0
-tournage,px=-49 py=0 pz=247 bp=0 bo=0,poids seul,X/pieds sur planche,6,-13.8,6.4,3.8,65
-tournage,px=-49 py=0 pz=247 bp=0 bo=0,poids seul,joint berceau,8,-4.4,-0.3,1.1,5
-tournage,px=-49 py=0 pz=247 bp=0 bo=0,poids seul,articulation berceau,2,-0.2,0.2,5.7,111
+tournage,px=-49 py=0 pz=247 bp=0 bo=0,poids seul,X/pieds sur planche,6,-9.9,3.2,5.2,15
+tournage,px=-49 py=0 pz=247 bp=0 bo=0,poids seul,joint berceau,8,-3.5,-0.4,1.4,9
+tournage,px=-49 py=0 pz=247 bp=0 bo=0,poids seul,articulation berceau,2,-0.3,0.3,5.6,111
 tournage,px=-49 py=0 pz=247 bp=0 bo=0,poids seul,roulements broche,2,-0.0,0.0,11.8,0
-tournage,px=-49 py=0 pz=247 bp=0 bo=0,poids seul,Y/bouts de tige,4,-6.9,6.9,25.3,302
-tournage,px=-49 py=0 pz=247 bp=0 bo=0,poids seul,Y/douilles,4,-0.0,-0.0,37.6,89
+tournage,px=-49 py=0 pz=247 bp=0 bo=0,poids seul,Y/bouts de tige,4,-6.7,6.7,25.4,267
+tournage,px=-49 py=0 pz=247 bp=0 bo=0,poids seul,Y/douilles,4,-0.0,-0.0,37.3,88
 tournage,px=-49 py=0 pz=247 bp=0 bo=0,poids seul,"Y/vis, ecrou, butee",1,-0.0,-0.0,0.0,0
-tournage,px=-49 py=0 pz=247 bp=0 bo=0,poids seul,Y/pieds sur planche,6,-26.4,2.6,8.1,17
+tournage,px=-49 py=0 pz=247 bp=0 bo=0,poids seul,Y/pieds sur planche,6,-26.1,2.0,7.6,25
 tournage,px=-49 py=0 pz=247 bp=0 bo=0,poids seul,joint chariot Y / colonne,4,-32.3,6.2,4.2,97
 tournage,px=-49 py=0 pz=247 bp=0 bo=0,poids seul,joint entre troncons,4,-13.7,0.5,1.6,50
 tournage,px=-49 py=0 pz=247 bp=0 bo=0,poids seul,Z/bouts de tige,4,-8.6,10.2,2.7,213
@@ -326,66 +326,66 @@ tournage,px=-49 py=0 pz=247 bp=0 bo=0,poids seul,Z/douilles,4,0.0,0.0,5.2,17
 tournage,px=-49 py=0 pz=247 bp=0 bo=0,poids seul,"Z/vis, ecrou, butee",1,17.5,17.5,0.0,0
 tournage,px=-49 py=0 pz=247 bp=0 bo=0,poids seul,Z/pieds sur colonne,6,-3.0,2.5,10.9,51
 tournage,px=-49 py=0 pz=247 bp=0 bo=0,poids seul,joint support d'outil,4,-2.0,2.0,3.8,7
-tournage,px=-49 py=0 pz=247 bp=0 bo=0,poids seul,articulation outil,1,-0.0,-0.0,2.8,106
-tournage,px=-49 py=0 pz=247 bp=0 bo=0,poids seul,serrage outil,2,-1.3,-0.0,0.5,6
+tournage,px=-49 py=0 pz=247 bp=0 bo=0,poids seul,articulation outil,1,0.0,0.0,2.8,106
+tournage,px=-49 py=0 pz=247 bp=0 bo=0,poids seul,serrage outil,2,-1.3,0.0,0.5,6
 tournage,px=-49 py=0 pz=247 bp=0 bo=0,poids seul,"TOTAL sur la table (x, y, z)",,0.00,-0.00,106.94,
-tournage,px=-49 py=0 pz=247 bp=0 bo=0,poids et +20 N en x,appui de la planche,12,-18.0,-4.4,28.1,1659
-tournage,px=-49 py=0 pz=247 bp=0 bo=0,poids et +20 N en x,X/bouts de tige,4,-2.2,2.2,12.7,532
-tournage,px=-49 py=0 pz=247 bp=0 bo=0,poids et +20 N en x,X/douilles,4,-0.0,-0.0,25.0,65
+tournage,px=-49 py=0 pz=247 bp=0 bo=0,poids et +20 N en x,appui de la planche,12,-73.3,21.1,15.9,65
+tournage,px=-49 py=0 pz=247 bp=0 bo=0,poids et +20 N en x,X/bouts de tige,4,-2.0,2.0,11.8,439
+tournage,px=-49 py=0 pz=247 bp=0 bo=0,poids et +20 N en x,X/douilles,4,-0.0,-0.0,23.9,64
 tournage,px=-49 py=0 pz=247 bp=0 bo=0,poids et +20 N en x,"X/vis, ecrou, butee",1,-20.0,-20.0,0.0,0
-tournage,px=-49 py=0 pz=247 bp=0 bo=0,poids et +20 N en x,X/pieds sur planche,6,-20.6,6.2,6.3,70
-tournage,px=-49 py=0 pz=247 bp=0 bo=0,poids et +20 N en x,joint berceau,8,-15.0,9.7,5.0,22
-tournage,px=-49 py=0 pz=247 bp=0 bo=0,poids et +20 N en x,articulation berceau,2,-0.1,0.1,11.5,152
+tournage,px=-49 py=0 pz=247 bp=0 bo=0,poids et +20 N en x,X/pieds sur planche,6,-15.8,2.8,7.9,17
+tournage,px=-49 py=0 pz=247 bp=0 bo=0,poids et +20 N en x,joint berceau,8,-11.7,7.1,6.5,35
+tournage,px=-49 py=0 pz=247 bp=0 bo=0,poids et +20 N en x,articulation berceau,2,-0.3,0.3,11.5,156
 tournage,px=-49 py=0 pz=247 bp=0 bo=0,poids et +20 N en x,roulements broche,2,-20.0,-0.0,11.8,0
-tournage,px=-49 py=0 pz=247 bp=0 bo=0,poids et +20 N en x,Y/bouts de tige,4,-16.2,16.2,53.2,1045
-tournage,px=-49 py=0 pz=247 bp=0 bo=0,poids et +20 N en x,Y/douilles,4,-0.0,-0.0,72.5,139
+tournage,px=-49 py=0 pz=247 bp=0 bo=0,poids et +20 N en x,Y/bouts de tige,4,-15.9,15.9,53.7,1004
+tournage,px=-49 py=0 pz=247 bp=0 bo=0,poids et +20 N en x,Y/douilles,4,-0.0,-0.0,72.8,140
 tournage,px=-49 py=0 pz=247 bp=0 bo=0,poids et +20 N en x,"Y/vis, ecrou, butee",1,-0.0,-0.0,0.0,0
-tournage,px=-49 py=0 pz=247 bp=0 bo=0,poids et +20 N en x,Y/pieds sur planche,6,-72.4,20.8,20.5,124
-tournage,px=-49 py=0 pz=247 bp=0 bo=0,poids et +20 N en x,joint chariot Y / colonne,4,-69.2,29.2,34.4,231
+tournage,px=-49 py=0 pz=247 bp=0 bo=0,poids et +20 N en x,Y/pieds sur planche,6,-74.2,22.1,21.3,122
+tournage,px=-49 py=0 pz=247 bp=0 bo=0,poids et +20 N en x,joint chariot Y / colonne,4,-69.3,29.1,34.4,231
 tournage,px=-49 py=0 pz=247 bp=0 bo=0,poids et +20 N en x,joint entre troncons,4,-15.8,4.3,12.7,92
 tournage,px=-49 py=0 pz=247 bp=0 bo=0,poids et +20 N en x,Z/bouts de tige,4,-13.6,15.2,21.8,735
 tournage,px=-49 py=0 pz=247 bp=0 bo=0,poids et +20 N en x,Z/douilles,4,0.0,0.0,21.5,53
 tournage,px=-49 py=0 pz=247 bp=0 bo=0,poids et +20 N en x,"Z/vis, ecrou, butee",1,17.5,17.5,0.0,0
 tournage,px=-49 py=0 pz=247 bp=0 bo=0,poids et +20 N en x,Z/pieds sur colonne,6,-21.5,26.4,28.4,102
 tournage,px=-49 py=0 pz=247 bp=0 bo=0,poids et +20 N en x,joint support d'outil,4,-35.3,31.2,13.1,84
-tournage,px=-49 py=0 pz=247 bp=0 bo=0,poids et +20 N en x,articulation outil,1,-0.0,-0.0,20.2,1987
+tournage,px=-49 py=0 pz=247 bp=0 bo=0,poids et +20 N en x,articulation outil,1,0.0,0.0,20.2,1987
 tournage,px=-49 py=0 pz=247 bp=0 bo=0,poids et +20 N en x,serrage outil,2,-20.0,-1.3,20.0,1692
-tournage,px=-49 py=0 pz=247 bp=0 bo=0,poids et +20 N en x,"TOTAL sur la table (x, y, z)",,-0.00,-0.00,106.94,
-tournage,px=-49 py=0 pz=247 bp=0 bo=0,poids et -20 N en x,appui de la planche,12,-21.5,-3.4,33.3,1742
-tournage,px=-49 py=0 pz=247 bp=0 bo=0,poids et -20 N en x,X/bouts de tige,4,-6.0,6.0,11.6,186
-tournage,px=-49 py=0 pz=247 bp=0 bo=0,poids et -20 N en x,X/douilles,4,0.0,0.0,28.0,74
+tournage,px=-49 py=0 pz=247 bp=0 bo=0,poids et +20 N en x,"TOTAL sur la table (x, y, z)",,0.00,-0.00,106.94,
+tournage,px=-49 py=0 pz=247 bp=0 bo=0,poids et -20 N en x,appui de la planche,12,-74.0,21.0,15.3,70
+tournage,px=-49 py=0 pz=247 bp=0 bo=0,poids et -20 N en x,X/bouts de tige,4,-8.2,8.2,11.9,199
+tournage,px=-49 py=0 pz=247 bp=0 bo=0,poids et -20 N en x,X/douilles,4,0.0,0.0,27.9,76
 tournage,px=-49 py=0 pz=247 bp=0 bo=0,poids et -20 N en x,"X/vis, ecrou, butee",1,20.0,20.0,0.0,0
-tournage,px=-49 py=0 pz=247 bp=0 bo=0,poids et -20 N en x,X/pieds sur planche,6,-12.4,6.6,6.5,61
-tournage,px=-49 py=0 pz=247 bp=0 bo=0,poids et -20 N en x,joint berceau,8,-18.0,12.8,6.0,27
-tournage,px=-49 py=0 pz=247 bp=0 bo=0,poids et -20 N en x,articulation berceau,2,-0.2,0.2,11.5,132
+tournage,px=-49 py=0 pz=247 bp=0 bo=0,poids et -20 N en x,X/pieds sur planche,6,-12.5,3.5,8.3,21
+tournage,px=-49 py=0 pz=247 bp=0 bo=0,poids et -20 N en x,joint berceau,8,-14.2,9.8,7.5,45
+tournage,px=-49 py=0 pz=247 bp=0 bo=0,poids et -20 N en x,articulation berceau,2,-0.4,0.4,11.5,145
 tournage,px=-49 py=0 pz=247 bp=0 bo=0,poids et -20 N en x,roulements broche,2,0.0,20.0,11.8,0
-tournage,px=-49 py=0 pz=247 bp=0 bo=0,poids et -20 N en x,Y/bouts de tige,4,-16.2,16.2,52.7,1059
-tournage,px=-49 py=0 pz=247 bp=0 bo=0,poids et -20 N en x,Y/douilles,4,0.0,0.0,71.9,137
-tournage,px=-49 py=0 pz=247 bp=0 bo=0,poids et -20 N en x,"Y/vis, ecrou, butee",1,0.0,0.0,0.0,0
-tournage,px=-49 py=0 pz=247 bp=0 bo=0,poids et -20 N en x,Y/pieds sur planche,6,-71.3,19.6,20.7,131
-tournage,px=-49 py=0 pz=247 bp=0 bo=0,poids et -20 N en x,joint chariot Y / colonne,4,-68.9,29.3,34.4,230
-tournage,px=-49 py=0 pz=247 bp=0 bo=0,poids et -20 N en x,joint entre troncons,4,-15.8,4.3,12.7,92
+tournage,px=-49 py=0 pz=247 bp=0 bo=0,poids et -20 N en x,Y/bouts de tige,4,-15.9,15.9,53.6,1001
+tournage,px=-49 py=0 pz=247 bp=0 bo=0,poids et -20 N en x,Y/douilles,4,0.0,0.0,72.7,140
+tournage,px=-49 py=0 pz=247 bp=0 bo=0,poids et -20 N en x,"Y/vis, ecrou, butee",1,-0.0,-0.0,0.0,0
+tournage,px=-49 py=0 pz=247 bp=0 bo=0,poids et -20 N en x,Y/pieds sur planche,6,-74.1,22.0,21.3,122
+tournage,px=-49 py=0 pz=247 bp=0 bo=0,poids et -20 N en x,joint chariot Y / colonne,4,-69.1,29.0,34.3,230
+tournage,px=-49 py=0 pz=247 bp=0 bo=0,poids et -20 N en x,joint entre troncons,4,-15.8,4.2,12.7,92
 tournage,px=-49 py=0 pz=247 bp=0 bo=0,poids et -20 N en x,Z/bouts de tige,4,-13.6,15.1,21.8,735
 tournage,px=-49 py=0 pz=247 bp=0 bo=0,poids et -20 N en x,Z/douilles,4,0.0,0.0,21.5,53
 tournage,px=-49 py=0 pz=247 bp=0 bo=0,poids et -20 N en x,"Z/vis, ecrou, butee",1,17.5,17.5,0.0,0
 tournage,px=-49 py=0 pz=247 bp=0 bo=0,poids et -20 N en x,Z/pieds sur colonne,6,-21.5,26.4,28.3,102
 tournage,px=-49 py=0 pz=247 bp=0 bo=0,poids et -20 N en x,joint support d'outil,4,-35.3,31.2,13.1,84
-tournage,px=-49 py=0 pz=247 bp=0 bo=0,poids et -20 N en x,articulation outil,1,-0.0,-0.0,20.2,1997
+tournage,px=-49 py=0 pz=247 bp=0 bo=0,poids et -20 N en x,articulation outil,1,0.0,0.0,20.2,1997
 tournage,px=-49 py=0 pz=247 bp=0 bo=0,poids et -20 N en x,serrage outil,2,-1.3,20.0,20.0,1704
-tournage,px=-49 py=0 pz=247 bp=0 bo=0,poids et -20 N en x,"TOTAL sur la table (x, y, z)",,0.00,0.00,106.94,
-tournage,px=-49 py=0 pz=247 bp=0 bo=0,poids et +20 N en y,appui de la planche,12,-16.6,-4.5,58.0,1894
-tournage,px=-49 py=0 pz=247 bp=0 bo=0,poids et +20 N en y,X/bouts de tige,4,-9.8,9.8,27.4,1357
-tournage,px=-49 py=0 pz=247 bp=0 bo=0,poids et +20 N en y,X/douilles,4,0.0,0.0,30.6,65
-tournage,px=-49 py=0 pz=247 bp=0 bo=0,poids et +20 N en y,"X/vis, ecrou, butee",1,0.0,0.0,0.0,0
-tournage,px=-49 py=0 pz=247 bp=0 bo=0,poids et +20 N en y,X/pieds sur planche,6,-41.1,21.9,18.3,118
-tournage,px=-49 py=0 pz=247 bp=0 bo=0,poids et +20 N en y,joint berceau,8,-26.5,24.6,20.3,64
-tournage,px=-49 py=0 pz=247 bp=0 bo=0,poids et +20 N en y,articulation berceau,2,-10.2,-9.8,26.4,938
+tournage,px=-49 py=0 pz=247 bp=0 bo=0,poids et -20 N en x,"TOTAL sur la table (x, y, z)",,-0.00,-0.00,106.94,
+tournage,px=-49 py=0 pz=247 bp=0 bo=0,poids et +20 N en y,appui de la planche,12,-36.8,21.2,16.8,61
+tournage,px=-49 py=0 pz=247 bp=0 bo=0,poids et +20 N en y,X/bouts de tige,4,-11.8,11.8,27.0,1309
+tournage,px=-49 py=0 pz=247 bp=0 bo=0,poids et +20 N en y,X/douilles,4,0.0,0.0,31.0,67
+tournage,px=-49 py=0 pz=247 bp=0 bo=0,poids et +20 N en y,"X/vis, ecrou, butee",1,-0.0,-0.0,0.0,0
+tournage,px=-49 py=0 pz=247 bp=0 bo=0,poids et +20 N en y,X/pieds sur planche,6,-40.3,21.9,21.0,86
+tournage,px=-49 py=0 pz=247 bp=0 bo=0,poids et +20 N en y,joint berceau,8,-22.6,20.7,20.9,72
+tournage,px=-49 py=0 pz=247 bp=0 bo=0,poids et +20 N en y,articulation berceau,2,-10.3,-9.7,26.4,979
 tournage,px=-49 py=0 pz=247 bp=0 bo=0,poids et +20 N en y,roulements broche,2,-0.0,0.0,55.7,0
-tournage,px=-49 py=0 pz=247 bp=0 bo=0,poids et +20 N en y,Y/bouts de tige,4,-7.4,7.4,16.8,502
-tournage,px=-49 py=0 pz=247 bp=0 bo=0,poids et +20 N en y,Y/douilles,4,-0.0,-0.0,16.6,34
+tournage,px=-49 py=0 pz=247 bp=0 bo=0,poids et +20 N en y,Y/bouts de tige,4,-7.3,7.3,16.0,560
+tournage,px=-49 py=0 pz=247 bp=0 bo=0,poids et +20 N en y,Y/douilles,4,-0.0,-0.0,16.3,35
 tournage,px=-49 py=0 pz=247 bp=0 bo=0,poids et +20 N en y,"Y/vis, ecrou, butee",1,-20.0,-20.0,0.0,0
-tournage,px=-49 py=0 pz=247 bp=0 bo=0,poids et +20 N en y,Y/pieds sur planche,6,-18.8,1.0,10.4,49
-tournage,px=-49 py=0 pz=247 bp=0 bo=0,poids et +20 N en y,joint chariot Y / colonne,4,-16.3,-9.6,10.6,68
+tournage,px=-49 py=0 pz=247 bp=0 bo=0,poids et +20 N en y,Y/pieds sur planche,6,-17.6,2.9,10.6,24
+tournage,px=-49 py=0 pz=247 bp=0 bo=0,poids et +20 N en y,joint chariot Y / colonne,4,-16.3,-9.5,10.7,68
 tournage,px=-49 py=0 pz=247 bp=0 bo=0,poids et +20 N en y,joint entre troncons,4,-7.9,-4.1,2.7,46
 tournage,px=-49 py=0 pz=247 bp=0 bo=0,poids et +20 N en y,Z/bouts de tige,4,-11.0,12.5,8.9,323
 tournage,px=-49 py=0 pz=247 bp=0 bo=0,poids et +20 N en y,Z/douilles,4,0.0,0.0,17.5,52
@@ -395,19 +395,19 @@ tournage,px=-49 py=0 pz=247 bp=0 bo=0,poids et +20 N en y,joint support d'outil,
 tournage,px=-49 py=0 pz=247 bp=0 bo=0,poids et +20 N en y,articulation outil,1,20.0,20.0,2.8,1841
 tournage,px=-49 py=0 pz=247 bp=0 bo=0,poids et +20 N en y,serrage outil,2,-1.3,0.0,20.0,1715
 tournage,px=-49 py=0 pz=247 bp=0 bo=0,poids et +20 N en y,"TOTAL sur la table (x, y, z)",,0.00,0.00,106.94,
-tournage,px=-49 py=0 pz=247 bp=0 bo=0,poids et -20 N en y,appui de la planche,12,-24.5,-3.0,32.8,1587
-tournage,px=-49 py=0 pz=247 bp=0 bo=0,poids et -20 N en y,X/bouts de tige,4,-8.7,8.7,27.9,1380
-tournage,px=-49 py=0 pz=247 bp=0 bo=0,poids et -20 N en y,X/douilles,4,-0.0,-0.0,30.1,68
+tournage,px=-49 py=0 pz=247 bp=0 bo=0,poids et -20 N en y,appui de la planche,12,-36.5,21.9,15.2,58
+tournage,px=-49 py=0 pz=247 bp=0 bo=0,poids et -20 N en y,X/bouts de tige,4,-11.8,11.8,27.0,1309
+tournage,px=-49 py=0 pz=247 bp=0 bo=0,poids et -20 N en y,X/douilles,4,-0.0,-0.0,31.0,67
 tournage,px=-49 py=0 pz=247 bp=0 bo=0,poids et -20 N en y,"X/vis, ecrou, butee",1,0.0,0.0,0.0,0
-tournage,px=-49 py=0 pz=247 bp=0 bo=0,poids et -20 N en y,X/pieds sur planche,6,-41.2,19.7,17.2,112
-tournage,px=-49 py=0 pz=247 bp=0 bo=0,poids et -20 N en y,joint berceau,8,-26.7,24.8,20.1,65
-tournage,px=-49 py=0 pz=247 bp=0 bo=0,poids et -20 N en y,articulation berceau,2,9.8,10.2,26.5,935
+tournage,px=-49 py=0 pz=247 bp=0 bo=0,poids et -20 N en y,X/pieds sur planche,6,-40.4,21.9,21.0,87
+tournage,px=-49 py=0 pz=247 bp=0 bo=0,poids et -20 N en y,joint berceau,8,-22.6,20.7,20.9,72
+tournage,px=-49 py=0 pz=247 bp=0 bo=0,poids et -20 N en y,articulation berceau,2,9.7,10.3,26.4,979
 tournage,px=-49 py=0 pz=247 bp=0 bo=0,poids et -20 N en y,roulements broche,2,-0.0,0.0,55.7,0
-tournage,px=-49 py=0 pz=247 bp=0 bo=0,poids et -20 N en y,Y/bouts de tige,4,-6.7,6.7,33.9,142
-tournage,px=-49 py=0 pz=247 bp=0 bo=0,poids et -20 N en y,Y/douilles,4,0.0,0.0,62.2,162
+tournage,px=-49 py=0 pz=247 bp=0 bo=0,poids et -20 N en y,Y/bouts de tige,4,-6.5,6.5,34.9,136
+tournage,px=-49 py=0 pz=247 bp=0 bo=0,poids et -20 N en y,Y/douilles,4,0.0,0.0,62.1,162
 tournage,px=-49 py=0 pz=247 bp=0 bo=0,poids et -20 N en y,"Y/vis, ecrou, butee",1,20.0,20.0,0.0,0
-tournage,px=-49 py=0 pz=247 bp=0 bo=0,poids et -20 N en y,Y/pieds sur planche,6,-34.8,5.0,8.9,57
-tournage,px=-49 py=0 pz=247 bp=0 bo=0,poids et -20 N en y,joint chariot Y / colonne,4,-48.3,22.3,13.5,208
+tournage,px=-49 py=0 pz=247 bp=0 bo=0,poids et -20 N en y,Y/pieds sur planche,6,-36.0,2.7,8.4,30
+tournage,px=-49 py=0 pz=247 bp=0 bo=0,poids et -20 N en y,joint chariot Y / colonne,4,-48.3,22.2,13.5,208
 tournage,px=-49 py=0 pz=247 bp=0 bo=0,poids et -20 N en y,joint entre troncons,4,-20.6,5.5,5.9,106
 tournage,px=-49 py=0 pz=247 bp=0 bo=0,poids et -20 N en y,Z/bouts de tige,4,-7.6,9.2,9.9,349
 tournage,px=-49 py=0 pz=247 bp=0 bo=0,poids et -20 N en y,Z/douilles,4,0.0,0.0,7.3,22
@@ -416,20 +416,20 @@ tournage,px=-49 py=0 pz=247 bp=0 bo=0,poids et -20 N en y,Z/pieds sur colonne,6,
 tournage,px=-49 py=0 pz=247 bp=0 bo=0,poids et -20 N en y,joint support d'outil,4,-8.9,3.6,11.2,79
 tournage,px=-49 py=0 pz=247 bp=0 bo=0,poids et -20 N en y,articulation outil,1,-20.0,-20.0,2.8,1630
 tournage,px=-49 py=0 pz=247 bp=0 bo=0,poids et -20 N en y,serrage outil,2,-1.3,-0.0,20.0,1715
-tournage,px=-49 py=0 pz=247 bp=0 bo=0,poids et -20 N en y,"TOTAL sur la table (x, y, z)",,0.00,-0.00,106.94,
-tournage,px=-49 py=0 pz=247 bp=0 bo=0,poids et +20 N en z,appui de la planche,12,-20.9,-4.8,42.5,1570
-tournage,px=-49 py=0 pz=247 bp=0 bo=0,poids et +20 N en z,X/bouts de tige,4,-7.9,7.9,14.9,511
-tournage,px=-49 py=0 pz=247 bp=0 bo=0,poids et +20 N en z,X/douilles,4,-0.0,-0.0,30.4,73
-tournage,px=-49 py=0 pz=247 bp=0 bo=0,poids et +20 N en z,"X/vis, ecrou, butee",1,-0.0,-0.0,0.0,0
-tournage,px=-49 py=0 pz=247 bp=0 bo=0,poids et +20 N en z,X/pieds sur planche,6,-15.9,8.2,8.5,91
-tournage,px=-49 py=0 pz=247 bp=0 bo=0,poids et +20 N en z,joint berceau,8,-23.3,10.4,6.5,33
-tournage,px=-49 py=0 pz=247 bp=0 bo=0,poids et +20 N en z,articulation berceau,2,-0.5,0.5,15.7,1091
-tournage,px=-49 py=0 pz=247 bp=0 bo=0,poids et +20 N en z,roulements broche,2,-0.0,0.0,66.2,0
-tournage,px=-49 py=0 pz=247 bp=0 bo=0,poids et +20 N en z,Y/bouts de tige,4,-7.4,7.4,11.9,383
-tournage,px=-49 py=0 pz=247 bp=0 bo=0,poids et +20 N en z,Y/douilles,4,0.0,0.0,16.7,38
+tournage,px=-49 py=0 pz=247 bp=0 bo=0,poids et -20 N en y,"TOTAL sur la table (x, y, z)",,-0.00,-0.00,106.94,
+tournage,px=-49 py=0 pz=247 bp=0 bo=0,poids et +20 N en z,appui de la planche,12,-17.9,2.8,9.4,63
+tournage,px=-49 py=0 pz=247 bp=0 bo=0,poids et +20 N en z,X/bouts de tige,4,-10.7,10.7,15.2,442
+tournage,px=-49 py=0 pz=247 bp=0 bo=0,poids et +20 N en z,X/douilles,4,-0.0,-0.0,30.1,76
+tournage,px=-49 py=0 pz=247 bp=0 bo=0,poids et +20 N en z,"X/vis, ecrou, butee",1,0.0,0.0,0.0,0
+tournage,px=-49 py=0 pz=247 bp=0 bo=0,poids et +20 N en z,X/pieds sur planche,6,-15.8,4.0,10.9,31
+tournage,px=-49 py=0 pz=247 bp=0 bo=0,poids et +20 N en z,joint berceau,8,-18.7,7.7,7.9,56
+tournage,px=-49 py=0 pz=247 bp=0 bo=0,poids et +20 N en z,articulation berceau,2,-0.9,0.9,15.7,1093
+tournage,px=-49 py=0 pz=247 bp=0 bo=0,poids et +20 N en z,roulements broche,2,0.0,0.0,66.2,0
+tournage,px=-49 py=0 pz=247 bp=0 bo=0,poids et +20 N en z,Y/bouts de tige,4,-7.3,7.3,11.9,429
+tournage,px=-49 py=0 pz=247 bp=0 bo=0,poids et +20 N en z,Y/douilles,4,0.0,0.0,16.5,37
 tournage,px=-49 py=0 pz=247 bp=0 bo=0,poids et +20 N en z,"Y/vis, ecrou, butee",1,0.0,0.0,0.0,0
-tournage,px=-49 py=0 pz=247 bp=0 bo=0,poids et +20 N en z,Y/pieds sur planche,6,-16.0,3.1,7.9,30
-tournage,px=-49 py=0 pz=247 bp=0 bo=0,poids et +20 N en z,joint chariot Y / colonne,4,-14.6,-0.0,5.4,82
+tournage,px=-49 py=0 pz=247 bp=0 bo=0,poids et +20 N en z,Y/pieds sur planche,6,-17.9,4.7,7.5,25
+tournage,px=-49 py=0 pz=247 bp=0 bo=0,poids et +20 N en z,joint chariot Y / colonne,4,-14.5,0.0,5.4,81
 tournage,px=-49 py=0 pz=247 bp=0 bo=0,poids et +20 N en z,joint entre troncons,4,-8.2,-5.6,2.9,70
 tournage,px=-49 py=0 pz=247 bp=0 bo=0,poids et +20 N en z,Z/bouts de tige,4,-1.0,2.5,2.9,36
 tournage,px=-49 py=0 pz=247 bp=0 bo=0,poids et +20 N en z,Z/douilles,4,-0.0,-0.0,12.4,40
@@ -438,20 +438,20 @@ tournage,px=-49 py=0 pz=247 bp=0 bo=0,poids et +20 N en z,Z/pieds sur colonne,6,
 tournage,px=-49 py=0 pz=247 bp=0 bo=0,poids et +20 N en z,joint support d'outil,4,-9.4,9.4,9.2,73
 tournage,px=-49 py=0 pz=247 bp=0 bo=0,poids et +20 N en z,articulation outil,1,0.0,0.0,17.2,925
 tournage,px=-49 py=0 pz=247 bp=0 bo=0,poids et +20 N en z,serrage outil,2,-0.0,18.7,19.5,234
-tournage,px=-49 py=0 pz=247 bp=0 bo=0,poids et +20 N en z,"TOTAL sur la table (x, y, z)",,0.00,0.00,106.94,
-tournage,px=-49 py=0 pz=247 bp=0 bo=0,poids et -20 N en z,appui de la planche,12,-25.6,-4.0,19.0,1798
-tournage,px=-49 py=0 pz=247 bp=0 bo=0,poids et -20 N en z,X/bouts de tige,4,-3.4,3.4,5.8,176
-tournage,px=-49 py=0 pz=247 bp=0 bo=0,poids et -20 N en z,X/douilles,4,-0.0,-0.0,17.3,43
-tournage,px=-49 py=0 pz=247 bp=0 bo=0,poids et -20 N en z,"X/vis, ecrou, butee",1,0.0,0.0,0.0,0
-tournage,px=-49 py=0 pz=247 bp=0 bo=0,poids et -20 N en z,X/pieds sur planche,6,-11.6,5.1,4.3,40
-tournage,px=-49 py=0 pz=247 bp=0 bo=0,poids et -20 N en z,joint berceau,8,-12.5,14.9,4.5,23
-tournage,px=-49 py=0 pz=247 bp=0 bo=0,poids et -20 N en z,articulation berceau,2,-0.1,0.1,4.4,889
-tournage,px=-49 py=0 pz=247 bp=0 bo=0,poids et -20 N en z,roulements broche,2,-0.0,0.0,42.6,0
-tournage,px=-49 py=0 pz=247 bp=0 bo=0,poids et -20 N en z,Y/bouts de tige,4,-8.0,8.0,43.1,317
-tournage,px=-49 py=0 pz=247 bp=0 bo=0,poids et -20 N en z,Y/douilles,4,-0.0,-0.0,73.8,182
+tournage,px=-49 py=0 pz=247 bp=0 bo=0,poids et +20 N en z,"TOTAL sur la table (x, y, z)",,-0.00,0.00,106.94,
+tournage,px=-49 py=0 pz=247 bp=0 bo=0,poids et -20 N en z,appui de la planche,12,-44.9,2.7,6.2,57
+tournage,px=-49 py=0 pz=247 bp=0 bo=0,poids et -20 N en z,X/bouts de tige,4,-0.6,0.6,5.1,107
+tournage,px=-49 py=0 pz=247 bp=0 bo=0,poids et -20 N en z,X/douilles,4,0.0,0.0,16.4,42
+tournage,px=-49 py=0 pz=247 bp=0 bo=0,poids et -20 N en z,"X/vis, ecrou, butee",1,-0.0,-0.0,0.0,0
+tournage,px=-49 py=0 pz=247 bp=0 bo=0,poids et -20 N en z,X/pieds sur planche,6,-8.5,3.2,0.9,12
+tournage,px=-49 py=0 pz=247 bp=0 bo=0,poids et -20 N en z,joint berceau,8,-9.6,11.6,5.1,38
+tournage,px=-49 py=0 pz=247 bp=0 bo=0,poids et -20 N en z,articulation berceau,2,-0.3,0.3,4.4,887
+tournage,px=-49 py=0 pz=247 bp=0 bo=0,poids et -20 N en z,roulements broche,2,-0.0,-0.0,42.6,0
+tournage,px=-49 py=0 pz=247 bp=0 bo=0,poids et -20 N en z,Y/bouts de tige,4,-7.8,7.8,43.8,221
+tournage,px=-49 py=0 pz=247 bp=0 bo=0,poids et -20 N en z,Y/douilles,4,-0.0,-0.0,73.4,181
 tournage,px=-49 py=0 pz=247 bp=0 bo=0,poids et -20 N en z,"Y/vis, ecrou, butee",1,-0.0,-0.0,0.0,0
-tournage,px=-49 py=0 pz=247 bp=0 bo=0,poids et -20 N en z,Y/pieds sur planche,6,-44.9,2.3,9.9,41
-tournage,px=-49 py=0 pz=247 bp=0 bo=0,poids et -20 N en z,joint chariot Y / colonne,4,-64.6,26.8,13.0,224
+tournage,px=-49 py=0 pz=247 bp=0 bo=0,poids et -20 N en z,Y/pieds sur planche,6,-45.2,3.1,9.7,44
+tournage,px=-49 py=0 pz=247 bp=0 bo=0,poids et -20 N en z,joint chariot Y / colonne,4,-64.6,26.9,13.0,223
 tournage,px=-49 py=0 pz=247 bp=0 bo=0,poids et -20 N en z,joint entre troncons,4,-21.0,7.9,6.2,109
 tournage,px=-49 py=0 pz=247 bp=0 bo=0,poids et -20 N en z,Z/bouts de tige,4,-19.7,21.3,8.2,424
 tournage,px=-49 py=0 pz=247 bp=0 bo=0,poids et -20 N en z,Z/douilles,4,0.0,0.0,22.8,70
@@ -460,63 +460,63 @@ tournage,px=-49 py=0 pz=247 bp=0 bo=0,poids et -20 N en z,Z/pieds sur colonne,6,
 tournage,px=-49 py=0 pz=247 bp=0 bo=0,poids et -20 N en z,joint support d'outil,4,-13.4,13.5,16.6,86
 tournage,px=-49 py=0 pz=247 bp=0 bo=0,poids et -20 N en z,articulation outil,1,-0.0,-0.0,22.8,1134
 tournage,px=-49 py=0 pz=247 bp=0 bo=0,poids et -20 N en z,serrage outil,2,-21.3,0.0,20.5,245
-tournage,px=-49 py=0 pz=247 bp=0 bo=0,poids et -20 N en z,"TOTAL sur la table (x, y, z)",,-0.00,-0.00,106.94,
-tournage,px=-105 py=51 pz=178 bp=0 bo=-45,poids seul,appui de la planche,12,-16.4,-5.9,34.4,1958
-tournage,px=-105 py=51 pz=178 bp=0 bo=-45,poids seul,X/bouts de tige,4,-2.2,2.2,8.7,345
-tournage,px=-105 py=51 pz=178 bp=0 bo=-45,poids seul,X/douilles,4,-0.0,-0.0,7.2,12
+tournage,px=-49 py=0 pz=247 bp=0 bo=0,poids et -20 N en z,"TOTAL sur la table (x, y, z)",,0.00,-0.00,106.94,
+tournage,px=-105 py=51 pz=178 bp=0 bo=-45,poids seul,appui de la planche,12,-24.6,7.1,8.7,65
+tournage,px=-105 py=51 pz=178 bp=0 bo=-45,poids seul,X/bouts de tige,4,-4.2,4.2,8.2,281
+tournage,px=-105 py=51 pz=178 bp=0 bo=-45,poids seul,X/douilles,4,0.0,0.0,6.8,12
 tournage,px=-105 py=51 pz=178 bp=0 bo=-45,poids seul,"X/vis, ecrou, butee",1,-0.0,-0.0,0.0,0
-tournage,px=-105 py=51 pz=178 bp=0 bo=-45,poids seul,X/pieds sur planche,6,-17.1,7.2,3.2,59
-tournage,px=-105 py=51 pz=178 bp=0 bo=-45,poids seul,joint berceau,8,-4.3,-0.3,1.1,5
-tournage,px=-105 py=51 pz=178 bp=0 bo=-45,poids seul,articulation berceau,2,-0.2,0.2,5.7,110
+tournage,px=-105 py=51 pz=178 bp=0 bo=-45,poids seul,X/pieds sur planche,6,-13.1,3.7,4.2,18
+tournage,px=-105 py=51 pz=178 bp=0 bo=-45,poids seul,joint berceau,8,-3.5,-0.4,1.4,9
+tournage,px=-105 py=51 pz=178 bp=0 bo=-45,poids seul,articulation berceau,2,-0.3,0.3,5.6,111
 tournage,px=-105 py=51 pz=178 bp=0 bo=-45,poids seul,roulements broche,2,-0.0,-0.0,11.8,0
-tournage,px=-105 py=51 pz=178 bp=0 bo=-45,poids seul,Y/bouts de tige,4,-12.6,12.6,16.4,622
-tournage,px=-105 py=51 pz=178 bp=0 bo=-45,poids seul,Y/douilles,4,0.0,0.0,37.7,93
+tournage,px=-105 py=51 pz=178 bp=0 bo=-45,poids seul,Y/bouts de tige,4,-12.2,12.2,15.5,704
+tournage,px=-105 py=51 pz=178 bp=0 bo=-45,poids seul,Y/douilles,4,-0.0,-0.0,37.3,90
 tournage,px=-105 py=51 pz=178 bp=0 bo=-45,poids seul,"Y/vis, ecrou, butee",1,-0.0,-0.0,0.0,0
-tournage,px=-105 py=51 pz=178 bp=0 bo=-45,poids seul,Y/pieds sur planche,6,-21.8,6.9,13.3,43
-tournage,px=-105 py=51 pz=178 bp=0 bo=-45,poids seul,joint chariot Y / colonne,4,-32.6,6.3,4.2,97
+tournage,px=-105 py=51 pz=178 bp=0 bo=-45,poids seul,Y/pieds sur planche,6,-25.3,9.5,12.4,40
+tournage,px=-105 py=51 pz=178 bp=0 bo=-45,poids seul,joint chariot Y / colonne,4,-32.5,6.4,4.2,97
 tournage,px=-105 py=51 pz=178 bp=0 bo=-45,poids seul,joint entre troncons,4,-14.8,0.3,1.8,53
-tournage,px=-105 py=51 pz=178 bp=0 bo=-45,poids seul,Z/bouts de tige,4,-7.4,9.0,2.9,180
+tournage,px=-105 py=51 pz=178 bp=0 bo=-45,poids seul,Z/bouts de tige,4,-7.4,9.0,2.9,179
 tournage,px=-105 py=51 pz=178 bp=0 bo=-45,poids seul,Z/douilles,4,0.0,0.0,5.3,23
 tournage,px=-105 py=51 pz=178 bp=0 bo=-45,poids seul,"Z/vis, ecrou, butee",1,17.5,17.5,0.0,0
 tournage,px=-105 py=51 pz=178 bp=0 bo=-45,poids seul,Z/pieds sur colonne,6,-4.0,2.6,9.7,56
 tournage,px=-105 py=51 pz=178 bp=0 bo=-45,poids seul,joint support d'outil,4,-2.0,2.0,3.8,7
-tournage,px=-105 py=51 pz=178 bp=0 bo=-45,poids seul,articulation outil,1,0.0,0.0,2.8,109
+tournage,px=-105 py=51 pz=178 bp=0 bo=-45,poids seul,articulation outil,1,-0.0,-0.0,2.8,109
 tournage,px=-105 py=51 pz=178 bp=0 bo=-45,poids seul,serrage outil,2,-1.3,0.3,0.3,22
-tournage,px=-105 py=51 pz=178 bp=0 bo=-45,poids seul,"TOTAL sur la table (x, y, z)",,-0.00,-0.00,106.94,
-tournage,px=-105 py=51 pz=178 bp=0 bo=-45,poids et +20 N en x,appui de la planche,12,-16.1,-4.8,30.4,2030
-tournage,px=-105 py=51 pz=178 bp=0 bo=-45,poids et +20 N en x,X/bouts de tige,4,-7.5,7.5,13.7,147
-tournage,px=-105 py=51 pz=178 bp=0 bo=-45,poids et +20 N en x,X/douilles,4,-0.0,-0.0,24.7,54
+tournage,px=-105 py=51 pz=178 bp=0 bo=-45,poids seul,"TOTAL sur la table (x, y, z)",,0.00,-0.00,106.94,
+tournage,px=-105 py=51 pz=178 bp=0 bo=-45,poids et +20 N en x,appui de la planche,12,-48.3,8.1,14.6,55
+tournage,px=-105 py=51 pz=178 bp=0 bo=-45,poids et +20 N en x,X/bouts de tige,4,-2.6,2.6,12.9,67
+tournage,px=-105 py=51 pz=178 bp=0 bo=-45,poids et +20 N en x,X/douilles,4,-0.0,-0.0,23.9,56
 tournage,px=-105 py=51 pz=178 bp=0 bo=-45,poids et +20 N en x,"X/vis, ecrou, butee",1,-20.0,-20.0,0.0,0
-tournage,px=-105 py=51 pz=178 bp=0 bo=-45,poids et +20 N en x,X/pieds sur planche,6,-14.4,3.1,8.3,76
-tournage,px=-105 py=51 pz=178 bp=0 bo=-45,poids et +20 N en x,joint berceau,8,-14.9,9.6,5.0,22
-tournage,px=-105 py=51 pz=178 bp=0 bo=-45,poids et +20 N en x,articulation berceau,2,-0.1,0.1,11.5,151
+tournage,px=-105 py=51 pz=178 bp=0 bo=-45,poids et +20 N en x,X/pieds sur planche,6,-8.5,1.0,4.1,8
+tournage,px=-105 py=51 pz=178 bp=0 bo=-45,poids et +20 N en x,joint berceau,8,-11.7,7.2,6.5,35
+tournage,px=-105 py=51 pz=178 bp=0 bo=-45,poids et +20 N en x,articulation berceau,2,-0.3,0.3,11.5,156
 tournage,px=-105 py=51 pz=178 bp=0 bo=-45,poids et +20 N en x,roulements broche,2,-20.0,-0.0,11.8,0
-tournage,px=-105 py=51 pz=178 bp=0 bo=-45,poids et +20 N en x,Y/bouts de tige,4,-12.7,12.7,37.9,1234
-tournage,px=-105 py=51 pz=178 bp=0 bo=-45,poids et +20 N en x,Y/douilles,4,-0.0,-0.0,61.5,129
+tournage,px=-105 py=51 pz=178 bp=0 bo=-45,poids et +20 N en x,Y/bouts de tige,4,-12.5,12.5,39.1,1347
+tournage,px=-105 py=51 pz=178 bp=0 bo=-45,poids et +20 N en x,Y/douilles,4,-0.0,-0.0,60.8,130
 tournage,px=-105 py=51 pz=178 bp=0 bo=-45,poids et +20 N en x,"Y/vis, ecrou, butee",1,-0.0,-0.0,0.0,0
-tournage,px=-105 py=51 pz=178 bp=0 bo=-45,poids et +20 N en x,Y/pieds sur planche,6,-45.2,10.8,21.0,84
-tournage,px=-105 py=51 pz=178 bp=0 bo=-45,poids et +20 N en x,joint chariot Y / colonne,4,-59.1,21.2,35.3,211
-tournage,px=-105 py=51 pz=178 bp=0 bo=-45,poids et +20 N en x,joint entre troncons,4,-15.0,2.2,7.8,73
-tournage,px=-105 py=51 pz=178 bp=0 bo=-45,poids et +20 N en x,Z/bouts de tige,4,-11.1,12.7,26.1,576
+tournage,px=-105 py=51 pz=178 bp=0 bo=-45,poids et +20 N en x,Y/pieds sur planche,6,-51.6,13.0,20.6,81
+tournage,px=-105 py=51 pz=178 bp=0 bo=-45,poids et +20 N en x,joint chariot Y / colonne,4,-58.9,21.4,35.3,211
+tournage,px=-105 py=51 pz=178 bp=0 bo=-45,poids et +20 N en x,joint entre troncons,4,-15.0,2.2,7.9,73
+tournage,px=-105 py=51 pz=178 bp=0 bo=-45,poids et +20 N en x,Z/bouts de tige,4,-11.1,12.6,26.1,576
 tournage,px=-105 py=51 pz=178 bp=0 bo=-45,poids et +20 N en x,Z/douilles,4,0.0,0.0,26.7,62
 tournage,px=-105 py=51 pz=178 bp=0 bo=-45,poids et +20 N en x,"Z/vis, ecrou, butee",1,17.5,17.5,0.0,0
 tournage,px=-105 py=51 pz=178 bp=0 bo=-45,poids et +20 N en x,Z/pieds sur colonne,6,-33.7,38.9,22.6,122
 tournage,px=-105 py=51 pz=178 bp=0 bo=-45,poids et +20 N en x,joint support d'outil,4,-33.8,29.7,13.1,76
 tournage,px=-105 py=51 pz=178 bp=0 bo=-45,poids et +20 N en x,articulation outil,1,0.0,0.0,20.2,1440
 tournage,px=-105 py=51 pz=178 bp=0 bo=-45,poids et +20 N en x,serrage outil,2,-13.8,-1.3,20.0,1009
-tournage,px=-105 py=51 pz=178 bp=0 bo=-45,poids et +20 N en x,"TOTAL sur la table (x, y, z)",,-0.00,-0.00,106.94,
-tournage,px=-105 py=51 pz=178 bp=0 bo=-45,poids et -20 N en x,appui de la planche,12,-16.7,-4.7,38.6,1999
-tournage,px=-105 py=51 pz=178 bp=0 bo=-45,poids et -20 N en x,X/bouts de tige,4,-9.7,9.7,7.8,581
-tournage,px=-105 py=51 pz=178 bp=0 bo=-45,poids et -20 N en x,X/douilles,4,0.0,0.0,28.1,70
+tournage,px=-105 py=51 pz=178 bp=0 bo=-45,poids et +20 N en x,"TOTAL sur la table (x, y, z)",,0.00,-0.00,106.94,
+tournage,px=-105 py=51 pz=178 bp=0 bo=-45,poids et -20 N en x,appui de la planche,12,-48.6,12.1,14.5,76
+tournage,px=-105 py=51 pz=178 bp=0 bo=-45,poids et -20 N en x,X/bouts de tige,4,-11.0,11.0,7.8,548
+tournage,px=-105 py=51 pz=178 bp=0 bo=-45,poids et -20 N en x,X/douilles,4,0.0,0.0,27.9,72
 tournage,px=-105 py=51 pz=178 bp=0 bo=-45,poids et -20 N en x,"X/vis, ecrou, butee",1,20.0,20.0,0.0,0
-tournage,px=-105 py=51 pz=178 bp=0 bo=-45,poids et -20 N en x,X/pieds sur planche,6,-19.8,15.3,10.0,59
-tournage,px=-105 py=51 pz=178 bp=0 bo=-45,poids et -20 N en x,joint berceau,8,-18.0,12.8,6.0,27
-tournage,px=-105 py=51 pz=178 bp=0 bo=-45,poids et -20 N en x,articulation berceau,2,-0.2,0.2,11.5,132
+tournage,px=-105 py=51 pz=178 bp=0 bo=-45,poids et -20 N en x,X/pieds sur planche,6,-17.7,13.0,11.0,41
+tournage,px=-105 py=51 pz=178 bp=0 bo=-45,poids et -20 N en x,joint berceau,8,-14.2,9.8,7.5,45
+tournage,px=-105 py=51 pz=178 bp=0 bo=-45,poids et -20 N en x,articulation berceau,2,-0.4,0.4,11.5,145
 tournage,px=-105 py=51 pz=178 bp=0 bo=-45,poids et -20 N en x,roulements broche,2,0.0,20.0,11.8,0
-tournage,px=-105 py=51 pz=178 bp=0 bo=-45,poids et -20 N en x,Y/bouts de tige,4,-13.0,13.0,37.9,1252
-tournage,px=-105 py=51 pz=178 bp=0 bo=-45,poids et -20 N en x,Y/douilles,4,0.0,0.0,60.6,132
-tournage,px=-105 py=51 pz=178 bp=0 bo=-45,poids et -20 N en x,"Y/vis, ecrou, butee",1,0.0,0.0,0.0,0
-tournage,px=-105 py=51 pz=178 bp=0 bo=-45,poids et -20 N en x,Y/pieds sur planche,6,-45.2,10.8,20.4,89
+tournage,px=-105 py=51 pz=178 bp=0 bo=-45,poids et -20 N en x,Y/bouts de tige,4,-12.6,12.6,38.6,1336
+tournage,px=-105 py=51 pz=178 bp=0 bo=-45,poids et -20 N en x,Y/douilles,4,0.0,0.0,60.6,130
+tournage,px=-105 py=51 pz=178 bp=0 bo=-45,poids et -20 N en x,"Y/vis, ecrou, butee",1,-0.0,-0.0,0.0,0
+tournage,px=-105 py=51 pz=178 bp=0 bo=-45,poids et -20 N en x,Y/pieds sur planche,6,-51.2,12.9,20.5,80
 tournage,px=-105 py=51 pz=178 bp=0 bo=-45,poids et -20 N en x,joint chariot Y / colonne,4,-58.2,20.9,35.2,209
 tournage,px=-105 py=51 pz=178 bp=0 bo=-45,poids et -20 N en x,joint entre troncons,4,-15.2,2.1,7.7,73
 tournage,px=-105 py=51 pz=178 bp=0 bo=-45,poids et -20 N en x,Z/bouts de tige,4,-11.0,12.6,26.2,576
@@ -524,22 +524,22 @@ tournage,px=-105 py=51 pz=178 bp=0 bo=-45,poids et -20 N en x,Z/douilles,4,0.0,0
 tournage,px=-105 py=51 pz=178 bp=0 bo=-45,poids et -20 N en x,"Z/vis, ecrou, butee",1,17.5,17.5,0.0,0
 tournage,px=-105 py=51 pz=178 bp=0 bo=-45,poids et -20 N en x,Z/pieds sur colonne,6,-33.8,39.0,22.4,122
 tournage,px=-105 py=51 pz=178 bp=0 bo=-45,poids et -20 N en x,joint support d'outil,4,-33.7,29.7,13.2,77
-tournage,px=-105 py=51 pz=178 bp=0 bo=-45,poids et -20 N en x,articulation outil,1,0.0,0.0,20.2,1472
+tournage,px=-105 py=51 pz=178 bp=0 bo=-45,poids et -20 N en x,articulation outil,1,-0.0,-0.0,20.2,1472
 tournage,px=-105 py=51 pz=178 bp=0 bo=-45,poids et -20 N en x,serrage outil,2,-1.3,14.5,20.0,1053
-tournage,px=-105 py=51 pz=178 bp=0 bo=-45,poids et -20 N en x,"TOTAL sur la table (x, y, z)",,0.00,0.00,106.94,
-tournage,px=-105 py=51 pz=178 bp=0 bo=-45,poids et +20 N en y,appui de la planche,12,-14.0,-5.4,49.5,2353
-tournage,px=-105 py=51 pz=178 bp=0 bo=-45,poids et +20 N en y,X/bouts de tige,4,-2.7,2.7,40.1,1132
-tournage,px=-105 py=51 pz=178 bp=0 bo=-45,poids et +20 N en y,X/douilles,4,0.0,0.0,35.2,62
+tournage,px=-105 py=51 pz=178 bp=0 bo=-45,poids et -20 N en x,"TOTAL sur la table (x, y, z)",,-0.00,-0.00,106.94,
+tournage,px=-105 py=51 pz=178 bp=0 bo=-45,poids et +20 N en y,appui de la planche,12,-44.8,20.6,10.2,65
+tournage,px=-105 py=51 pz=178 bp=0 bo=-45,poids et +20 N en y,X/bouts de tige,4,-4.5,4.5,40.1,1124
+tournage,px=-105 py=51 pz=178 bp=0 bo=-45,poids et +20 N en y,X/douilles,4,0.0,0.0,34.9,64
 tournage,px=-105 py=51 pz=178 bp=0 bo=-45,poids et +20 N en y,"X/vis, ecrou, butee",1,-0.0,-0.0,0.0,0
-tournage,px=-105 py=51 pz=178 bp=0 bo=-45,poids et +20 N en y,X/pieds sur planche,6,-47.9,15.3,11.9,91
-tournage,px=-105 py=51 pz=178 bp=0 bo=-45,poids et +20 N en y,joint berceau,8,-27.9,25.9,19.3,64
-tournage,px=-105 py=51 pz=178 bp=0 bo=-45,poids et +20 N en y,articulation berceau,2,-10.2,-9.8,26.6,917
+tournage,px=-105 py=51 pz=178 bp=0 bo=-45,poids et +20 N en y,X/pieds sur planche,6,-48.2,22.1,12.2,79
+tournage,px=-105 py=51 pz=178 bp=0 bo=-45,poids et +20 N en y,joint berceau,8,-23.7,21.8,20.0,73
+tournage,px=-105 py=51 pz=178 bp=0 bo=-45,poids et +20 N en y,articulation berceau,2,-10.3,-9.7,26.5,957
 tournage,px=-105 py=51 pz=178 bp=0 bo=-45,poids et +20 N en y,roulements broche,2,-0.0,-0.0,55.7,0
-tournage,px=-105 py=51 pz=178 bp=0 bo=-45,poids et +20 N en y,Y/bouts de tige,4,-9.2,9.2,19.7,490
-tournage,px=-105 py=51 pz=178 bp=0 bo=-45,poids et +20 N en y,Y/douilles,4,-0.0,-0.0,23.2,52
+tournage,px=-105 py=51 pz=178 bp=0 bo=-45,poids et +20 N en y,Y/bouts de tige,4,-9.2,9.2,21.0,636
+tournage,px=-105 py=51 pz=178 bp=0 bo=-45,poids et +20 N en y,Y/douilles,4,-0.0,-0.0,22.9,51
 tournage,px=-105 py=51 pz=178 bp=0 bo=-45,poids et +20 N en y,"Y/vis, ecrou, butee",1,-20.0,-20.0,0.0,0
-tournage,px=-105 py=51 pz=178 bp=0 bo=-45,poids et +20 N en y,Y/pieds sur planche,6,-20.2,1.0,10.1,70
-tournage,px=-105 py=51 pz=178 bp=0 bo=-45,poids et +20 N en y,joint chariot Y / colonne,4,-23.3,-3.9,21.9,104
+tournage,px=-105 py=51 pz=178 bp=0 bo=-45,poids et +20 N en y,Y/pieds sur planche,6,-24.7,4.7,11.1,27
+tournage,px=-105 py=51 pz=178 bp=0 bo=-45,poids et +20 N en y,joint chariot Y / colonne,4,-23.2,-4.0,21.9,105
 tournage,px=-105 py=51 pz=178 bp=0 bo=-45,poids et +20 N en y,joint entre troncons,4,-13.2,-1.4,2.3,39
 tournage,px=-105 py=51 pz=178 bp=0 bo=-45,poids et +20 N en y,Z/bouts de tige,4,-12.5,14.0,25.5,411
 tournage,px=-105 py=51 pz=178 bp=0 bo=-45,poids et +20 N en y,Z/douilles,4,0.0,0.0,25.0,60
@@ -548,41 +548,41 @@ tournage,px=-105 py=51 pz=178 bp=0 bo=-45,poids et +20 N en y,Z/pieds sur colonn
 tournage,px=-105 py=51 pz=178 bp=0 bo=-45,poids et +20 N en y,joint support d'outil,4,-28.1,34.7,13.0,91
 tournage,px=-105 py=51 pz=178 bp=0 bo=-45,poids et +20 N en y,articulation outil,1,20.0,20.0,2.8,1794
 tournage,px=-105 py=51 pz=178 bp=0 bo=-45,poids et +20 N en y,serrage outil,2,-1.3,0.3,20.0,1715
-tournage,px=-105 py=51 pz=178 bp=0 bo=-45,poids et +20 N en y,"TOTAL sur la table (x, y, z)",,-0.00,0.00,106.94,
-tournage,px=-105 py=51 pz=178 bp=0 bo=-45,poids et -20 N en y,appui de la planche,12,-20.0,-4.2,19.5,1698
-tournage,px=-105 py=51 pz=178 bp=0 bo=-45,poids et -20 N en y,X/bouts de tige,4,-1.8,1.8,40.5,1141
-tournage,px=-105 py=51 pz=178 bp=0 bo=-45,poids et -20 N en y,X/douilles,4,-0.0,-0.0,36.0,63
-tournage,px=-105 py=51 pz=178 bp=0 bo=-45,poids et -20 N en y,"X/vis, ecrou, butee",1,0.0,0.0,0.0,0
-tournage,px=-105 py=51 pz=178 bp=0 bo=-45,poids et -20 N en y,X/pieds sur planche,6,-48.1,16.0,10.2,107
-tournage,px=-105 py=51 pz=178 bp=0 bo=-45,poids et -20 N en y,joint berceau,8,-28.1,26.1,19.1,65
-tournage,px=-105 py=51 pz=178 bp=0 bo=-45,poids et -20 N en y,articulation berceau,2,9.8,10.2,26.6,914
+tournage,px=-105 py=51 pz=178 bp=0 bo=-45,poids et +20 N en y,"TOTAL sur la table (x, y, z)",,0.00,-0.00,106.94,
+tournage,px=-105 py=51 pz=178 bp=0 bo=-45,poids et -20 N en y,appui de la planche,12,-43.7,20.3,12.9,65
+tournage,px=-105 py=51 pz=178 bp=0 bo=-45,poids et -20 N en y,X/bouts de tige,4,-4.5,4.5,40.1,1125
+tournage,px=-105 py=51 pz=178 bp=0 bo=-45,poids et -20 N en y,X/douilles,4,-0.0,-0.0,34.9,64
+tournage,px=-105 py=51 pz=178 bp=0 bo=-45,poids et -20 N en y,"X/vis, ecrou, butee",1,-0.0,-0.0,0.0,0
+tournage,px=-105 py=51 pz=178 bp=0 bo=-45,poids et -20 N en y,X/pieds sur planche,6,-48.3,22.2,12.2,79
+tournage,px=-105 py=51 pz=178 bp=0 bo=-45,poids et -20 N en y,joint berceau,8,-23.7,21.8,20.0,74
+tournage,px=-105 py=51 pz=178 bp=0 bo=-45,poids et -20 N en y,articulation berceau,2,9.7,10.3,26.5,957
 tournage,px=-105 py=51 pz=178 bp=0 bo=-45,poids et -20 N en y,roulements broche,2,-0.0,-0.0,55.7,0
-tournage,px=-105 py=51 pz=178 bp=0 bo=-45,poids et -20 N en y,Y/bouts de tige,4,-19.7,19.7,22.5,795
-tournage,px=-105 py=51 pz=178 bp=0 bo=-45,poids et -20 N en y,Y/douilles,4,0.0,0.0,57.7,164
+tournage,px=-105 py=51 pz=178 bp=0 bo=-45,poids et -20 N en y,Y/bouts de tige,4,-19.0,19.0,22.0,819
+tournage,px=-105 py=51 pz=178 bp=0 bo=-45,poids et -20 N en y,Y/douilles,4,0.0,0.0,57.2,162
 tournage,px=-105 py=51 pz=178 bp=0 bo=-45,poids et -20 N en y,"Y/vis, ecrou, butee",1,20.0,20.0,0.0,0
-tournage,px=-105 py=51 pz=178 bp=0 bo=-45,poids et -20 N en y,Y/pieds sur planche,6,-23.9,15.6,19.9,61
-tournage,px=-105 py=51 pz=178 bp=0 bo=-45,poids et -20 N en y,joint chariot Y / colonne,4,-43.9,17.9,17.8,224
+tournage,px=-105 py=51 pz=178 bp=0 bo=-45,poids et -20 N en y,Y/pieds sur planche,6,-26.1,17.5,18.4,55
+tournage,px=-105 py=51 pz=178 bp=0 bo=-45,poids et -20 N en y,joint chariot Y / colonne,4,-44.1,18.0,17.8,223
 tournage,px=-105 py=51 pz=178 bp=0 bo=-45,poids et -20 N en y,joint entre troncons,4,-22.6,4.8,5.6,104
-tournage,px=-105 py=51 pz=178 bp=0 bo=-45,poids et -20 N en y,Z/bouts de tige,4,-9.2,10.8,20.3,588
+tournage,px=-105 py=51 pz=178 bp=0 bo=-45,poids et -20 N en y,Z/bouts de tige,4,-9.3,10.8,20.3,588
 tournage,px=-105 py=51 pz=178 bp=0 bo=-45,poids et -20 N en y,Z/douilles,4,0.0,0.0,16.6,41
 tournage,px=-105 py=51 pz=178 bp=0 bo=-45,poids et -20 N en y,"Z/vis, ecrou, butee",1,17.5,17.5,0.0,0
 tournage,px=-105 py=51 pz=178 bp=0 bo=-45,poids et -20 N en y,Z/pieds sur colonne,6,-25.1,16.7,13.5,97
 tournage,px=-105 py=51 pz=178 bp=0 bo=-45,poids et -20 N en y,joint support d'outil,4,-38.8,24.0,15.6,91
 tournage,px=-105 py=51 pz=178 bp=0 bo=-45,poids et -20 N en y,articulation outil,1,-20.0,-20.0,2.8,1665
 tournage,px=-105 py=51 pz=178 bp=0 bo=-45,poids et -20 N en y,serrage outil,2,-1.3,0.3,20.0,1715
-tournage,px=-105 py=51 pz=178 bp=0 bo=-45,poids et -20 N en y,"TOTAL sur la table (x, y, z)",,0.00,-0.00,106.94,
-tournage,px=-105 py=51 pz=178 bp=0 bo=-45,poids et +20 N en z,appui de la planche,12,-15.1,-6.1,45.2,1985
-tournage,px=-105 py=51 pz=178 bp=0 bo=-45,poids et +20 N en z,X/bouts de tige,4,-9.5,9.5,13.0,832
-tournage,px=-105 py=51 pz=178 bp=0 bo=-45,poids et +20 N en z,X/douilles,4,-0.0,-0.0,30.3,63
-tournage,px=-105 py=51 pz=178 bp=0 bo=-45,poids et +20 N en z,"X/vis, ecrou, butee",1,0.0,0.0,0.0,0
-tournage,px=-105 py=51 pz=178 bp=0 bo=-45,poids et +20 N en z,X/pieds sur planche,6,-29.4,15.4,9.8,74
-tournage,px=-105 py=51 pz=178 bp=0 bo=-45,poids et +20 N en z,joint berceau,8,-23.3,10.4,6.5,33
-tournage,px=-105 py=51 pz=178 bp=0 bo=-45,poids et +20 N en z,articulation berceau,2,-0.5,0.5,15.7,1091
-tournage,px=-105 py=51 pz=178 bp=0 bo=-45,poids et +20 N en z,roulements broche,2,0.0,0.0,66.2,0
-tournage,px=-105 py=51 pz=178 bp=0 bo=-45,poids et +20 N en z,Y/bouts de tige,4,-9.0,9.0,30.6,531
-tournage,px=-105 py=51 pz=178 bp=0 bo=-45,poids et +20 N en z,Y/douilles,4,0.0,0.0,27.9,53
+tournage,px=-105 py=51 pz=178 bp=0 bo=-45,poids et -20 N en y,"TOTAL sur la table (x, y, z)",,-0.00,-0.00,106.94,
+tournage,px=-105 py=51 pz=178 bp=0 bo=-45,poids et +20 N en z,appui de la planche,12,-34.6,8.7,10.2,71
+tournage,px=-105 py=51 pz=178 bp=0 bo=-45,poids et +20 N en z,X/bouts de tige,4,-11.8,11.8,12.6,781
+tournage,px=-105 py=51 pz=178 bp=0 bo=-45,poids et +20 N en z,X/douilles,4,-0.0,-0.0,30.0,65
+tournage,px=-105 py=51 pz=178 bp=0 bo=-45,poids et +20 N en z,"X/vis, ecrou, butee",1,-0.0,-0.0,0.0,0
+tournage,px=-105 py=51 pz=178 bp=0 bo=-45,poids et +20 N en z,X/pieds sur planche,6,-25.7,12.1,11.9,44
+tournage,px=-105 py=51 pz=178 bp=0 bo=-45,poids et +20 N en z,joint berceau,8,-18.7,7.7,7.9,56
+tournage,px=-105 py=51 pz=178 bp=0 bo=-45,poids et +20 N en z,articulation berceau,2,-0.9,0.9,15.7,1093
+tournage,px=-105 py=51 pz=178 bp=0 bo=-45,poids et +20 N en z,roulements broche,2,-0.0,0.0,66.2,0
+tournage,px=-105 py=51 pz=178 bp=0 bo=-45,poids et +20 N en z,Y/bouts de tige,4,-9.0,9.0,31.4,640
+tournage,px=-105 py=51 pz=178 bp=0 bo=-45,poids et +20 N en z,Y/douilles,4,0.0,0.0,27.8,50
 tournage,px=-105 py=51 pz=178 bp=0 bo=-45,poids et +20 N en z,"Y/vis, ecrou, butee",1,0.0,0.0,0.0,0
-tournage,px=-105 py=51 pz=178 bp=0 bo=-45,poids et +20 N en z,Y/pieds sur planche,6,-30.9,3.0,9.6,54
+tournage,px=-105 py=51 pz=178 bp=0 bo=-45,poids et +20 N en z,Y/pieds sur planche,6,-36.0,5.3,9.5,50
 tournage,px=-105 py=51 pz=178 bp=0 bo=-45,poids et +20 N en z,joint chariot Y / colonne,4,-26.6,16.6,6.0,142
 tournage,px=-105 py=51 pz=178 bp=0 bo=-45,poids et +20 N en z,joint entre troncons,4,-9.8,0.2,6.4,92
 tournage,px=-105 py=51 pz=178 bp=0 bo=-45,poids et +20 N en z,Z/bouts de tige,4,-1.7,3.2,4.6,200
@@ -590,28 +590,28 @@ tournage,px=-105 py=51 pz=178 bp=0 bo=-45,poids et +20 N en z,Z/douilles,4,0.0,0
 tournage,px=-105 py=51 pz=178 bp=0 bo=-45,poids et +20 N en z,"Z/vis, ecrou, butee",1,-2.5,-2.5,0.0,0
 tournage,px=-105 py=51 pz=178 bp=0 bo=-45,poids et +20 N en z,Z/pieds sur colonne,6,-5.0,5.4,8.5,28
 tournage,px=-105 py=51 pz=178 bp=0 bo=-45,poids et +20 N en z,joint support d'outil,4,-9.4,9.5,14.8,83
-tournage,px=-105 py=51 pz=178 bp=0 bo=-45,poids et +20 N en z,articulation outil,1,-0.0,-0.0,17.2,1618
+tournage,px=-105 py=51 pz=178 bp=0 bo=-45,poids et +20 N en z,articulation outil,1,0.0,0.0,17.2,1618
 tournage,px=-105 py=51 pz=178 bp=0 bo=-45,poids et +20 N en z,serrage outil,2,-13.8,18.7,13.8,1348
-tournage,px=-105 py=51 pz=178 bp=0 bo=-45,poids et +20 N en z,"TOTAL sur la table (x, y, z)",,0.00,0.00,106.94,
-tournage,px=-105 py=51 pz=178 bp=0 bo=-45,poids et -20 N en z,appui de la planche,12,-20.7,-4.2,23.9,2000
-tournage,px=-105 py=51 pz=178 bp=0 bo=-45,poids et -20 N en z,X/bouts de tige,4,-7.1,7.1,4.5,171
-tournage,px=-105 py=51 pz=178 bp=0 bo=-45,poids et -20 N en z,X/douilles,4,-0.0,-0.0,17.1,45
-tournage,px=-105 py=51 pz=178 bp=0 bo=-45,poids et -20 N en z,"X/vis, ecrou, butee",1,-0.0,-0.0,0.0,0
-tournage,px=-105 py=51 pz=178 bp=0 bo=-45,poids et -20 N en z,X/pieds sur planche,6,-4.8,3.9,7.9,50
-tournage,px=-105 py=51 pz=178 bp=0 bo=-45,poids et -20 N en z,joint berceau,8,-12.4,14.9,4.5,23
-tournage,px=-105 py=51 pz=178 bp=0 bo=-45,poids et -20 N en z,articulation berceau,2,-0.1,0.1,4.4,888
-tournage,px=-105 py=51 pz=178 bp=0 bo=-45,poids et -20 N en z,roulements broche,2,-0.0,-0.0,42.6,0
-tournage,px=-105 py=51 pz=178 bp=0 bo=-45,poids et -20 N en z,Y/bouts de tige,4,-24.8,24.8,32.8,1413
-tournage,px=-105 py=51 pz=178 bp=0 bo=-45,poids et -20 N en z,Y/douilles,4,-0.0,-0.0,80.3,194
+tournage,px=-105 py=51 pz=178 bp=0 bo=-45,poids et +20 N en z,"TOTAL sur la table (x, y, z)",,-0.00,0.00,106.94,
+tournage,px=-105 py=51 pz=178 bp=0 bo=-45,poids et -20 N en z,appui de la planche,12,-45.0,13.4,16.3,58
+tournage,px=-105 py=51 pz=178 bp=0 bo=-45,poids et -20 N en z,X/bouts de tige,4,-3.4,3.4,3.8,219
+tournage,px=-105 py=51 pz=178 bp=0 bo=-45,poids et -20 N en z,X/douilles,4,0.0,0.0,16.4,42
+tournage,px=-105 py=51 pz=178 bp=0 bo=-45,poids et -20 N en z,"X/vis, ecrou, butee",1,0.0,0.0,0.0,0
+tournage,px=-105 py=51 pz=178 bp=0 bo=-45,poids et -20 N en z,X/pieds sur planche,6,-4.6,2.0,3.5,10
+tournage,px=-105 py=51 pz=178 bp=0 bo=-45,poids et -20 N en z,joint berceau,8,-9.6,11.6,5.1,38
+tournage,px=-105 py=51 pz=178 bp=0 bo=-45,poids et -20 N en z,articulation berceau,2,-0.3,0.3,4.4,887
+tournage,px=-105 py=51 pz=178 bp=0 bo=-45,poids et -20 N en z,roulements broche,2,-0.0,0.0,42.6,0
+tournage,px=-105 py=51 pz=178 bp=0 bo=-45,poids et -20 N en z,Y/bouts de tige,4,-23.8,23.8,31.9,1498
+tournage,px=-105 py=51 pz=178 bp=0 bo=-45,poids et -20 N en z,Y/douilles,4,-0.0,-0.0,79.6,190
 tournage,px=-105 py=51 pz=178 bp=0 bo=-45,poids et -20 N en z,"Y/vis, ecrou, butee",1,-0.0,-0.0,0.0,0
-tournage,px=-105 py=51 pz=178 bp=0 bo=-45,poids et -20 N en z,Y/pieds sur planche,6,-42.6,16.7,26.1,88
-tournage,px=-105 py=51 pz=178 bp=0 bo=-45,poids et -20 N en z,joint chariot Y / colonne,4,-81.9,39.2,14.2,267
+tournage,px=-105 py=51 pz=178 bp=0 bo=-45,poids et -20 N en z,Y/pieds sur planche,6,-48.0,19.2,24.5,82
+tournage,px=-105 py=51 pz=178 bp=0 bo=-45,poids et -20 N en z,joint chariot Y / colonne,4,-81.7,39.3,14.2,266
 tournage,px=-105 py=51 pz=178 bp=0 bo=-45,poids et -20 N en z,joint entre troncons,4,-29.7,10.4,9.8,129
-tournage,px=-105 py=51 pz=178 bp=0 bo=-45,poids et -20 N en z,Z/bouts de tige,4,-13.4,15.0,10.1,442
+tournage,px=-105 py=51 pz=178 bp=0 bo=-45,poids et -20 N en z,Z/bouts de tige,4,-13.4,15.0,10.1,443
 tournage,px=-105 py=51 pz=178 bp=0 bo=-45,poids et -20 N en z,Z/douilles,4,0.0,0.0,27.4,98
 tournage,px=-105 py=51 pz=178 bp=0 bo=-45,poids et -20 N en z,"Z/vis, ecrou, butee",1,37.5,37.5,0.0,0
 tournage,px=-105 py=51 pz=178 bp=0 bo=-45,poids et -20 N en z,Z/pieds sur colonne,6,-13.5,10.3,20.3,137
 tournage,px=-105 py=51 pz=178 bp=0 bo=-45,poids et -20 N en z,joint support d'outil,4,-13.6,13.5,21.3,96
-tournage,px=-105 py=51 pz=178 bp=0 bo=-45,poids et -20 N en z,articulation outil,1,0.0,0.0,22.8,1779
+tournage,px=-105 py=51 pz=178 bp=0 bo=-45,poids et -20 N en z,articulation outil,1,-0.0,-0.0,22.8,1779
 tournage,px=-105 py=51 pz=178 bp=0 bo=-45,poids et -20 N en z,serrage outil,2,-21.3,14.5,14.5,1393
-tournage,px=-105 py=51 pz=178 bp=0 bo=-45,poids et -20 N en z,"TOTAL sur la table (x, y, z)",,-0.00,-0.00,106.94,
+tournage,px=-105 py=51 pz=178 bp=0 bo=-45,poids et -20 N en z,"TOTAL sur la table (x, y, z)",,0.00,-0.00,106.94,

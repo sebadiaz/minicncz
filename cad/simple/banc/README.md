@@ -34,7 +34,7 @@ de 200 × 30 × 5 à 10 mm percé de deux trous Ø8,5 à 30 mm d'écart, 2 vis M
 
 ## Résultat
 `python3 banc/analyse.py banc/fiche.csv` donne PASS, FAIL ou INDÉTERMINÉ. Seuils **proposés**, pour décider si l'on imprime la suite : jeu 50 (pire des 15 paires), dispersion du jeu 50, répétabilité 50, déplacement 50, rectitude 100,
-équerrage 100 (pour 100 mm), rigidité 60, retour 20 µm. Le calcul attend 10 à 50 µm en rigidité : un comparateur à 10 µm dit « bon ou mauvais », pas la valeur exacte.
+équerrage 100 (pour 100 mm), rigidité 60, retour 20 µm. Le [calcul](../../../studies/validation-mecanique-simple/README.md) attend 20 à 100 µm en rigidité à 2 kg, 30 avec les hypothèses nominales : un comparateur à 10 µm dit « bon ou mauvais », pas la valeur exacte.
 **Un PASS ne démontre ni ±0,2 mm sur une pièce, ni l'aptitude à usiner.**
 
 | Défaut trouvé | Première correction |

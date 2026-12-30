@@ -154,7 +154,7 @@ def eclate():
     N = [("x_chariot", "Chariot X : mobile, serre 4 douilles"), ("x_tiges", "Tiges X : guidage, pincées dans les 2 bouts"), ("x_vis", "Vis X : entraînement, tenue en long par ses bagues"), ("x_bout_moteur", "Bouts X : fixes, vissés à la planche"),
          ("y_tiges", "Tiges Y : guidage, portent toute la colonne"), ("y_vis", "Vis Y : entraînement"), ("z_tiges", "Tiges Z : guidage, ne portent pas le poids"), ("z_vis", "Vis Z : entraînement, porte SEULE le poids de la tête"),
          ("colonne1", "Colonne : 2 tronçons, posés sur le chariot Y"), ("tirants", "4 tirants M8 : serrent la colonne ET portent les plats de retenue"), ("retenue_fixe", "Plats et barres M10 / M8 : retenue, bas des barres libre exprès"),
-         ("retenue_corniere", "Cornières de la tête : retenue, descendent avec elle"), ("retenue_ecrous", "Butées caoutchouc et écrous-freins : attendent 1 mm plus bas"), ("berceau", "Berceau : vissé sur le chariot X"), ("corps_broche", "Corps de broche : pivote de 0 à 90°"),
+         ("retenue_corniere", "Cornières de la tête : retenue, descendent avec elle"), ("retenue_ecrous", "Butées caoutchouc et leurs écrous : attendent 1 mm plus bas"), ("berceau", "Berceau : vissé sur le chariot X"), ("corps_broche", "Corps de broche : pivote de 0 à 90°"),
          ("collier_outil", "Collier d'outil : pivote de ±45°"), ("support_outil", "Support d'outil : vissé sur le chariot Z"), ("planche", "Planche : fixe, posée sur la table")]
     p.camera_position = [(-1500, -2100, 1500), (90, 120, 330), (0, 0, 1)]
     p.camera.parallel_scale = 660
@@ -169,7 +169,7 @@ def coupes():
              [((0, 95, 300), "Vis Z : entraînement. Pend de ses bagues, sur le 608 du haut"), ((0, 160, 200), "Colonne creuse"), ((0, 160, 30), "Chariot Y"), ((0, 160, 24), "Vis Y : entraînement"), ((0, 60, 200), "Chariot Z et support : la tête"),
               ((0, 95, 80), "Bout bas de Z : guide la vis, sans la retenir en long"), ((0, 0, 260), "Mini-perceuse"), ((0, 160, -10), "Planche")]),
             ("coupe_retenue", "Coupe dans l'axe de la barre de retenue droite (x = 58)", (-1, 0, 0), (58, 0, 0), 270, (58, 110, 190),
-             [((58, 43.5, 320), "Barre M10 : pend du plat, bas LIBRE exprès. Ne guide rien, ne porte rien en marche"), ((58, 50, 361), "Plat 40 x 8 : porté par 2 tirants, au-dessus de la colonne"), ((58, 43.5, 146), "Butée caoutchouc et écrous-freins, à 1 mm sous la cornière"),
+             [((58, 43.5, 320), "Barre M10 : pend du plat, bas LIBRE exprès. Ne guide rien, ne porte rien en marche"), ((58, 50, 361), "Plat 40 x 8 : porté par 2 tirants, au-dessus de la colonne"), ((58, 43.5, 146), "Butée caoutchouc et ses écrous, à 1 mm sous la cornière"),
               ((58, 64, 215), "Cornières fixées à la tête, trous larges autour de la barre"), ((40, 200, 250), "Colonne"), ((58, 43.5, 70), "Bout de barre libre")]),
             ("coupe_x", "Coupe en travers du porte-pièce (axe de bascule)", (1, 0, 0), (x0, 0, 0), 140, (x0, 0, 105),
              [((x0, 32, 24), "Tige X : guidage, dans une douille à billes"), ((x0, 0, 24), "Vis X : entraînement"), ((x0, 29.5, 160), "Vide de 1 mm : le serrage M8 plie la joue du berceau"), ((x0, -52, 140), "Vis M8 du pivot, une par côté"),

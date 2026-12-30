@@ -74,8 +74,8 @@ def main():
                 L.append([f"{P0:.0f}", nom, f"{f0:.0f}", f"{1e3*dep/f0*5:.2f}", f"{100*a.mean():.0f}"])
     # modele de la machine : berceau condense, tenu par ses 4 joints
     R = {}
-    for nom, v in (("x", [1, 0, 0]), ("y", [0, 1, 0])):
-        P = dict(A.parametres(), E=E)
+    for nom, v, joue in ((n, v, j) for n, v in (("x", [1, 0, 0]), ("y", [0, 1, 0])) for j in (1e-3, A.parametres()["aire_joue"])):
+        P = dict(A.parametres(), E=E, aire_joue=joue)
         m = A.Modele(P)
         m.piece("berceau", "berceau")
         m.noeud("SOL", (0, 0, 0))
@@ -86,12 +86,12 @@ def main():
                 m.joint("SOL", f"berceau.joue{a:+d}{b:+d}", (0, 0, 1), P["aire_joue"], 6, "joint")
         m.assemble()
         x = m.resout(sum(m.force(f"berceau.pivot{s:+d}", 2.5*np.array(v)) for s in (-1, 1)))[0][:, 0]
-        R[nom] = 1e3*np.mean([x[6*m.nom[f"berceau.pivot{s:+d}"]:][:3]@v for s in (-1, 1)])
+        R[nom, joue > 1] = 1e3*np.mean([x[6*m.nom[f"berceau.pivot{s:+d}"]:][:3]@v for s in (-1, 1)])
     for l in L:
-        l.append(f"{R[l[1]]:.2f}")
+        l += [f"{R[l[1], False]:.2f}", f"{R[l[1], True]:.2f}"]
         print(*l, sep=" | ")
     with open(Path(__file__).parents[1]/"resultats/semelle_contact.csv", "w", newline="") as h:
-        csv.writer(h, lineterminator="\n").writerows([["precharge_par_vis_N", "sens", "effort_N", "contact_unilateral_um_pour_5N", "semelle_en_appui_pct", "modele_machine_um_pour_5N"], *L])
+        csv.writer(h, lineterminator="\n").writerows([["precharge_par_vis_N", "sens", "effort_N", "contact_unilateral_um_pour_5N", "semelle_en_appui_pct", "modele_vis_seules_um_pour_5N", "modele_machine_vis_et_joues_um_pour_5N"], *L])
 
 
 if __name__ == "__main__":

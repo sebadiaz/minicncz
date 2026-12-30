@@ -5,7 +5,7 @@ Petite imprimante ancienne : la fiche commerciale annonce 150 × 150 × 150 mm, 
 
 | # | Contrôle | Bon si | Résultat |
 |---|---|---|---|
-| 1 | Câbles, prise, ventilateurs, vis ; odeur ou plastique bruni | rien d'abîmé, sinon **ne pas allumer** | |
+| 1 | **Débranchée** : câbles, prise, ventilateurs, vis ; odeur ou plastique bruni | rien d'abîmé, sinon **ne pas allumer** | |
 | 2 | **Protection contre la surchauffe**, sans rien démonter : lire la version du logiciel affichée à l'écran ou dans la notice, puis la documentation de **cette** version | protection écrite noir sur blanc pour la buse, et pour le plateau s'il chauffe. **Sinon : BLOQUÉ, ne pas chauffer** | |
 | 3 | Plateau chauffant : fils et consigne dans le menu, **regarder seulement** | noter oui / non | |
 | 4 | Courses réelles X, Y, Z, **à froid**, sans forcer | ≥ 142 mm (pièce de 140) | |

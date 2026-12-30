@@ -1,87 +1,215 @@
 scenario,piece,von_mises_99.9pct_MPa,von_mises_maxi_MPa,traction_entre_couches_99.9pct_MPa,fonction
-SC03,X/bout_moteur,0.08,0.11,0.06,SC03
-SC03,X/bout_palier,0.08,0.11,0.05,SC03
-SC03,X/chariot,0.03,0.06,0.01,SC03
-SC03,berceau,0.03,0.06,0.00,SC03
-SC03,corps_broche,0.03,0.05,0.01,SC03
-SC03,Y/bout_moteur,0.05,0.08,0.03,SC03
-SC03,Y/bout_palier,0.19,0.28,0.08,SC03
-SC03,Y/chariot,0.27,0.56,0.12,SC03
-SC03,colonne0,0.19,0.83,0.09,SC03
-SC03,colonne1,0.07,0.23,0.03,SC03
-SC03,Z/bout_moteur,0.41,0.87,0.20,SC03
-SC03,Z/bout_palier,0.24,0.27,0.12,SC03
-SC03,Z/chariot,0.08,0.13,0.05,SC03
-SC03,support_outil,0.11,0.15,0.05,SC03
-SC03,collier_outil,0.11,0.78,0.05,SC03
-SC03,bague_reduction,0.03,0.03,0.01,SC03
-SC07,"X/bout_moteur (fraisage, bp 45, bo 45)",0.24,0.50,0.14,SC07S
-SC07,"X/bout_palier (fraisage, bp 45, bo 45)",0.35,0.51,0.24,SC07S
-SC07,"X/chariot (fraisage, bp 45, bo 45)",0.28,0.51,0.22,SC07S
-SC07,"berceau (fraisage, bp 45, bo 45)",0.35,0.66,0.27,SC07S
-SC07,"corps_broche (fraisage, bp 45, bo 45)",0.24,0.37,0.09,SC07S
-SC07,"Y/bout_moteur (fraisage, bp 45, bo 45)",0.26,0.48,0.12,SC07S
-SC07,"Y/bout_palier (fraisage, bp 45, bo 45)",0.43,0.62,0.22,SC07S
-SC07,"Y/chariot (fraisage, bp 45, bo 45)",0.34,0.56,0.15,SC07S
-SC07,"colonne0 (fraisage, bp 45, bo 45)",0.34,2.42,0.12,SC07S
-SC07,"colonne1 (fraisage, bp 45, bo 45)",0.23,0.91,0.11,SC07S
-SC07,"Z/bout_moteur (fraisage, bp 45, bo 45)",0.32,0.68,0.16,SC07S
-SC07,"Z/bout_palier (fraisage, bp 45, bo 45)",0.34,0.48,0.19,SC07S
-SC07,"Z/chariot (fraisage, bp 45, bo 45)",0.17,0.27,0.16,SC07S
-SC07,"support_outil (fraisage, bp 45, bo 45)",0.21,0.34,0.17,SC07S
-SC07,"collier_outil (fraisage, bp 45, bo 45)",0.43,4.30,0.33,SC07S
-SC07,"bague_reduction (fraisage, bp 45, bo 45)",0.13,0.15,0.05,SC07S
-SC07,"X/bout_moteur (tournage, bp 0, bo 0)",0.26,0.53,0.13,SC07S
-SC07,"X/bout_palier (tournage, bp 0, bo 0)",0.26,0.40,0.14,SC07S
-SC07,"X/chariot (tournage, bp 0, bo 0)",0.18,0.41,0.16,SC07S
-SC07,"berceau (tournage, bp 0, bo 0)",0.30,0.63,0.18,SC07S
-SC07,"corps_broche (tournage, bp 0, bo 0)",0.21,0.38,0.06,SC07S
-SC07,"Y/bout_moteur (tournage, bp 0, bo 0)",0.24,0.49,0.13,SC07S
-SC07,"Y/bout_palier (tournage, bp 0, bo 0)",0.38,0.57,0.15,SC07S
-SC07,"Y/chariot (tournage, bp 0, bo 0)",0.38,0.59,0.23,SC07S
-SC07,"colonne0 (tournage, bp 0, bo 0)",0.34,1.44,0.18,SC07S
-SC07,"colonne1 (tournage, bp 0, bo 0)",0.18,0.79,0.10,SC07S
-SC07,"Z/bout_moteur (tournage, bp 0, bo 0)",0.29,0.62,0.17,SC07S
-SC07,"Z/bout_palier (tournage, bp 0, bo 0)",0.33,0.46,0.18,SC07S
-SC07,"Z/chariot (tournage, bp 0, bo 0)",0.17,0.26,0.17,SC07S
-SC07,"support_outil (tournage, bp 0, bo 0)",0.21,0.33,0.17,SC07S
-SC07,"collier_outil (tournage, bp 0, bo 0)",0.56,4.23,0.36,SC07S
-SC07,"porte_barreau (tournage, bp 0, bo 0)",1.38,3.83,0.48,SC07S
-SC07,"X/bout_moteur (fraisage, bp 0, bo 0)",0.32,0.67,0.15,SC07S
-SC07,"X/bout_palier (fraisage, bp 0, bo 0)",0.20,0.31,0.12,SC07S
-SC07,"X/chariot (fraisage, bp 0, bo 0)",0.18,0.38,0.14,SC07S
-SC07,"berceau (fraisage, bp 0, bo 0)",0.26,0.51,0.14,SC07S
-SC07,"corps_broche (fraisage, bp 0, bo 0)",0.12,0.18,0.03,SC07S
-SC07,"Y/bout_moteur (fraisage, bp 0, bo 0)",0.24,0.35,0.13,SC07S
-SC07,"Y/bout_palier (fraisage, bp 0, bo 0)",0.31,0.44,0.16,SC07S
-SC07,"Y/chariot (fraisage, bp 0, bo 0)",0.37,0.60,0.15,SC07S
-SC07,"colonne0 (fraisage, bp 0, bo 0)",0.35,1.88,0.13,SC07S
-SC07,"colonne1 (fraisage, bp 0, bo 0)",0.11,0.45,0.05,SC07S
-SC07,"Z/bout_moteur (fraisage, bp 0, bo 0)",0.32,0.67,0.16,SC07S
-SC07,"Z/bout_palier (fraisage, bp 0, bo 0)",0.36,0.55,0.21,SC07S
-SC07,"Z/chariot (fraisage, bp 0, bo 0)",0.15,0.25,0.16,SC07S
-SC07,"support_outil (fraisage, bp 0, bo 0)",0.21,0.33,0.17,SC07S
-SC07,"collier_outil (fraisage, bp 0, bo 0)",0.39,5.90,0.27,SC07S
-SC07,"bague_reduction (fraisage, bp 0, bo 0)",0.11,0.12,0.04,SC07S
-SC17,"support_outil, vis ou ecrou Z rompu, butees droite+gauche",1.44,2.08,0.79,SC17
-SC17,"colonne1, vis ou ecrou Z rompu, butees droite+gauche",1.04,4.16,0.53,SC17
-SC17,"colonne0, vis ou ecrou Z rompu, butees droite+gauche",1.12,6.32,0.63,SC17
-SC17,"Y/chariot, vis ou ecrou Z rompu, butees droite+gauche",1.49,3.09,0.78,SC17
-SC17,"collier_outil, vis ou ecrou Z rompu, butees droite+gauche",0.37,2.69,0.16,SC17
+SC03,X/bout_moteur (raide),0.07,0.09,0.04,SC03
+SC03,X/bout_palier (raide),0.08,0.12,0.05,SC03
+SC03,X/chariot (raide),0.03,0.06,0.01,SC03
+SC03,berceau (raide),0.04,0.07,0.00,SC03
+SC03,corps_broche (raide),0.03,0.05,0.01,SC03
+SC03,Y/bout_moteur (raide),0.05,0.07,0.02,SC03
+SC03,Y/bout_palier (raide),0.21,0.27,0.09,SC03
+SC03,Y/chariot (raide),0.27,0.54,0.11,SC03
+SC03,colonne0 (raide),0.18,0.76,0.08,SC03
+SC03,colonne1 (raide),0.07,0.23,0.02,SC03
+SC03,Z/bout_moteur (raide),0.41,0.86,0.20,SC03
+SC03,Z/bout_palier (raide),0.23,0.27,0.11,SC03
+SC03,Z/chariot (raide),0.08,0.11,0.05,SC03
+SC03,support_outil (raide),0.10,0.14,0.04,SC03
+SC03,collier_outil (raide),0.08,0.62,0.04,SC03
+SC03,bague_reduction (raide),0.02,0.02,0.00,SC03
+SC03,X/bout_moteur (nominal),0.07,0.09,0.04,SC03
+SC03,X/bout_palier (nominal),0.07,0.10,0.04,SC03
+SC03,X/chariot (nominal),0.03,0.06,0.01,SC03
+SC03,berceau (nominal),0.05,0.09,0.01,SC03
+SC03,corps_broche (nominal),0.03,0.05,0.01,SC03
+SC03,Y/bout_moteur (nominal),0.05,0.06,0.02,SC03
+SC03,Y/bout_palier (nominal),0.20,0.26,0.08,SC03
+SC03,Y/chariot (nominal),0.27,0.56,0.12,SC03
+SC03,colonne0 (nominal),0.19,0.83,0.09,SC03
+SC03,colonne1 (nominal),0.07,0.23,0.03,SC03
+SC03,Z/bout_moteur (nominal),0.41,0.87,0.20,SC03
+SC03,Z/bout_palier (nominal),0.24,0.27,0.12,SC03
+SC03,Z/chariot (nominal),0.08,0.13,0.05,SC03
+SC03,support_outil (nominal),0.11,0.15,0.05,SC03
+SC03,collier_outil (nominal),0.11,0.78,0.05,SC03
+SC03,bague_reduction (nominal),0.03,0.03,0.01,SC03
+SC03,X/bout_moteur (souple),0.06,0.10,0.01,SC03
+SC03,X/bout_palier (souple),0.16,0.19,0.11,SC03
+SC03,X/chariot (souple),0.04,0.08,0.01,SC03
+SC03,berceau (souple),0.11,0.17,0.01,SC03
+SC03,corps_broche (souple),0.03,0.05,0.01,SC03
+SC03,Y/bout_moteur (souple),0.05,0.08,0.03,SC03
+SC03,Y/bout_palier (souple),0.23,0.37,0.07,SC03
+SC03,Y/chariot (souple),0.30,0.66,0.13,SC03
+SC03,colonne0 (souple),0.23,0.82,0.11,SC03
+SC03,colonne1 (souple),0.13,0.55,0.05,SC03
+SC03,Z/bout_moteur (souple),0.44,0.92,0.21,SC03
+SC03,Z/bout_palier (souple),0.19,0.22,0.14,SC03
+SC03,Z/chariot (souple),0.09,0.17,0.06,SC03
+SC03,support_outil (souple),0.14,0.18,0.05,SC03
+SC03,collier_outil (souple),0.14,1.04,0.06,SC03
+SC03,bague_reduction (souple),0.04,0.04,0.01,SC03
+SC07,"X/bout_moteur (raide, fraisage, bp 45, bo 45)",0.26,0.54,0.14,SC07S
+SC07,"X/bout_palier (raide, fraisage, bp 45, bo 45)",0.34,0.53,0.19,SC07S
+SC07,"X/chariot (raide, fraisage, bp 45, bo 45)",0.29,0.55,0.20,SC07S
+SC07,"berceau (raide, fraisage, bp 45, bo 45)",0.40,0.76,0.27,SC07S
+SC07,"corps_broche (raide, fraisage, bp 45, bo 45)",0.23,0.34,0.09,SC07S
+SC07,"Y/bout_moteur (raide, fraisage, bp 45, bo 45)",0.25,0.42,0.12,SC07S
+SC07,"Y/bout_palier (raide, fraisage, bp 45, bo 45)",0.50,0.73,0.27,SC07S
+SC07,"Y/chariot (raide, fraisage, bp 45, bo 45)",0.36,0.60,0.18,SC07S
+SC07,"colonne0 (raide, fraisage, bp 45, bo 45)",0.35,2.51,0.14,SC07S
+SC07,"colonne1 (raide, fraisage, bp 45, bo 45)",0.24,1.02,0.12,SC07S
+SC07,"Z/bout_moteur (raide, fraisage, bp 45, bo 45)",0.32,0.67,0.15,SC07S
+SC07,"Z/bout_palier (raide, fraisage, bp 45, bo 45)",0.36,0.48,0.19,SC07S
+SC07,"Z/chariot (raide, fraisage, bp 45, bo 45)",0.18,0.29,0.17,SC07S
+SC07,"support_outil (raide, fraisage, bp 45, bo 45)",0.22,0.35,0.18,SC07S
+SC07,"collier_outil (raide, fraisage, bp 45, bo 45)",0.42,4.77,0.33,SC07S
+SC07,"bague_reduction (raide, fraisage, bp 45, bo 45)",0.13,0.14,0.04,SC07S
+SC07,"X/bout_moteur (raide, tournage, bp 0, bo 0)",0.26,0.53,0.13,SC07S
+SC07,"X/bout_palier (raide, tournage, bp 0, bo 0)",0.31,0.46,0.17,SC07S
+SC07,"X/chariot (raide, tournage, bp 0, bo 0)",0.19,0.40,0.16,SC07S
+SC07,"berceau (raide, tournage, bp 0, bo 0)",0.35,0.74,0.18,SC07S
+SC07,"corps_broche (raide, tournage, bp 0, bo 0)",0.21,0.38,0.06,SC07S
+SC07,"Y/bout_moteur (raide, tournage, bp 0, bo 0)",0.24,0.48,0.12,SC07S
+SC07,"Y/bout_palier (raide, tournage, bp 0, bo 0)",0.42,0.59,0.18,SC07S
+SC07,"Y/chariot (raide, tournage, bp 0, bo 0)",0.40,0.60,0.23,SC07S
+SC07,"colonne0 (raide, tournage, bp 0, bo 0)",0.34,1.34,0.19,SC07S
+SC07,"colonne1 (raide, tournage, bp 0, bo 0)",0.18,0.79,0.10,SC07S
+SC07,"Z/bout_moteur (raide, tournage, bp 0, bo 0)",0.32,0.66,0.19,SC07S
+SC07,"Z/bout_palier (raide, tournage, bp 0, bo 0)",0.34,0.47,0.19,SC07S
+SC07,"Z/chariot (raide, tournage, bp 0, bo 0)",0.18,0.28,0.18,SC07S
+SC07,"support_outil (raide, tournage, bp 0, bo 0)",0.21,0.33,0.18,SC07S
+SC07,"collier_outil (raide, tournage, bp 0, bo 0)",0.56,4.22,0.36,SC07S
+SC07,"porte_barreau (raide, tournage, bp 0, bo 0)",1.39,3.84,0.48,SC07S
+SC07,"X/bout_moteur (raide, fraisage, bp 0, bo 0)",0.33,0.69,0.15,SC07S
+SC07,"X/bout_palier (raide, fraisage, bp 0, bo 0)",0.21,0.31,0.13,SC07S
+SC07,"X/chariot (raide, fraisage, bp 0, bo 0)",0.17,0.37,0.13,SC07S
+SC07,"berceau (raide, fraisage, bp 0, bo 0)",0.30,0.56,0.13,SC07S
+SC07,"corps_broche (raide, fraisage, bp 0, bo 0)",0.10,0.16,0.03,SC07S
+SC07,"Y/bout_moteur (raide, fraisage, bp 0, bo 0)",0.29,0.42,0.15,SC07S
+SC07,"Y/bout_palier (raide, fraisage, bp 0, bo 0)",0.35,0.46,0.18,SC07S
+SC07,"Y/chariot (raide, fraisage, bp 0, bo 0)",0.39,0.64,0.16,SC07S
+SC07,"colonne0 (raide, fraisage, bp 0, bo 0)",0.36,1.90,0.13,SC07S
+SC07,"colonne1 (raide, fraisage, bp 0, bo 0)",0.11,0.45,0.05,SC07S
+SC07,"Z/bout_moteur (raide, fraisage, bp 0, bo 0)",0.34,0.70,0.16,SC07S
+SC07,"Z/bout_palier (raide, fraisage, bp 0, bo 0)",0.38,0.58,0.24,SC07S
+SC07,"Z/chariot (raide, fraisage, bp 0, bo 0)",0.16,0.28,0.16,SC07S
+SC07,"support_outil (raide, fraisage, bp 0, bo 0)",0.21,0.33,0.18,SC07S
+SC07,"collier_outil (raide, fraisage, bp 0, bo 0)",0.40,6.01,0.26,SC07S
+SC07,"bague_reduction (raide, fraisage, bp 0, bo 0)",0.12,0.12,0.04,SC07S
+SC07,"X/bout_moteur (nominal, fraisage, bp 45, bo 45)",0.27,0.57,0.15,SC07S
+SC07,"X/bout_palier (nominal, fraisage, bp 45, bo 45)",0.32,0.50,0.16,SC07S
+SC07,"X/chariot (nominal, fraisage, bp 45, bo 45)",0.27,0.53,0.18,SC07S
+SC07,"berceau (nominal, fraisage, bp 45, bo 45)",0.49,0.83,0.27,SC07S
+SC07,"corps_broche (nominal, fraisage, bp 45, bo 45)",0.23,0.33,0.09,SC07S
+SC07,"Y/bout_moteur (nominal, fraisage, bp 45, bo 45)",0.24,0.40,0.12,SC07S
+SC07,"Y/bout_palier (nominal, fraisage, bp 45, bo 45)",0.48,0.73,0.25,SC07S
+SC07,"Y/chariot (nominal, fraisage, bp 45, bo 45)",0.36,0.61,0.17,SC07S
+SC07,"colonne0 (nominal, fraisage, bp 45, bo 45)",0.36,2.73,0.14,SC07S
+SC07,"colonne1 (nominal, fraisage, bp 45, bo 45)",0.24,0.99,0.11,SC07S
+SC07,"Z/bout_moteur (nominal, fraisage, bp 45, bo 45)",0.33,0.69,0.16,SC07S
+SC07,"Z/bout_palier (nominal, fraisage, bp 45, bo 45)",0.37,0.51,0.20,SC07S
+SC07,"Z/chariot (nominal, fraisage, bp 45, bo 45)",0.17,0.27,0.18,SC07S
+SC07,"support_outil (nominal, fraisage, bp 45, bo 45)",0.22,0.36,0.19,SC07S
+SC07,"collier_outil (nominal, fraisage, bp 45, bo 45)",0.44,4.74,0.33,SC07S
+SC07,"bague_reduction (nominal, fraisage, bp 45, bo 45)",0.13,0.15,0.05,SC07S
+SC07,"X/bout_moteur (nominal, tournage, bp 0, bo 0)",0.27,0.55,0.13,SC07S
+SC07,"X/bout_palier (nominal, tournage, bp 0, bo 0)",0.28,0.41,0.15,SC07S
+SC07,"X/chariot (nominal, tournage, bp 0, bo 0)",0.19,0.40,0.14,SC07S
+SC07,"berceau (nominal, tournage, bp 0, bo 0)",0.39,0.78,0.17,SC07S
+SC07,"corps_broche (nominal, tournage, bp 0, bo 0)",0.21,0.38,0.06,SC07S
+SC07,"Y/bout_moteur (nominal, tournage, bp 0, bo 0)",0.23,0.46,0.12,SC07S
+SC07,"Y/bout_palier (nominal, tournage, bp 0, bo 0)",0.39,0.57,0.16,SC07S
+SC07,"Y/chariot (nominal, tournage, bp 0, bo 0)",0.38,0.57,0.22,SC07S
+SC07,"colonne0 (nominal, tournage, bp 0, bo 0)",0.34,1.50,0.18,SC07S
+SC07,"colonne1 (nominal, tournage, bp 0, bo 0)",0.18,0.79,0.10,SC07S
+SC07,"Z/bout_moteur (nominal, tournage, bp 0, bo 0)",0.28,0.59,0.17,SC07S
+SC07,"Z/bout_palier (nominal, tournage, bp 0, bo 0)",0.33,0.47,0.19,SC07S
+SC07,"Z/chariot (nominal, tournage, bp 0, bo 0)",0.17,0.27,0.17,SC07S
+SC07,"support_outil (nominal, tournage, bp 0, bo 0)",0.22,0.34,0.18,SC07S
+SC07,"collier_outil (nominal, tournage, bp 0, bo 0)",0.56,4.43,0.36,SC07S
+SC07,"porte_barreau (nominal, tournage, bp 0, bo 0)",1.41,3.82,0.48,SC07S
+SC07,"X/bout_moteur (nominal, fraisage, bp 0, bo 0)",0.31,0.66,0.14,SC07S
+SC07,"X/bout_palier (nominal, fraisage, bp 0, bo 0)",0.21,0.31,0.12,SC07S
+SC07,"X/chariot (nominal, fraisage, bp 0, bo 0)",0.18,0.39,0.12,SC07S
+SC07,"berceau (nominal, fraisage, bp 0, bo 0)",0.39,0.72,0.15,SC07S
+SC07,"corps_broche (nominal, fraisage, bp 0, bo 0)",0.13,0.20,0.04,SC07S
+SC07,"Y/bout_moteur (nominal, fraisage, bp 0, bo 0)",0.26,0.38,0.14,SC07S
+SC07,"Y/bout_palier (nominal, fraisage, bp 0, bo 0)",0.30,0.42,0.15,SC07S
+SC07,"Y/chariot (nominal, fraisage, bp 0, bo 0)",0.36,0.59,0.14,SC07S
+SC07,"colonne0 (nominal, fraisage, bp 0, bo 0)",0.34,1.84,0.12,SC07S
+SC07,"colonne1 (nominal, fraisage, bp 0, bo 0)",0.11,0.43,0.05,SC07S
+SC07,"Z/bout_moteur (nominal, fraisage, bp 0, bo 0)",0.31,0.64,0.15,SC07S
+SC07,"Z/bout_palier (nominal, fraisage, bp 0, bo 0)",0.36,0.54,0.21,SC07S
+SC07,"Z/chariot (nominal, fraisage, bp 0, bo 0)",0.15,0.25,0.15,SC07S
+SC07,"support_outil (nominal, fraisage, bp 0, bo 0)",0.20,0.31,0.16,SC07S
+SC07,"collier_outil (nominal, fraisage, bp 0, bo 0)",0.39,5.75,0.26,SC07S
+SC07,"bague_reduction (nominal, fraisage, bp 0, bo 0)",0.11,0.11,0.03,SC07S
+SC07,"X/bout_moteur (souple, fraisage, bp 45, bo 45)",0.22,0.46,0.10,SC07S
+SC07,"X/bout_palier (souple, fraisage, bp 45, bo 45)",0.37,0.65,0.28,SC07S
+SC07,"X/chariot (souple, fraisage, bp 45, bo 45)",0.30,0.62,0.20,SC07S
+SC07,"berceau (souple, fraisage, bp 45, bo 45)",1.09,1.69,0.35,SC07S
+SC07,"corps_broche (souple, fraisage, bp 45, bo 45)",0.28,0.45,0.10,SC07S
+SC07,"Y/bout_moteur (souple, fraisage, bp 45, bo 45)",0.25,0.52,0.08,SC07S
+SC07,"Y/bout_palier (souple, fraisage, bp 45, bo 45)",0.37,0.61,0.16,SC07S
+SC07,"Y/chariot (souple, fraisage, bp 45, bo 45)",0.30,0.49,0.10,SC07S
+SC07,"colonne0 (souple, fraisage, bp 45, bo 45)",0.35,2.48,0.10,SC07S
+SC07,"colonne1 (souple, fraisage, bp 45, bo 45)",0.22,1.00,0.10,SC07S
+SC07,"Z/bout_moteur (souple, fraisage, bp 45, bo 45)",0.36,0.76,0.16,SC07S
+SC07,"Z/bout_palier (souple, fraisage, bp 45, bo 45)",0.21,0.33,0.12,SC07S
+SC07,"Z/chariot (souple, fraisage, bp 45, bo 45)",0.15,0.27,0.16,SC07S
+SC07,"support_outil (souple, fraisage, bp 45, bo 45)",0.22,0.36,0.16,SC07S
+SC07,"collier_outil (souple, fraisage, bp 45, bo 45)",0.45,3.74,0.34,SC07S
+SC07,"bague_reduction (souple, fraisage, bp 45, bo 45)",0.14,0.17,0.05,SC07S
+SC07,"X/bout_moteur (souple, tournage, bp 0, bo 0)",0.13,0.26,0.06,SC07S
+SC07,"X/bout_palier (souple, tournage, bp 0, bo 0)",0.24,0.38,0.20,SC07S
+SC07,"X/chariot (souple, tournage, bp 0, bo 0)",0.19,0.39,0.14,SC07S
+SC07,"berceau (souple, tournage, bp 0, bo 0)",0.72,1.26,0.26,SC07S
+SC07,"corps_broche (souple, tournage, bp 0, bo 0)",0.34,0.60,0.10,SC07S
+SC07,"Y/bout_moteur (souple, tournage, bp 0, bo 0)",0.32,0.67,0.15,SC07S
+SC07,"Y/bout_palier (souple, tournage, bp 0, bo 0)",0.30,0.51,0.09,SC07S
+SC07,"Y/chariot (souple, tournage, bp 0, bo 0)",0.36,0.75,0.20,SC07S
+SC07,"colonne0 (souple, tournage, bp 0, bo 0)",0.34,1.04,0.18,SC07S
+SC07,"colonne1 (souple, tournage, bp 0, bo 0)",0.14,0.60,0.08,SC07S
+SC07,"Z/bout_moteur (souple, tournage, bp 0, bo 0)",0.30,0.63,0.14,SC07S
+SC07,"Z/bout_palier (souple, tournage, bp 0, bo 0)",0.19,0.27,0.19,SC07S
+SC07,"Z/chariot (souple, tournage, bp 0, bo 0)",0.11,0.17,0.11,SC07S
+SC07,"support_outil (souple, tournage, bp 0, bo 0)",0.20,0.30,0.11,SC07S
+SC07,"collier_outil (souple, tournage, bp 0, bo 0)",0.55,1.54,0.38,SC07S
+SC07,"porte_barreau (souple, tournage, bp 0, bo 0)",1.31,3.72,0.37,SC07S
+SC07,"X/bout_moteur (souple, fraisage, bp 0, bo 0)",0.20,0.42,0.09,SC07S
+SC07,"X/bout_palier (souple, fraisage, bp 0, bo 0)",0.19,0.32,0.12,SC07S
+SC07,"X/chariot (souple, fraisage, bp 0, bo 0)",0.22,0.52,0.17,SC07S
+SC07,"berceau (souple, fraisage, bp 0, bo 0)",0.78,1.34,0.26,SC07S
+SC07,"corps_broche (souple, fraisage, bp 0, bo 0)",0.26,0.44,0.08,SC07S
+SC07,"Y/bout_moteur (souple, fraisage, bp 0, bo 0)",0.24,0.49,0.07,SC07S
+SC07,"Y/bout_palier (souple, fraisage, bp 0, bo 0)",0.20,0.34,0.07,SC07S
+SC07,"Y/chariot (souple, fraisage, bp 0, bo 0)",0.23,0.41,0.06,SC07S
+SC07,"colonne0 (souple, fraisage, bp 0, bo 0)",0.26,1.34,0.07,SC07S
+SC07,"colonne1 (souple, fraisage, bp 0, bo 0)",0.10,0.51,0.03,SC07S
+SC07,"Z/bout_moteur (souple, fraisage, bp 0, bo 0)",0.29,0.61,0.14,SC07S
+SC07,"Z/bout_palier (souple, fraisage, bp 0, bo 0)",0.21,0.34,0.15,SC07S
+SC07,"Z/chariot (souple, fraisage, bp 0, bo 0)",0.11,0.21,0.08,SC07S
+SC07,"support_outil (souple, fraisage, bp 0, bo 0)",0.16,0.23,0.09,SC07S
+SC07,"collier_outil (souple, fraisage, bp 0, bo 0)",0.35,4.22,0.29,SC07S
+SC07,"bague_reduction (souple, fraisage, bp 0, bo 0)",0.11,0.12,0.04,SC07S
+SC17,"support_outil, vis ou ecrou Z rompu, butees droite+gauche",1.45,2.11,0.80,SC17
+SC17,"colonne1, vis ou ecrou Z rompu, butees droite+gauche",1.06,4.20,0.54,SC17
+SC17,"colonne0, vis ou ecrou Z rompu, butees droite+gauche",1.14,6.40,0.64,SC17
+SC17,"Y/chariot, vis ou ecrou Z rompu, butees droite+gauche",1.51,3.12,0.79,SC17
+SC17,"collier_outil, vis ou ecrou Z rompu, butees droite+gauche",0.37,2.72,0.16,SC17
 SC17,"tirant droite, vis ou ecrou Z rompu, butees droite+gauche",37,,,SC17
 SC17,"plat droite, vis ou ecrou Z rompu, butees droite+gauche",18,,,SC17
 SC17,"barre droite, vis ou ecrou Z rompu, butees droite+gauche",2,,,SC17
-SC17,"tirant gauche, vis ou ecrou Z rompu, butees droite+gauche",48,,,SC17
+SC17,"tirant gauche, vis ou ecrou Z rompu, butees droite+gauche",49,,,SC17
 SC17,"plat gauche, vis ou ecrou Z rompu, butees droite+gauche",14,,,SC17
-SC17,"barre gauche, vis ou ecrou Z rompu, butees droite+gauche",2,,,SC17
-SC17,"corniere A, vis ou ecrou Z rompu, butees droite+gauche",6,,,SC17
+SC17,"barre gauche, vis ou ecrou Z rompu, butees droite+gauche",3,,,SC17
+SC17,"corniere A, vis ou ecrou Z rompu, butees droite+gauche",7,,,SC17
 SC17,"montant C, vis ou ecrou Z rompu, butees droite+gauche",0,,,SC17
-SC17,"support_outil, vis ou ecrou Z rompu, butees droite",4.80,6.92,2.35,SC17
-SC17,"colonne1, vis ou ecrou Z rompu, butees droite",1.36,5.62,0.63,SC17
-SC17,"colonne0, vis ou ecrou Z rompu, butees droite",0.97,5.11,0.55,SC17
-SC17,"Y/chariot, vis ou ecrou Z rompu, butees droite",1.28,2.64,0.67,SC17
-SC17,"collier_outil, vis ou ecrou Z rompu, butees droite",0.31,2.29,0.13,SC17
-SC17,"tirant droite, vis ou ecrou Z rompu, butees droite",55,,,SC17
+SC17,"support_outil, vis ou ecrou Z rompu, butees droite",4.83,6.95,2.37,SC17
+SC17,"colonne1, vis ou ecrou Z rompu, butees droite",1.36,5.65,0.63,SC17
+SC17,"colonne0, vis ou ecrou Z rompu, butees droite",0.98,5.14,0.56,SC17
+SC17,"Y/chariot, vis ou ecrou Z rompu, butees droite",1.28,2.65,0.67,SC17
+SC17,"collier_outil, vis ou ecrou Z rompu, butees droite",0.31,2.31,0.13,SC17
+SC17,"tirant droite, vis ou ecrou Z rompu, butees droite",56,,,SC17
 SC17,"plat droite, vis ou ecrou Z rompu, butees droite",30,,,SC17
 SC17,"barre droite, vis ou ecrou Z rompu, butees droite",3,,,SC17
 SC17,"tirant gauche, vis ou ecrou Z rompu, butees droite",9,,,SC17
@@ -89,29 +217,29 @@ SC17,"plat gauche, vis ou ecrou Z rompu, butees droite",0,,,SC17
 SC17,"barre gauche, vis ou ecrou Z rompu, butees droite",0,,,SC17
 SC17,"corniere A, vis ou ecrou Z rompu, butees droite",9,,,SC17
 SC17,"montant C, vis ou ecrou Z rompu, butees droite",0,,,SC17
-SC18,"support_outil, bout ou chariot Z casse, butees droite+gauche",3.28,4.18,2.51,SC17
-SC18,"colonne1, bout ou chariot Z casse, butees droite+gauche",1.21,4.32,0.71,SC17
-SC18,"colonne0, bout ou chariot Z casse, butees droite+gauche",1.12,6.93,0.67,SC17
-SC18,"Y/chariot, bout ou chariot Z casse, butees droite+gauche",1.31,2.76,0.74,SC17
-SC18,"collier_outil, bout ou chariot Z casse, butees droite+gauche",0.34,2.52,0.15,SC17
+SC18,"support_outil, bout ou chariot Z casse, butees droite+gauche",3.31,4.21,2.53,SC17
+SC18,"colonne1, bout ou chariot Z casse, butees droite+gauche",1.22,4.36,0.72,SC17
+SC18,"colonne0, bout ou chariot Z casse, butees droite+gauche",1.13,6.99,0.67,SC17
+SC18,"Y/chariot, bout ou chariot Z casse, butees droite+gauche",1.33,2.78,0.74,SC17
+SC18,"collier_outil, bout ou chariot Z casse, butees droite+gauche",0.35,2.54,0.15,SC17
 SC18,"tirant droite, bout ou chariot Z casse, butees droite+gauche",55,,,SC17
 SC18,"plat droite, bout ou chariot Z casse, butees droite+gauche",22,,,SC17
-SC18,"barre droite, bout ou chariot Z casse, butees droite+gauche",42,,,SC17
+SC18,"barre droite, bout ou chariot Z casse, butees droite+gauche",43,,,SC17
 SC18,"tirant gauche, bout ou chariot Z casse, butees droite+gauche",30,,,SC17
 SC18,"plat gauche, bout ou chariot Z casse, butees droite+gauche",11,,,SC17
 SC18,"barre gauche, bout ou chariot Z casse, butees droite+gauche",22,,,SC17
 SC18,"corniere A, bout ou chariot Z casse, butees droite+gauche",6,,,SC17
 SC18,"montant C, bout ou chariot Z casse, butees droite+gauche",4,,,SC17
-SC18,"support_outil, bout ou chariot Z casse, butees droite",2.61,3.23,1.97,SC17
-SC18,"colonne1, bout ou chariot Z casse, butees droite",1.76,5.08,1.03,SC17
-SC18,"colonne0, bout ou chariot Z casse, butees droite",0.95,5.87,0.56,SC17
+SC18,"support_outil, bout ou chariot Z casse, butees droite",2.61,3.24,1.97,SC17
+SC18,"colonne1, bout ou chariot Z casse, butees droite",1.77,5.09,1.04,SC17
+SC18,"colonne0, bout ou chariot Z casse, butees droite",0.95,5.89,0.56,SC17
 SC18,"Y/chariot, bout ou chariot Z casse, butees droite",1.11,2.33,0.62,SC17
 SC18,"collier_outil, bout ou chariot Z casse, butees droite",0.29,2.13,0.12,SC17
 SC18,"tirant droite, bout ou chariot Z casse, butees droite",117,,,SC17
 SC18,"plat droite, bout ou chariot Z casse, butees droite",23,,,SC17
-SC18,"barre droite, bout ou chariot Z casse, butees droite",107,,,SC17
+SC18,"barre droite, bout ou chariot Z casse, butees droite",108,,,SC17
 SC18,"tirant gauche, bout ou chariot Z casse, butees droite",51,,,SC17
 SC18,"plat gauche, bout ou chariot Z casse, butees droite",3,,,SC17
-SC18,"barre gauche, bout ou chariot Z casse, butees droite",75,,,SC17
+SC18,"barre gauche, bout ou chariot Z casse, butees droite",76,,,SC17
 SC18,"corniere A, bout ou chariot Z casse, butees droite",12,,,SC17
 SC18,"montant C, bout ou chariot Z casse, butees droite",11,,,SC17

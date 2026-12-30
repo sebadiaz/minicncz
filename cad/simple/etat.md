@@ -16,6 +16,8 @@ Trois domaines séparés : **un PASS numérique ne vaut ni montage réussi, ni s
 | Perçage d'équerre en bout avec mandrin Ø50 | **FAIL** | hors course |
 | Quantités des fiches = dessin | PASS | |
 | Pièces T1 et T2 sur vis : tournage de toute la longueur | PASS | centre des faces et alésage exclus |
+| [Validation mécanique](../../studies/validation-mecanique-simple/README.md) : liaisons, résistance sous 20 N | PASS par calcul | hypothèses de matière non mesurées |
+| Validation mécanique : raideur, inversion de sens, vibrations, serrage dans le plastique | **FAIL** | ±0,05 mm hors d'atteinte ; petites vis à munir de rondelles larges |
 | Double retenue de Z : aucun contact sur les mouvements testés | PASS | câble vérifié outil droit seulement |
 
 ## 2. Achats et montage physique

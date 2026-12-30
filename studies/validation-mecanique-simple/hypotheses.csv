@@ -26,4 +26,4 @@ amortissement,0.04,0.02,0.01,-,hypothese,taux d'amortissement modal
 bras_moteur,16.1,16.1,0,mm,geometrie,"la tige est tenue jusqu'au bord du bout moteur (x = 70), pas a son milieu ; souple : tige seulement posee. AJOUTE apres le premier essai Q4 rate en Y"
 bras_palier,9,9,0,mm,geometrie,"idem, bord du bout palier. AJOUTE apres le premier essai Q4"
 bras_douille,10,5,0,mm,hypothese,"demi-longueur de tige vraiment tenue par les billes d'une LM12UU de 30 mm ; aucune donnee constructeur ouverte. AJOUTE apres le premier essai Q4"
-aire_joue,1000,1000,130,mm2,calcul,"appui des joues du berceau sur le chariot ; cale sur le contact unilateral 3D (semelle_contact.csv) ; souple : semelle voilee. AJOUTE apres verification du joint"
+aire_joue,30,20,5,mm2,calcul,"appui des joues du berceau sur le chariot ; cale sur le contact unilateral 3D (semelle_contact.csv). Premier calage a 1000 mm2 FAUX, corrige apres la revue independante"

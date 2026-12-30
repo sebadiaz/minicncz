@@ -12,7 +12,7 @@ from pathlib import Path
 FICHE = Path(__file__).resolve().parent/"fiche.csv"
 COL = ["essai", "position_mm", "repetition", "condition", "lecture_um", "remarque"]
 SEUIL = dict(jeu=50, jeu_dispersion=50, repetabilite=50, deplacement=50, equerrage=100, rectitude=100, rigidite=60, retour=20)
-U = 10          # um, un pas du comparateur 0,01 mm : jamais mieux que cela
+U = 10          # um, un pas du comparateur 0,01 mm : jamais mieux que cela ; optimiste pour une difference de deux lectures
 CHARGES = (0, 500, 1000, 2000, 1000, 500, 0)      # grammes, bras de 100 mm
 
 

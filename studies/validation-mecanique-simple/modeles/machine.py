@@ -89,8 +89,8 @@ class Modele:
         self.m.append((N if isinstance(N, list) else [N], m, np.array(cg, float), np.zeros((3, 3)) if I is None else I))
 
     def ressort(self, a, b, k, label, R=np.eye(3), p=None):
-        """k : 6 raideurs (3 translations, 3 rotations) dans le repere R, au point p (defaut : noeud a). Bras de levier compris."""
-        p = self.pos(a) if p is None else np.array(p, float)
+        """k : 6 raideurs (3 translations, 3 rotations) dans le repere R, au point p (defaut : noeud a, ou noeud b si a est le sol, dont la position n'a pas de sens). Bras de levier compris."""
+        p = (self.pos(b) if a in self.sol else self.pos(a)) if p is None else np.array(p, float)
         J = lambda n: np.block([[np.eye(3), -croix(p-self.pos(n))], [np.zeros((3, 3)), np.eye(3)]])
         T = sl.block_diag(R.T, R.T)
         D = np.hstack([-T@J(a), T@J(b)])

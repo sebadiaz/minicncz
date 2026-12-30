@@ -10,6 +10,8 @@
 | S5 | Corriger le dessin selon S1 à S4 ; choisir la matière | Claude |
 | S6 | [Tenue des bruts](../cad/simple/mandrin.md) : essayer à la main la pince ER32 et le montage sur vis M6/M8, dessiné ; mandrin Ø50 **non confirmé**, seulement si une fiche complète est lue | ensuite, revue qualifiée |
 | S7 | [Retenue acier de Z](../cad/simple/axe-z.md) : deux barres, guide haut et câbles dessinés ; barre droite M10 ; câble de la mini-perceuse et cornières D, E à renforcer avant moteur ; faire relire, puis essai statique ; frein avant tout moteur | ensuite, revue qualifiée |
+| S8 | Décider des [6 corrections minimales](../studies/validation-mecanique-simple/README.md) issues de la validation mécanique : planche fixée, rondelles larges, berceau, sortie d'outil, goupilles | mainteneur, puis Claude |
+| S9 | Remplacer les hypothèses par les mesures du premier axe (jeu et raideur des douilles, module du PLA, serrage après 7 jours), puis refaire `scenarios.py` | après S4 |
 
 **Tout ce qui suit est en pause.**
 

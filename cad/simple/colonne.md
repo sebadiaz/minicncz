@@ -8,8 +8,8 @@ Calcul à la main, [raideur.py](raideur.py) : hypothèses, **aucune mesure**. Ef
 | Les deux joints (dessous et milieu), si 5 à 30 % seulement de la face porte | 1 à 6 µm | acceptable **tant que les tirants serrent** |
 | Décollement d'un joint, 200 N par tirant | à 78 N au bec | marge ×15 sur 5 N |
 | Pression locale à 1000 N par tirant | 14 MPa | trop pour du PLA durable : **ne pas dépasser 500 N, environ 0,8 N·m** |
-| Machine entière | 0,03 à 0,11 mm sous 5 N, **sans les jeux** | tiges et bras de levier dominent |
-| Premier mode de vibration | 16 à 44 Hz | bas : une broche peut l'exciter en montant en vitesse |
+| Machine entière (ancien calcul, **remplacé**) | 0,03 à 0,11 mm sous 5 N, sans les jeux | trop optimiste : 0,07 à 0,16 mm dans la [validation mécanique](../../studies/validation-mecanique-simple/README.md) |
+| Premier mode de vibration (ancien calcul ; **10 à 22 Hz** dans la validation) | 16 à 44 Hz | bas : une broche peut l'exciter en montant en vitesse |
 
 **Le vrai risque est la perte de serrage** : le plastique se tasse, le joint s'ouvre, et la machine devient molle. Donc :
 - 4 tirants M8 continus du chariot au sommet, serrés en croix, rondelles, resserrés après 24 h puis 7 jours ;

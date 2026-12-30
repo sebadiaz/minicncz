@@ -140,12 +140,33 @@ def main(sens):
     import csv
     from pathlib import Path
     f = Path(__file__).parents[1]/"resultats/axe_contacts.csv"
-    L = [l for l in csv.reader(open(f))][1:] if f.exists() else []
+    L = [l[:6] for l in csv.reader(open(f))][1:] if f.exists() else []
     L = [l for l in L if l[0] != sens]+[[sens, F0, f"{1e3*u3:.3f}", *[f"{1e3*v:.3f}" for v in res.values()], f"{100*(res['douille alignee par contact']/u3-1):.1f}"]]
     with open(f, "w", newline="") as h:
         csv.writer(h, lineterminator="\n").writerows([["sens", "effort_N", "contacts_3D_um", "modules_douille_alignee_um", "modules_douille_libre_um", "ecart_pct"], *sorted(L)])
     return 0
 
 
+def refait_modules():
+    """Refait seulement la partie modules, face au resultat 3D deja calcule ; ajoute les reglages reels de la machine, pour information."""
+    import csv
+    from pathlib import Path
+    f = Path(__file__).parents[1]/"resultats/axe_contacts.csv"
+    L = []
+    for l in list(csv.reader(open(f)))[1:]:
+        a, u3, V = "xyz".index(l[0]), float(l[2]), []
+        for x in (dict(k_douille=1e6, k_douille_bascule=1e8, contact_joint=50., bras_douille=15.), dict(k_douille=1e6, k_douille_bascule=0., contact_joint=50., bras_douille=0.), dict(contact_joint=50.)):
+            m = A.machine(dict(A.REPOS, px=CHAR-70-149), dict(A.parametres("nominal"), E=E_PL, ratio=0.95, **x), groupes=("X",))
+            N = [f"X/chariot.boulon{i:+d}{j:+d}" for i, j in M.S2]
+            u, _ = m.resout(sum(m.force(n, np.eye(3)[a]*F0/4) for n in N))
+            V.append(1e3*float(np.mean([u[6*m.nom[n]+a, 0] for n in N])))
+        L.append([l[0], F0, f"{u3:.3f}", *[f"{v:.3f}" for v in V], *[f"{100*(v/u3-1):.1f}" for v in V]])
+        print(*L[-1])
+    with open(f, "w", newline="") as h:
+        csv.writer(h, lineterminator="\n").writerows([["sens", "effort_N", "contacts_3D_um", "modules_meme_douille_um", "modules_douille_libre_um", "modules_douille_nominale_machine_um", "ecart_Q4_pct", "ecart_libre_pct", "ecart_nominale_pct"], *L])
+
+
 if __name__ == "__main__":
+    if "modules" in sys.argv:
+        sys.exit(refait_modules())
     sys.exit(main(sys.argv[1] if len(sys.argv) > 1 else "z"))

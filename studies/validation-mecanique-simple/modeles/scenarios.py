@@ -71,23 +71,20 @@ def champ(m, u, pieces=None):
 
 
 def sc03():
-    L, tab = [], []
-    D, T = {}, {}
+    tab, D, S = [], {}, {}
     for jeu in A.JEUX:
         m = A.machine(dict(A.REPOS, pz=280), A.parametres(jeu))
         u, _ = m.resout(m.W)
         o, p = A.points(A.REPOS, "fraisage")
         d = lambda n: u[6*m.nom[n]:6*m.nom[n]+3, 0]
         D[jeu] = 1e3*np.linalg.norm(d(o)-d(p))
-        if jeu == "nominal":
-            S = champ(m, u[:, 0])
-            tab = [["SC03", n, *[f"{x:.2f}" for x in v]] for n, v in S.items()]
-    n = max(S, key=lambda k: S[k][0])
-    c = max(S, key=lambda k: S[k][2])
-    L.append(["SC03", "-", "fleche relative piece-outil sous le poids (compensable au reglage)", " / ".join(f"{v:.0f}" for v in D.values()), " / ".join(D), "sans seuil, um", "INFO", ""])
-    L.append(juge("SC03", "S1", f"poids seul, von Mises, pire piece : {n}", {"nominal": S[n][0]}, 5, "MPa", fmt=".2f"))
-    L.append(juge("SC03", "S1", f"poids seul, traction entre couches, pire : {c}", {"nominal": S[c][2]}, 1.5, "MPa", fmt=".2f"))
-    return L, tab
+        S[jeu] = champ(m, u[:, 0])
+        tab += [["SC03", f"{n} ({jeu})", *[f"{x:.2f}" for x in v]] for n, v in S[jeu].items()]
+    n = max(S["nominal"], key=lambda k: S["nominal"][k][0])
+    c = max(S["nominal"], key=lambda k: S["nominal"][k][2])
+    return [["SC03", "-", "fleche relative piece-outil sous le poids (compensable au reglage)", " / ".join(f"{v:.0f}" for v in D.values()), " / ".join(D), "sans seuil, um", "INFO", ""],
+            juge("SC03", "S1", f"poids seul, von Mises, pire piece : {n}", {j: max(x[0] for x in S[j].values()) for j in A.JEUX}, 5, "MPa", fmt=".2f", note=f"maximum local {max(x[1] for j in A.JEUX for x in S[j].values()):.1f} MPa"),
+            juge("SC03", "S1", f"poids seul, traction entre couches, pire : {c}", {j: max(x[2] for x in S[j].values()) for j in A.JEUX}, 1.5, "MPa", fmt=".2f")], tab
 
 
 def sc04():
@@ -179,18 +176,19 @@ def sc07(ex):
 
 
 def sc07s():
-    """Contraintes sous 20 N, pire direction, plus le poids."""
-    tab, pire = [], {}
-    for mode, q in (("fraisage", dict(px=6, py=-10, pz=280, bp=45, bo=45)), ("tournage", dict(px=-49, py=20, pz=229, bp=0, bo=0)), ("fraisage", dict(px=-105, py=51, pz=178, bp=0, bo=0))):
-        m, s, v, th, u = cas("nominal", q, mode)
-        w = m.resout(m.W)[0][:, 0]
-        for n, x in champ(m, 20*u@v+w).items():
-            tab.append(["SC07", f"{n} ({mode}, bp {q['bp']}, bo {q['bo']})", *[f"{y:.2f}" for y in x]])
-            k = n.split("/")[-1]
-            pire[k] = max(pire.get(k, (0, 0, 0)), x, key=lambda i: i[0])
-    a, c = max(pire, key=lambda k: pire[k][0]), max(pire, key=lambda k: pire[k][2])
-    return [juge("SC07", "S2", f"20 N et poids, von Mises, pire piece : {a}", {"nominal": pire[a][0]}, 15, "MPa", fmt=".2f"),
-            juge("SC07", "S2", f"20 N et poids, traction entre couches, pire : {c}", {"nominal": pire[c][2]}, 4, "MPa", fmt=".2f")], tab
+    """Contraintes sous 20 N, pire direction, plus le poids, trois jeux."""
+    tab, V, C, loc = [], {}, {}, 0
+    for jeu in A.JEUX:
+        for mode, q in (("fraisage", dict(px=6, py=-10, pz=280, bp=45, bo=45)), ("tournage", dict(px=-49, py=20, pz=229, bp=0, bo=0)), ("fraisage", dict(px=-105, py=51, pz=178, bp=0, bo=0))):
+            m, s, v, th, u = cas(jeu, q, mode)
+            w = m.resout(m.W)[0][:, 0]
+            for sg in (1, -1):
+                for n, x in champ(m, sg*20*u@v+w).items():
+                    if sg == 1:
+                        tab.append(["SC07", f"{n} ({jeu}, {mode}, bp {q['bp']}, bo {q['bo']})", *[f"{y:.2f}" for y in x]])
+                    V[jeu], C[jeu], loc = max(V.get(jeu, 0), x[0]), max(C.get(jeu, 0), x[2]), max(loc, x[1])
+    return [juge("SC07", "S2", "20 N et poids, von Mises, pire piece, 3 poses, hors tetes de vis", V, 15, "MPa", fmt=".2f", note=f"centile 99,9 ; maximum local {loc:.1f} MPa ; fluage et defauts d'impression non comptes"),
+            juge("SC07", "S2", "20 N et poids, traction entre couches, pire piece", C, 4, "MPa", fmt=".2f")], tab
 
 
 def sc08():
@@ -285,7 +283,7 @@ def sc11():
     # piece : par cote M8 au rayon 10, M5 au rayon 24, moins l'effort perdu a plier les joues (SC20) ; bras 100 mm
     perdu = {j: effort_joue(j)[0] for j in A.JEUX}
     L += tient("piece : idem deux cotes, moins l'effort qui plie les joues du berceau", {j: max(0, 2*P[j]["frottement_plastique"]*(max(0, 500*red[j]+300*red[j]-perdu[j]))*14/(20*100)) for j in A.JEUX})
-    V = {j: 1e3*P[j]["jeu_logement"]/33*85 for j in A.JEUX}
+    V = {j: 1e3*d/33*85 for j, d in (("raide", 0.), ("nominal", .1), ("souple", .2))}      # goupille Ø4,9 a 5,0 dans deux trous Ø5,1
     L.append(juge("SC11", "R1", "goupille d'indexage seule : jeu d'angle ramene au bout du barreau", V, 50, note="si les vis glissent, la goupille retient mais avec ce jeu"))
     return L
 
@@ -403,7 +401,7 @@ def sc16(ex):
         V = {j: max(sum((f > .7*a) & (f < 1.4*b)) for jj, mo, q, f in R if jj == j and mo == mode) for j in A.JEUX}
         L.append(juge("SC16", "D1", f"modes dans la plage 0,7 a 1,4 x l'excitation : {n}", V, 0, "mode", fmt=".0f"))
     f1 = {j: min(f[0] for jj, mo, q, f in R if jj == j) for j in A.JEUX}
-    L.append(["SC16", "-", "premier mode propre", " / ".join(f"{x:.1f}" for x in f1.values()), " / ".join(f1), "Hz", "INFO", "vitesse de broche qui reste sous 0,7 x ce mode : "+" / ".join(f"{42*x:.0f}" for x in f1.values())+" tr/min"])
+    L.append(["SC16", "-", "premier mode propre", " / ".join(f"{x:.1f}" for x in f1.values()), " / ".join(f1), "Hz", "INFO", "valeur de 0,7 x ce mode, pour information : "+" / ".join(f"{42*x:.0f}" for x in f1.values())+" tr/min. AUCUNE rotation n'est autorisee"])
     return L
 
 
@@ -411,23 +409,22 @@ def sc1718():
     L, tab = [], []
     for sc, nom, sans, lat in (("SC17", "vis ou ecrou Z rompu", ("Z/vis",), False), ("SC18", "bout ou chariot Z casse", ("Z/rail",), True)):
         for but in (("droite", "gauche"), ("droite",)):
-            D, S, PL, IL = {}, {}, {}, {}
+            R = {}
             for jeu, k in (("raide", 185.), ("nominal", 100.), ("souple", 55.)):
                 m = A.machine(dict(A.REPOS, pz=280, py=-10), A.parametres(jeu), sans=sans, retenue=Z.ajoute(k, but, lat, 4.5))
                 u = m.resout(m.W)[0][:, 0]
-                h, st = 1., -u[6*m.nom["collier_outil.face"]+2]
-                n = 1+math.sqrt(1+2*h/st)                              # chute libre de 1 mm, energie entierement rendue par la chaine
                 a = Z.acier(m, u)
-                D[jeu] = h+n*st
-                S[jeu] = n*max(a.values())
+                c = champ(m, u, ["support_outil", "colonne1", "colonne0", "Y/chariot", "collier_outil"])
+                R[jeu] = (-u[6*m.nom["collier_outil.face"]+2], max(a.values()), max(x[0] for x in c.values()), max(x[2] for x in c.values()))
                 if jeu == "nominal":
-                    c = champ(m, u, ["support_outil", "colonne1", "colonne0", "Y/chariot", "collier_outil"])
-                    PL[jeu], IL[jeu] = n*max(x[0] for x in c.values()), n*max(x[2] for x in c.values())
+                    n = 1+math.sqrt(1+2/R[jeu][0])
                     tab += [[sc, f"{p}, {nom}, butees {'+'.join(but)}", *[f"{n*y:.2f}" for y in x]] for p, x in c.items()]
                     tab += [[sc, f"{p[2:]}, {nom}, butees {'+'.join(but)}", f"{n*x:.0f}", "", ""] for p, x in a.items()]
-            t = f"{nom}, tete de 4,5 kg, chute de 1 mm, {'deux butees' if len(but) == 2 else 'butee droite seule (gauche oubliee)'}"
-            L += [juge(sc, "T1", t+" : descente", D, 5, "mm", fmt=".1f"), juge(sc, "T2", t+" : acier de la chaine", S, 157, "MPa", fmt=".0f"),
-                  juge(sc, "T2", t+" : plastique, von Mises", PL, 15, "MPa", fmt=".1f"), juge(sc, "T2", t+" : plastique, entre couches", IL, 4, "MPa", fmt=".1f")]
+            for h in (1., 2., 3.):                                     # chute libre de h, energie entierement rendue par la chaine, elastique
+                n = {j: 1+math.sqrt(1+2*h/r[0]) for j, r in R.items()}
+                t = f"{nom}, tete de 4,5 kg, chute de {h:.0f} mm, {'deux butees' if len(but) == 2 else 'butee droite seule (gauche oubliee)'}"
+                L += [juge(sc, "T1", t+" : descente", {j: h+n[j]*r[0] for j, r in R.items()}, 5, "mm", fmt=".1f"), juge(sc, "T2", t+" : acier de la chaine", {j: n[j]*r[1] for j, r in R.items()}, 157, "MPa", fmt=".0f"),
+                      juge(sc, "T2", t+" : plastique, von Mises", {j: n[j]*r[2] for j, r in R.items()}, 15, "MPa", fmt=".1f"), juge(sc, "T2", t+" : plastique, entre couches", {j: n[j]*r[3] for j, r in R.items()}, 4, "MPa", fmt=".1f")]
     L.append(["SC17", "T1", "ecrous de butee oublies, ou colonne / support d'outil / chariot Y casses", "chute libre", "-", "<= 5 mm", "FAIL", "la chaine passe toute par ces pieces imprimees : aucune seconde voie"])
     return L, tab
 
@@ -437,7 +434,7 @@ def sc19():
     c = 940/3
     return [juge("SC19", "T2", "collier casse : cable du porte-barreau, vis a droite / a gauche", {"droite": 301, "gauche": 345}, c, "N", fmt=".0f", note="rupture 940 N, fiche ; serre-cables non verifies"),
             juge("SC19", "T2", "collier casse : corniere D / montant E sous ce cable", {"D": 211, "E": 185}, 157, "MPa", fmt=".0f"),
-            juge("SC19", "T2", "collier casse : cable de la mini-perceuse, mou 3 mm", {"calcul": 756}, c, "N", fmt=".0f", note="ce cable n'est PAS une protection"),
+            juge("SC19", "T2", "collier casse : cable de la mini-perceuse, mou 3 mm / 10 mm", {"3 mm": 756, "10 mm": 1037}, c, "N", fmt=".0f", note="a 10 mm de mou, AU-DESSUS de sa rupture (940 N) : ce cable n'est PAS une protection"),
             ["SC19", "T2", "porte-barreau fendu ou ses vis desserrees : barreau seul", "aucune retenue", "-", "retenu", "FAIL", "50 g"]]
 
 
@@ -452,15 +449,16 @@ def finesse():
             e = 100*abs(np.diag(r[n]["S"])/ref-1)
             T.append([p, n, int(r[n]["noeuds"]), int(r["fin"]["noeuds"]), f"{np.median(e):.1f}", f"{e.max():.1f}"])
             if n == "reference":
-                pire[p] = np.median(e)
+                pire[p] = (np.median(e), e.max())
     V = {}
     for n in M.FINESSE:
         for mode in ("fraisage", "tournage"):
             V[n, mode] = cas(None, dict(A.REPOS, pz=247, px=-49), mode, P=dict(A.parametres("nominal"), finesse=n))[1]*5e3
             T.append(["machine entiere, "+mode, n, "", "", f"{V[n, mode]:.2f} um", ""])
     ecrit("convergence.csv", ["piece", "maillage", "noeuds", "noeuds_maillage_fin", "ecart_median_pct", "ecart_maxi_pct"], T)
-    p = max(pire, key=pire.get)
-    return [juge("MAILLAGE", "Q2", f"souplesse des interfaces, ecart median, pire piece : {p}", {"calcul": pire[p]}, 5, "%"),
+    p, x = max(pire, key=lambda i: pire[i][0]), max(pire, key=lambda i: pire[i][1])
+    return [juge("MAILLAGE", "Q2", f"souplesse des interfaces, ecart median par piece, pire : {p}", {"calcul": pire[p][0]}, 5, "%", note="le critere ne disait pas median ou maximum : les deux sont donnes"),
+            juge("MAILLAGE", "Q2", f"souplesse des interfaces, ecart maximal, pire : {x}", {"calcul": pire[x][1]}, 5, "%"),
             juge("MAILLAGE", "Q2", "machine entiere, 5 N, reference contre fin", {m: 100*abs(V["reference", m]/V["fin", m]-1) for m in ("fraisage", "tournage")}, 5, "%", fmt=".2f")]
 
 

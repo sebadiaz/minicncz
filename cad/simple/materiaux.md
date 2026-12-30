@@ -27,5 +27,7 @@ Ordres de grandeur. Tg : extraits de recherche non ouverts. Rigidité apparente 
 Imprimer **deux fois `bout_palier` et `chariot`**, une par matière disponible ; les passer au [banc](banc/README.md) ; recommencer la rigidité après 7 jours serrés. Garder celle qui
 bouge le moins **après** 7 jours. Ni le PLA ni le PETG ne sont déclarés bons pour l'usinage : aucune donnée ici ne le montre.
 
+[Calcul comparé](../../studies/validation-mecanique-simple/README.md), 5 N, hypothèse nominale : PLA 108 µm, ABS 140, PETG 146. Le fluage n'y est pas : aucune valeur sûre trouvée.
+
 Sources à ouvrir : [fluage du PLA imprimé](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7764475/), [Tg comparées](https://3dprintcalcs.net/guides/pla-vs-petg-vs-abs/),
 [fluage](https://www.ryandynamics.com.au/insight/materialcreep/).
