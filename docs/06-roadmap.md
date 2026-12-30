@@ -31,6 +31,7 @@ Demande du mainteneur : machine simple et petite, avec vidéo. [L8](../studies/L
 
 Revue L8 : FAIL. Version agrandie demandée ([L9](../studies/L9-grande/README.md), pièce Ø60 × 40) : montage corrigé en partie, flèche simulée 0,28 mm sous 30 N, 0,047 mm sous 5 N ; revue FAIL puis révision : tests de montage PASS, vérification FAIL. Restent : frein de C, écrous et paliers de vis, poulies dentées et courroies, mesure de l'éprouvette de frein, effort de coupe à fixer (5, 10 ou 30 N).
 
-[L10](../studies/L10-tour-fraiseuse/README.md) (2026-12-30) : géométrie, trajectoires et montage PASS en simulation ;
-flèche 66 µm sous 5 N (FAIL), budget non bouclé. Ouvert : portée de ±0,05 et effort de finition (mainteneur), perçage
-et avant-trou, capacité du mandrin, courbe du moteur de C, tension des courroies, sources REQ-11, revue de sécurité.
+[L10](../studies/L10-tour-fraiseuse/README.md) (2026-12-30) : **verdict FAIL** (simulation). Ouvert : tendeurs et longueurs
+de courroies, vis de poulies, centrage du mandrin, anti-rotation du porte-outil, précharge des 6806, foret et avant-trou,
+flèche 66 µm pour 15 µm, portée de ±0,05 et effort de finition (mainteneur), capacité du mandrin, moteur de C, sources
+REQ-11, revue de sécurité qualifiée.

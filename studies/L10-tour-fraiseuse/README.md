@@ -5,38 +5,40 @@ Date : 2026-12-30. Suite de [L9](../L9-grande/README.md), dont les résultats re
 **Tout est simulation sur hypothèses : rien n'est fabriqué ni mesuré. Aucune commande, fabrication ou mise sous
 tension n'est autorisée.**
 
-> **Verdicts en cours de révision (2026-12-30).** Deux revues indépendantes ont conclu **FAIL** sur la version
-> `962d85b` (opérations de tournage incomplètes, broche et porte-outil mal retenus, courroie et câbles absents).
-> Ne pas se fier au tableau ci-dessous avant sa mise à jour.
+> **Verdict d'ensemble : FAIL.** L'avant-projet n'est pas encore une conception mécaniquement cohérente. Les
+> opérations de tournage et de méplats passent en simulation ; la transmission, plusieurs retenues, les perçages et la
+> raideur ne passent pas. Les dernières corrections n'ont pas été relues ([revues](revue.md)).
 
 ## Conclusion
-La géométrie est cohérente pour les opérations étudiées (collisions, jeux, montage). **La machine n'atteint pas la
-précision visée** : sous 5 N la flèche calculée est de 66 µm (41 à 126) pour un critère de 15 µm, et aucune solution
-comparée ne s'en approche. 5 N n'est pas une capacité d'usinage mesurée.
+Les trajectoires étudiées sont sans collision avec les jeux demandés, et les contrôles de montage passent. Restent :
+courroies sans tension réglable et de longueurs irréalisables, vis de poulies sous les courroies, mandrin sans
+centrage, porte-outil sans anti-rotation, aucun foret. **La précision visée n'est pas atteinte** : sous 5 N la flèche
+calculée est de 66 µm (41 à 126) pour un critère de 15 µm, et aucune solution comparée ne s'en approche. 5 N n'est pas
+une capacité d'usinage mesurée.
 
 ## Ce qui change par rapport à L9
-- Mandrin 3 mors Ø50 (Ø63 contrôlé en tournage) sur un nez Ø30 porté par deux 6806, C entraîné en 60/16.
-- Porte-outil de tournage Ø40 à la place de la broche de fraisage, bloqué par deux vis dans la tête.
+- Mandrin 3 mors Ø50 (Ø63 contrôlé) sur un nez Ø30 porté par deux 6806, C entraîné en 60/16.
+- Porte-outil de tournage Ø40 à la place de la broche de fraisage, butée par collerette et deux vis.
 - Corrections de défauts de L9 que ses contrôles ne voyaient pas : voir [cinématique](cinematique.md).
 
 ## Verdicts ([critères figés avant les résultats](criteres.md))
 | ID | Sujet | Statut | Portée et réserves |
 |---|---|---|---|
-| C1 | Serrage Ø25 et Ø30 sans trou | PASS (modèle) | Prise 10 et 12 mm. Capacité réelle du mandrin, faux-rond, effort de serrage : **BLOCKED** (aucune fiche) |
-| C2 | Porte-outil distinct | PASS (modèle) | Vis M3 en pointe : tenue en coupe non démontrée. Démontage de la courroie et du moteur non simulé |
-| C3 | Six opérations | PASS (collisions) | Perçages : enveloppe de fraise, poussée de foret incompatible avec 5 N (**FAIL** procédé). Alésage : avant-trou non réalisable sur cette machine (**BLOCKED**) |
-| C4 | Cinématique avec C | PASS | Gamme choisie à la main, matière enlevée non simulée |
-| C5 | Jeux ≥ 1 mm (câbles 2 mm) | PASS | Contacts voulus listés un à un ; courroies et câbles en enveloppes fixes |
-| C6 | Courses + 2 mm | PASS (collisions) | Longueurs réelles de rails, vis et écrous achetés : NOT RUN |
-| C7 | Contrôles qui échouent | PASS | 11 cas pour les trajectoires, 5 pour le montage ; `raideur_l10.py` rapporte sans code d'échec |
+| C1 | Serrage Ø25 et Ø30 sans trou | PASS (modèle) | Prise 10 et 12 mm. Capacité du mandrin, faux-rond, effort de serrage, éjection : **BLOCKED** (aucune fiche) |
+| C2 | Porte-outil distinct | **FAIL** | Modélisé, changement contrôlé à X = 60, Z = 60. Retenue : deux vis en pointe, pas d'anti-rotation, non calculée |
+| C3 | Six opérations | **FAIL** | Dressage, chariotage, méplats : PASS (modèle). Aucun foret : perçages **NOT RUN**, et poussée incompatible avec 5 N. Alésage : avant-trou non réalisable (**BLOCKED**) |
+| C4 | Cinématique avec C | PASS | Six opérations ; gamme choisie à la main, matière enlevée non simulée |
+| C5 | Jeux ≥ 1 mm (câbles 2 mm) | **FAIL** | Aucun défaut relevé, mais tout l'outil est exempté contre le brut pendant la coupe |
+| C6 | Courses + 2 mm | PASS (modèle) | Guidages du modèle. Longueurs réelles de rails, vis, écrous : NOT RUN |
+| C7 | Contrôles qui échouent | **FAIL** | 13 cas (trajectoires) et 10 (montage), mais [plusieurs contrôles sans défaut injecté](revue.md#constats-ouverts) |
 | C8 | Flèche ≤ 15 µm sous 5 N | **FAIL** | [Comparaison](raideur.md) : 64 à 98 µm ; scénario métal 43 µm |
-| C9 | Budget d'erreur | **FAIL** | [Établi mais non bouclé](budget-erreur.md) ; fluage et vibrations NOT RUN |
-| C10 | Impression ≤ 140 mm | PASS | Exceptions listées dans la nomenclature ; impression réelle NOT RUN |
-| C11 | Nomenclature | **BLOCKED** | Complète par rapport au modèle ; aucune référence admise (REQ-11), nez, porte-outil et bagues à sous-traiter |
+| C9 | Budget d'erreur | **FAIL** | [Établi mais non bouclé](budget-erreur.md) ; fluage et vibrations non chiffrés |
+| C10 | Impression ≤ 140 mm | PASS | Dimensions seulement ; impression réelle NOT RUN |
+| C11 | Nomenclature | **FAIL** | Couvre le modèle, mais sources « non cherché » ; ni électronique, ni alimentation, ni forets |
 | C12 | Sécurité | **BLOCKED** | [Analyse préliminaire](risques.md) ; revue qualifiée nécessaire |
 
-Autres points : axe C en broche de tournage (couple à la vitesse) **BLOCKED** ; tension des courroies, aucun tendeur :
-**NOT RUN** ; précision physique : **NOT RUN**.
+Hors critères : montage et transmission **FAIL** ([liste](revue.md#constats-ouverts)) ; couple de l'axe C en tournage
+**BLOCKED** ; précision physique **NOT RUN**.
 
 ## Décisions attendues du mainteneur
 1. Portée de ±0,05 : diamètres, longueurs ou positions ? Passes d'essai avec correction admises ?
@@ -45,8 +47,8 @@ Autres points : axe C en broche de tournage (couple à la vitesse) **BLOCKED** ;
 4. [ADR-003](../../decisions/ADR-003-axe-C.md) (réduction de C).
 
 ## Reproduire
-`./tout.sh` dans ce dossier (environ une heure sur 4 cœurs ; code non nul si un contrôle géométrique échoue).
-Entrées : `cad/l10/`, `cad/grande/`, `cad/compacte/`. Sorties : `sortie_*.txt`.
+`./tout.sh` dans ce dossier (environ une heure et demie sur 4 cœurs ; code non nul si un contrôle géométrique ou de
+montage échoue). Entrées : `cad/l10/`, `cad/grande/`, `cad/compacte/`. Sorties : `sortie_*.txt`.
 
 Pièces : [serrage et tournage](serrage-tournage.md) · [cinématique](cinematique.md) · [raideur](raideur.md) ·
-[budget](budget-erreur.md) · [risques](risques.md).
+[budget](budget-erreur.md) · [risques](risques.md) · [revues](revue.md).

@@ -34,6 +34,7 @@ Ajouter une entrée par nouveau fichier ; les détails restent dans le fichier d
 | Machine à deux berceaux agrandie : simulation et vidéo | [studies/L9](../studies/L9-grande/README.md) |
 | Tour-fraiseuse L10 : serrage, tournage, cinématique, raideur, verdicts | [studies/L10](../studies/L10-tour-fraiseuse/README.md) |
 | Nomenclature L10 | [bom/l10-nomenclature](../bom/l10-nomenclature.md) |
+| Revues indépendantes de L10 et constats ouverts | [studies/L10/revue](../studies/L10-tour-fraiseuse/revue.md) |
 | Axe C : raideur (proposé) | [ADR-003](../decisions/ADR-003-axe-C.md) |
 | Machine agrandie : pièces | [cad/grande](../cad/grande/README.md) |
 | Éprouvette du frein et des logements de roulements | [cad/eprouvette-frein](../cad/eprouvette-frein/README.md) |
