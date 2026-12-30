@@ -124,6 +124,13 @@ for k, a in enumerate((0, 120, 240)):
     vis.append(Vis(f"mandrin{k}", (round(x, 3), round(y, 3), Z-51.8), (0, 0, 1), 3, 8, "nez", "mandrin", None, ("*",), ("nez",)))
 for k, zz in enumerate((ZO-48, ZO-41)):
     vis.append(Vis(f"barreau{k}", (-4, -10, zz), (0, 1, 0), 3, 6, None, "porte_outil", "barreau", ("piece", "brut", "mandrin"), ()))
+    vis.append(Vis(f"barre{k}", (0, -10, zz), (0, 1, 0), 3, 8, None, "porte_outil", "barre", ("piece", "brut", "mandrin"), ()))
+# porte-outil bloque dans la tete par deux vis sans tete (memes positions que la cartouche de broche pour la premiere)
+_co = next(v for v in vis if v.nom == "cart_outil")
+for k, dz in enumerate((0, 16)):
+    vis.append(_co._replace(nom=f"cart_po{k}", p=(_co.p[0], _co.p[1], _co.p[2]+dz), presse="porte_outil"))
+# ecrou Y encastre de 3,5 mm dans la table : ses tetes de vis frolaient la bague de vis (course Y)
+vis = [v._replace(p=(v.p[0], 90.0, v.p[2])) if v.nom in ("ny0", "ny1") else v for v in vis]
 G.VIS[:] = vis
 _l9 = M.pieces
 RETIRES = ("piece", "plateau_piece", "arbre_c", "bague_c0", "bague_c1", "cartouche_piece", "roulement_c0",
@@ -170,6 +177,8 @@ def pieces(tetes=True, mode=None):
         c, m, f = P[n]
         P[n] = (c, m, lambda: D(f(), outil()))
     evide("table_y", lambda: cyl((0, 90, 19), "y", 76, 5.2))           # la vis Y frottait sous la table (y 160..165)
+    evide("table_y", lambda: cyl((0, 90, 19), "y", 3.5, 11.3))         # logement de la flasque de l'ecrou Y
+    P["ecrou_y"] = ("Y", "laiton", G.percee("ecrou_y", G.ecrou("y", (0, 0, 19), 93.5, -1)))
     evide("montant_arriere", lambda: cyl((0, 55, Z), "y", 1.2, 16.5))  # le tourillon frottait l'epaulement
     evide("montant_arriere", lambda: cyl((0, 55, Z), "y", 16, 15.7))   # et 0,15 mm sur sa longueur
     evide("chariot_z", lambda: cyl((0, 60, ZO), "y", 20, 15.7))        # 0,15 mm autour du tourillon de tete

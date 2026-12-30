@@ -65,7 +65,7 @@ def gamme(mode):
                                                                etape(A.Rz(90).T @ (q+prof), 90, 0, 90)])))
     q = np.array([-9.0, 0.0, FACE])
     fin = q + A.Ry(45).T @ np.array([0, 0, -4.0])          # plongee le long de l'axe outil vu de la piece
-    ops.append(("percage 45", operation("percage 45", [etape(q, 45, 0, 0), etape(fin, 45, 0, 0)])))
+    ops.append(("percage 45", operation("percage 45", [etape(q, 45, 0, 0), etape(fin, 45, 0, 0), etape(q, 45, 0, 0)])))
     return ops
 
 

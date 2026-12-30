@@ -11,7 +11,7 @@ import l10   # noqa: E402
 occ = gmsh.model.occ
 (Path(__file__).parent/"stl").mkdir(exist_ok=True)
 for nom in ("berceau", "table_y", "chariot_z", "montant_arriere", "poulie_bo"):
-    gmsh.initialize(); gmsh.option.setNumber("General.Verbosity", 0)
+    gmsh.initialize(); gmsh.option.setNumber("General.Verbosity", 0); gmsh.option.setNumber("Mesh.Binary", 1)
     l10.pieces(tetes=False)[nom][2](); occ.synchronize()
     b = gmsh.model.getBoundingBox(3, gmsh.model.getEntities(3)[0][1])
     d = [b[i+3]-b[i] for i in range(3)]

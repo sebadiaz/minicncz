@@ -14,6 +14,12 @@ l10 = C.l10
 SOUPLES = ("courroie_", "cable_")          # posees en dernier : hors demontage et retenue
 SERRES = ("brut",)                         # tenu par les mors (frottement), pas par une vis : non prouve ici
 
+def outil_libre(objs, vis):
+    """Une cartouche d'outil doit etre bloquee DANS LA TETE : porter les vis de son propre outil ne la retient pas."""
+    return [(n, "aucune vis vers la tete") for n in ("cartouche_outil", "porte_outil")
+            if n in objs and not any(v.b == "tete" and v.presse == n for v in vis)]
+
+
 if __name__ == "__main__":
     mode = sys.argv[1] if len(sys.argv) > 1 else "fraisage"
     P = C.charge(mode, tetes=False)
@@ -35,7 +41,7 @@ if __name__ == "__main__":
     print(f"recouvrements au repos : {len(repos)} {repos}")
     coinces, ordre = N.demontage(rig)
     print(f"demontage par translation : {len(ordre)} sorties, {len(coinces)} coincees {coinces}")
-    lib = N.retenues(rig)
+    lib = N.retenues(rig) + outil_libre(rig, N.V.VIS)
     print(f"pieces sans vis et non captives : {len(lib)} {lib}")
     ax = N.axes_de_vis(objs)
     print(f"vis T8 : {len(ax)} defaut {ax}")

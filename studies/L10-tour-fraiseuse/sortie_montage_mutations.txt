@@ -1,0 +1,6 @@
+ok    porte-outil bloque : admis
+ok    vis de blocage retirees : detecte
+ok    obstacle devant la cle : detecte
+ok    piece sans vis et libre : detectee
+ok    recouvrement au repos : detecte
+VERDICT : PASS
