@@ -44,3 +44,8 @@ Ajouter une entrée par nouveau fichier ; les détails restent dans le fichier d
 | Modules : transmissions, commande, métrologie, sécurité | [transmissions](modules/transmissions.md), [commande](modules/commande.md), [metrologie](modules/metrologie.md), [securite](modules/securite.md) |
 | Bilan de faisabilité structurelle et plan priorisé | [studies/faisabilite-structurelle](../studies/faisabilite-structurelle/bilan.md) |
 | Revue indépendante du bilan de faisabilité | [studies/faisabilite-structurelle/revue](../studies/faisabilite-structurelle/revue.md) |
+| Budget d'erreur par cote des pièces témoins | [studies/budget-cotes](../studies/budget-cotes/README.md) |
+| Comparaison d'architectures simplifiées (décision BLOCKED) | [studies/comparaison-architectures](../studies/comparaison-architectures/README.md) |
+| Interfaces paramétriques entre modules | [cad/modules/interfaces.py](../cad/modules/interfaces.py) |
+| Sources : efforts, PLA, organes (extraits non vérifiés) | [studies/sources-efforts-materiaux](../studies/sources-efforts-materiaux/README.md) |
+| Besoins d'achat (sans références) | [bom/besoins](../bom/besoins.md) |

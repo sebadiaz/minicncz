@@ -1,0 +1,79 @@
+V1 console : 1.904762e-03 mm/N, analytique 1.904762e-03 : PASS
+V2 somme des contributions = deplacement : verifie a chaque resolution (assert)
+V3 reference A moyen 76.7 um contre L10 EF 65.8 um : ecart +17 % : PASS
+
+== P1/P2 : pire pose, um sous 5 N (fleche : norme [normale]) ; jeu pire cas sur la normale, a part
+A  colonne, tete en porte-a-faux (principe L10)
+   fleche  bas  148.3 [ 134.8] | moyen   76.7 [  65.7] | haut   50.3 [  40.2]
+   jeu     favorable     85 | central    253 | defavorable    799
+   pire pose fraisage/orientations bp=30 bo=30 ; principaux (um) : outil:tete (tourillon) 14.3, outil:arbre outil 10.2, piece:berceau 8.5, piece:roulements broche 6.6, piece:montants 5.7, outil:serrage cartouche 5.4
+   cotes : piece 24.7, outil 41.4, bati 10.7
+   jeu central, principaux (um) : piece:roulements broche 81, bati:guidage X + vis 47, outil:roulements Bo + frein 42, bati:guidage Y + vis 41, bati:guidage Z + vis 31
+   positions demandees x/y/z : [-45,49] [-10,10] [-2,26]
+   fleche par operation (moyen) : dressage 74, chariotage 74, alesage 66, meplat 70, percage radial 70, percage 45 72, orientations 77
+B  colonne, berceau d'outil (paliers opposes)
+   fleche  bas  173.5 [ 165.9] | moyen   94.4 [  87.5] | haut   63.7 [  56.7]
+   jeu     favorable     79 | central    231 | defavorable    732
+   pire pose fraisage/orientations bp=30 bo=30 ; principaux (um) : outil:berceau d'outil 27.7, outil:arbre outil 10.3, piece:berceau 8.9, outil:coulant Z 8.3, piece:roulements broche 6.6, outil:serrage cartouche 5.4
+   cotes : piece 23.7, outil 59.0, bati 11.7
+   jeu central, principaux (um) : piece:roulements broche 81, bati:guidage X + vis 47, bati:guidage Y + vis 41, bati:guidage Z + vis 41, piece:roulements Bp + frein 10
+   positions demandees x/y/z : [-45,49] [-10,10] [-2,26]
+   fleche par operation (moyen) : dressage 91, chariotage 92, alesage 88, meplat 88, percage radial 87, percage 45 91, orientations 94
+C  portique, tete en porte-a-faux
+   fleche  bas  171.1 [ 158.5] | moyen   91.6 [  81.1] | haut   61.0 [  51.1]
+   jeu     favorable     73 | central    223 | defavorable    710
+   pire pose fraisage/orientations bp=30 bo=30 ; principaux (um) : outil:coulant Z 21.7, outil:tete (tourillon) 14.3, outil:arbre outil 10.4, piece:berceau 9.6, piece:roulements broche 6.6, outil:roulements Bo + frein 5.8
+   cotes : piece 21.4, outil 63.0, bati 7.2
+   jeu central, principaux (um) : piece:roulements broche 81, bati:guidage X + vis 44, outil:roulements Bo + frein 42, bati:guidage Z + vis 24, bati:guidage Y + vis 21
+   positions demandees x/y/z : [-45,49] [-10,10] [-2,26]
+   fleche par operation (moyen) : dressage 87, chariotage 87, alesage 81, meplat 88, percage radial 86, percage 45 89, orientations 92
+D  portique, double berceau
+   fleche  bas  170.7 [ 149.0] | moyen   90.1 [  76.9] | haut   60.8 [  49.0]
+   jeu     favorable     63 | central    191 | defavorable    613
+   pire pose fraisage/orientations bp=0 bo=30 ; principaux (um) : outil:berceau d'outil 26.9, outil:arbre outil 10.5, piece:montants 7.2, piece:berceau 7.0, piece:roulements broche 6.6, outil:coulant Z 5.8
+   cotes : piece 24.5, outil 54.3, bati 11.3
+   jeu central, principaux (um) : piece:roulements broche 81, bati:guidage X + vis 44, bati:guidage Z + vis 24, bati:guidage Y + vis 21, piece:roulements Bp + frein 10
+   positions demandees x/y/z : [-45,49] [-10,10] [-2,26]
+   fleche par operation (moyen) : dressage 89, chariotage 89, alesage 78, meplat 87, percage radial 86, percage 45 87, orientations 90
+E  double berceau, pivot Bo a 25 mm du bec
+   fleche  bas  323.7 [ 131.6] | moyen  192.1 [  72.6] | haut  135.0 [  48.1]
+   jeu     favorable     63 | central    191 | defavorable    613
+   pire pose tournage/chariotage bp=0 bo=0 ; principaux (um) : outil:berceau d'outil 134.2, piece:axe C 15.7, piece:montants 7.3, piece:berceau 7.1, piece:roulements broche 6.7, outil:coulant Z 4.7
+   cotes : piece 41.1, outil 140.9, bati 10.1
+   jeu central, principaux (um) : piece:roulements broche 81, bati:guidage X + vis 44, bati:guidage Z + vis 24, bati:guidage Y + vis 21, piece:roulements Bp + frein 10
+   positions demandees x/y/z : [-19,22] [-10,10] [-57,-29]
+   fleche par operation (moyen) : dressage 192, chariotage 192, alesage 181, meplat 190, percage radial 189, percage 45 190, orientations 191
+F  double tripode 55/55/110
+   fleche  bas  561.8 [ 299.5] | moyen  325.6 [ 164.1] | haut  221.9 [ 107.3]
+   jeu     favorable    213 | central    704 | defavorable   2247
+   pire pose fraisage/orientations bp=60 bo=-30 ; principaux (um) : outil:tiges 173.9, piece:tiges 75.0, outil:pivots des jambes 14.5, outil:arbre outil 10.4, piece:roulements broche 6.5, piece:pivots des jambes 6.3
+   cotes : piece 95.1, outil 215.8, bati 14.7
+   jeu central, principaux (um) : piece:pivots des jambes 114, outil:pivots des jambes 114, piece:roulements broche 81, piece:coulisseaux + vis 75, outil:coulisseaux + vis 74
+   positions demandees x/y/z : [-59,43] [-2,18] [348,411]
+   fleche par operation (moyen) : dressage 182, chariotage 183, alesage 169, meplat 288, percage radial 281, percage 45 202, orientations 326
+G  double tripode 70/70/150
+   fleche  bas  952.1 [ 582.3] | moyen  570.7 [ 341.1] | haut  395.4 [ 232.6]
+   jeu     favorable    235 | central    762 | defavorable   2395
+   pire pose fraisage/orientations bp=60 bo=-30 ; principaux (um) : outil:tiges 315.5, piece:tiges 171.1, outil:pivots des jambes 19.0, outil:arbre outil 10.4, piece:pivots des jambes 10.3, piece:roulements broche 6.5
+   cotes : piece 195.0, outil 360.9, bati 14.8
+   jeu central, principaux (um) : piece:pivots des jambes 149, outil:pivots des jambes 149, piece:roulements broche 81, piece:coulisseaux + vis 77, outil:coulisseaux + vis 77
+   positions demandees x/y/z : [-59,43] [-0,20] [388,451]
+   fleche par operation (moyen) : dressage 361, chariotage 362, alesage 347, meplat 522, percage radial 512, percage 45 393, orientations 571
+
+== E2 (partiel) : variante E, jeu vertical entre logement de palier Bo (R21) et palier Bp (R21), |y| superposes
+   dressage    h= 25.0 :    8.0 mm
+   dressage    h= 25.0 :    8.0 mm
+   dressage    h= 25.0 :    8.0 mm
+   chariotage  h= 26.0 :    9.0 mm
+   chariotage  h= 12.5 :   -4.5 mm  INTERFERENCE possible
+   chariotage  h= -2.0 :  -19.0 mm  INTERFERENCE possible
+   alesage     h= 25.0 :    8.0 mm
+   alesage     h= 13.0 :   -4.0 mm  INTERFERENCE possible
+
+== Explorations HORS CRITERES (moyen, pire pose, um) : ne departagent rien
+  reference du modele                             A   76.7 B   94.4 C   91.6 D   90.1 E  192.1 F  325.6 G  570.7
+  un seul palier axial par axe incline            A   87.1 B  129.1 C   95.9 D  123.0 E  334.0 F  325.6 G  570.7
+  bras du berceau d'outil 24 mm au lieu de 12     A   76.7 B   83.3 C   91.6 D   74.3 E   76.8 F  325.6 G  570.7
+  tiges de tripode en aluminium plein 20x16       A   76.7 B   94.4 C   91.6 D   90.1 E  192.1 F   85.6 G  101.6
+
+== D1 : 200 tirages apparies (raideurs log-uniformes dans [bas, haut], sections imprimees 0,85-1,15), graine 1

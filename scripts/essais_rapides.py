@@ -1,43 +1,102 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: GPL-3.0-only
-"""Calculs cibles d'un module sur la reference figee L10. Codes : 0 PASS, 1 FAIL, 3 BLOCKED.
-Un module dont le defaut est connu et ouvert DOIT sortir en FAIL."""
-import re, sys
+"""Assertions rapides par module, sur les parametres et la GEOMETRIE de la reference figee L10 (mm).
+Codes : 0 PASS, 1 FAIL (y compris si aucune assertion n'a ete faite), 3 BLOCKED. Aucune lecture de motif dans un
+texte. Un module dont un defaut est connu et ouvert DOIT sortir en FAIL."""
+import sys
 from pathlib import Path
 import numpy as np
+import manifold3d as mf
 sys.dont_write_bytecode = True
 RACINE = Path(__file__).resolve().parents[1]
 
 
-def cao():
-    sys.path.insert(0, str(RACINE/"cad"/"l10"))
+class Scene:
+    """Solides (maillages a la demande) et vis d'une configuration. Les tests en injectent d'artificielles."""
+
+    def __init__(self, solides, vis, matiere=None, corps=None):
+        self._s, self.vis = dict(solides), list(vis)
+        self.matiere, self.corps = matiere or {}, corps or {}
+
+    def noms(self):
+        return list(self._s)
+
+    def solide(self, nom):
+        s = self._s[nom]
+        if callable(s):
+            s = self._s[nom] = s()
+        return s
+
+
+def reference(mode="fraisage"):
+    """Scene de la CAO L10."""
+    for d in ("cad/l10", "studies/L10-tour-fraiseuse"):
+        sys.path.insert(0, str(RACINE/d))
     import l10
-    return l10
+    import trimesh
+    M = l10.M
+
+    def maillage(f, nom):
+        def construit():
+            v, fa, n = M.maille(f, 6.0, 48)
+            t = trimesh.Trimesh(v, fa, process=True)
+            trimesh.repair.fix_normals(t)
+            assert n == 1 and t.is_watertight, (nom, n)
+            return mf.Manifold(mf.Mesh(np.array(t.vertices, np.float32), np.array(t.faces, np.uint32)))
+        return construit
+    P = l10.pieces(tetes=False, mode=mode)
+    return Scene({n: maillage(p[2], n) for n, p in P.items()}, l10.vis,
+                 {n: p[1] for n, p in P.items()}, {n: p[0] for n, p in P.items()})
 
 
-def juge(lignes):
-    for ok, texte in lignes:
-        print("ok    " if ok else "ECHEC ", texte)
-    return 0 if all(ok for ok, _ in lignes) else 1
+def sommets(solide):
+    return np.array(solide.to_mesh().vert_properties)[:, :3]
 
 
-def porte_piece():
-    l10 = cao()
-    z_tete = next(v for v in l10.vis if v.nom == "mandrin0").p[2] - l10.Z
-    sous = -50.0 - z_tete                               # flasque du nez : face mandrin a Z-50
-    src = (RACINE/"cad"/"l10"/"l10.py").read_text()
-    ri = float(re.search(r'"entretoise_c".*?18, 16\.5, ([\d.]+)\)', src).group(1))
-    rn = float(re.search(r'cyl\(\(0, 0, z-88\), "z", 25, ([\d.]+)\)', src).group(1))
-    return juge([(sous >= 3.0, f"matiere sous les tetes de vis du mandrin {sous:.1f} mm (>= 3)"),
-                 (0 <= ri-rn <= 0.101, f"jeu radial entretoise/nez {ri-rn:.2f} mm (<= 0.1)")])
+def boite(solide):
+    b = np.array(solide.bounding_box())
+    return b[:3], b[3:]
 
 
-def tete():
-    l10 = cao()
-    d = [np.array(v.d, float) for v in l10.vis if v.nom.startswith("cart_po")]
-    oppose = any(np.dot(a, b) < 0.5 for a in d for b in d)       # au moins 60 degres entre deux serrages
-    return juge([(len(d) >= 2, f"{len(d)} vis de blocage du porte-outil"),
-                 (oppose, "serrages a au moins 60 degres (sinon : ni appui ni anti-rotation)")])
+def cyl(p, d, long, r, ri=0.0):
+    """Cylindre (ou anneau) d'axe d, de base p."""
+    c = mf.Manifold.cylinder(long, r, r, 48)
+    if ri:
+        c -= mf.Manifold.cylinder(long, ri, ri, 48)
+    d = np.array(d, float)
+    i = int(np.argmax(np.abs(d)))
+    s = float(np.sign(d[i]))
+    rot = {0: (0, 90*s, 0), 1: (-90*s, 0, 0), 2: (0 if s > 0 else 180, 0, 0)}[i]
+    return c.rotate(rot).translate(tuple(float(x) for x in p))
+
+
+def porte_piece(s):
+    res = []
+    tetes = [v for v in s.vis if v.nom.startswith("mandrin")]
+    res.append((len(tetes) >= 3, f"{len(tetes)} vis de mandrin"))
+    for v in tetes:
+        ri, r = 0.5*v.m+0.2, 0.5*v.m+1.2
+        matiere = (cyl(v.p, v.d, 8.0, r, ri) ^ s.solide("nez")).volume() / (np.pi*(r*r-ri*ri))
+        res.append((matiere >= 2.95, f"{v.nom} : {matiere:.1f} mm de matiere sous la tete (>= 3)"))
+    e = s.solide("entretoise_c")
+    bas, haut = boite(e)
+    tranche = mf.Manifold.cube((200, 200, float(haut[2]-bas[2]-2)), False).translate((-100, -100, float(bas[2]+1)))
+    jeu = np.hypot(*sommets(e)[:, :2].T).min() - np.hypot(*sommets(s.solide("nez") ^ tranche)[:, :2].T).max()
+    res.append((-0.01 <= jeu <= 0.11, f"jeu radial entretoise/nez {jeu:.2f} mm (<= 0.1)"))
+    return res
+
+
+def tete(s):
+    vis = [v for v in s.vis if v.nom.startswith("cart_po")]
+    o, t = s.solide("porte_outil"), s.solide("tete")
+    d = [np.array(v.d, float) for v in vis]
+    base = (o ^ t).volume()
+    return [
+        (len(vis) >= 2, f"{len(vis)} vis de blocage du porte-outil"),
+        ((o.translate((0, 0, 1.0)) ^ t).volume() - base > 1, "butee axiale : 1 mm vers le haut rencontre la tete"),
+        ((o.rotate((0, 0, 10.0)) ^ t).volume() - base > 1, "anti-rotation : 10 degres rencontrent la tete"),
+        (any(np.dot(a, b) < 0.5 for a in d for b in d), "serrages a au moins 60 degres l'un de l'autre"),
+    ]
 
 
 def longueur(c, r1, r2):
@@ -45,37 +104,80 @@ def longueur(c, r1, r2):
     return 2*np.sqrt(c**2-(r1-r2)**2) + np.pi*(r1+r2) + 2*a*(r1-r2)
 
 
-def transmissions():
-    l10 = cao()
-    src = (RACINE/"cad"/"l10"/"l10.py").read_text()
-    for motif in ("(0, 0, Z), 26, (0, 0, Z-80), 8", "(0, 0, ZO), 26, (0, 0, ZO+70), 8", "14.0, (52, 0, 0), 10.0"):
-        assert motif in src, f"courroie modifiee dans la CAO, mettre ce test a jour : {motif}"
-    courroies = dict(C=(l10.XMOT, l10.R60, l10.R16), Bp=(80, 26, 8), Bo=(70, 26, 8), broche=(52, 14, 10))
+# courroie : poulie menee, poulie motrice, axe de rotation, prefixe des vis moteur, piece qui porte le moteur
+COURROIES = dict(C=("poulie_c", "poulie_c_moteur", 2, "mc", "berceau"),
+                 Bp=("poulie_bp", "poulie_bp_moteur", 1, "mbp", "montant_avant"),
+                 Bo=("poulie_bo", "poulie_bo_moteur", 1, "mbo", "chariot_z"),
+                 broche=("poulie_broche", "poulie_775", 2, "m775", "tete"))
+
+
+def transmissions(s):
     res = []
-    for nom, p in courroies.items():
-        dents = longueur(*p)/2.0                             # GT2 : pas 2 mm
-        res.append((abs(dents-round(dents)) <= 0.1, f"courroie {nom} : {2*dents:.1f} mm, {dents:.2f} dents (entier +- 0.1)"))
-    res.append((False, "aucun tendeur ni lumiere de reglage dans la CAO (constat de revue, non calcule)"))
-    return juge(res)
+    for nom, (a, b, axe, prefixe, support) in COURROIES.items():
+        plan = [i for i in range(3) if i != axe]
+        (c1, r1), (c2, r2) = [(((bas+haut)/2)[plan], float((haut-bas)[plan].max())/2)
+                              for bas, haut in (boite(s.solide(a)), boite(s.solide(b)))]
+        entraxe = float(np.linalg.norm(c2-c1))
+        dents = longueur(entraxe, r1, r2)/2.0                       # GT2 : pas 2 mm
+        res.append((abs(dents-round(dents)) <= 0.1, f"courroie {nom} : {2*dents:.1f} mm, {dents:.2f} dents (+- 0.1)"))
+        sens = np.zeros(3)
+        sens[plan] = (c2-c1)/entraxe
+        vis = [v for v in s.vis if v.nom.startswith(prefixe) and v.nom[len(prefixe):].isdigit()]
+        coulisse = bool(vis)
+        for v in vis:                                               # lumiere : la vis glisse de +-1 mm sans matiere
+            noyau = cyl(np.array(v.p)+0.1*np.array(v.d), v.d, v.L-0.2, 0.4*v.m)
+            avant = (noyau ^ s.solide(support)).volume()
+            coulisse &= all((noyau.translate(tuple(k*sens)) ^ s.solide(support)).volume() - avant < 0.5
+                            for k in (-1.0, 1.0))
+        res.append((coulisse, f"courroie {nom} : moteur reglable de +-1 mm ({len(vis)} vis dans {support})"))
+    return res
 
 
-def bati_guidages():
-    print("aucun calcul rapide : guidages verifies au niveau integration ; raideur de boucle a creer")
-    return 3
+def guidages(s, courses, poses, garde=2.0):
+    """courses : {axe: (min, max)} ; poses : assemblage.poses. Chaque patin reste dans son rail avec la marge."""
+    patins = [n for n in s.noms() if n.startswith("patin_")]
+    res = [(bool(patins), f"{len(patins)} patins")]
+    hors = set()
+    for x in courses["x"]:
+        for y in courses["y"]:
+            for z in courses["z"]:
+                T = poses(0, 0, x, y, z, 0)
+                for n in patins:
+                    rail, i = "rail_" + n[6:8], "xyz".index(n[6])
+                    (a, b), (r0, r1) = [boite(s.solide(k).transform(T[s.corps[k]][:3].tolist())) for k in (n, rail)]
+                    if a[i]-garde < r0[i]-1e-6 or b[i]+garde > r1[i]+1e-6:
+                        hors.add(n)
+    res.append((not hors, f"patins hors de leur rail aux courses {courses} + {garde} mm : {sorted(hors)}"))
+    return res
 
 
-def metrologie():
-    s = (RACINE/"studies"/"L10-tour-fraiseuse"/"sortie_raideur.txt").read_text()
-    bloc = s[s.index("\nL10 C 60/16\n"):]
-    v = float(re.search(r"PIRE \(norme\) : bas [\d.]+ / moyen ([\d.]+)", bloc).group(1))
-    return juge([(v <= 15.0, f"fleche calculee L10 sous 5 N : {v:.0f} um (critere C8 : 15)")])
+def bati_guidages(s):
+    import operations as O
+    import montage_l10 as ML
+    pts = np.array([e[2][:3] for m in ("fraisage", "tournage", "alesage") for e in O.sequence(m)] + [ML.POSE_OUTIL])
+    res = guidages(s, {a: (float(pts[:, i].min()), float(pts[:, i].max())) for i, a in enumerate("xyz")}, O.A.poses)
+    pla = [n for n in s.noms() if s.matiere.get(n) == "pla"]
+    trop = {n: float((boite(s.solide(n))[1]-boite(s.solide(n))[0]).max()) for n in pla}
+    trop = {n: round(v, 1) for n, v in trop.items() if v > 140.01}
+    res.append((bool(pla) and not trop, f"{len(pla)} pieces PLA <= 140 mm ; depassements {trop}"))
+    return res
 
 
-def securite():
-    print("revue qualifiee requise (C12) : hors de portee d'un test")
-    return 3
+def juge(lignes):
+    """Aucune assertion = FAIL : un test vide ne passe pas."""
+    for ok, texte in lignes:
+        print("ok    " if ok else "ECHEC ", texte)
+    if not lignes:
+        print("ECHEC  aucune assertion executee")
+    return 0 if lignes and all(ok for ok, _ in lignes) else 1
 
+
+MODULES = {"porte-piece": (porte_piece, "fraisage"), "tete": (tete, "tournage"),
+           "transmissions": (transmissions, "fraisage"), "bati-guidages": (bati_guidages, "fraisage")}
 
 if __name__ == "__main__":
-    sys.exit({"porte-piece": porte_piece, "tete": tete, "transmissions": transmissions, "bati-guidages": bati_guidages,
-              "metrologie": metrologie, "securite": securite}[sys.argv[1]]())
+    if sys.argv[1] == "securite":
+        print("revue qualifiee requise (C12) : hors de portee d'un test")
+        sys.exit(3)
+    controle, mode = MODULES[sys.argv[1]]
+    sys.exit(juge(controle(reference(mode))))

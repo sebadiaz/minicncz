@@ -2,7 +2,8 @@
 # SPDX-License-Identifier: GPL-3.0-only
 """Essais a trois niveaux avec cache. Usage : essais.py rapide|integration|global [module] [--forcer].
 N'ecrit que dans .essais/ (jamais dans les etudes figees). Code non nul si un essai echoue ou est bloque."""
-import ast, hashlib, json, os, subprocess, sys
+import ast, hashlib, json, os, platform, subprocess, sys
+from importlib import metadata
 from pathlib import Path
 sys.dont_write_bytecode = True
 RACINE = Path(__file__).resolve().parents[1]
@@ -19,7 +20,7 @@ def l10(nom, script, *args, modules=(), **env):
 
 def rapide(module, entrees=CAO):
     return dict(nom=module, cmd=["scripts/essais_rapides.py", module], env={},
-                entrees=entrees + ["scripts/essais_rapides.py"], modules=(module,))
+                entrees=entrees + ["scripts/essais_rapides.py", f"{L10}/*.py"], modules=(module,))
 
 
 TOUS_MECA = ("bati-guidages", "porte-piece", "tete", "transmissions")
@@ -32,20 +33,43 @@ CONTROLES = [l10("mutations", "test_mutations.py", modules=("commande",))] + \
     [l10(f"controle_{m}_D63", "controle.py", m, modules=TOUS_MECA, L10_MANDRIN="63")
      for m in ("tournage", "alesage", "fraisage")]
 NIVEAUX = dict(
-    rapide=[rapide(m) for m in MODULES if m not in ("commande", "metrologie")]
+    rapide=[rapide(m) for m in ("bati-guidages", "porte-piece", "tete", "transmissions", "securite")]
     + [l10("commande", "cinematique.py", modules=("commande",)),
-       rapide("metrologie", [f"{L10}/sortie_raideur.txt"])],
+       dict(nom="metrologie", cmd=["studies/budget-cotes/budget.py", "--strict"], env={},
+            entrees=["studies/budget-cotes/*.py"], modules=("metrologie",)),
+       dict(nom="budget_autotest", cmd=["studies/budget-cotes/budget.py", "--autotest"], env={},
+            entrees=["studies/budget-cotes/*.py"], modules=("metrologie",)),
+       dict(nom="harnais", cmd=["scripts/test_essais.py"], env={}, entrees=["scripts/*.py"], modules=MODULES)],
     integration=INTEGRATION,
     **{"global": INTEGRATION + CONTROLES + [l10("cinematique", "cinematique.py", modules=("commande",)),
                                             l10("raideur", "raideur_l10.py", modules=("metrologie",))]})
 
 
-def empreinte(essai):
-    """Code Python compare par son arbre syntaxique (commentaires et mise en forme ignores)."""
-    h = hashlib.sha256(json.dumps([essai["cmd"], essai["env"]]).encode())
+def versions_outils():
+    """Versions qui peuvent changer un resultat sans qu'aucune source ne change."""
+    v = dict(python=platform.python_version())
+    for paquet in ("numpy", "scipy", "gmsh", "manifold3d", "trimesh", "python-fcl"):
+        try:
+            v[paquet] = metadata.version(paquet)
+        except metadata.PackageNotFoundError:
+            v[paquet] = ""
+    try:
+        v["ccx"] = subprocess.run(["ccx", "-v"], capture_output=True, text=True).stdout.strip()
+    except OSError:
+        v["ccx"] = ""
+    return v
+
+
+def empreinte(essai, racine=RACINE, versions=None):
+    """Code Python compare par son arbre syntaxique (commentaires et mise en forme ignores), plus les versions."""
+    versions = versions_outils() if versions is None else versions
+    h = hashlib.sha256(json.dumps([essai["cmd"], essai["env"], versions], sort_keys=True).encode())
     for motif in essai["entrees"]:
-        for p in sorted(RACINE.glob(motif)):
-            h.update(str(p.relative_to(RACINE)).encode())
+        fichiers = sorted(racine.glob(motif))
+        if not fichiers:
+            sys.exit(f"entree introuvable : {motif}")
+        for p in fichiers:
+            h.update(str(p.relative_to(racine)).encode())
             h.update(ast.dump(ast.parse(p.read_text())).encode() if p.suffix == ".py" else p.read_bytes())
     return h.hexdigest()
 

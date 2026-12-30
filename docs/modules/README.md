@@ -34,5 +34,8 @@ une variante aura été retenue sur modèle simplifié.
 | `integration` | Montage et outil/pièce entre modules (dizaines de minutes) | quand deux modules changent ensemble |
 | `global` | Campagne L10 complète (environ 90 min) | seulement après changement d'une interface |
 
+Les assertions rapides portent sur les paramètres et la géométrie de la CAO ; `scripts/test_essais.py` leur injecte des
+défauts et vérifie le cache. Une cible sans assertion est un échec.
+
 Les résultats sont mis en cache dans `.essais/` (non versionné) selon une empreinte du code d'entrée, commentaires
-exclus : une entrée inchangée n'est pas recalculée. Les sorties vont dans `.essais/`, jamais dans L10.
+exclus, et des versions des outils : une entrée inchangée n'est pas recalculée. Les sorties vont dans `.essais/`, jamais dans L10.
