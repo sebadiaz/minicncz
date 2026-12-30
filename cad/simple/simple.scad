@@ -14,6 +14,9 @@ serrage = "ER32";    // "ER32" bruts <= 20 ; "ER40" <= 26 ; "arbreT1", "arbreT2"
 motorise = false;    // moteurs, accouplements, courroie : plus tard, apres revue qualifiee
 TIR_BAS = -41.5;     // bas des tirants de colonne, sous la base de la colonne (colonne_fixe.scad les allonge)
 ECR_BAS = -41.6;     // leur ecrou du bas
+N_COL = 2;           // troncons de colonne (grande.scad : 3)
+TROUS_38 = [];       // hauteurs de vis en plus, a x = +-38, pour le module Z (grande.scad)
+LVZ = 300;           // vis du Z, sans moteur
 eclate = 0;          // piece = "axe" : 0 monte, 1 eclate
 etape = 0;           // piece = "axe" : 0 tout, 1 a 7 etapes du guide de montage
 
@@ -161,7 +164,7 @@ module colonne() difference() {                                       // x : 96,
   translate([-30, 20, 30]) cube([60, 40, 80]);                         // fenetre arriere : acces aux vis
   // vis du module Z : M5 taraudees dans le plastique (ou inserts a chaud). Tete en haut : percages symetriques, donc un seul modele de troncon
   for (z = [ZB+10, 40, HCOL-40, HCOL-ZB-10], s = [-1, 1]) translate([s*22.4, -50, z]) cy(4.3, 25);
-  for (z = [7, HCOL-7], s = [-1, 1]) translate([s*38, -50, z]) cy(4.3, 25);
+  for (z = concat([7, HCOL-7], TROUS_38), s = [-1, 1]) translate([s*38, -50, z]) cy(4.3, 25);
 }
 XR = 58;  YR = -116.5;                     // retenue de Z, repere de la colonne : barre droite, devant
 XL = -70; YL = -82;                        // barre gauche, derriere le berceau ; le poids est un peu devant les deux : guide haut
@@ -322,8 +325,8 @@ module cote_piece() translate([px, 0, HC]) {
 }
 YC = DO+HC+40;                                                        // centre du chariot Y quand l'outil est en y = 0
 module axe_y() translate([0, YC-75, 0]) translate([0, BM+LY+BP_, 0]) rotate(-90) axe(LY, LY-55-py, "y", LV=240);
-module cote_outil() translate([0, YC+py, HC]) {
-  for (i = [0, 1]) translate([0, 0, i*HCOL]) imp(i ? "#8c7bb5" : "#a797cf", str("colonne", i), "colonne") colonne();
+// tirants, plats et barres de retenue : redefini par grande.scad
+module colonne_haut() {
   ZR = motorise ? 345 : 309;  ZR2 = ZR+14.7;                           // plats au-dessus de la molette ou du moteur Z, l'un sur l'autre
   acier("tirants") for (x = [-15, 15], y = [-30, 30]) translate([x, y, 0]) {
     z = x*y < 0 ? ZR : ZR2; long = (motorise ? 420 : 384)-41.5-TIR_BAS; std("colonne", str("tige filetee M8 x ", long)) translate([0, 0, TIR_BAS]) cylinder(d=8, h=long);
@@ -341,13 +344,17 @@ module cote_outil() translate([0, YC+py, HC]) {
     for (k = [[XR, YR, ZR, motorise ? 365 : 325, 10], [XL, YL, ZR2, motorise ? 400 : 360, 8]]) translate([k[0], k[1], k[2]]) { m = k[4];
       std("retenue Z", str("tige filetee M", m, " x ", k[3])) translate([0, 0, m+11-k[3]]) cylinder(d=m, h=k[3]);
       std("retenue Z", str("ecrou M", m)) translate([0, 0, m == 10 ? -8.45 : -6.55]) ecr(m); std("retenue Z", str("ecrou M", m, " a frein")) translate([0, 0, 8.05]) ecr_frein(m); } }
+}
+module cote_outil() translate([0, YC+py, HC]) {
+  for (i = [0:N_COL-1]) translate([0, 0, i*HCOL]) imp(i % 2 ? "#8c7bb5" : "#a797cf", str("colonne", i), "colonne") colonne();
+  colonne_haut();
   // sous chaque aile de corniere : 1 mm, rondelle, butee caoutchouc, rondelle, 2 ecrous bloques l'un contre l'autre
   acier("retenue_ecrous") for (k = [[XR, YR, -19, 10], [XL, YL, -46, 8]]) translate([k[0], k[1], pz-OF-HC+k[2]-1]) { m = k[3];
     std("retenue Z", "butee caoutchouc de porte Ø30 x 17") translate([0, 0, -1.7-HT]) difference() { cylinder(d=30, h=HT); translate([0, 0, -1]) cylinder(d=m+0.5, h=30); }
     for (z = [-1.65, -1.75-HT-1.6]) std("retenue Z", m == 10 ? "rondelle M10 large (30)" : "rondelle M8 large (24)") translate([0, 0, z]) rondelle(m == 10 ? 30 : 24, 1.6, m+0.4);
     for (n = m == 10 ? [1, 2, 3] : [1, 2]) std("retenue Z", str("ecrou M", m)) translate([0, 0, -1.8-HT-1.65-n*(m == 10 ? 8.45 : 6.55)]) ecr(m); }
   c = pz-OF-HC-BP_-ZB;                                                    // centre du chariot Z dans la partie libre
-  translate([0, -40.02, 0]) rotate([90, 0, 0]) rotate(90) translate([ZB+BP_+LZ+BM, 0, 0]) mirror([1, 0, 0]) axe(LZ, LZ-c, "z", false, motorise ? 270 : 300, motorise ? 20 : -10);
+  translate([0, -40.02, 0]) rotate([90, 0, 0]) rotate(90) translate([ZB+BP_+LZ+BM, 0, 0]) mirror([1, 0, 0]) axe(LZ, LZ-c, "z", false, motorise ? 270 : LVZ, motorise ? 20 : -10);
   if (!motorise) translate([0, -40-ZT, ZB+BP_+LZ+BM]) { translate([0, 0, 12]) mirror([0, 0, 1]) imp("#7a8794", "z_molette", "molette") molette();
     acier("z_vis_molette") std("z", "vis M4 x 12") translate([-4.1, 0, 7]) rotate([0, -90, 0]) vis_v(3.6, 12, 7); }
   translate([0, -40-HC-0.05, pz-OF-HC]) {
