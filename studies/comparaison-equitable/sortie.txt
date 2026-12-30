@@ -1,0 +1,149 @@
+V1 console : 1.904762e-03 mm/N, analytique 1.904762e-03 : PASS
+controles : console PLA, console tube, angle relatif conserve : PASS
+A, IMP, sections d'origine : 74.5 um (L10 EF : 65,8, indicatif) ; volume plafond 765 cm3
+
+== Classe IMP (membres en PLA plein) : um, 5 N, pire pose
+| Var | Principe | Origine | Optimise bas/moyen/haut | Volume cm3 | Jeu demi-larg. fav/centr/defav | P1 | P2 | Tirages med [p5-p95] | X/A med |
+|---|---|---|---|---|---|---|---|---|---|
+| A | colonne, tete en porte-a-faux (L10) | 74 | 142/73/48 | 765 | 124/297/644 | FAIL | FAIL | 81 [62-106] | 1.00 |
+| B | colonne, berceau d'outil | 94 | 239/134/92 | 765 | 119/281/595 | FAIL | FAIL | 141 [99-217] | 1.77 |
+| C | portique, tete en porte-a-faux | 90 | 272/157/108 | 765 | 119/286/610 | FAIL | FAIL | 161 [113-258] | 2.06 |
+| D | portique, double berceau | 90 | 198/109/74 | 765 | 113/267/552 | FAIL | FAIL | 115 [84-175] | 1.46 |
+| E | double berceau, pivot a 25 mm du bec | 191 | 307/189/131 | 765 | 113/266/552 | FAIL | FAIL | 189 [128-317] | 2.41 |
+| F | double tripode 55/110, base droite | 376 | 506/290/197 | 765 | 310/850/1930 | FAIL | FAIL | 301 [218-472] | 3.77 |
+| G | double tripode 70/150, base droite | 663 | 1100/665/463 | 765 | 290/804/1897 | FAIL | FAIL | 675 [438-1131] | 8.60 |
+| H | double tripode 55/110, base outil inclinee 30 | 305 | 377/210/140 | 765 | 329/903/2035 | FAIL | FAIL | 220 [167-324] | 2.79 |
+| I | double tripode 70/150, base outil inclinee 30 | 556 | 788/468/323 | 765 | 309/857/2006 | FAIL | FAIL | 478 [323-781] | 6.02 |
+  P(ligne/colonne <= 0,75) :     A    B    C    D    E    F    G    H    I
+    A  0.00 1.00 1.00 0.84 1.00 1.00 1.00 1.00 1.00
+    B  0.00 0.00 0.00 0.00 0.59 1.00 1.00 1.00 1.00
+    C  0.00 0.00 0.00 0.00 0.00 1.00 1.00 0.44 1.00
+    D  0.00 0.00 0.82 0.00 0.99 1.00 1.00 1.00 1.00
+    E  0.00 0.00 0.00 0.00 0.00 1.00 1.00 0.09 1.00
+    F  0.00 0.00 0.00 0.00 0.00 0.00 1.00 0.00 1.00
+    G  0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00
+    H  0.00 0.00 0.00 0.00 0.00 0.74 1.00 0.00 1.00
+    I  0.00 0.00 0.00 0.00 0.00 0.00 0.98 0.00 0.00
+
+== Classe HYB (membres droits en tube alu, paroi 2) : um, 5 N, pire pose
+| Var | Principe | Origine | Optimise bas/moyen/haut | Volume cm3 | Jeu demi-larg. fav/centr/defav | P1 | P2 | Tirages med [p5-p95] | X/A med |
+|---|---|---|---|---|---|---|---|---|---|
+| A | colonne, tete en porte-a-faux (L10) | 68 | 140/68/41 | 765 | 124/297/644 | FAIL | FAIL | 75 [60-95] | 1.00 |
+| B | colonne, berceau d'outil | 60 | 130/63/38 | 765 | 120/282/596 | FAIL | FAIL | 68 [51-90] | 0.92 |
+| C | portique, tete en porte-a-faux | 78 | 167/83/50 | 765 | 119/286/609 | FAIL | FAIL | 88 [68-117] | 1.19 |
+| D | portique, double berceau | 62 | 137/63/35 | 765 | 114/267/553 | FAIL | FAIL | 68 [50-95] | 0.93 |
+| E | double berceau, pivot a 25 mm du bec | 61 | 130/64/39 | 765 | 113/267/552 | FAIL | FAIL | 67 [51-95] | 0.91 |
+| F | double tripode 55/110, base droite | 120 | 239/116/70 | 765 | 310/850/1930 | FAIL | FAIL | 126 [97-162] | 1.67 |
+| G | double tripode 70/150, base droite | 161 | 313/163/105 | 765 | 290/804/1897 | FAIL | FAIL | 173 [133-226] | 2.31 |
+| H | double tripode 55/110, base outil inclinee 30 | 111 | 219/106/64 | 765 | 329/903/2035 | FAIL | FAIL | 115 [90-149] | 1.53 |
+| I | double tripode 70/150, base outil inclinee 30 | 148 | 284/145/92 | 765 | 309/857/2006 | FAIL | FAIL | 155 [120-202] | 2.06 |
+  P(ligne/colonne <= 0,75) :     A    B    C    D    E    F    G    H    I
+    A  0.00 0.00 0.01 0.00 0.00 1.00 1.00 0.91 1.00
+    B  0.01 0.00 0.39 0.00 0.00 1.00 1.00 1.00 1.00
+    C  0.00 0.00 0.00 0.00 0.00 0.71 1.00 0.36 1.00
+    D  0.03 0.00 0.28 0.00 0.00 1.00 1.00 1.00 1.00
+    E  0.06 0.00 0.38 0.00 0.00 1.00 1.00 1.00 1.00
+    F  0.00 0.00 0.00 0.00 0.00 0.00 0.84 0.00 0.00
+    G  0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00
+    H  0.00 0.00 0.00 0.00 0.00 0.00 0.99 0.00 0.68
+    I  0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00
+
+== Ou va la fleche (moyen, optimise) et ou va le jeu (central)
+  A IMP [orientations bp=30 bo=30] : outil:tete (tourillon) 13, outil:arbre outil 10, piece:montants 7, piece:roulements broche 6, outil:serrage cartouche 5
+        jeu : bati:guidage Z + vis 100, bati:guidage X + vis 58, piece:roulements broche 43, outil:roulements broche outil 40, outil:roulements Bo + frein 25
+        echelles : piece:montants 0.98, piece:berceau 1.15, outil:chariot Z 0.84
+  B IMP [chariotage bp=0 bo=0] : piece:montants 30, outil:berceau d'outil 26, outil:coulant Z 21, piece:berceau 16, piece:axe C 16
+        jeu : bati:guidage X + vis 116, piece:roulements broche 39, bati:guidage Y + vis 21, bati:guidage Z + vis 20, piece:roulements Bp + frein 5
+        echelles : piece:montants 0.78, piece:berceau 0.81, outil:coulant Z 0.73, outil:berceau d'outil 1.00
+  C IMP [chariotage bp=0 bo=0] : outil:coulant Z 64, piece:montants 26, piece:berceau 16, piece:axe C 14, outil:tete (tourillon) 13
+        jeu : bati:guidage X + vis 113, piece:roulements broche 28, outil:roulements Bo + frein 19, bati:guidage Z + vis 14, bati:guidage Y + vis 9
+        echelles : piece:montants 0.72, piece:berceau 0.78, outil:coulant Z 0.75
+  D IMP [chariotage bp=0 bo=0] : outil:berceau d'outil 22, piece:montants 21, outil:coulant Z 16, piece:axe C 16, piece:berceau 13
+        jeu : bati:guidage X + vis 113, piece:roulements broche 28, bati:guidage Z + vis 14, bati:guidage Y + vis 9, piece:roulements Bp + frein 5
+        echelles : piece:montants 0.79, piece:berceau 0.84, outil:coulant Z 0.84, outil:berceau d'outil 1.04
+  E IMP [chariotage bp=0 bo=0] : outil:berceau d'outil 73, piece:montants 35, outil:coulant Z 27, piece:berceau 22, piece:axe C 16
+        jeu : bati:guidage X + vis 113, piece:roulements broche 28, bati:guidage Z + vis 14, bati:guidage Y + vis 9, piece:roulements Bp + frein 5
+        echelles : piece:montants 0.69, piece:berceau 0.74, outil:coulant Z 0.74, outil:berceau d'outil 1.16
+  F IMP [orientations bp=60 bo=-30] : piece:tours 61, outil:tours 53, outil:tiges 45, piece:tiges 44, bati:assemblages (pieds, traverse) 11
+        jeu : outil:vis 337, bati:guidage X + vis 94, piece:vis 73, piece:roulements broche 43, piece:pivots des jambes 43
+        echelles : piece:tours 0.87, piece:tiges 1.25, outil:tours 0.86, outil:tiges 1.27
+  G IMP [orientations bp=60 bo=-30] : piece:tours 156, outil:tours 137, outil:tiges 137, piece:tiges 133, bati:assemblages (pieds, traverse) 14
+        jeu : outil:vis 276, bati:guidage X + vis 97, piece:vis 73, piece:pivots des jambes 57, piece:roulements broche 43
+        echelles : piece:tours 0.79, piece:tiges 1.12, outil:tours 0.78, outil:tiges 1.14
+  H IMP [orientations bp=0 bo=30] : piece:tours 36, piece:tiges 30, outil:tours 29, outil:tiges 29, bati:assemblages (pieds, traverse) 13
+        jeu : outil:vis 160, piece:vis 89, bati:guidage X + vis 58, piece:roulements broche 43, outil:roulements broche outil 42
+        echelles : piece:tours 0.93, piece:tiges 1.32, outil:tours 0.90, outil:tiges 1.30
+  I IMP [orientations bp=0 bo=30] : piece:tiges 97, piece:tours 95, outil:tiges 94, outil:tours 80, bati:assemblages (pieds, traverse) 16
+        jeu : outil:vis 134, piece:vis 89, bati:guidage X + vis 58, piece:roulements broche 43, outil:roulements broche outil 42
+        echelles : piece:tours 0.83, piece:tiges 1.18, outil:tours 0.82, outil:tiges 1.17
+  A HYB [orientations bp=30 bo=30] : outil:tete (tourillon) 13, outil:arbre outil 10, piece:roulements broche 6, outil:serrage cartouche 5, outil:roulements Bo + frein 5
+        jeu : bati:guidage Z + vis 100, bati:guidage X + vis 58, piece:roulements broche 43, outil:roulements broche outil 40, outil:roulements Bo + frein 25
+        echelles : piece:montants 0.90, piece:berceau 1.04, outil:chariot Z 1.17
+  B HYB [orientations bp=30 bo=30] : outil:arbre outil 10, piece:roulements broche 6, outil:serrage cartouche 5, outil:coulant Z (assemblages) 5, bati:assemblages (pieds, traverse) 4
+        jeu : bati:guidage Z + vis 97, bati:guidage X + vis 58, piece:roulements broche 43, outil:roulements broche outil 40, bati:guidage Y + vis 17
+        echelles : piece:montants 0.60, piece:berceau 0.82, outil:coulant Z 0.92, outil:berceau d'outil 1.00
+  C HYB [orientations bp=30 bo=30] : outil:coulant Z (assemblages) 14, outil:tete (tourillon) 13, outil:arbre outil 10, outil:coulant Z 7, piece:roulements broche 6
+        jeu : bati:guidage Z + vis 92, bati:guidage X + vis 57, piece:roulements broche 43, outil:roulements broche outil 40, outil:roulements Bo + frein 25
+        echelles : piece:montants 0.60, piece:berceau 0.74, outil:coulant Z 0.81
+  D HYB [orientations bp=30 bo=30] : outil:coulant Z (assemblages) 11, outil:arbre outil 10, piece:roulements broche 6, outil:serrage cartouche 5, outil:berceau d'outil (assemblages) 4
+        jeu : bati:guidage Z + vis 92, bati:guidage X + vis 57, piece:roulements broche 43, outil:roulements broche outil 40, piece:roulements Bp + frein 8
+        echelles : piece:montants 0.72, piece:berceau 0.86, outil:coulant Z 1.00, outil:berceau d'outil 0.95
+  E HYB [chariotage bp=0 bo=0] : piece:axe C 16, outil:coulant Z (assemblages) 11, outil:berceau d'outil 6, piece:roulements broche 6, bati:assemblages (pieds, traverse) 4
+        jeu : bati:guidage X + vis 115, piece:roulements broche 39, bati:guidage Z + vis 12, bati:guidage Y + vis 11, piece:roulements Bp + frein 5
+        echelles : piece:montants 0.65, piece:berceau 0.70, outil:coulant Z 1.02, outil:berceau d'outil 1.01
+  F HYB [orientations bp=60 bo=-30] : bati:assemblages (pieds, traverse) 11, outil:arbre outil 10, outil:pivots des jambes 10, piece:pivots des jambes 9, piece:roulements broche 6
+        jeu : outil:vis 337, bati:guidage X + vis 94, piece:vis 73, piece:roulements broche 43, piece:pivots des jambes 43
+        echelles : piece:tours 0.90, piece:tiges 1.16, outil:tours 0.92, outil:tiges 1.19
+  G HYB [orientations bp=60 bo=-30] : outil:pivots des jambes 14, bati:assemblages (pieds, traverse) 14, piece:pivots des jambes 13, outil:arbre outil 10, outil:tiges 10
+        jeu : outil:vis 276, bati:guidage X + vis 97, piece:vis 73, piece:pivots des jambes 57, piece:roulements broche 43
+        echelles : piece:tours 0.81, piece:tiges 1.08, outil:tours 0.81, outil:tiges 1.09
+  H HYB [orientations bp=0 bo=30] : bati:assemblages (pieds, traverse) 13, outil:arbre outil 10, piece:pivots des jambes 8, outil:pivots des jambes 7, bati:colonnes 7
+        jeu : outil:vis 160, piece:vis 89, bati:guidage X + vis 58, piece:roulements broche 43, outil:roulements broche outil 42
+        echelles : piece:tours 0.98, piece:tiges 1.22, outil:tours 0.96, outil:tiges 1.20
+  I HYB [orientations bp=0 bo=30] : bati:assemblages (pieds, traverse) 16, piece:pivots des jambes 12, outil:pivots des jambes 11, outil:arbre outil 10, bati:colonnes 9
+        jeu : outil:vis 134, piece:vis 89, bati:guidage X + vis 58, piece:roulements broche 43, outil:roulements broche outil 42
+        echelles : piece:tours 0.87, piece:tiges 1.13, outil:tours 0.86, outil:tiges 1.11
+
+== P3 : effort maximal dans une liaison a jeu sous 5 N, N (precharge minimale, sans marge) ; classe IMP
+  A : piece:roulements broche 22, outil:roulements Bo + frein 16, bati:guidage Y + vis 12, outil:roulements broche outil 11, bati:guidage X + vis 9, bati:guidage Z + vis 9, piece:roulements Bp + frein 3, piece:axe C 0
+  B : piece:roulements broche 22, bati:guidage Y + vis 12, bati:guidage Z + vis 11, outil:roulements broche outil 11, bati:guidage X + vis 9, outil:roulements Bo + frein 5, piece:roulements Bp + frein 3, piece:axe C 0
+  C : piece:roulements broche 22, outil:roulements Bo + frein 16, outil:roulements broche outil 11, bati:guidage Z + vis 10, bati:guidage Y + vis 9, bati:guidage X + vis 8, piece:roulements Bp + frein 3, piece:axe C 0
+  D : piece:roulements broche 22, outil:roulements broche outil 11, bati:guidage Z + vis 10, bati:guidage Y + vis 9, bati:guidage X + vis 8, outil:roulements Bo + frein 5, piece:roulements Bp + frein 3, piece:axe C 0
+  E : piece:roulements broche 22, outil:roulements broche outil 11, bati:guidage Z + vis 10, bati:guidage Y + vis 9, bati:guidage X + vis 8, piece:roulements Bp + frein 3, outil:roulements Bo + frein 3, piece:axe C 0
+  F : bati:guidage Y + vis 23, piece:roulements broche 22, outil:pivots des jambes 21, piece:pivots des jambes 20, bati:guidage X + vis 18, outil:coulisseaux + vis 14, piece:coulisseaux + vis 13, outil:roulements broche outil 11, outil:rotules 9, piece:rotules 9, outil:vis 9, piece:vis 9, piece:axe C 0
+  G : bati:guidage Y + vis 26, outil:pivots des jambes 25, piece:pivots des jambes 24, piece:roulements broche 22, bati:guidage X + vis 20, outil:coulisseaux + vis 16, piece:coulisseaux + vis 16, outil:roulements broche outil 11, outil:rotules 8, outil:vis 7, piece:rotules 7, piece:vis 7, piece:axe C 0
+  H : bati:guidage Y + vis 23, piece:roulements broche 22, piece:pivots des jambes 19, bati:guidage X + vis 18, outil:pivots des jambes 18, piece:coulisseaux + vis 13, outil:coulisseaux + vis 12, outil:roulements broche outil 11, piece:rotules 7, piece:vis 7, outil:rotules 7, outil:vis 7, piece:axe C 0
+  I : bati:guidage Y + vis 26, piece:pivots des jambes 24, outil:pivots des jambes 23, piece:roulements broche 22, bati:guidage X + vis 21, piece:coulisseaux + vis 15, outil:coulisseaux + vis 15, outil:roulements broche outil 11, piece:rotules 6, piece:vis 6, outil:rotules 6, outil:vis 6, piece:axe C 0
+
+== P4 / P5
+  A : 6 axes motorises, 23 liaisons a jeu
+  B : 6 axes motorises, 23 liaisons a jeu
+  C : 6 axes motorises, 23 liaisons a jeu
+  D : 6 axes motorises, 23 liaisons a jeu
+  E : 6 axes motorises, 23 liaisons a jeu
+  F : 9 axes motorises, 50 liaisons a jeu ; inclinaison de chaque plateforme -15 a 45 deg ; demi-cone des rotules 39 deg
+  G : 9 axes motorises, 50 liaisons a jeu ; inclinaison de chaque plateforme -15 a 45 deg ; demi-cone des rotules 38 deg
+  H : 9 axes motorises, 50 liaisons a jeu ; inclinaison de chaque plateforme -30 a 30 deg ; demi-cone des rotules 37 deg
+  I : 9 axes motorises, 50 liaisons a jeu ; inclinaison de chaque plateforme -30 a 30 deg ; demi-cone des rotules 37 deg
+
+== Borne favorable, hors criteres (um, moyen) : membres rigides ; puis membres et bati rigides (classe HYB)
+  A : 68 -> 60 -> 53
+  B : 63 -> 45 -> 37
+  C : 83 -> 58 -> 52
+  D : 63 -> 44 -> 37
+  E : 64 -> 38 -> 31
+  F : 116 -> 87 -> 65
+  G : 163 -> 106 -> 75
+  H : 106 -> 86 -> 60
+  I : 145 -> 105 -> 69
+
+== Decision
+  A : non departagee
+  B : non departagee
+  C : non departagee
+  D : non departagee
+  E : non departagee
+  F : ELIMINEE par ['A', 'B', 'D', 'E']
+  G : ELIMINEE par ['A', 'B', 'C', 'D', 'E']
+  H : ELIMINEE par ['B', 'D']
+  I : ELIMINEE par ['A', 'B', 'C', 'D', 'E']
