@@ -12,6 +12,9 @@ Date : 2026-12-30. S'applique à toute étude postérieure ; code : [jeux.py](je
 
 Deux paliers d'entraxe `L`, point à `a` du plus proche : erreur = `J/2 · (1 + 2a/L)` (pire cas, décalages opposés).
 
+**Radial n'est pas axial.** Un roulement à gorge de jeu radial 0,010 mm a un jeu axial d'environ 0,08 mm (608, conformité
+supposée : `axial_depuis_radial`). Déclarer les deux séparément. Une face finie subit le jeu axial, un diamètre le radial.
+
 **Cause de l'écart relevé en revue.** Le modèle de comparaison appliquait `J` = 0,01 mm en ± à chaque roulement et
 annonçait 81 µm pour la broche L10 : c'est le débattement **total**. En demi-largeur à la pièce : **38,8 µm**, soit
 77,6 µm sur un diamètre (calcul ; `J` est une hypothèse). Les valeurs de jeu de cette étude sont donc à diviser par deux
