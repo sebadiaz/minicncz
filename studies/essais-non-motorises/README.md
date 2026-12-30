@@ -55,7 +55,7 @@ Remplir masse pesée, lecture brute en µm (celle du cadran), instrument, remarq
 
 ## Matériel : [materiel-minimal.csv](materiel-minimal.csv)
 27 lignes, prix INCONNUS. Pour commencer par GT-T2 et GT-T1 : 19 lignes (`noyau_T2_T1`), dont **6 articles à décider** : comparateur au 0,001, clinquants,
-vis Tr8x2 et 2 écrous, ressort, 2 rails, 4 patins. Les roulements 688, le PLA et la visserie complètent. Le reste est peut-être déjà chez le mainteneur : à lui demander.
+vis Tr8x2 et 2 écrous, ressort, 2 rails, 4 patins. Les roulements 688, le PLA et la visserie complètent. **Le mainteneur ne possède aucun de ces outils** (2026-12-30) : les 27 lignes sont donc à se procurer.
 Vis, écrous, rails et patins resservent sur la machine si l'essai passe. Sept lignes manquent dans la BOM.
 
 ## Points à trancher en revue

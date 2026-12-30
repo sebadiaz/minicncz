@@ -69,7 +69,7 @@ B067,COMMUN_MACHINE,oui,"accessoire de la broche outil, independant de la struct
 B068,CONSOMMABLE,non,outil coupant qui s use
 B069,CONSOMMABLE,non,outil coupant qui s use
 B070,CONSOMMABLE,non,matiere des pieces temoins
-B071,OUTIL_EVENTUELLEMENT_POSSEDE,non,outillage d atelier reutilisable ; possession a confirmer
+B071,OUTIL_EVENTUELLEMENT_POSSEDE,non,outillage d atelier reutilisable ; non possede (mainteneur 2026-12-30)
 B072,PROPRE_ARCHITECTURE,oui,quantite et cotes issues du modele L10
 B073,COMMUN_MACHINE,oui,assemblage des pieces imprimees ; quantites selon architecture
 B074,CONSOMMABLE,non,"produit d entretien, de montage, d impression ou de coupe"
@@ -88,18 +88,18 @@ B086,COMMUN_MACHINE,oui,commande : fonction commune ; nombre et calibre selon le
 B087,COMMUN_MACHINE,oui,commande : fonction commune ; nombre et calibre selon le nombre d axes
 B088,COMMUN_MACHINE,oui,commande : fonction commune ; nombre et calibre selon le nombre d axes
 B089,OUTIL_EVENTUELLEMENT_POSSEDE,non,ordinateur existant non inventorie : a confirmer par le mainteneur
-B090,OUTIL_EVENTUELLEMENT_POSSEDE,non,"instrument reutilisable, pas une piece de la machine ; possession a confirmer"
-B091,OUTIL_EVENTUELLEMENT_POSSEDE,non,"instrument reutilisable, pas une piece de la machine ; possession a confirmer"
-B092,OUTIL_EVENTUELLEMENT_POSSEDE,non,"instrument reutilisable, pas une piece de la machine ; possession a confirmer"
-B093,OUTIL_EVENTUELLEMENT_POSSEDE,non,"instrument reutilisable, pas une piece de la machine ; possession a confirmer"
-B094,OUTIL_EVENTUELLEMENT_POSSEDE,non,"instrument reutilisable, pas une piece de la machine ; possession a confirmer"
-B095,OUTIL_EVENTUELLEMENT_POSSEDE,non,"instrument reutilisable, pas une piece de la machine ; possession a confirmer"
-B096,OUTIL_EVENTUELLEMENT_POSSEDE,non,"instrument reutilisable, pas une piece de la machine ; possession a confirmer"
-B097,OUTIL_EVENTUELLEMENT_POSSEDE,non,"instrument reutilisable, pas une piece de la machine ; possession a confirmer"
-B098,OUTIL_EVENTUELLEMENT_POSSEDE,non,"controles generaux seulement ; ne qualifie pas +/-0,05 mm ; possession a confirmer"
-B099,OUTIL_EVENTUELLEMENT_POSSEDE,non,"instrument reutilisable, pas une piece de la machine ; possession a confirmer"
-B100,OUTIL_EVENTUELLEMENT_POSSEDE,non,"instrument reutilisable, pas une piece de la machine ; possession a confirmer"
-B101,OUTIL_EVENTUELLEMENT_POSSEDE,non,"instrument reutilisable, pas une piece de la machine ; possession a confirmer"
+B090,OUTIL_EVENTUELLEMENT_POSSEDE,non,"instrument reutilisable, pas une piece de la machine ; non possede (mainteneur 2026-12-30)"
+B091,OUTIL_EVENTUELLEMENT_POSSEDE,non,"instrument reutilisable, pas une piece de la machine ; non possede (mainteneur 2026-12-30)"
+B092,OUTIL_EVENTUELLEMENT_POSSEDE,non,"instrument reutilisable, pas une piece de la machine ; non possede (mainteneur 2026-12-30)"
+B093,OUTIL_EVENTUELLEMENT_POSSEDE,non,"instrument reutilisable, pas une piece de la machine ; non possede (mainteneur 2026-12-30)"
+B094,OUTIL_EVENTUELLEMENT_POSSEDE,non,"instrument reutilisable, pas une piece de la machine ; non possede (mainteneur 2026-12-30)"
+B095,OUTIL_EVENTUELLEMENT_POSSEDE,non,"instrument reutilisable, pas une piece de la machine ; non possede (mainteneur 2026-12-30)"
+B096,OUTIL_EVENTUELLEMENT_POSSEDE,non,"instrument reutilisable, pas une piece de la machine ; non possede (mainteneur 2026-12-30)"
+B097,OUTIL_EVENTUELLEMENT_POSSEDE,non,"instrument reutilisable, pas une piece de la machine ; non possede (mainteneur 2026-12-30)"
+B098,OUTIL_EVENTUELLEMENT_POSSEDE,non,"controles generaux seulement ; ne qualifie pas +/-0,05 mm ; non possede (mainteneur 2026-12-30)"
+B099,OUTIL_EVENTUELLEMENT_POSSEDE,non,"instrument reutilisable, pas une piece de la machine ; non possede (mainteneur 2026-12-30)"
+B100,OUTIL_EVENTUELLEMENT_POSSEDE,non,"instrument reutilisable, pas une piece de la machine ; non possede (mainteneur 2026-12-30)"
+B101,OUTIL_EVENTUELLEMENT_POSSEDE,non,"instrument reutilisable, pas une piece de la machine ; non possede (mainteneur 2026-12-30)"
 B102,COMMUN_MACHINE,oui,references et palpage portes par la machine
 B103,PROTECTION,oui,protection integree a la machine : entre dans son cout ; revue qualifiee requise
 B104,PROTECTION,oui,protection integree a la machine : entre dans son cout ; revue qualifiee requise
@@ -116,7 +116,7 @@ B114,PROTECTION,non,"protection de la personne ou du local, pas de la machine"
 B115,CONSOMMABLE,non,"produit d entretien, de montage, d impression ou de coupe"
 B116,COMMUN_MACHINE,oui,assemblage des pieces imprimees ; quantites selon architecture
 B117,COMMUN_MACHINE,oui,"precharge des broches, necessaire dans toute architecture"
-B118,OUTIL_EVENTUELLEMENT_POSSEDE,non,outillage d atelier reutilisable ; possession a confirmer
+B118,OUTIL_EVENTUELLEMENT_POSSEDE,non,outillage d atelier reutilisable ; non possede (mainteneur 2026-12-30)
 B119,PROPRE_ARCHITECTURE,oui,nombres de dents issus des entraxes L10
 B120,COMMUN_MACHINE,oui,interface de tete commune ; principe non choisi
-B121,OUTIL_EVENTUELLEMENT_POSSEDE,non,instrument reutilisable ; possession a confirmer
+B121,OUTIL_EVENTUELLEMENT_POSSEDE,non,instrument reutilisable ; non possede (mainteneur 2026-12-30)

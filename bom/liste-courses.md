@@ -15,7 +15,7 @@ Amazon.fr interdit aux robots de Claude (`robots.txt`) : aucune fiche ouverte, t
 **Coût de la machine : INCONNU.** Composants de la machine chiffrés : **0 / 93** besoins ([classement](classement.csv), colonne `dans_cout_machine`).
 
 L'outillage général, les protections personnelles et les consommables (hors filament) **ne sont jamais le coût de la machine** ;
-leurs totaux restent séparés. Certains de ces outils sont peut-être déjà possédés.
+leurs totaux restent séparés. Le mainteneur ne possède aucun de ces outils (2026-12-30) : ils s'ajoutent au budget du projet.
 
 | Total séparé | Hors attente | En attente d'architecture |
 |---|---|---|
@@ -26,7 +26,7 @@ Le pied à coulisse (B098) sert aux contrôles généraux ; il ne qualifie pas �
 
 | Classe | Besoins | Dont chiffrés | Sous-total hors attente | Sous-total en attente d'architecture |
 |---|---|---|---|---|
-| Outil éventuellement possédé | 16 | 4 | 79,92 € | 48,80 € |
+| Outil à se procurer | 16 | 4 | 79,92 € | 48,80 € |
 | Composant commun de la machine | 26 | 0 | non chiffré | non chiffré |
 | Propre à une architecture (L10) | 58 | 0 | non chiffré | non chiffré |
 | Protection | 11 | 2 | 46,99 € | non chiffré |
@@ -41,10 +41,10 @@ Fiches Amazon à relever à la main : [amazon-a-verifier.csv](amazon-a-verifier.
 | Besoin | Module | Classe | Désignation | Lots | Coût |
 |---|---|---|---|---|---|
 | B074 | guidages | Consommable | [Graisse Universelle au Lithium 3-EN-UN TECHNIQUE Tube 150g](https://www.castorama.fr/graisse-universelle-au-lithium-3-en-un-technique-tube-150g/5032227336087_CAFR.prd) | 1 | 9,89 € |
-| B098 | métrologie | Outil éventuellement possédé | [Pied à coulisse numérique Magnusson longueur de mesure 0 à 150 mm précision 0,02 mm en acier inoxydable](https://www.castorama.fr/pied-a-coulisse-numerique-magnusson-longueur-de-mesure-0-a-150-mm-precision-0-02-mm-en-acier-inoxydable/3663602816300_CAFR.prd) | 1 | 19,13 € |
-| B101 | métrologie | Outil éventuellement possédé | [Multimètre affichage LCD rétroéclairé Diall Premium CAT3](https://www.castorama.fr/multimetre-affichage-lcd-retroeclaire-diall-premium-cat3/5059340161877_CAFR.prd) | 1 | 35,90 € |
-| B071 | porte-pièce | Outil éventuellement possédé | [Scie à métaux 425mm Noir 24 dents SW49](https://www.castorama.fr/scie-a-metaux-425mm-noir-24-dents-sw49/3663602820161_CAFR.prd) | 1 | 2,99 € |
-| B071 | porte-pièce | Outil éventuellement possédé | [Etau d'établi GR57 acier rouge 70 mm L.230 mm](https://www.castorama.fr/etau-d-etabli-gr57-acier-rouge-70-mm-l-230-mm/3663602819820_CAFR.prd) | 1 | 21,90 € |
+| B098 | métrologie | Outil à se procurer | [Pied à coulisse numérique Magnusson longueur de mesure 0 à 150 mm précision 0,02 mm en acier inoxydable](https://www.castorama.fr/pied-a-coulisse-numerique-magnusson-longueur-de-mesure-0-a-150-mm-precision-0-02-mm-en-acier-inoxydable/3663602816300_CAFR.prd) | 1 | 19,13 € |
+| B101 | métrologie | Outil à se procurer | [Multimètre affichage LCD rétroéclairé Diall Premium CAT3](https://www.castorama.fr/multimetre-affichage-lcd-retroeclaire-diall-premium-cat3/5059340161877_CAFR.prd) | 1 | 35,90 € |
+| B071 | porte-pièce | Outil à se procurer | [Scie à métaux 425mm Noir 24 dents SW49](https://www.castorama.fr/scie-a-metaux-425mm-noir-24-dents-sw49/3663602820161_CAFR.prd) | 1 | 2,99 € |
+| B071 | porte-pièce | Outil à se procurer | [Etau d'établi GR57 acier rouge 70 mm L.230 mm](https://www.castorama.fr/etau-d-etabli-gr57-acier-rouge-70-mm-l-230-mm/3663602819820_CAFR.prd) | 1 | 21,90 € |
 | B113 | sécurité | Protection | [Bouchons d'oreille anti-bruit, 5 pièces](https://www.castorama.fr/bouchons-d-oreille-anti-bruit-5-pieces/3663602604570_CAFR.prd) | 1 | 2,09 € |
 | B114 | sécurité | Protection | [Extincteur polyvalent Kidde 2 kg ABC](https://www.castorama.fr/extincteur-polyvalent-kidde-2-kg-abc/0090008462962_CAFR.prd) | 1 | 44,90 € |
 
@@ -61,8 +61,8 @@ Fiches Amazon à relever à la main : [amazon-a-verifier.csv](amazon-a-verifier.
 
 | Besoin | Module | Classe | Désignation | Lots | Coût |
 |---|---|---|---|---|---|
-| B118 | bâti | Outil éventuellement possédé | [Boîte de tarauds et filières en acier 20 pièces](https://www.castorama.fr/boite-de-tarauds-et-filieres-en-acier-20-pieces/3663602817123_CAFR.prd) | 1 | 24,90 € |
-| B118 | bâti | Outil éventuellement possédé | [Coffret de forets métal Erbauer (13 pcs)](https://www.castorama.fr/coffret-de-forets-metal-erbauer-13-pcs-/3663602809258_CAFR.prd) | 1 | 23,90 € |
+| B118 | bâti | Outil à se procurer | [Boîte de tarauds et filières en acier 20 pièces](https://www.castorama.fr/boite-de-tarauds-et-filieres-en-acier-20-pieces/3663602817123_CAFR.prd) | 1 | 24,90 € |
+| B118 | bâti | Outil à se procurer | [Coffret de forets métal Erbauer (13 pcs)](https://www.castorama.fr/coffret-de-forets-metal-erbauer-13-pcs-/3663602809258_CAFR.prd) | 1 | 23,90 € |
 | B086 | commande | Composant commun de la machine | [100 colliers de serrage en nylon Diall 2,5 x 100 mm transparent](https://www.castorama.fr/100-colliers-de-serrage-en-nylon-diall-2-5-x-100-mm-transparent/3663602792291_CAFR.prd) | ? | non chiffré |
 | B086 | commande | Composant commun de la machine | [15 gaines thermorétractable colorées ø8/ø6/ø4/ø3/ø2 mm](https://www.castorama.fr/15-gaines-thermoretractable-colorees-8-6-4-3-2-mm/3663602794707_CAFR.prd) | ? | non chiffré |
 | B087 | commande | Composant commun de la machine | [10 bornes à cliquet 2 entrées Wago (série 222) 0,08-4 mm²](https://www.castorama.fr/10-bornes-a-cliquet-2-entrees-wago-serie-222-0-08-4-mm-/3662366024082_CAFR.prd) | ? | non chiffré |

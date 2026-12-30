@@ -18,7 +18,7 @@ def euros(x):
     return f"{x:.2f}".replace(".", ",") + " €"
 
 
-CLASSES = {"OUTIL_EVENTUELLEMENT_POSSEDE": "Outil éventuellement possédé", "COMMUN_MACHINE": "Composant commun de la machine",
+CLASSES = {"OUTIL_EVENTUELLEMENT_POSSEDE": "Outil à se procurer", "COMMUN_MACHINE": "Composant commun de la machine",
            "PROPRE_ARCHITECTURE": "Propre à une architecture (L10)", "PROTECTION": "Protection", "CONSOMMABLE": "Consommable"}
 besoins = {b["id"]: b for b in lire("besoins.csv")}
 achats = [dict(a, enseigne=e) for e in ("castorama", "amazon") for a in lire(f"achats-{e}.csv")]
@@ -83,7 +83,7 @@ L += ["## Coût de la machine", "",
       f"Composants de la machine chiffrés : **{len(fait)} / {len(machine)}** besoins ([classement](classement.csv), "
       "colonne `dans_cout_machine`).", "",
       "L'outillage général, les protections personnelles et les consommables (hors filament) **ne sont jamais le coût de la machine** ;",
-      "leurs totaux restent séparés. Certains de ces outils sont peut-être déjà possédés.", "",
+      "leurs totaux restent séparés. Le mainteneur ne possède aucun de ces outils (2026-12-30) : ils s'ajoutent au budget du projet.", "",
       "| Total séparé | Hors attente | En attente d'architecture |", "|---|---|---|",
       f"| Hors machine : outillage, protections personnelles, consommables | {total('non', False)} | {total('non', True)} |",
       f"| Composants de la machine (partiel) | {total('oui', False)} | {total('oui', True)} |", ""]
