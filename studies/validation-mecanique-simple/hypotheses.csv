@@ -1,0 +1,25 @@
+parametre,raide,nominal,souple,unite,statut,origine ou raison
+E_PLA_XY,3000,2300,1500,MPa,hypothese encadree,module dans le plan des couches ; remplissage partiel compris
+rapport_E_Z,0.95,0.8,0.6,-,hypothese encadree,module entre couches / dans la couche
+E_PETG_XY,1800,1400,900,MPa,hypothese encadree,idem
+E_ABS_XY,2000,1500,1000,MPa,hypothese encadree,idem
+nu,0.35,0.35,0.35,-,hypothese,plastique
+E_acier,200000,200000,200000,MPa,usuel,
+E_laiton,100000,100000,100000,MPa,usuel,
+E_planche,7000,5000,3000,MPa,hypothese,contreplaque ou bois lamelle 18 mm
+k_douille,30000,10000,4000,N/mm,hypothese,raideur radiale d'une LM12UU seule ; aucune valeur constructeur trouvee
+k_douille_bascule,1500000,500000,0,N.mm/rad,hypothese,souple : la douille s'aligne librement
+k_608_axial,20000,8000,3000,N/mm,hypothese,roulement 608 et bague d'arret
+k_608_radial,20000,10000,4000,N/mm,hypothese,
+k_6004_radial,40000,20000,8000,N/mm,hypothese,
+k_ecrou,40000,20000,5000,N/mm,hypothese,filet Tr8x2 laiton
+tige_dans_bout,pincee,pincee,posee,-,encadrement,pincee : bout de tige bloque en rotation ; posee : rotation libre
+contact_joint,0.5,0.2,0.05,-,hypothese,part de la face qui porte ; couche souple equivalente de 1 mm
+jeu_douille_radial,0.000,0.010,0.025,mm,hypothese,jeu radial douille-tige
+jeu_logement,0.00,0.05,0.10,mm,hypothese,goupilles et logements avant serrage
+frottement_filet,0.20,0.10,0.05,-,hypothese,acier-laiton gras a sec
+frottement_plastique,0.35,0.25,0.15,-,hypothese,PLA sur PLA ou acier
+precharge_tirant_M8,800,500,150,N,hypothese,souple : apres tassement du plastique
+masse_mini_perceuse,0.5,0.7,1.0,kg,hypothese,modele non choisi
+densite_plastique_imprime,1240,1000,800,kg/m3,hypothese,PLA plein 1240 ; remplissage partiel
+amortissement,0.04,0.02,0.01,-,hypothese,taux d'amortissement modal
