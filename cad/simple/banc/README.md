@@ -5,8 +5,8 @@
 Validation avant exécution : nom ____________ date ________ réserves ____________________
 
 ## Il faut
-Comparateur 0,01 mm, support magnétique, plaque d'acier plate, équerre à 90°, balance, bouteille d'eau, ficelle, deux serre-joints, un tasseau ou plat métallique
-de 200 mm percé de deux trous Ø8,5 à 30 mm d'écart. Références : [liste de courses](../achats/README.md).
+Comparateur 0,01 mm, support magnétique, plaque d'acier plate, équerre à 90°, balance, bouteille d'eau, ficelle, deux serre-joints, un plat acier ou alu
+de 200 × 30 × 5 à 10 mm percé de deux trous Ø8,5 à 30 mm d'écart, 2 vis M8×50. Références : [liste de courses](../achats/README.md).
 
 ## Avant
 1. Axe vissé sur sa planche, planche serrée à une table qui ne bouge pas. Lunettes. Rien sous la charge, pas de pied dessous.
@@ -21,7 +21,7 @@ de 200 mm percé de deux trous Ø8,5 à 30 mm d'écart. Références : [liste de
 | répétabilité | reculer de 10 mm, revenir à 58 mm par le même sens, 10 fois | étendue |
 | rectitude | équerre posée à plat, grand bord le long de la course ; palper ce bord tous les 10 mm | écart à la droite. Contient le défaut de l'équerre |
 | équerrage | comparateur **porté par le chariot**, contre le bord dressé de l'équerre, à 0 et 60 mm ; **retourner l'équerre**, recommencer | défaut de l'axe, celui de l'équerre s'annule |
-| rigidité | tasseau vissé en travers du chariot, charge suspendue à 100 mm de l'axe : 0, 0,5, 1, 2, 1, 0,5, 0 kg ; palper le bord du chariot ; 3 fois | flèche à 2 kg, et retour à zéro |
+| rigidité | plat vissé en travers du chariot, charge suspendue à 100 mm de l'axe : 0, 0,5, 1, 2, 1, 0,5, 0 kg ; palper le bord du chariot ; 3 fois | flèche à 2 kg, et retour à zéro |
 
 Équerrage : sur un seul axe, on contrôle la face du chariot par rapport à la course. L'équerrage X/Y/Z demande les trois axes.
 

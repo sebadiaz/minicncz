@@ -34,9 +34,12 @@ tige lisse Ø12 x 200,A01
 tige lisse Ø12 x 250,A01
 vis M3 x 10,D05
 vis M3 x 16,A09
-vis M3 x 20,A09
+vis M3 x 25,A09
 vis M3 x 30,A10
 vis M3 x 8,A13a
+"vis M8 x 50, pour le banc",C06
+"ecrou M8, fourni avec les vis M8 x 50",C06
+"plat acier ou alu 200 x 30 x 5 a 10, pour le banc",
 vis M4 x 12,A12
 vis M4 x 35,A11a
 vis M5 x 20,C10

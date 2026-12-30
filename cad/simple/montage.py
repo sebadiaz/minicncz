@@ -104,8 +104,11 @@ def main():
             # les petites vis M3 du palier se posent sur l'axe seul, avant de le fixer a la machine
             # celles du chariot aussi, SAUF les M4 des douilles : reglage possible machine montee (cle coudee de 3, 28 mm)
             etabli = (o[1:] == "_visserie" and long < 13) or (o[1:] == "_visserie_c" and long < 34)
-            if o[1:] == "_visserie_c" and etabli:
-                continue                                              # verifiees par l'ordre de montage de X
+            if o[1:] == "_visserie_c" and etabli:                     # vis M3 du chariot : sur le chariot nu, a l'etabli
+                g = sorted(c for c in ("chariot", "douilles", "ecrous") if (k ^ S[o[:2]+c]).volume() > 0.5)
+                if g:
+                    err.append(f"cle bloquee : {o} en {np.round(p).astype(int).tolist()} par {', '.join(g)}")
+                continue
             g = sorted(a for a, m in reste.items() if (not etabli or a[:2] == o[:2]) and (k ^ m).volume() > 0.5)
             if g:
                 err.append(f"cle bloquee : {o} en {np.round(p).astype(int).tolist()} par {', '.join(g)}")

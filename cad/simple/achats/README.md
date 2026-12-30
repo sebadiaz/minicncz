@@ -4,7 +4,7 @@
 
 | Liste | Articles | Vérifié chez Castorama | Reste |
 |---|---|---|---|
-| [1. Un axe manuel](1-axe-manuel.csv) | 18 | **40,67 €** | 13 articles **non validés** |
+| [1. Un axe manuel](1-axe-manuel.csv) | 21 | **59,57 €**, dont 18,90 de vis M8 pour le banc | 14 articles **non validés ou sans référence** |
 | [2. Toute la machine manuelle](2-machine-manuelle.csv), axe compris | 43 | **111,38 €** | le reste non validé, 3 sans référence |
 | [3. Motorisation](3-motorisation.csv), en plus | 6 | 0 € | tout ; ni pilotes, ni alimentation, ni sécurité électrique |
 | Outils et mesure, lignes B de [references.csv](references.csv) | 15 | **106,05 €**, ou 78,78 € | comparateur, support, équerre, balance, frein-filet, plaque |

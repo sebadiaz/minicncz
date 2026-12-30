@@ -14,7 +14,8 @@ ICI = Path(__file__).resolve().parent
 REF = {r["dessin"]: r["ids"].split() for r in csv.DictReader(open(ICI/"correspondance.csv"))}
 RF = {r["id"]: r for r in csv.DictReader(open(ICI/"references.csv"))}
 # non dessine mais necessaire
-PLUS = {"axe": {"panneau bois 18 mm, 350 x 200 au moins": 1, "filament PLA, kg": 1},
+PLUS = {"axe": {"vis M8 x 50, pour le banc": 2, "ecrou M8, fourni avec les vis M8 x 50": 4,
+                "plat acier ou alu 200 x 30 x 5 a 10, pour le banc": 1, "panneau bois 18 mm, 350 x 200 au moins": 1, "filament PLA, kg": 1},
         "machine": {"panneau bois 18 mm, 350 x 420 au moins": 1, "filament PLA, kg": 3, "jeu de pinces ER32": 1},
         "moteurs": {"vis M3 x 10": 16}}
 

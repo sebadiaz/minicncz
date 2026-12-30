@@ -54,9 +54,9 @@ module bout_moteur() difference() {                                  // x : mote
   translate([53, 0, ZT]) cx(22+jeu, 30);
   translate([65, 0, ZT]) cylinder(d=7, h=40);                          // cle de la bague cote chariot
   for (s = [-1, 1]) {
-    translate([40, s*YT, ZT]) cx(d_tige+jeu, 40);
-    translate([57, s*YT, ZT]) { cylinder(d=3.4, h=40); translate([0, 0, 16]) cylinder(d=7.6, h=40); }  // vis M4 x 12 qui bloque la tige
-    for (p = [[22, 38], [55, 22.4]]) translate([p[0], s*p[1], -1]) { cylinder(d=5.4, h=60); translate([0, 0, 37]) cylinder(d=10.5, h=60); }
+    translate([37.8, s*YT, ZT]) cx(d_tige+jeu, 40);
+    translate([57, s*YT, ZT]) { cylinder(d=3.4, h=40); translate([0, 0, 16]) cylinder(d=7.3, h=40); }  // vis M4 x 12 qui bloque la tige
+    for (p = [[22, 38], [55, 22.4]]) translate([p[0], s*p[1], -1]) { cylinder(d=5.2, h=60); translate([0, 0, 37]) cylinder(d=10.2, h=60); }
   }
 }
 module bout_palier() difference() {
@@ -65,9 +65,9 @@ module bout_palier() difference() {
   translate([BP_-7, 0, ZT]) cx(22+jeu, 8);
   for (z = [-14.5, 14.5]) translate([BP_-10, 0, ZT+z]) cx(2.6, 20);    // 2 vis M3 x 8 et rondelles : gardent le 608
   for (s = [-1, 1]) {
-    translate([-1, s*YT, ZT]) cx(d_tige+jeu, 40);
-    translate([10, s*YT, ZT]) { cylinder(d=3.4, h=40); translate([0, 0, 16]) cylinder(d=7.6, h=40); }
-    translate([10, s*22.4, -1]) { cylinder(d=5.4, h=60); translate([0, 0, 37]) cylinder(d=10.5, h=60); }
+    translate([-1, s*YT, ZT]) cx(d_tige+jeu, 19);                     // fond de 2 mm : la tige de Z ne peut pas descendre
+    translate([10, s*YT, ZT]) { cylinder(d=3.4, h=40); translate([0, 0, 16]) cylinder(d=7.3, h=40); }
+    translate([10, s*22.4, -1]) { cylinder(d=5.2, h=60); translate([0, 0, 37]) cylinder(d=10.2, h=60); }
   }
 }
 module chariot() { chariot_plein();
@@ -222,7 +222,7 @@ module axe(L, c, t, manche=true, LV=300, X0=20, bagues=false) {  // c : centre d
   et(5) ec(-150) imp("#e8893a", str(t, "_bout_moteur"), "bout_moteur") bout_moteur();
   translate([E, 0, 0]) et(6) ec(150) imp("#e8893a", str(t, "_bout_palier"), "bout_palier") bout_palier();
   translate([C, 0, 0]) et(1) imp("#f3b45f", str(t, "_chariot"), "chariot") chariot();
-  acier(str(t, "_tiges")) for (s = [-1, 1]) et(4) ec(0, s*110, 0) std(t, str("tige lisse Ø12 x ", L+50)) translate([40, s*YT, ZT]) cx(d_tige, L+50);
+  acier(str(t, "_tiges")) for (s = [-1, 1]) et(4) ec(0, s*110, 0) std(t, str("tige lisse Ø12 x ", L+50)) translate([37.9, s*YT, ZT]) cx(d_tige, L+50);
   acier(str(t, "_vis")) et(3) ec(0, 0, 110) std(t, str("vis Tr8x2 x ", LV)) translate([X0, 0, ZT]) cx(8, LV);
   acier(str(t, "_roulements")) {
     for (x = [44, 53]) et(5) ec(x < 50 ? -230 : -75) std(t, "roulement 608 (8 x 22 x 7)") translate([x, 0, ZT]) tube(22, 8.1, 6.95);
@@ -281,7 +281,7 @@ module cote_piece() translate([px, 0, HC]) {
     acier("bague_c") { std("broche", str("bague d'arret fendue acier Ø", d_broche, " (14 de large)")) translate([-57.5, 0, 0]) tube(d_broche+20, d_broche+0.1, 14);
       for (x = [-43.3, 20.1]) std("broche", str("rondelle de calage ", d_broche, " x ", d_broche+8, " x 1")) translate([x, 0, 0]) tube(d_broche+8, d_broche+0.1, 1); }
     acier("vis_blocage_c") { std("broche", "vis M5 x 30") translate([-11, 0, -d_broche/2-0.1]) mirror([0, 0, 1]) vis_v(5, 30, 8.5); std("broche", "ecrou M5") translate([-11, 0, -19.9]) ecr(5); }
-    acier("vis_poulie") translate([-58-13.3, 0, 0]) rotate([0, -90, 0]) { std("broche", "vis M3 x 20") translate([14, -9.1, 0]) { cy(2.75, 20); translate([0, -3, 0]) cy(5.5, 3); } std("broche", "ecrou M3") translate([14, 9.1, 0]) rotate([-90, 0, 0]) difference() { hexa(5.5, 2.4); translate([0, 0, -1]) cylinder(d=3.05, h=9); } }
+    acier("vis_poulie") translate([-58-13.3, 0, 0]) rotate([0, -90, 0]) { std("broche", "vis M3 x 25") translate([14, -9.1, 0]) { cy(2.75, 25); translate([0, -3, 0]) cy(5.5, 3); } std("broche", "ecrou M3") translate([14, 9.1, 0]) rotate([-90, 0, 0]) difference() { hexa(5.5, 2.4); translate([0, 0, -1]) cylinder(d=3.05, h=9); } }
     acier("porte_pince") std("broche", str(serrage, " a queue Ø", d_broche)) nez();
     acier("brut") translate([FN+0.1, 0, 0]) cx(DB, 24);
     acier("vis_pivot_bp") for (s = [0, 1]) mirror([0, s, 0]) {

@@ -99,7 +99,7 @@ def main():
         sol = m.area_faces[(m.triangles_center[:, 2] < m.bounds[0, 2]+0.01)].sum()
         for mal, txt in ((not m.is_watertight, "maillage ouvert"), (max(e) > 140.01, f"{max(e):.0f} mm > 140"),
                          (abs(m.bounds[0, 2]) > 0.01, "ne pose pas sur le plateau"), (len(m.split()) != 1, "plusieurs morceaux"),
-                         (sol < 100, f"appui de {sol:.0f} mm2 seulement")):
+                         (max(bas, default=0) > 800, "grand plafond sans support"), (sol < 100, f"appui de {sol:.0f} mm2 seulement")):
             if mal:
                 err.append(f"{n} : {txt}")
     with (ICI/"pieces.csv").open("w", newline="") as f:

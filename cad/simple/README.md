@@ -25,4 +25,4 @@ Machine manuelle, imprimée, qui pourra évoluer. **Dessin et calcul seulement :
 - La pièce (0 à 90°) et l'outil (−45 à 45°) s'inclinent **indépendamment**, par crans de 15° ou librement.
 - Deux modes dans le dessin : `mode = "fraisage"` ou `"tournage"` (barreau 8 × 8). Tout se règle en tête de [simple.scad](simple.scad) ; STL prêts dans [stl](stl/).
 - Calcul : 0,03 à 0,11 mm de flexion sous 5 N, **sans les jeux**. ±0,2 mm n'est **pas démontré**.
-- **Aucun moteur, aucune broche qui tourne, aucune coupe avant revue qualifiée.** Le plastique ne retient jamais la pièce : pince, axe, bagues en acier du commerce.
+- **Aucun moteur, aucune broche qui tourne, aucune coupe avant revue qualifiée.** Pince, axe et bagues sont en acier du commerce, mais leur support est imprimé.

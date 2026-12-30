@@ -1,7 +1,7 @@
 piece,quantite,x_mm,y_mm,z_mm,volume_plein_cm3,masse_PLA_pleine_g,plus_grand_plafond_mm2
 piece_de_reglage,1,120.0,66.0,10.0,58,72,0
-bout_moteur,3,70.0,90.0,46.0,197,244,12
-bout_palier,3,20.0,90.0,46.0,68,85,14
+bout_moteur,3,70.0,90.0,46.0,197,244,14
+bout_palier,3,20.0,90.0,46.0,69,86,14
 chariot,3,80.0,104.0,42.0,265,329,738
 molette,3,45.0,45.0,20.0,16,20,4
 berceau,1,80.0,88.0,132.0,304,377,26

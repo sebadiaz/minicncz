@@ -20,4 +20,6 @@ du plastique ; cotes réelles des articles achetés ; toute coupe. Le barreau de
 
 ## Vérification indépendante
 Un second agent a relu le montage le 2026-12-30 et l'a d'abord **refusé** : deux défauts bloquants (vis de blocage trop courtes, corps de broche frottant sur la bague intérieure) et huit
-importants, invisibles aux premiers contrôles. Suites : voir plus bas.
+importants, invisibles aux premiers contrôles. Seconde passe : bloquants levés, puis cinq points importants de plus, surtout dans les documents, corrigés ensuite.
+**Ces dernières corrections n'ont été relues que par les contrôles automatiques.** Restent des parois de 0,8 à 1 mm entre certains perçages, et 3,8 mm de plastique derrière les
+écrous M8 du pivot de la pièce : serrer modérément.
