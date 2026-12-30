@@ -10,51 +10,72 @@ Besoins : 118. Avec au moins une référence vérifiée : 14. Sans : 104.
 7 besoins n'ont encore été recherchés sur aucune enseigne.
 Amazon.fr interdit aux robots de Claude (`robots.txt`) : aucune fiche ouverte, toutes les lignes Amazon sont BLOQUÉES.
 
-## Communs, indépendants de l'architecture
+## Coût de la machine
 
-| Besoin | Module | Désignation | Lots | Coût | Portée |
+**Coût de la machine : INCONNU.** Composants de la machine chiffrés : **0 / 91** besoins ([classement](classement.csv), colonne `dans_cout_machine`).
+
+Les 136,80 € relevés hors attente sont de l'outillage général, des protections et un consommable :
+**ce n'est pas le coût de la machine**. Certains de ces outils sont peut-être déjà possédés.
+
+Le pied à coulisse (B098) sert aux contrôles généraux ; il ne qualifie pas à lui seul une cote à ±0,05 mm.
+
+| Classe | Besoins | Dont chiffrés | Sous-total hors attente | Sous-total en attente d'architecture |
+|---|---|---|---|---|
+| Outil éventuellement possédé | 15 | 4 | 79,92 € | 48,80 € |
+| Composant commun de la machine | 25 | 0 | non chiffré | non chiffré |
+| Propre à une architecture (L10) | 57 | 0 | non chiffré | non chiffré |
+| Protection | 11 | 2 | 46,99 € | non chiffré |
+| Consommable | 10 | 2 | 9,89 € | 10,90 € |
+
+Un sous-total ne couvre que les besoins chiffrés de la ligne ; livraison exclue. Protections intégrées à la machine
+(arrêt d'urgence, enceinte…) : comptées dans ses composants. Lunettes, bouchons, extincteur : non.
+Fiches Amazon à relever à la main : [amazon-a-verifier.csv](amazon-a-verifier.csv), puis [importer_fiches.py](importer_fiches.py).
+
+## Hors attente d'architecture : outillage, consommables, protections
+
+| Besoin | Module | Classe | Désignation | Lots | Coût |
 |---|---|---|---|---|---|
-| B074 | guidages | [Graisse Universelle au Lithium 3-EN-UN TECHNIQUE Tube 150g](https://www.castorama.fr/graisse-universelle-au-lithium-3-en-un-technique-tube-150g/5032227336087_CAFR.prd) | 1 | 9,89 € | commun |
-| B098 | métrologie | [Pied à coulisse numérique Magnusson longueur de mesure 0 à 150 mm précision 0,02 mm en acier inoxydable](https://www.castorama.fr/pied-a-coulisse-numerique-magnusson-longueur-de-mesure-0-a-150-mm-precision-0-02-mm-en-acier-inoxydable/3663602816300_CAFR.prd) | 1 | 19,13 € | commun |
-| B101 | métrologie | [Multimètre affichage LCD rétroéclairé Diall Premium CAT3](https://www.castorama.fr/multimetre-affichage-lcd-retroeclaire-diall-premium-cat3/5059340161877_CAFR.prd) | 1 | 35,90 € | commun |
-| B071 | porte-pièce | [Scie à métaux 425mm Noir 24 dents SW49](https://www.castorama.fr/scie-a-metaux-425mm-noir-24-dents-sw49/3663602820161_CAFR.prd) | 1 | 2,99 € | commun |
-| B071 | porte-pièce | [Etau d'établi GR57 acier rouge 70 mm L.230 mm](https://www.castorama.fr/etau-d-etabli-gr57-acier-rouge-70-mm-l-230-mm/3663602819820_CAFR.prd) | 1 | 21,90 € | commun |
-| B113 | sécurité | [Bouchons d'oreille anti-bruit, 5 pièces](https://www.castorama.fr/bouchons-d-oreille-anti-bruit-5-pieces/3663602604570_CAFR.prd) | 1 | 2,09 € | commun |
-| B114 | sécurité | [Extincteur polyvalent Kidde 2 kg ABC](https://www.castorama.fr/extincteur-polyvalent-kidde-2-kg-abc/0090008462962_CAFR.prd) | 1 | 44,90 € | commun |
+| B074 | guidages | Consommable | [Graisse Universelle au Lithium 3-EN-UN TECHNIQUE Tube 150g](https://www.castorama.fr/graisse-universelle-au-lithium-3-en-un-technique-tube-150g/5032227336087_CAFR.prd) | 1 | 9,89 € |
+| B098 | métrologie | Outil éventuellement possédé | [Pied à coulisse numérique Magnusson longueur de mesure 0 à 150 mm précision 0,02 mm en acier inoxydable](https://www.castorama.fr/pied-a-coulisse-numerique-magnusson-longueur-de-mesure-0-a-150-mm-precision-0-02-mm-en-acier-inoxydable/3663602816300_CAFR.prd) | 1 | 19,13 € |
+| B101 | métrologie | Outil éventuellement possédé | [Multimètre affichage LCD rétroéclairé Diall Premium CAT3](https://www.castorama.fr/multimetre-affichage-lcd-retroeclaire-diall-premium-cat3/5059340161877_CAFR.prd) | 1 | 35,90 € |
+| B071 | porte-pièce | Outil éventuellement possédé | [Scie à métaux 425mm Noir 24 dents SW49](https://www.castorama.fr/scie-a-metaux-425mm-noir-24-dents-sw49/3663602820161_CAFR.prd) | 1 | 2,99 € |
+| B071 | porte-pièce | Outil éventuellement possédé | [Etau d'établi GR57 acier rouge 70 mm L.230 mm](https://www.castorama.fr/etau-d-etabli-gr57-acier-rouge-70-mm-l-230-mm/3663602819820_CAFR.prd) | 1 | 21,90 € |
+| B113 | sécurité | Protection | [Bouchons d'oreille anti-bruit, 5 pièces](https://www.castorama.fr/bouchons-d-oreille-anti-bruit-5-pieces/3663602604570_CAFR.prd) | 1 | 2,09 € |
+| B114 | sécurité | Protection | [Extincteur polyvalent Kidde 2 kg ABC](https://www.castorama.fr/extincteur-polyvalent-kidde-2-kg-abc/0090008462962_CAFR.prd) | 1 | 44,90 € |
 
-| Module | Sous-total vérifié |
+| Module | Sous-total vérifié (hors coût de la machine) |
 |---|---|
 | guidages | 9,89 € |
 | métrologie | 55,03 € |
 | porte-pièce | 24,89 € |
 | sécurité | 46,99 € |
-| **Total** | **136,80 €** |
+| **Total du tableau** | **136,80 €** |
 
 ## En attente d'architecture (ne pas acheter)
 
-| Besoin | Module | Désignation | Lots | Coût | Portée |
+| Besoin | Module | Classe | Désignation | Lots | Coût |
 |---|---|---|---|---|---|
-| B118 | bâti | [Boîte de tarauds et filières en acier 20 pièces](https://www.castorama.fr/boite-de-tarauds-et-filieres-en-acier-20-pieces/3663602817123_CAFR.prd) | 1 | 24,90 € | commun |
-| B118 | bâti | [Coffret de forets métal Erbauer (13 pcs)](https://www.castorama.fr/coffret-de-forets-metal-erbauer-13-pcs-/3663602809258_CAFR.prd) | 1 | 23,90 € | commun |
-| B086 | commande | [100 colliers de serrage en nylon Diall 2,5 x 100 mm transparent](https://www.castorama.fr/100-colliers-de-serrage-en-nylon-diall-2-5-x-100-mm-transparent/3663602792291_CAFR.prd) | ? | non chiffré | commun |
-| B086 | commande | [15 gaines thermorétractable colorées ø8/ø6/ø4/ø3/ø2 mm](https://www.castorama.fr/15-gaines-thermoretractable-colorees-8-6-4-3-2-mm/3663602794707_CAFR.prd) | ? | non chiffré | commun |
-| B087 | commande | [10 bornes à cliquet 2 entrées Wago (série 222) 0,08-4 mm²](https://www.castorama.fr/10-bornes-a-cliquet-2-entrees-wago-serie-222-0-08-4-mm-/3662366024082_CAFR.prd) | ? | non chiffré | commun |
-| B065 | porte-outil | [Coffret de forets métal Erbauer (13 pcs)](https://www.castorama.fr/coffret-de-forets-metal-erbauer-13-pcs-/3663602809258_CAFR.prd) | ? | non chiffré | commun |
-| B106 | sécurité | [Disjoncteur différentiel 30MA 16A type AC ABB](https://www.castorama.fr/disjoncteur-differentiel-30ma-16a-type-ac-abb/8012542162001_CAFR.prd) | ? | non chiffré | commun |
-| B107 | sécurité | [Câble 3X1,5 mm² H05VVF blanc couronne 5m](https://www.castorama.fr/cable-3x1-5-mm-h05vvf-blanc-couronne-5m/3170231001491_CAFR.prd) | ? | non chiffré | commun |
-| B115 | sécurité | [Huile de Coupe WD-40 Specialist 250ml](https://www.castorama.fr/huile-de-coupe-wd-40-specialist-250ml/5032227338937_CAFR.prd) | 1 | 10,90 € | commun |
-| B116 | transmissions | [10 rondelles plates moyennes Diall acier zingué Ø3 mm](https://www.castorama.fr/10-rondelles-plates-moyennes-diall-acier-zingue-3-mm/3101785023752_CAFR.prd) | ? | non chiffré | commun |
-| B116 | transmissions | [10 rondelles plates moyennes Diall acier zingué Ø4 mm](https://www.castorama.fr/10-rondelles-plates-moyennes-diall-acier-zingue-4-mm/3101785023769_CAFR.prd) | ? | non chiffré | commun |
-| B116 | transmissions | [10 rondelles plates moyennes Diall acier zingué Ø5 mm](https://www.castorama.fr/10-rondelles-plates-moyennes-diall-acier-zingue-5-mm/3101785023776_CAFR.prd) | ? | non chiffré | commun |
+| B118 | bâti | Outil éventuellement possédé | [Boîte de tarauds et filières en acier 20 pièces](https://www.castorama.fr/boite-de-tarauds-et-filieres-en-acier-20-pieces/3663602817123_CAFR.prd) | 1 | 24,90 € |
+| B118 | bâti | Outil éventuellement possédé | [Coffret de forets métal Erbauer (13 pcs)](https://www.castorama.fr/coffret-de-forets-metal-erbauer-13-pcs-/3663602809258_CAFR.prd) | 1 | 23,90 € |
+| B086 | commande | Composant commun de la machine | [100 colliers de serrage en nylon Diall 2,5 x 100 mm transparent](https://www.castorama.fr/100-colliers-de-serrage-en-nylon-diall-2-5-x-100-mm-transparent/3663602792291_CAFR.prd) | ? | non chiffré |
+| B086 | commande | Composant commun de la machine | [15 gaines thermorétractable colorées ø8/ø6/ø4/ø3/ø2 mm](https://www.castorama.fr/15-gaines-thermoretractable-colorees-8-6-4-3-2-mm/3663602794707_CAFR.prd) | ? | non chiffré |
+| B087 | commande | Composant commun de la machine | [10 bornes à cliquet 2 entrées Wago (série 222) 0,08-4 mm²](https://www.castorama.fr/10-bornes-a-cliquet-2-entrees-wago-serie-222-0-08-4-mm-/3662366024082_CAFR.prd) | ? | non chiffré |
+| B065 | porte-outil | Consommable | [Coffret de forets métal Erbauer (13 pcs)](https://www.castorama.fr/coffret-de-forets-metal-erbauer-13-pcs-/3663602809258_CAFR.prd) | ? | non chiffré |
+| B106 | sécurité | Protection | [Disjoncteur différentiel 30MA 16A type AC ABB](https://www.castorama.fr/disjoncteur-differentiel-30ma-16a-type-ac-abb/8012542162001_CAFR.prd) | ? | non chiffré |
+| B107 | sécurité | Protection | [Câble 3X1,5 mm² H05VVF blanc couronne 5m](https://www.castorama.fr/cable-3x1-5-mm-h05vvf-blanc-couronne-5m/3170231001491_CAFR.prd) | ? | non chiffré |
+| B115 | sécurité | Consommable | [Huile de Coupe WD-40 Specialist 250ml](https://www.castorama.fr/huile-de-coupe-wd-40-specialist-250ml/5032227338937_CAFR.prd) | 1 | 10,90 € |
+| B116 | transmissions | Composant commun de la machine | [10 rondelles plates moyennes Diall acier zingué Ø3 mm](https://www.castorama.fr/10-rondelles-plates-moyennes-diall-acier-zingue-3-mm/3101785023752_CAFR.prd) | ? | non chiffré |
+| B116 | transmissions | Composant commun de la machine | [10 rondelles plates moyennes Diall acier zingué Ø4 mm](https://www.castorama.fr/10-rondelles-plates-moyennes-diall-acier-zingue-4-mm/3101785023769_CAFR.prd) | ? | non chiffré |
+| B116 | transmissions | Composant commun de la machine | [10 rondelles plates moyennes Diall acier zingué Ø5 mm](https://www.castorama.fr/10-rondelles-plates-moyennes-diall-acier-zingue-5-mm/3101785023776_CAFR.prd) | ? | non chiffré |
 
-| Module | Sous-total vérifié |
+| Module | Sous-total vérifié (hors coût de la machine) |
 |---|---|
 | bâti | 48,80 € |
 | commande | 0,00 € |
 | porte-outil | 0,00 € |
 | sécurité | 10,90 € |
 | transmissions | 0,00 € |
-| **Total** | **59,70 €** |
+| **Total du tableau** | **59,70 €** |
 
 ## Pièces à imprimer (modèle L10, non validé : ne pas lancer)
 
