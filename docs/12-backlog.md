@@ -12,7 +12,7 @@
 | S7 | [Retenue acier de Z](../cad/simple/axe-z.md) : deux barres, guide haut et câbles dessinés ; barre droite M10 ; câble de la mini-perceuse et cornières D, E à renforcer avant moteur ; faire relire, puis essai statique ; frein avant tout moteur | ensuite, revue qualifiée |
 | S8 | Décider des [6 corrections minimales](../studies/validation-mecanique-simple/README.md) issues de la validation mécanique : planche fixée, rondelles larges, berceau, sortie d'outil, goupilles | mainteneur, puis Claude |
 | S9 | Remplacer les hypothèses par les mesures du premier axe (jeu et raideur des douilles, module du PLA, serrage après 7 jours), puis refaire `scenarios.py` | après S4 |
-| S10 | [Colonne fixe](../studies/colonne-fixe/README.md) : essayée par le calcul, moins raide ; confirmer qu'on garde la référence | mainteneur |
+| S10 | Décidé : on **garde le dessin de référence** ([colonne fixe](../studies/colonne-fixe/README.md) essayée par le calcul, moins raide). Demandé : **plus de courses en X, Y et Z** ; valeurs à fixer, puis étudier un guidage haut de la colonne sur une cage | mainteneur, puis Claude |
 
 **Tout ce qui suit est en pause.**
 
