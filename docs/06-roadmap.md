@@ -35,3 +35,9 @@ Revue L8 : FAIL. Version agrandie demandée ([L9](../studies/L9-grande/README.md
 de courroies, vis de poulies, centrage du mandrin, anti-rotation du porte-outil, précharge des 6806, foret et avant-trou,
 flèche 66 µm pour 15 µm, portée de ±0,05 et effort de finition (mainteneur), capacité du mandrin, moteur de C, sources
 REQ-11, revue de sécurité qualifiée.
+
+## Après L10 (2026-12-30) : réorganisation par modules
+L10 figée, non validée ; pas de L11 avant arbitrage. Ordre : (1) cote, correction et effort à préciser (mainteneur,
+métrologue) ; (2) efforts réels sourcés ; (3) principe de suppression des jeux ; (4) bras de levier sur croquis coté ;
+(5) convergence des éléments finis ; (6) essais statiques proposés, après revue qualifiée ; (7) décision d'architecture.
+Détail : [bilan](../studies/faisabilite-structurelle/bilan.md), [modules](modules/README.md).

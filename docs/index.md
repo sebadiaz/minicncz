@@ -39,3 +39,8 @@ Ajouter une entrée par nouveau fichier ; les détails restent dans le fichier d
 | Machine agrandie : pièces | [cad/grande](../cad/grande/README.md) |
 | Éprouvette du frein et des logements de roulements | [cad/eprouvette-frein](../cad/eprouvette-frein/README.md) |
 | Décision : effort de coupe 5 N | [ADR-002](../decisions/ADR-002-effort-5N.md) |
+| Organisation par modules, niveaux de tests, L10 figée | [modules](modules/README.md) |
+| Modules : bâti, porte-pièce, tête | [bati-guidages](modules/bati-guidages.md), [porte-piece](modules/porte-piece.md), [tete-porte-outil](modules/tete-porte-outil.md) |
+| Modules : transmissions, commande, métrologie, sécurité | [transmissions](modules/transmissions.md), [commande](modules/commande.md), [metrologie](modules/metrologie.md), [securite](modules/securite.md) |
+| Bilan de faisabilité structurelle et plan priorisé | [studies/faisabilite-structurelle](../studies/faisabilite-structurelle/bilan.md) |
+| Revue indépendante du bilan de faisabilité | [studies/faisabilite-structurelle/revue](../studies/faisabilite-structurelle/revue.md) |

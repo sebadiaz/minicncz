@@ -1,0 +1,81 @@
+reproduction L10 : 5 operations x 3 niveaux, norme et normale, ecart < 0,06 um
+== 1. Maillons a la pire pose (projection sur la direction la pire ; somme = total), um sous 5 N [simulation+H]
+  bas: tournage/dressage total 125.9, normale max (toutes poses) 113.8
+  moyen: tournage/dressage total 65.8, normale max (toutes poses) 57.4
+  haut: tournage/dressage total 41.3, normale max (toutes poses) 35.9
+  axe C                        bas  33.02 moyen  20.19 haut  13.89  (30.7 %)
+  table X + montants           bas  15.41 moyen   9.87 haut   7.04  (15.0 %)
+  tete                         bas  13.14 moyen   8.39 haut   6.06  (12.7 %)
+  broche piece 6806            bas  15.33 moyen   6.15 haut   3.09  ( 9.4 %)
+  berceau                      bas   6.84 moyen   4.38 haut   3.13  ( 6.7 %)
+  roulements Bo + blocage      bas   8.07 moyen   3.21 haut   1.64  ( 4.9 %)
+  serrage mandrin              bas  12.25 moyen   3.06 haut   0.76  ( 4.7 %)
+  table Y                      bas   3.77 moyen   2.42 haut   1.69  ( 3.7 %)
+  fixation pied colonne        bas   5.31 moyen   2.14 haut   0.52  ( 3.2 %)
+  guidage Y + vis              bas   3.55 moyen   1.75 haut   0.86  ( 2.7 %)
+  porte-outil dans la tete     bas   5.04 moyen   1.51 haut   0.50  ( 2.3 %)
+  embase tube 150x50           bas   0.92 moyen   0.92 haut   0.91  ( 1.4 %)
+  guidage X + vis              bas   1.48 moyen   0.66 haut   0.34  ( 1.0 %)
+  colonne tube 80x40           bas   0.49 moyen   0.49 haut   0.48  ( 0.8 %)
+  chariot Z                    bas   0.46 moyen   0.30 haut   0.22  ( 0.4 %)
+  guidage Z + vis              bas   0.44 moyen   0.20 haut   0.11  ( 0.3 %)
+  roulements Bp + blocage      bas   0.42 moyen   0.17 haut   0.08  ( 0.3 %)
+  raideur requise a l'outil 0.333 N/um ; L10 moyen 0.076 N/um ; facteur 4.4
+  effort admissible pour 15 um : bas 0.60 N, moyen 1.14 N, haut 1.81 N
+  par mode (norme, normale) : {'tournage': (65.8, 52.8), 'alesage': (57.4, 57.4), 'fraisage': (53.5, 37.1)}
+  cote piece (C, broche, mandrin, berceau, Bp)    bas  67.9 moyen  34.0 haut  21.0
+  cote outil (tete, Bo, porte-outil, barre)       bas  26.2 moyen  13.1 haut   8.2
+  cote bati et guidages                           bas  31.8 moyen  18.7 haut  12.2
+  pire composante normale : alesage/alesage 57.4 um ; tete 12.5, berceau 7.1, broche piece 6806 6.3, roulements Bo + blocage 5.0, table X + montants 5.0, barre d'alesage 4.9, fixation pied colonne 4.1
+
+== 2. Planchers : groupe rendu INFINIMENT rigide, um bas/moyen/haut : norme (normale)
+  reference L10                                         125.9 (113.8) /  65.8 ( 57.4) /  41.3 ( 35.9)
+  pieces imprimees rigides                               86.4 ( 73.1) /  40.6 ( 31.4) /  23.3 ( 17.3)
+  achats ideaux (guides, roulements, tubes, broche, C)   70.3 ( 69.5) /  35.3 ( 35.1) /  21.2 ( 21.0)
+  interfaces rigides (pied, mandrin, porte-outil)       103.7 ( 85.5) /  59.2 ( 48.6) /  39.6 ( 33.5)
+  axe C rigide seul                                     113.8 (113.8) /  57.4 ( 57.4) /  35.9 ( 35.9)
+  imprimees + axe C rigides                              73.1 ( 73.1) /  31.4 ( 31.4) /  17.3 ( 17.3)
+  imprimees + achats ideaux (restent interfaces)         29.8 ( 28.8) /   9.2 (  9.0) /   2.4 (  2.4)
+  achats + interfaces (restent imprimees)                41.1 ( 40.8) /  26.3 ( 26.1) /  18.8 ( 18.7)
+
+== 3. Poids des hypotheses : une levee a la fois, puis combinaisons (moyen, norme ; normale)
+  effort 2 N                                    26.3 ( 23.0)
+  pieces imprimees x10 plus raides (metal)      43.1 ( 34.0)
+  axe C x10 plus raide                          57.4 ( 57.4)
+  interfaces serrees x3 plus raides             61.4 ( 51.5)
+  roulements+guides+broche x3 plus raides       57.7 ( 44.4)
+  memes amplitudes (x3 sur un seul levier, moyen, norme) :
+    effort / 3                    21.9
+    pieces imprimees              48.9
+    axe C                         57.4
+    interfaces                    61.4
+    roulements+guides+broche      57.7
+  interfaces x3, bas : 111.0
+  combinaisons minimales atteignant 15 um (norme) :
+    effort 2 N + pieces imprimees x10 plus raides (metal) + axe C x10 plus raide : bas/moyen/haut 30.9/13.6/7.7
+    effort 2 N + pieces imprimees x10 plus raides (metal) + roulements+guides+broche x3 plus raides : bas/moyen/haut 28.5/14.1/8.4
+  PLA module moitie (remplissage, scenario S1 L10) : 91.2
+
+== 4. Variantes : facteurs HYPOTHESES, NOT RUN comme architectures ; sans cumul (meilleur facteur par maillon)
+  colonnes : defavorable / central / favorable
+  reference L10                                       125.9 (113.8) /  65.8 ( 57.4) /  41.3 ( 35.9)   effort pour 15 um : 0.6 / 1.1 / 1.8 N
+  A bras de levier x0,65/0,75/0,9 (souplesse au carre)114.0 (101.0) /  51.8 ( 42.4) /  29.8 ( 23.4)   effort pour 15 um : 0.7 / 1.4 / 2.5 N
+  B montants + bras de berceau epaissis (V2, EF)      122.6 (104.6) /  63.7 ( 51.6) /  39.8 ( 31.7)   effort pour 15 um : 0.6 / 1.2 / 1.9 N
+  C blocage mecanique Bp et Bo (hors avance)          124.3 (110.7) /  64.1 ( 54.7) /  40.2 ( 34.2)   effort pour 15 um : 0.6 / 1.2 / 1.9 N
+  D inserts et appuis metalliques aux interfaces      121.4 (108.1) /  62.5 ( 53.0) /  40.1 ( 34.2)   effort pour 15 um : 0.6 / 1.2 / 1.9 N
+  F pieces structurales en metal (exception REQ-04)    99.4 ( 86.5) /  45.6 ( 36.6) /  25.1 ( 19.1)   effort pour 15 um : 0.8 / 1.6 / 3.0 N
+  A+B+C+D (impression conservee)                      110.1 ( 94.8) /  48.2 ( 36.7) /  27.8 ( 20.6)   effort pour 15 um : 0.7 / 1.6 / 2.7 N
+  A+B+C+D+F (metal)                                    90.3 ( 74.9) /  37.9 ( 26.7) /  20.9 ( 14.0)   effort pour 15 um : 0.8 / 2.0 / 3.6 N
+    A a D sans A                                      116.4 ( 95.9) /  58.6 ( 44.4) /  37.4 ( 28.4)   effort pour 15 um : 0.6 / 1.3 / 2.0 N
+    A a D sans B                                      110.1 ( 94.8) /  48.2 ( 36.7) /  27.8 ( 20.6)   effort pour 15 um : 0.7 / 1.6 / 2.7 N
+    A a D sans C                                      111.8 ( 97.9) /  49.8 ( 39.4) /  28.9 ( 22.3)   effort pour 15 um : 0.7 / 1.5 / 2.6 N
+    A a D sans D                                      112.3 ( 98.0) /  50.3 ( 39.7) /  28.7 ( 21.7)   effort pour 15 um : 0.7 / 1.5 / 2.6 N
+  contre-exemple idealise (achats et interfaces infiniment rigides, imprimees avec A et B, central) : 15.4 um
+  A seule, rapport de bras 0.9 : 59.8 um
+  A seule, rapport de bras 0.85 : 57.0 um
+  A seule, rapport de bras 0.8 : 54.4 um
+  A seule, rapport de bras 0.75 : 51.9 um
+  A seule, rapport de bras 0.7 : 49.6 um
+
+== Information : L10 en C 14/8 moyen 97.3 um
+== Ordre de grandeur 1er mode, f=sqrt(k/m)/2pi, masse effective 0,5 a 2 kg [H] : [62, 31] Hz
