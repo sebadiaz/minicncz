@@ -10,6 +10,12 @@ module Fg(){
   color("#3e5164") translate([-230,0,177]) cube([60,132,306],center=true);
   // roulement A -1
   color("#97a7b3") translate([-230,0,280]) rotate([0,90,0]) cylinder(d=76,h=44,center=true,$fn=48);
+  // semelle A 1
+  color("#97a7b3") translate([231,0,12]) cube([62,168,24],center=true);
+  // palier A 1
+  color("#3e5164") translate([230,0,177]) cube([60,132,306],center=true);
+  // roulement A 1
+  color("#97a7b3") translate([230,0,280]) rotate([0,90,0]) cylinder(d=76,h=44,center=true,$fn=48);
   // support etrier -1
   color("#3e5164") translate([-276,0,97]) cube([28,40,194],center=true);
   // patte etrier -1 -1
@@ -20,28 +26,48 @@ module Fg(){
   color("#3e5164") translate([-267,0,200]) cube([10,30,12],center=true);
   // plaquette -1 1
   color("#b54545") translate([-267,0,218]) cube([10,30,24],center=true);
-  // semelle A 1
-  color("#97a7b3") translate([231,0,12]) cube([62,168,24],center=true);
-  // palier A 1
-  color("#3e5164") translate([230,0,177]) cube([60,132,306],center=true);
-  // roulement A 1
-  color("#97a7b3") translate([230,0,280]) rotate([0,90,0]) cylinder(d=76,h=44,center=true,$fn=48);
-  // support etrier 1
-  color("#3e5164") translate([276,0,97]) cube([28,40,194],center=true);
-  // patte etrier 1 -1
-  color("#3e5164") translate([267,0,200]) cube([10,30,12],center=true);
-  // plaquette 1 -1
-  color("#b54545") translate([267,0,218]) cube([10,30,24],center=true);
-  // patte etrier 1 1
-  color("#3e5164") translate([285,0,200]) cube([10,30,12],center=true);
-  // plaquette 1 1
-  color("#b54545") translate([285,0,218]) cube([10,30,24],center=true);
-  // flasque A
-  color("#97a7b3") translate([256,0,280]) rotate([0,90,0]) cylinder(d=65,h=14,center=true,$fn=48);
+  // mat poulie equilibrage
+  color("#3e5164") translate([-297,28,36]) cube([10,10,72],center=true);
+  // axe poulie equilibrage
+  color("#97a7b3") translate([-297,16,66]) cube([8,34,8],center=true);
+  // poulie equilibrage
+  color("#97a7b3") translate([-297,0,66]) rotate([0,90,0]) cylinder(d=28,h=8,center=true,$fn=48);
+  // cable vertical
+  color("#222222") translate([-297,-14,45]) cube([4,3,44],center=true);
+  // ressort equilibrage
+  color("#7a8a3a") translate([-295,-181,20]) cube([18,314,20],center=true);
+  // cable horizontal
+  color("#222222") translate([-297,-18,23]) cube([4,12,4],center=true);
+  // ancrage ressort
+  color("#3e5164") translate([-297,-343,20]) cube([24,14,40],center=true);
+  // cable maneton
+  color("#222222") translate([-297,0,223.5]) cube([4,3,258.6],center=true);
+  // poulie relais petite
+  color("#c98") translate([301,150,110]) rotate([0,90,0]) cylinder(d=26,h=20,center=true,$fn=48);
+  // poulie relais grande
+  color("#c98") translate([284,150,110]) rotate([0,90,0]) cylinder(d=146,h=12,center=true,$fn=48);
+  // pignon moteur A
+  color("#c98") translate([284,300,110]) rotate([0,90,0]) cylinder(d=26,h=12,center=true,$fn=48);
+  // arbre relais
+  color("#97a7b3") translate([275,150,110]) rotate([0,90,0]) cylinder(d=12,h=72,center=true,$fn=48);
+  // support arbre relais
+  color("#3e5164") translate([252,150,65]) cube([30,50,130],center=true);
   // moteur A
-  color("#26313e") translate([278,122,80]) cube([56,76,57],center=true);
-  // support moteur A
-  color("#3e5164") translate([278,122,26]) cube([56,76,52],center=true);
+  color("#26313e") translate([238,300,110]) cube([76,57,57],center=true);
+  // platine moteur A
+  color("#3e5164") translate([277,342,110]) cube([2,40,70],center=true);
+  // colonne moteur A
+  color("#3e5164") translate([270,355,73]) cube([16,18,146],center=true);
+  // flasque moteur A
+  color("#3e5164") translate([277,325,141]) cube([2,40,8],center=true);
+  // courroie A2 -1
+  color("#222222") translate([301,50.0109703,156.8567385]) multmatrix([[1,0,0,0],[0,-0.548005,0.836475,0],[0,-0.836475,-0.548005,0]]) cube([15,3,218.6321111],center=true);
+  // courroie A2 1
+  color("#222222") translate([301,115.9579013,215.045207]) multmatrix([[1,0,0,0],[0,-0.8981996,0.4395879,0],[0,-0.4395879,-0.8981996,0]]) cube([15,3,218.6321111],center=true);
+  // courroie A1 -1
+  color("#222222") translate([284,243.24,68.2069097]) multmatrix([[1,0,0,0],[0,0.4,0.9165151,0],[0,-0.9165151,0.4,0]]) cube([9,3,137.4772708],center=true);
+  // courroie A1 1
+  color("#222222") translate([284,243.24,151.7930903]) multmatrix([[1,0,0,0],[0,-0.4,0.9165151,0],[0,-0.9165151,-0.4,0]]) cube([9,3,137.4772708],center=true);
   // semelle Y -1
   color("#3e5164") translate([-350,120,5]) cube([42,692,10],center=true);
   // rail Y -1
@@ -64,22 +90,34 @@ module Fg(){
   color("#97a7b3") translate([382,-250,5]) cube([52,50,10],center=true);
 }
 module Ag(){
-  // arbre A -1
-  color("#97a7b3") translate([-237,0,0]) rotate([0,90,0]) cylinder(d=40,h=148,center=true,$fn=48);
   // joue berceau -1
   color("#d29a3d") translate([-181,0,-80]) cube([36,140,241],center=true);
-  // disque frein A -1
-  color("#97a7b3") translate([-276,0,0]) rotate([0,90,0]) cylinder(d=160,h=8,center=true,$fn=48);
-  // arbre A 1
-  color("#97a7b3") translate([237,0,0]) rotate([0,90,0]) cylinder(d=40,h=148,center=true,$fn=48);
   // joue berceau 1
   color("#d29a3d") translate([181,0,-80]) cube([36,140,241],center=true);
-  // disque frein A 1
-  color("#97a7b3") translate([276,0,0]) rotate([0,90,0]) cylinder(d=160,h=8,center=true,$fn=48);
+  // arbre A -1
+  color("#97a7b3") translate([-223,0,0]) rotate([0,90,0]) cylinder(d=40,h=120,center=true,$fn=48);
+  // arbre A 1
+  color("#97a7b3") translate([237,0,0]) rotate([0,90,0]) cylinder(d=40,h=148,center=true,$fn=48);
+  // disque frein A -1
+  color("#97a7b3") translate([-276,0,0]) rotate([0,90,0]) cylinder(d=160,h=8,center=true,$fn=48);
+  // manivelle equilibrage
+  color("#97a7b3") translate([-288,0,40]) cube([10,30,110],center=true);
+  // maneton equilibrage
+  color("#97a7b3") translate([-297,0,80]) rotate([0,90,0]) cylinder(d=14,h=8,center=true,$fn=48);
   // poulie A
-  color("#c98") translate([301,0,0]) rotate([0,90,0]) cylinder(d=150,h=20,center=true,$fn=48);
+  color("#c98") translate([301,0,0]) rotate([0,90,0]) cylinder(d=146,h=20,center=true,$fn=48);
+  // arbre C
+  color("#97a7b3") translate([0,0,-187]) cylinder(d=60,h=26,center=true,$fn=48);
+  // poulie C
+  color("#c98") translate([0,0,-194]) cylinder(d=120,h=10,center=true,$fn=48);
   // moteur C
-  color("#26313e") translate([100,118,-198]) cube([57,57,60],center=true);
+  color("#26313e") translate([100,100,-219]) cube([57,57,40],center=true);
+  // pignon C
+  color("#c98") translate([100,100,-194]) cylinder(d=24,h=10,center=true,$fn=48);
+  // courroie C -1
+  color("#222222") translate([77.2943218,22.7056782,-194]) rotate([0,0,63.7478]) cube([149.3452376,3,8],center=true);
+  // courroie C 1
+  color("#222222") translate([22.7056782,77.2943218,-194]) rotate([0,0,26.2522]) cube([149.3452376,3,8],center=true);
   // patte bride C
   color("#97a7b3") translate([0,131.5,-181]) cube([50,43,12],center=true);
   // bride plateau C
@@ -172,6 +210,8 @@ module Zg(){
   color("#97a7b3") translate([0,-45,522]) cube([92,62,18],center=true);
   // moteur Z sur coulant
   color("#26313e") translate([0,-33,552]) cube([46,46,44],center=true);
+  // frein Z
+  color("#b54545") translate([0,-33,592]) cube([57,57,36],center=true);
   // collier broche bas
   color("#3e5164") translate([0,-120,70]) cube([86,52,24],center=true);
   // collier broche haut

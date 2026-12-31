@@ -86,3 +86,4 @@ Ajouter une entrée par nouveau fichier ; les détails restent dans le fichier d
 | **Modèle de référence actuel : cube 200, révision 2** | [cube-200-r2](../studies/fraiseuse-5-axes/cube-200-r2/README.md) |
 | Module berceau A/C chargé : flèches, corrections, composants | [berceau-ac](../studies/fraiseuse-5-axes/modules/berceau-ac/README.md) |
 | Coulant Z : interpénétrations du concept, correction, flèche | [coulant-z](../studies/fraiseuse-5-axes/modules/coulant-z/README.md) |
+| Transmissions A et C, retenue Z : couples et encombrements | [transmissions](../studies/fraiseuse-5-axes/modules/transmissions/README.md) |

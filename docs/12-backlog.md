@@ -1,5 +1,8 @@
 # Backlog priorisé
 
+## Transmissions A, C et retenue Z (31-12-2026)
+[Module](../studies/fraiseuse-5-axes/modules/transmissions/README.md) : à faire : ressort d'équilibrage réel et sa sécurité, tendeurs et portées, paliers de vis, seconde retenue Z, fiches moteurs.
+
 ## Référence : révision 2 (31-12-2026)
 [cube-200-r2](../studies/fraiseuse-5-axes/cube-200-r2/README.md) intègre le recul de 80 mm et le berceau corrigé ; les P0 ci-dessous restent (flèche, fiches, prise du cube, limites logicielles).
 

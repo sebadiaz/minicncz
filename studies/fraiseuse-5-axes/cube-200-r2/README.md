@@ -26,9 +26,9 @@ Courses, pivot, cube, hauteur de fixation et trajectoire de l'outil : inchangés
 
 ## Ouvert : ce modèle n'est pas encore une machine montable
 
-- **Aucune transmission** : ni courroie A ni courroie C, ni arbre et roulement du plateau C.
+- **Transmissions** A et C dessinées en encombrement ([transmissions](../modules/transmissions/README.md)) : ni tensions de courroie, ni tendeurs, ni portées, ni ressort réel.
 - **Vis** : pas de paliers fixe et libre ni d'accouplements.
-- **Hors énergie** : ni frein à manque de courant ni contrepoids sur Z ; freins A réduits à deux plaquettes ; aucune retenue sur X, Y, C.
+- **Hors énergie** : frein sur la vis Z en encombrement ; rupture de vis non couverte ; freins A et bride C sans actionneur ; aucune retenue sur X, Y.
 - **Assemblage** : aucune vis, insert ou centrage ; ordre de montage NOT RUN ; cube et interface non fixés.
 - Logements du palier C et du moteur C dans la traverse : admis comme contacts, **à dessiner**.
 - **Impression** : plusieurs pièces dépassent 140 mm (joues 241, paliers 306, traverses) : pièces métalliques ou à fractionner.

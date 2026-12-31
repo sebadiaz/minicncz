@@ -1,0 +1,37 @@
+{
+ "couple_pendule_Nm": 32.2,
+ "A sans equilibrage": {
+  "nominal_requis_Nm": 106,
+  "reduction_requise": 66
+ },
+ "A equilibre a 80 %": {
+  "nominal_requis_Nm": 54,
+  "reduction_requise": 34
+ },
+ "A reduction retenue": {
+  "etages": "15/90 puis 15/90 dents, HTD 5M : 36",
+  "nominal_Nm": 58,
+  "B3": "PASS (hypotheses)"
+ },
+ "ressort": {
+  "maneton_mm": 80,
+  "distance_poulie_mm": 200,
+  "raideur_N_par_mm": 2.01,
+  "tension_A0_N": 563,
+  "tension_A110_N": 379,
+  "course_mm": 92
+ },
+ "C": {
+  "reduction": "24/120 dents = 5",
+  "moteur_Nm": 2.5,
+  "acceleration_Nm": 1.8,
+  "coupe_Nm": 14.1,
+  "verdict": "positionnement seulement ; la coupe est tenue par la bride (mode indexe)"
+ },
+ "Z": {
+  "masse_mobile_kg": 11.3,
+  "couple_descente_vis_Nm": 0.08,
+  "frein_requis_Nm": 0.18,
+  "note": "vis supposee reversible, pas 5 mm ; rupture de vis ou d'ecrou NON couverte"
+ }
+}

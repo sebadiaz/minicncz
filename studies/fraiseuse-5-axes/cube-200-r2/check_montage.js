@@ -14,11 +14,19 @@ const ADMIS=[                                                          // [motif
  [/^corps motorisation C/,/^palier C|^moteur C/,'groupe C'],[/^palier C/,/^plateau C|^moteur C/,'groupe C'],
  [/^bride/,/^plateau C|^patte bride/,'mors de bride'],[/^plateau C/,/^interface/,'fixation'],[/^interface/,/^brut/,'fixation'],
  [/^collier|^equerre/,/^broche|^coulant Z|^rail Z|^equerre|^collier/,'tete'],[/^broche/,/^nez/,'tete'],[/^nez/,/^fraise/,'tete'],
- [/^flasque A/,/^palier A|^drive/,'flasque'],[/^support moteur A/,/^moteur A|^banc/,'moteur A'],[/^support etrier/,/^banc|^patte etrier/,'etrier'],[/^patte etrier/,/^plaquette/,'etrier'],
+ [/^flasque A/,/^palier A|^drive/,'flasque'],[/^support etrier/,/^banc|^patte etrier/,'etrier'],[/^patte etrier/,/^plaquette/,'etrier'],
  [/^semelle|^palier A|^support/,/^banc|^semelle/,'pose sur le banc'],[/^patte moteur Y/,/^moteur Y|^banc|^semelle Y/,'moteur Y'],
  [/^plaque rails X/,/^traverse portique|^rail X|^support moteur X|^montant/,'portique'],[/^montant portique/,/^traverse portique|^pied portique|^support moteur X/,'portique'],
  [/^support moteur X/,/^traverse portique|^moteur X|^vis X/,'moteur X'],[/^moteur X/,/^vis X/,'moteur X'],[/^moteur Y/,/^vis Y/,'moteur Y'],
- [/^rail Y/,/^semelle Y/,'rail pose']];
+  [/^rail Y/,/^semelle Y/,'rail pose'],
+ [/^arbre relais/,/^support arbre relais|^poulie relais/,'arbre relais'],[/^support arbre relais/,/^banc/,'pose'],[/^moteur A/,/^platine moteur A|^flasque moteur A|^pignon moteur A/,'moteur A'],
+ [/^platine moteur A/,/^flasque moteur A|^colonne moteur A/,'support A'],[/^flasque moteur A/,/^colonne moteur A/,'support A'],[/^colonne moteur A/,/^banc/,'pose'],
+ [/^courroie A2/,/^poulie A|^poulie relais petite/,'courroie'],[/^courroie A1/,/^poulie relais grande|^pignon moteur A/,'courroie'],
+ [/^manivelle/,/^arbre A|^maneton/,'manivelle'],[/^maneton/,/^cable maneton/,'cable accroche'],[/^cable/,/^poulie equilibrage|^ressort|^cable/,'cable'],
+ [/^axe poulie/,/^poulie equilibrage|^mat poulie/,'poulie'],[/^mat poulie/,/^banc/,'pose'],[/^ancrage ressort/,/^banc|^ressort/,'pose'],
+ [/^arbre C/,/^plateau C|^palier C|^traverse berceau|^corps motorisation C|^poulie C/,'axe C dans le palier et son logement'],
+ [/^poulie C|^pignon C|^courroie C/,/^traverse berceau|^corps motorisation C|^palier C|^courroie C|^poulie C|^pignon C/,'transmission C logee (A DESSINER)'],
+ [/^moteur C/,/^pignon C|^courroie C/,'moteur C'],[/^frein Z/,/^moteur Z|^vis Z|^support haut/,'frein sur la vis']];
 const admis=(a,b)=>ADMIS.some(([x,y])=>(x.test(a)&&y.test(b))||(x.test(b)&&y.test(a)));
 const poses=[M.home];
 for(const X of [-200,0,200])for(const Y of [-200,0,200])poses.push({X,Y,Z:150,A:0,C:0});
