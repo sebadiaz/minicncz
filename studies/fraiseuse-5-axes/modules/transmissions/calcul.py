@@ -11,7 +11,7 @@ M = {"plateau": (3.8, .155), "interface": (3.9, .1225), "palier C": (3.0, .175),
      "joues": (3.3, .080)}
 pendule = sum(m*G*d for m, d in M.values())
 coupe, accel = 100*.173, 3.5                                    # 100 N au coin ; 200 deg/s2
-MOTEUR_A, MOTEUR_C, ETA = 1.9, .6, .85                          # N.m de maintien (NON VERIFIE), rendement global
+MOTEUR_A, MOTEUR_C, ETA = 1.9, .6, .85                          # N.m de maintien (fiches StepperOnline lues) ; rendement : hypothese
 res = {"couple_pendule_Nm": round(pendule, 1)}
 for nom, reste in (("sans equilibrage", 1.0), ("equilibre a 80 %", .2)):
     besoin = 2*(pendule*reste+coupe+accel)                       # critere B3 : 50 % du nominal au plus
@@ -30,7 +30,7 @@ res["equilibrage"] = dict(type="verin a gaz a traction", force_N=F, maneton_mm=8
                           longueur_A110_mm=round(1000*longueur(110)), course_mm=round(1000*(longueur(0)-longueur(110))),
                           couple_residuel_max_Nm=round(ecart, 1), part_compensee_pct=round(100*(1-ecart/pendule)),
                           hypothese="force constante, sans frottement ; un verin reel a une force croissante et une tolerance")
-res["C"] = dict(reduction="24/120 dents = 5", moteur_Nm=round(MOTEUR_C*5*ETA, 1), acceleration_Nm=1.8, coupe_Nm=14.1,
+res["C"] = dict(reduction="HTD 3M 23/115 dents = 5", moteur_Nm=round(MOTEUR_C*5*ETA, 1), acceleration_Nm=1.8, coupe_Nm=14.1,
                 verdict="positionnement seulement ; la coupe est tenue par la bride (mode indexe)")
 # retenue Z : masse mobile et couple au frein de vis
 mz = dict(coulant=5.8, broche=3.0, moteur=1.0, colliers_rails=1.5)

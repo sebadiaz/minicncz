@@ -26,7 +26,7 @@
   "hypothese": "force constante, sans frottement ; un verin reel a une force croissante et une tolerance"
  },
  "C": {
-  "reduction": "24/120 dents = 5",
+  "reduction": "HTD 3M 23/115 dents = 5",
   "moteur_Nm": 2.5,
   "acceleration_Nm": 1.8,
   "coupe_Nm": 14.1,

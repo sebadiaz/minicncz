@@ -43,7 +43,7 @@ module Fg(){
   // support arbre relais
   color("#3e5164") translate([252,150,65]) cube([30,50,130],center=true);
   // moteur A
-  color("#26313e") translate([238,300,110]) cube([76,57,57],center=true);
+  color("#26313e") translate([237.75,300,110]) cube([76.5,57,57],center=true);
   // platine moteur A
   color("#3e5164") translate([277,317,110]) cube([2,94,70],center=true);
   // colonne moteur A
@@ -99,7 +99,7 @@ module Ag(){
   // poulie C
   color("#c98") translate([0,0,-194]) cylinder(d=110,h=10,center=true,$fn=48);
   // moteur C
-  color("#26313e") translate([80,80,-219]) cube([57,57,40],center=true);
+  color("#26313e") translate([80,80,-220]) cube([57,57,42],center=true);
   // pignon C
   color("#c98") translate([80,80,-194]) cylinder(d=22,h=10,center=true,$fn=48);
   // courroie C -1
@@ -193,13 +193,13 @@ module Zg(){
   // rail Z sur coulant 1
   color("#cbd8e1") translate([46,-35,287.5]) cube([18,14,465],center=true);
   // vis Z sur coulant
-  color("#97a7b3") translate([0,-36,302]) cylinder(d=14,h=494,center=true,$fn=48);
+  color("#97a7b3") translate([0,-36,293]) cylinder(d=14,h=476,center=true,$fn=48);
   // support haut Z
   color("#97a7b3") translate([0,-45,522]) cube([92,62,18],center=true);
   // moteur Z sur coulant
-  color("#26313e") translate([0,-33,589]) cube([46,46,44],center=true);
+  color("#26313e") translate([0,-33,559]) cube([57,57,56],center=true);
   // frein Z
-  color("#b54545") translate([0,-33,549]) cube([57,57,36],center=true);
+  color("#b54545") translate([0,-33,603]) cube([57,57,32],center=true);
   // collier broche bas
   color("#3e5164") translate([0,-120,70]) cube([86,52,24],center=true);
   // collier broche haut

@@ -62,7 +62,7 @@ function pose(q,p=P){
  cyl('pignon moteur A','F',[284,MOT[0],MOT[1]],26,12,'#c98',ry(90));
  cyl('arbre relais','F',[275,J[0],J[1]],12,72,steel,ry(90));
  box('support arbre relais','F',[252,J[0],65],[30,50,130],dark);
- box('moteur A','F',[238,MOT[0],MOT[1]],[76,57,57],rubber);
+ box('moteur A','F',[237.75,MOT[0],MOT[1]],[76.5,57,57],rubber);                  // 23HS30-2804S
  box('platine moteur A','F',[277,MOT[0]+17,MOT[1]],[2,94,70],dark);       // toute la face, 4 vis
  box('colonne moteur A','F',[270,MOT[0]+55,73],[16,18,146],dark);
  const brin=(nom,x,c1,r1,c2,r2,larg)=>{for(const k of [-1,1]){       // tangentes exterieures dans le plan yz (monde)
@@ -75,7 +75,7 @@ function pose(q,p=P){
  // Entrainement C : moteur plat decale dans la traverse, courroie sous le palier. Solides de revolution classes en groupe A.
  cyl('arbre C','A',[0,0,-182.5],60,35,steel);                        // jusqu'au plateau
  cyl('poulie C','A',[0,0,-194],110,10,'#c98');                        // HTD 3M 115 dents
- box('moteur C','A',[80,80,-219],[57,57,40],rubber);
+ box('moteur C','A',[80,80,-220],[57,57,42],rubber);                    // 23HS16-0884S
  cyl('pignon C','A',[80,80,-194],22,10,'#c98');                      // 23 dents
  for(const k of [-1,1]){const n=[-Math.SQRT1_2*k,Math.SQRT1_2*k],p1=[n[0]*57.6,n[1]*57.6],p2=[80+n[0]*13.6,80+n[1]*13.6],v=[p2[0]-p1[0],p2[1]-p1[1]];
   box('courroie C '+k,'A',[(p1[0]+p2[0])/2,(p1[1]+p2[1])/2,-194],[Math.hypot(...v),3,8],'#222222',rz(Math.atan2(v[1],v[0])*180/Math.PI));}
@@ -114,10 +114,10 @@ function pose(q,p=P){
  box('noix Z fixe','X',[0,-33,650],[32,28,38],steel);
  box('coulant Z','Z',[0,-60,284],[102,46,458],blue);
  for(let s of [-1,1])box('rail Z sur coulant '+s,'Z',[s*46,-35,287.5],[18,14,465],rail);
- cyl('vis Z sur coulant','Z',[0,-36,302],14,494,steel);
+ cyl('vis Z sur coulant','Z',[0,-36,293],14,476,steel);
  box('support haut Z','Z',[0,-45,522],[92,62,18],steel);
- box('moteur Z sur coulant','Z',[0,-33,589],[46,46,44],rubber);
- box('frein Z','Z',[0,-33,549],[57,57,36],'#b54545');          // a manque de courant, sur la vis, sous le moteur
+ box('moteur Z sur coulant','Z',[0,-33,559],[57,57,56],rubber);      // 23HS22-2804D-B200 : moteur + frein = 88
+ box('frein Z','Z',[0,-33,603],[57,57,32],'#b54545');          // a manque de courant, integre a l'arriere du moteur
  box('collier broche bas','Z',[0,-40-D,70],[86,52,24],dark);
  box('collier broche haut','Z',[0,-40-D,128],[86,52,24],dark);
  cyl('broche','Z',[0,-40-D,98],62,120,steel);
