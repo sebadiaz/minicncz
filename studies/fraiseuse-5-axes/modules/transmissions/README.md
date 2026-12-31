@@ -26,7 +26,7 @@ Masse mobile estimée 11 kg. Vis de pas 5 mm supposée réversible : 0,08 N·m s
 ## Ce qui n'est pas fonctionnel dans le modèle
 
 - Freins A : plaquettes sans actionneur. À μ = 0,35 supposé et rayon 62 mm, tenir 50 N·m demande environ 1,15 kN par plaquette. Bride C : idem, sans actionneur.
-- Courroies : aucune longueur de catalogue ni tendeur (environ 732 et 586 mm à l'axe A).
+- Courroies A : longueurs de catalogue Gates 740-5M et 600-5M (entraxes 231,0 et 157,4 mm), mais **aucun tendeur** ; couple admissible et largeur non dimensionnés.
 - Arbre relais : bloc traversé sans roulements ; poulies et manivelle sans moyeu ni arrêt axial.
 - Frein Z, moteur et vis : ni accouplement ni paliers de vis.
 - Logements du moteur, de la poulie et de la courroie C dans la traverse : admis comme contacts, pas dessinés.

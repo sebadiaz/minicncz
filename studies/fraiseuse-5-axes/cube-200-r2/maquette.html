@@ -55,7 +55,7 @@ function pose(q,p=P){
   box('verin corps','F',add(pied,mul(u,85)),[14,14,170],'#7a8a3a',rx(ang));
   box('verin tige','F',add(pied,mul(u,(160+L)/2)),[7,7,L-160],steel,rx(ang));}
  // Reduction A en deux etages de courroie, 15/90 x 15/90.
- const J=[150,110],MOT=[300,110];                                      // (y, z) arbre relais et moteur
+ const J=[150,104.3],MOT=[307.4,104.3];                                // (y, z) relais et moteur : courroies Gates 740-5M et 600-5M
  cyl('poulie A','A',[301,0,0],146,20,'#c98',ry(90));
  cyl('poulie relais petite','F',[301,J[0],J[1]],26,20,'#c98',ry(90));
  cyl('poulie relais grande','F',[284,J[0],J[1]],146,12,'#c98',ry(90));
@@ -75,9 +75,9 @@ function pose(q,p=P){
  // Entrainement C : moteur plat decale dans la traverse, courroie sous le palier. Solides de revolution classes en groupe A.
  cyl('arbre C','A',[0,0,-182.5],60,35,steel);                        // jusqu'au plateau
  cyl('poulie C','A',[0,0,-194],110,10,'#c98');                        // HTD 3M 115 dents
- box('moteur C','A',[80,80,-220],[57,57,42],rubber);                    // 23HS16-0884S
- cyl('pignon C','A',[80,80,-194],22,10,'#c98');                      // 23 dents
- for(const k of [-1,1]){const n=[-Math.SQRT1_2*k,Math.SQRT1_2*k],p1=[n[0]*57.6,n[1]*57.6],p2=[80+n[0]*13.6,80+n[1]*13.6],v=[p2[0]-p1[0],p2[1]-p1[1]];
+ box('moteur C','A',[78.8,78.8,-220],[57,57,42],rubber);                    // 23HS16-0884S
+ cyl('pignon C','A',[78.8,78.8,-194],22,10,'#c98');                  // 23 dents ; courroie Gates 447-3M
+ for(const k of [-1,1]){const n=[-Math.SQRT1_2*k,Math.SQRT1_2*k],p1=[n[0]*57.6,n[1]*57.6],p2=[78.8+n[0]*13.6,78.8+n[1]*13.6],v=[p2[0]-p1[0],p2[1]-p1[1]];
   box('courroie C '+k,'A',[(p1[0]+p2[0])/2,(p1[1]+p2[1])/2,-194],[Math.hypot(...v),3,8],'#222222',rz(Math.atan2(v[1],v[0])*180/Math.PI));}
  box('patte bride C','A',[0,131.5,-181],[50,43,12],steel);
  box('bride plateau C','A',[0,158,-160],[50,30,34],'#b54545');

@@ -33,29 +33,29 @@ module Fg(){
   // verin tige
   color("#97a7b3") translate([-300,0,275]) cube([7,7,170],center=true);
   // poulie relais petite
-  color("#c98") translate([301,150,110]) rotate([0,90,0]) cylinder(d=26,h=20,center=true,$fn=48);
+  color("#c98") translate([301,150,104.3]) rotate([0,90,0]) cylinder(d=26,h=20,center=true,$fn=48);
   // poulie relais grande
-  color("#c98") translate([284,150,110]) rotate([0,90,0]) cylinder(d=146,h=12,center=true,$fn=48);
+  color("#c98") translate([284,150,104.3]) rotate([0,90,0]) cylinder(d=146,h=12,center=true,$fn=48);
   // pignon moteur A
-  color("#c98") translate([284,300,110]) rotate([0,90,0]) cylinder(d=26,h=12,center=true,$fn=48);
+  color("#c98") translate([284,307.4,104.3]) rotate([0,90,0]) cylinder(d=26,h=12,center=true,$fn=48);
   // arbre relais
-  color("#97a7b3") translate([275,150,110]) rotate([0,90,0]) cylinder(d=12,h=72,center=true,$fn=48);
+  color("#97a7b3") translate([275,150,104.3]) rotate([0,90,0]) cylinder(d=12,h=72,center=true,$fn=48);
   // support arbre relais
   color("#3e5164") translate([252,150,65]) cube([30,50,130],center=true);
   // moteur A
-  color("#26313e") translate([237.75,300,110]) cube([76.5,57,57],center=true);
+  color("#26313e") translate([237.75,307.4,104.3]) cube([76.5,57,57],center=true);
   // platine moteur A
-  color("#3e5164") translate([277,317,110]) cube([2,94,70],center=true);
+  color("#3e5164") translate([277,324.4,104.3]) cube([2,94,70],center=true);
   // colonne moteur A
-  color("#3e5164") translate([270,355,73]) cube([16,18,146],center=true);
+  color("#3e5164") translate([270,362.4,73]) cube([16,18,146],center=true);
   // courroie A2 -1
-  color("#222222") translate([301,50.0109703,156.8567385]) multmatrix([[1,0,0,0],[0,-0.548005,0.836475,0],[0,-0.836475,-0.548005,0]]) cube([15,3,218.6321111],center=true);
+  color("#222222") translate([301,49.1991627,154.5511065]) multmatrix([[1,0,0,0],[0,-0.5658078,0.8245371,0],[0,-0.8245371,-0.5658078,0]]) cube([15,3,223.0930075],center=true);
   // courroie A2 1
-  color("#222222") translate([301,115.9579013,215.045207]) multmatrix([[1,0,0,0],[0,-0.8981996,0.4395879,0],[0,-0.4395879,-0.8981996,0]]) cube([15,3,218.6321111],center=true);
+  color("#222222") translate([301,116.1801227,211.7346239]) multmatrix([[1,0,0,0],[0,-0.9030729,0.4294874,0],[0,-0.4294874,-0.9030729,0]]) cube([15,3,223.0930075],center=true);
   // courroie A1 -1
-  color("#222222") translate([284,243.24,68.2069097]) multmatrix([[1,0,0,0],[0,0.4,0.9165151,0],[0,-0.9165151,0.4,0]]) cube([9,3,137.4772708],center=true);
+  color("#222222") translate([284,246.0824651,62.1430325]) multmatrix([[1,0,0,0],[0,0.3811944,0.9244949,0],[0,-0.9244949,0.3811944,0]]) cube([9,3,145.5154975],center=true);
   // courroie A1 1
-  color("#222222") translate([284,243.24,151.7930903]) multmatrix([[1,0,0,0],[0,-0.4,0.9165151,0],[0,-0.9165151,-0.4,0]]) cube([9,3,137.4772708],center=true);
+  color("#222222") translate([284,246.0824651,146.4569675]) multmatrix([[1,0,0,0],[0,-0.3811944,0.9244949,0],[0,-0.9244949,-0.3811944,0]]) cube([9,3,145.5154975],center=true);
   // semelle Y -1
   color("#3e5164") translate([-350,120,5]) cube([42,692,10],center=true);
   // rail Y -1
@@ -99,13 +99,13 @@ module Ag(){
   // poulie C
   color("#c98") translate([0,0,-194]) cylinder(d=110,h=10,center=true,$fn=48);
   // moteur C
-  color("#26313e") translate([80,80,-220]) cube([57,57,42],center=true);
+  color("#26313e") translate([78.8,78.8,-220]) cube([57,57,42],center=true);
   // pignon C
-  color("#c98") translate([80,80,-194]) cylinder(d=22,h=10,center=true,$fn=48);
+  color("#c98") translate([78.8,78.8,-194]) cylinder(d=22,h=10,center=true,$fn=48);
   // courroie C -1
-  color("#222222") translate([65.1730014,14.8269986,-194]) rotate([0,0,66.2515]) cube([121.3919272,3,8],center=true);
+  color("#222222") translate([64.5730014,14.2269986,-194]) rotate([0,0,66.5457]) cube([119.8118525,3,8],center=true);
   // courroie C 1
-  color("#222222") translate([14.8269986,65.1730014,-194]) rotate([0,0,23.7485]) cube([121.3919272,3,8],center=true);
+  color("#222222") translate([14.2269986,64.5730014,-194]) rotate([0,0,23.4543]) cube([119.8118525,3,8],center=true);
   // patte bride C
   color("#97a7b3") translate([0,131.5,-181]) cube([50,43,12],center=true);
   // bride plateau C
