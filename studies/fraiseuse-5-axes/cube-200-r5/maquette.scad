@@ -96,15 +96,15 @@ color("#d29a3d") multmatrix([[1,0,0,0],[0,1,0,80],[0,0,1,159]]) cube([326,80,8],
 // fond berceau A bout 1
 color("#d29a3d") multmatrix([[1,0,0,101.5],[0,1,0,0],[0,0,1,159]]) cube([123,80,8],center=true);
 // patte bride C
-color("#97a7b3") multmatrix([[1,0,0,0],[0,1,0,103],[0,0,1,231]]) cube([50,30,36],center=true);
+color("#97a7b3") multmatrix([[1,0,0,103],[0,1,0,0],[0,0,1,231]]) cube([30,50,36],center=true);
 // bride plateau C dos
-color("#b54545") multmatrix([[1,0,0,0],[0,1,0,113],[0,0,1,258]]) cube([50,20,38],center=true);
+color("#b54545") multmatrix([[1,0,0,113],[0,1,0,0],[0,0,1,258]]) cube([20,50,38],center=true);
 // bride plateau C mors haut
-color("#b54545") multmatrix([[1,0,0,0],[0,1,0,99],[0,0,1,272.5]]) cube([50,8,5],center=true);
+color("#b54545") multmatrix([[1,0,0,99],[0,1,0,0],[0,0,1,272.5]]) cube([8,50,5],center=true);
 // bride plateau C mors bas
-color("#b54545") multmatrix([[1,0,0,0],[0,1,0,99],[0,0,1,252]]) cube([50,8,6],center=true);
+color("#b54545") multmatrix([[1,0,0,99],[0,1,0,0],[0,0,1,252]]) cube([8,50,6],center=true);
 // vis serrage C
-color("#b54545") multmatrix([[1,0,0,0],[0,1,0,101],[0,0,1,279]]) cylinder(d=8,h=8,center=true,$fn=64);
+color("#b54545") multmatrix([[1,0,0,101],[0,1,0,0],[0,0,1,279]]) cylinder(d=8,h=8,center=true,$fn=64);
 // vis palette -1 -1
 color("#59656e") multmatrix([[1,0,0,-55],[0,1,0,-55],[0,0,1,252]]) cylinder(d=10,h=6,center=true,$fn=64);
 // vis cube -1 -1

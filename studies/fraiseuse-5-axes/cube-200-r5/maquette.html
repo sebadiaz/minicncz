@@ -139,13 +139,13 @@ function pose(q,p=P){
  for(const t of [-1,1]){box('aile berceau A '+t,'A',[0,t*100,-232+S],[lp,10,40],aCol);
   box('fond berceau A rive '+t,'A',[0,t*80,-256+S],[lp,80,8],aCol);
   box('fond berceau A bout '+t,'A',[t*(40+lb/2),0,-256+S],[lb,80,8],aCol);}
- /* ---- serrage manuel de C (3+2), pincé sur le bord du plateau ---- */
- const yb=PRM.GEOM.plateau/2;
- box('patte bride C','A',[0,yb+3,-184+S],[50,30,36],steel);
- box('bride plateau C dos','A',[0,yb+13,-157+S],[50,20,38],red);
- box('bride plateau C mors haut','A',[0,yb-1,-142.5+S],[50,8,5],red);
- box('bride plateau C mors bas','A',[0,yb-1,-163+S],[50,8,6],red);
- cyl('vis serrage C','A',[0,yb+1,-136+S],8,8,red);
+ /* ---- serrage manuel de C (3+2), pincé sur le bord du plateau, côté +X : symétrique pour ±A ---- */
+ const xb=PRM.GEOM.plateau/2;
+ box('patte bride C','A',[xb+3,0,-184+S],[30,50,36],steel);
+ box('bride plateau C dos','A',[xb+13,0,-157+S],[20,50,38],red);
+ box('bride plateau C mors haut','A',[xb-1,0,-142.5+S],[8,50,5],red);
+ box('bride plateau C mors bas','A',[xb-1,0,-163+S],[8,50,6],red);
+ cyl('vis serrage C','A',[xb+1,0,-136+S],8,8,red);
  /* ---- montage pièce : palette posée sur le plateau (4 vis par dessous), 4 vis M8 dans le dessous du brut ---- */
  const haut=p.fixtureTop-DP-15;                   // rehausse des petits bruts : la broche passe sous leur arête basse
  for(const a of [-1,1])for(const b of [-1,1]){
