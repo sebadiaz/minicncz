@@ -1,0 +1,180 @@
+{
+ "statut": "CALCUL géométrique et masses sur densités supposées",
+ "cas": [
+  {
+   "bruts_50_100": "oui ; oui",
+   "variante": "lateraux",
+   "d_mm": 20,
+   "joueX_mm": 170.5,
+   "rotation": "1620/1620",
+   "jeu_min_mm": 1,
+   "faces": "405/405",
+   "sommets": "8/8",
+   "parcours_coins": "913/913",
+   "couple_gravite_max_Nm": 24.4,
+   "masse_tournante_kg": 38.2,
+   "hauteur_cg_mm": 65,
+   "IA_kg_m2": 0.62,
+   "garde_sous_brut_et_berceau_mm": 37,
+   "courses_utilisees_mm": {
+    "X": [
+     -100,
+     100
+    ],
+    "Y": [
+     -100,
+     210
+    ],
+    "Z": [
+     -5,
+     132
+    ]
+   },
+   "limites_mm": [
+    200,
+    250,
+    175
+   ]
+  },
+  {
+   "bruts_50_100": "oui ; oui",
+   "variante": "lateraux",
+   "d_mm": 40,
+   "joueX_mm": 170.5,
+   "rotation": "1620/1620",
+   "jeu_min_mm": 1,
+   "faces": "405/405",
+   "sommets": "8/8",
+   "parcours_coins": "961/961",
+   "couple_gravite_max_Nm": 31,
+   "masse_tournante_kg": 38,
+   "hauteur_cg_mm": 83,
+   "IA_kg_m2": 0.73,
+   "garde_sous_brut_et_berceau_mm": 30,
+   "courses_utilisees_mm": {
+    "X": [
+     -100,
+     100
+    ],
+    "Y": [
+     -100,
+     230
+    ],
+    "Z": [
+     -25,
+     130
+    ]
+   },
+   "limites_mm": [
+    200,
+    270,
+    175
+   ]
+  },
+  {
+   "bruts_50_100": "oui ; oui",
+   "variante": "lateraux",
+   "d_mm": 60,
+   "joueX_mm": 170.5,
+   "rotation": "1620/1620",
+   "jeu_min_mm": 1,
+   "faces": "405/405",
+   "sommets": "8/8",
+   "parcours_coins": "1009/1009",
+   "couple_gravite_max_Nm": 37.5,
+   "masse_tournante_kg": 37.8,
+   "hauteur_cg_mm": 101,
+   "IA_kg_m2": 0.87,
+   "garde_sous_brut_et_berceau_mm": 23,
+   "courses_utilisees_mm": {
+    "X": [
+     -100,
+     100
+    ],
+    "Y": [
+     -100,
+     250
+    ],
+    "Z": [
+     -45,
+     130
+    ]
+   },
+   "limites_mm": [
+    200,
+    290,
+    175
+   ]
+  },
+  {
+   "bruts_50_100": "oui ; oui",
+   "variante": "lateraux",
+   "d_mm": 100,
+   "joueX_mm": 170.5,
+   "rotation": "1620/1620",
+   "jeu_min_mm": 1,
+   "faces": "405/405",
+   "sommets": "8/8",
+   "parcours_coins": "1127/1127",
+   "couple_gravite_max_Nm": 50.3,
+   "masse_tournante_kg": 37.8,
+   "hauteur_cg_mm": 136,
+   "IA_kg_m2": 1.22,
+   "garde_sous_brut_et_berceau_mm": 9,
+   "courses_utilisees_mm": {
+    "X": [
+     -100,
+     100
+    ],
+    "Y": [
+     -100,
+     290
+    ],
+    "Z": [
+     -85,
+     130
+    ]
+   },
+   "limites_mm": [
+    200,
+    330,
+    175
+   ]
+  },
+  {
+   "bruts_50_100": "oui ; oui",
+   "variante": "compact",
+   "d_mm": 105,
+   "joueX_mm": 124,
+   "rotation": "1620/1620",
+   "jeu_min_mm": 1,
+   "faces": "405/405",
+   "sommets": "8/8",
+   "parcours_coins": "1147/1147",
+   "couple_gravite_max_Nm": 51.7,
+   "masse_tournante_kg": 36.5,
+   "hauteur_cg_mm": 144,
+   "IA_kg_m2": 1.27,
+   "garde_sous_brut_et_berceau_mm": 8,
+   "courses_utilisees_mm": {
+    "X": [
+     -100,
+     100
+    ],
+    "Y": [
+     -100,
+     295
+    ],
+    "Z": [
+     -90,
+     130
+    ]
+   },
+   "limites_mm": [
+    200,
+    335,
+    175
+   ]
+  }
+ ]
+}

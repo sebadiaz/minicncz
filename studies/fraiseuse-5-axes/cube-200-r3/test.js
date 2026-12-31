@@ -1,7 +1,7 @@
 /* SPDX-License-Identifier: GPL-3.0-only
    Contrôles à quatre statuts -> VALIDATION.md. Code de sortie 1 si une NON-RÉGRESSION géométrique échoue.
    Lancer d'abord : analyse.js, check_path.js, check_montage.js, calc/*.js, calc/structure.py. */
-const fs=require('node:fs'),path=require('node:path'),M=require('./model'),PR=require('./params');
+const fs=require('node:fs'),path=require('node:path'),M=require('./model'),PR=require('./params'),VF=require('../cube-200-r4/verif');
 const R=n=>{try{return JSON.parse(fs.readFileSync(path.join(__dirname,n),'utf8'));}catch{return null;}};
 const res=R('results.json'),chemin=R('corners-path.json'),montage=R('montage.json'),tr=R('resultats/transmissions.json'),rl=R('resultats/roulements.json'),st=R('resultats/structure.json'),pre=R('resultats/precision.json'),col=R('resultats/collisions.json');
 const V='VALIDÉ',E='ÉCHEC',C='À CONFIRMER',D='DONNÉES INSUFFISANTES',L=[];let regression=false;
@@ -24,8 +24,8 @@ t(G,'entraxes du dessin conformes aux courroies',si((()=>{const T=M.transmission
 /* 2. volume d'usinage */
 const U='Volume d’usinage';
 t(U,'balayage A/C raffiné : aucune collision',si(col&&col.balayage.collisions===0),col&&col.balayage.poses+' poses, distance mini '+col.balayage.distance_min_mm+' mm ('+col.balayage.paire.join(' / ')+')');
-t(U,'huit sommets du cube accessibles',si(col&&col.sommets.every(s=>s.accessible)),col&&col.sommets.filter(s=>s.accessible).length+' / 8');
-for(const [f,v] of Object.entries(col?col.faces:{}))t(U,'face '+f+' (arêtes comprises)',f==='dessous'?C:si(v.accessibles===v.points),v.accessibles+' / '+v.points+(f==='dessous'?' : face de bridage, reprise obligatoire':''));
+t(U,'huit sommets du cube accessibles',col?si(VF.sommets(col.sommets)):D,col&&(col.sommets||[]).filter(s=>s.accessible===true).length+' / 8');
+for(const f of [...VF.FACES,'dessous']){const v=col&&col.faces&&col.faces[f];t(U,'face '+f+' (arêtes comprises)',!v?D:f==='dessous'?C:si(v.points===81&&v.accessibles===81),v?v.accessibles+' / '+v.points+(f==='dessous'?' : face de bridage, reprise obligatoire':''):'donnée absente');}
 t(U,'dégagement de changement d’outil à A = 0, Z en haut',col?(col.pointe_au_dessus_de_tout_a_Z_max_et_A0_mm>=40?C:E):D,col&&col.pointe_au_dessus_de_tout_a_Z_max_et_A0_mm+' mm ; besoin réel (porte-outil) non défini');
 t(U,'changement d’outil à n’importe quel angle A',si(col&&col.idem_sur_toute_la_course_A_mm>0),col&&col.idem_sur_toute_la_course_A_mm+' mm : le plateau basculé dépasse la pointe ; revenir à A = 0 obligatoire');
 t(U,'câbles, flexibles, aspiration, enceinte',D,'non modélisés');
@@ -45,7 +45,7 @@ const B='Roulements et arbres';
 t(B,'RB 8016 : sécurité statique ≥ 3',si(rl.C.pire_statique.fs>=3,E,C),'fs = '+rl.C.pire_statique.fs+', M = '+rl.C.moment_de_renversement_max_Nm+' N·m ; formule et épaulements (88/110 ou 91/111) à confirmer');
 t(B,'7008 (paire) et 6008 : sécurité statique ≥ 3',si(Math.min(rl.A.palier_fixe.fs_statique,rl.A.palier_libre.fs_statique)>=3,E,C),'fs = '+rl.A.palier_fixe.fs_statique+' et '+rl.A.palier_libre.fs_statique);
 t(B,'6004 de l’arbre relais : sécurité statique ≥ 3',si(rl.relais.fs_statique>=3,E,C),'fs = '+rl.relais.fs_statique);
-t(G,'tournant / fixe : jeu minimal strictement positif (≥ 0,5 mm)',si(col&&col.balayage.distance_min_mm>=.5),col&&col.balayage.distance_min_mm+' mm : '+col.balayage.paire.join(' / '));
+t(G,'tournant / fixe : jeu minimal d’au moins 1 mm',col?si(VF.jeu(col.balayage,1)):D,col&&col.balayage.distance_min_mm+' mm : '+col.balayage.paire.join(' / '));
 t(B,'ajustements, précharge, rigidité des roulements',D,'aucune valeur constructeur de rigidité lue');
 /* 5. précision */
 for(const c of pre.cibles){const ok=c.atteint.filter(s=>s.startsWith('dessine'));t('Précision au coin du brut',c.cible_um/1000+' mm avec le dessin actuel',ok.length?C:E,'effort max par la seule flexion nominale : '+c.effort_max_N_indexe_nominal+' N indexé, '+c.effort_max_N_continu_nominal+' N en continu ; jeux et pas : voir précision');}

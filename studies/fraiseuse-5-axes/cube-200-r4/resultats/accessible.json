@@ -1,0 +1,158 @@
+{
+ "statut": "CALCUL sur HYPOTHÈSES",
+ "methode": "8 sommets du brut ; A par 45°, C par 45° ; descente contrôlée ; outil interpolé à sa vraie position, pièce à sa vraie orientation",
+ "revisions": {
+  "r3": {
+   "configurations": 144,
+   "grille_outil": [
+    [
+     -141.42,
+     0.0,
+     141.42
+    ],
+    [
+     -141.42,
+     0.0,
+     141.42
+    ],
+    [
+     -90,
+     -4.64,
+     80.71
+    ]
+   ],
+   "sommets_couverts": 8,
+   "indexe": {
+    "um_par_N_pire": 3.206,
+    "um_par_N_median": 2.922,
+    "um_par_N_si_meilleure_orientation_par_sommet": 2.562,
+    "pire_cas": {
+     "sommet": [
+      -1,
+      -1,
+      1
+     ],
+     "A": 0,
+     "C": 315,
+     "X": -141.4213562373095,
+     "Y": 2.842170943040401e-14,
+     "Z": 10
+    },
+    "deplacement_pire_um": {
+     "10": 32,
+     "20": 64,
+     "50": 160,
+     "100": 321
+    }
+   },
+   "continu": {
+    "um_par_N_pire": 6.132,
+    "um_par_N_median": 4.59,
+    "um_par_N_si_meilleure_orientation_par_sommet": 4.086,
+    "pire_cas": {
+     "sommet": [
+      -1,
+      -1,
+      1
+     ],
+     "A": -45,
+     "C": 45,
+     "X": -1.4210854715202004e-14,
+     "Y": -29.289321881345273,
+     "Z": 80.71067811865476
+    },
+    "deplacement_pire_um": {
+     "10": 61,
+     "20": 123,
+     "50": 307,
+     "100": 613
+    }
+   }
+  },
+  "r4": {
+   "configurations": 136,
+   "grille_outil": [
+    [
+     -141.42,
+     0.0,
+     141.42
+    ],
+    [
+     -141.42,
+     0.0,
+     141.42
+    ],
+    [
+     -90,
+     -4.64,
+     80.71
+    ]
+   ],
+   "sommets_couverts": 8,
+   "indexe": {
+    "um_par_N_pire": 2.214,
+    "um_par_N_median": 1.966,
+    "um_par_N_si_meilleure_orientation_par_sommet": 1.821,
+    "pire_cas": {
+     "sommet": [
+      -1,
+      -1,
+      1
+     ],
+     "A": 0,
+     "C": 135,
+     "X": 141.4213562373095,
+     "Y": -1.4210854715202004e-14,
+     "Z": 10
+    },
+    "deplacement_pire_um": {
+     "10": 22,
+     "20": 44,
+     "50": 111,
+     "100": 221
+    }
+   },
+   "continu": {
+    "um_par_N_pire": 2.464,
+    "um_par_N_median": 2.089,
+    "um_par_N_si_meilleure_orientation_par_sommet": 1.967,
+    "pire_cas": {
+     "sommet": [
+      -1,
+      -1,
+      1
+     ],
+     "A": 0,
+     "C": 135,
+     "X": 141.4213562373095,
+     "Y": -1.4210854715202004e-14,
+     "Z": 10
+    },
+    "deplacement_pire_um": {
+     "10": 25,
+     "20": 49,
+     "50": 123,
+     "100": 246
+    }
+   },
+   "efforts_aux_axes": {
+    "10": {
+     "couple_A_max_Nm": 5.1,
+     "couple_C_max_Nm": 1.4
+    },
+    "20": {
+     "couple_A_max_Nm": 6.9,
+     "couple_C_max_Nm": 2.8
+    },
+    "50": {
+     "couple_A_max_Nm": 12.1,
+     "couple_C_max_Nm": 7.1
+    },
+    "100": {
+     "couple_A_max_Nm": 20.7,
+     "couple_C_max_Nm": 14.1
+    }
+   }
+  }
+ }
+}

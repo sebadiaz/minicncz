@@ -1,0 +1,169 @@
+{
+ "statut": "CALCUL géométrique ; raideur de réducteur et 1′ supposés",
+ "reference_r4": {
+  "rayon_de_coupe_max_mm": 173,
+  "souplesse_A_um_par_N": 0.89,
+  "mouvement_perdu_1min_um": 50,
+  "couple_gravite_cube_Nm": 0
+ },
+ "d": [
+  {
+   "d_mm": 20,
+   "f_mm": 15,
+   "cote_mm": 200,
+   "hauteur_cg_mm": 135,
+   "couple_gravite_cube_Nm": 28.6,
+   "rayon_balayage_mm": 274,
+   "sous_l_axe_mm": 213,
+   "course_Y_un_cote_mm": 235,
+   "rayon_de_coupe_max_mm": 274,
+   "souplesse_A_um_par_N": 2.25,
+   "mouvement_perdu_1min_um": 80,
+   "inertie_cube_kg_m2": 0.54
+  },
+  {
+   "d_mm": 40,
+   "f_mm": 15,
+   "cote_mm": 200,
+   "hauteur_cg_mm": 155,
+   "couple_gravite_cube_Nm": 32.8,
+   "rayon_balayage_mm": 292,
+   "sous_l_axe_mm": 220,
+   "course_Y_un_cote_mm": 255,
+   "rayon_de_coupe_max_mm": 292,
+   "souplesse_A_um_par_N": 2.54,
+   "mouvement_perdu_1min_um": 85,
+   "inertie_cube_kg_m2": 0.66
+  },
+  {
+   "d_mm": 60,
+   "f_mm": 15,
+   "cote_mm": 200,
+   "hauteur_cg_mm": 175,
+   "couple_gravite_cube_Nm": 37.1,
+   "rayon_balayage_mm": 309,
+   "sous_l_axe_mm": 227,
+   "course_Y_un_cote_mm": 275,
+   "rayon_de_coupe_max_mm": 309,
+   "souplesse_A_um_par_N": 2.85,
+   "mouvement_perdu_1min_um": 90,
+   "inertie_cube_kg_m2": 0.81
+  },
+  {
+   "d_mm": 100,
+   "f_mm": 15,
+   "cote_mm": 200,
+   "hauteur_cg_mm": 215,
+   "couple_gravite_cube_Nm": 45.6,
+   "rayon_balayage_mm": 345,
+   "sous_l_axe_mm": 241,
+   "course_Y_un_cote_mm": 315,
+   "rayon_de_coupe_max_mm": 345,
+   "souplesse_A_um_par_N": 3.56,
+   "mouvement_perdu_1min_um": 100,
+   "inertie_cube_kg_m2": 1.14
+  },
+  {
+   "d_mm": 140,
+   "f_mm": 15,
+   "cote_mm": 200,
+   "hauteur_cg_mm": 255,
+   "couple_gravite_cube_Nm": 54,
+   "rayon_balayage_mm": 382,
+   "sous_l_axe_mm": 254,
+   "course_Y_un_cote_mm": 355,
+   "rayon_de_coupe_max_mm": 382,
+   "souplesse_A_um_par_N": 4.36,
+   "mouvement_perdu_1min_um": 111,
+   "inertie_cube_kg_m2": 1.55
+  }
+ ],
+ "f": [
+  {
+   "d_mm": 40,
+   "f_mm": 15,
+   "cote_mm": 200,
+   "hauteur_cg_mm": 155,
+   "couple_gravite_cube_Nm": 32.8,
+   "rayon_balayage_mm": 292,
+   "sous_l_axe_mm": 220,
+   "course_Y_un_cote_mm": 255,
+   "rayon_de_coupe_max_mm": 292,
+   "souplesse_A_um_par_N": 2.54,
+   "mouvement_perdu_1min_um": 85,
+   "inertie_cube_kg_m2": 0.66
+  },
+  {
+   "d_mm": 40,
+   "f_mm": 45,
+   "cote_mm": 200,
+   "hauteur_cg_mm": 185,
+   "couple_gravite_cube_Nm": 39.2,
+   "rayon_balayage_mm": 318,
+   "sous_l_axe_mm": 230,
+   "course_Y_un_cote_mm": 285,
+   "rayon_de_coupe_max_mm": 318,
+   "souplesse_A_um_par_N": 3.02,
+   "mouvement_perdu_1min_um": 93,
+   "inertie_cube_kg_m2": 0.88
+  },
+  {
+   "d_mm": 40,
+   "f_mm": 80,
+   "cote_mm": 200,
+   "hauteur_cg_mm": 220,
+   "couple_gravite_cube_Nm": 46.6,
+   "rayon_balayage_mm": 350,
+   "sous_l_axe_mm": 242,
+   "course_Y_un_cote_mm": 320,
+   "rayon_de_coupe_max_mm": 350,
+   "souplesse_A_um_par_N": 3.65,
+   "mouvement_perdu_1min_um": 102,
+   "inertie_cube_kg_m2": 1.19
+  }
+ ],
+ "tailles": [
+  {
+   "d_mm": 40,
+   "f_mm": 55,
+   "cote_mm": 50,
+   "hauteur_cg_mm": 120,
+   "couple_gravite_cube_Nm": 0.4,
+   "rayon_balayage_mm": 149,
+   "sous_l_axe_mm": 83,
+   "course_Y_un_cote_mm": 145,
+   "rayon_de_coupe_max_mm": 149,
+   "souplesse_A_um_par_N": 0.66,
+   "mouvement_perdu_1min_um": 43,
+   "inertie_cube_kg_m2": 0.01
+  },
+  {
+   "d_mm": 40,
+   "f_mm": 40,
+   "cote_mm": 100,
+   "hauteur_cg_mm": 130,
+   "couple_gravite_cube_Nm": 3.4,
+   "rayon_balayage_mm": 193,
+   "sous_l_axe_mm": 128,
+   "course_Y_un_cote_mm": 180,
+   "rayon_de_coupe_max_mm": 193,
+   "souplesse_A_um_par_N": 1.12,
+   "mouvement_perdu_1min_um": 56,
+   "inertie_cube_kg_m2": 0.05
+  },
+  {
+   "d_mm": 40,
+   "f_mm": 15,
+   "cote_mm": 200,
+   "hauteur_cg_mm": 155,
+   "couple_gravite_cube_Nm": 32.8,
+   "rayon_balayage_mm": 292,
+   "sous_l_axe_mm": 220,
+   "course_Y_un_cote_mm": 255,
+   "rayon_de_coupe_max_mm": 292,
+   "souplesse_A_um_par_N": 2.54,
+   "mouvement_perdu_1min_um": 85,
+   "inertie_cube_kg_m2": 0.66
+  }
+ ]
+}

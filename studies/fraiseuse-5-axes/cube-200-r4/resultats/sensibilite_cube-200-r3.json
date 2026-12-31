@@ -1,0 +1,22 @@
+{
+ "outil": {
+  "reference": 1.066,
+  "banc": 1.019,
+  "patins": 0.831,
+  "rails": 0.956,
+  "montants": 0.97,
+  "traverse": 0.956,
+  "coulant": 1.002,
+  "broche": 0.635
+ },
+ "piece": {
+  "reference": 1.452,
+  "roulements_A": 1.452,
+  "joint_C": 0.225,
+  "joues": 1.42,
+  "fond": 1.285,
+  "paliers": 1.43,
+  "plateau": 1.443,
+  "arbres": 1.452
+ }
+}

@@ -1,0 +1,44 @@
+{
+ "statut": "CALCUL géométrique, masses par densités supposées",
+ "revisions": [
+  {
+   "revision": "cube-200-r3",
+   "masse_totale_estimee_kg": 202,
+   "cg_hauteur_max_mm": 350,
+   "marge_au_bord_du_banc_mm": 334,
+   "acceleration_de_bascule_m_s2": 9.4,
+   "courses_mm": "400 × 400 × 300",
+   "banc_mm": "820 × 860 × 24",
+   "plateau_mm": "300 × 300 × 20",
+   "joue_mm": "36 × 140 × 293",
+   "rail_Y_mm": "22 × 680 × 22",
+   "coulant_mm": "102 × 36 × 458"
+  },
+  {
+   "revision": "cube-200-r4",
+   "masse_totale_estimee_kg": 193,
+   "cg_hauteur_max_mm": 350,
+   "marge_au_bord_du_banc_mm": 325,
+   "acceleration_de_bascule_m_s2": 9.1,
+   "courses_mm": "400 × 400 × 300",
+   "banc_mm": "880 × 860 × 24",
+   "plateau_mm": "300 × 300 × 15",
+   "joue_mm": "15 × 140 × 335",
+   "rail_Y_mm": "22 × 680 × 22",
+   "coulant_mm": "102 × 36 × 480"
+  },
+  {
+   "revision": "cube-200-r5",
+   "masse_totale_estimee_kg": 189,
+   "cg_hauteur_max_mm": 313,
+   "marge_au_bord_du_banc_mm": 345,
+   "acceleration_de_bascule_m_s2": 10.8,
+   "courses_mm": "400 × 500 × 350",
+   "banc_mm": "880 × 940 × 24",
+   "plateau_mm": "200 × 200 × 15",
+   "joue_mm": "15 × 140 × 170",
+   "rail_Y_mm": "22 × 760 × 22",
+   "coulant_mm": "102 × 36 × 530"
+  }
+ ]
+}

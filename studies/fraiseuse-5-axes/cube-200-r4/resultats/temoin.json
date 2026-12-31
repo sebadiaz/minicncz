@@ -1,0 +1,26 @@
+[
+ {
+  "maille": 40,
+  "noeuds": 518,
+  "fleche_mm": 0.14171,
+  "fleche_theorie_mm": 0.144,
+  "mode1_Hz": 206.1622,
+  "mode1_theorie_Hz": 205.62955
+ },
+ {
+  "maille": 25,
+  "noeuds": 766,
+  "fleche_mm": 0.142,
+  "fleche_theorie_mm": 0.144,
+  "mode1_Hz": 205.8822,
+  "mode1_theorie_Hz": 205.62955
+ },
+ {
+  "maille": 16,
+  "noeuds": 2036,
+  "fleche_mm": 0.14246,
+  "fleche_theorie_mm": 0.144,
+  "mode1_Hz": 205.4429,
+  "mode1_theorie_Hz": 205.62955
+ }
+]
