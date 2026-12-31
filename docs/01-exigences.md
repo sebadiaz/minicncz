@@ -1,4 +1,6 @@
-# Exigences initiales
+# Exigences initiales (historique)
+
+**Cap actuel, 31-12-2026 :** [ADR-008](../decisions/ADR-008-fraiseuse-5-axes.md). Fraiseuse soustractive cinq axes XYZ + deux rotations, sans exigence de tournage, mandrin sur deux inclinaisons ou tête orientable. Les REQ-01/02/03 historiques sont remplacées par cette décision ; REQ-04 à REQ-10 restent des contraintes/cibles à réévaluer. Cire, bois, puis laiton et aluminium selon qualification. Titane éventuel seulement, aucune capacité supposée.
 
 Les objectifs ci-dessous sont des hypothèses de cadrage révisables, pas des spécifications achetées ou démontrées.
 

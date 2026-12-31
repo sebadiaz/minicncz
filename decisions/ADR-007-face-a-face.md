@@ -1,4 +1,5 @@
 # ADR-007 — Deux poupées face à face, fraiseuse fixe
+**ARCHIVÉE : remplacée le 31-12-2026 par [ADR-008](ADR-008-fraiseuse-5-axes.md), à la demande du mainteneur.**
 Date : 2026-12-30. Statut : **direction conceptuelle choisie par le mainteneur**, architecture détaillée non validée.
 
 Le mainteneur a demandé explicitement une broche totalement fixe, la pièce mobile sur tous les axes, puis une machine à plat avec un plateau motorisé en face, permettant aussi le tournage. Il a jugé le dernier dessin « Oui pas mal plus de mouvement ». Le dessin accepté comme orientation de travail ne vaut ni validation ni ordre de fabrication.

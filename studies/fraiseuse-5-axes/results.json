@@ -1,0 +1,585 @@
+{
+  "tests": [
+    "SAT séparation",
+    "SAT contact non pénétrant",
+    "SAT pénétration",
+    "SAT symétrie rotation",
+    "A autour de X",
+    "C autour du Z local",
+    "X/Y déplacent pièce, pas outil",
+    "Z déplace outil, pas pièce",
+    "TCP inverse géométrique",
+    "cinq axes coordonnés, garde verticale 15 mm",
+    "C ne déplace pas berceau",
+    "pose de retrait libre",
+    "continuité volumique à la base",
+    "continuité inclinée",
+    "limites X et A",
+    "collision outil/montage détectée",
+    "contre-dépouille : orientation impossible à 80°",
+    "contre-dépouille : accès bord à 110°",
+    "contre-dépouille : accès profond bloqué"
+  ],
+  "coordinated": {
+    "total": 121,
+    "free": 121,
+    "clearanceZ": 15
+  },
+  "grid": {
+    "total": 9000,
+    "free": 7280,
+    "blocked": 1720,
+    "top": [
+      [
+        "broche / berceau A",
+        800
+      ],
+      [
+        "nez de broche / berceau A",
+        648
+      ],
+      [
+        "nez de broche / corps motorisation C",
+        648
+      ],
+      [
+        "fraise / berceau A",
+        648
+      ],
+      [
+        "broche / plateau C",
+        568
+      ],
+      [
+        "broche / corps motorisation C",
+        432
+      ],
+      [
+        "broche / montage pièce",
+        416
+      ],
+      [
+        "nez de broche / collet C",
+        360
+      ],
+      [
+        "nez de broche / plateau C",
+        352
+      ],
+      [
+        "broche / collet C",
+        336
+      ],
+      [
+        "broche / arbre A 1",
+        240
+      ],
+      [
+        "broche / arbre A -1",
+        240
+      ]
+    ]
+  },
+  "operations": [
+    {
+      "id": "T1",
+      "fixtureZ": 30,
+      "plateD": 70,
+      "op": "face / entrée alésage",
+      "X": 0,
+      "Y": 0,
+      "Z": -10,
+      "A": 0,
+      "C": 0,
+      "withinStroke": true,
+      "pointFree": true,
+      "approach": true,
+      "hits": "",
+      "pathHits": ""
+    },
+    {
+      "id": "T1",
+      "fixtureZ": 30,
+      "plateD": 70,
+      "op": "radial +Y",
+      "X": 0,
+      "Y": 37.5,
+      "Z": -42.5,
+      "A": 90,
+      "C": 0,
+      "withinStroke": true,
+      "pointFree": true,
+      "approach": true,
+      "hits": "",
+      "pathHits": ""
+    },
+    {
+      "id": "T1",
+      "fixtureZ": 30,
+      "plateD": 70,
+      "op": "radial -Y",
+      "X": 0,
+      "Y": -37.5,
+      "Z": -42.5,
+      "A": -90,
+      "C": 0,
+      "withinStroke": true,
+      "pointFree": true,
+      "approach": true,
+      "hits": "",
+      "pathHits": ""
+    },
+    {
+      "id": "T1",
+      "fixtureZ": 30,
+      "plateD": 70,
+      "op": "radial +X",
+      "X": -7.654042494670958e-16,
+      "Y": 37.5,
+      "Z": -42.5,
+      "A": 90,
+      "C": 90,
+      "withinStroke": true,
+      "pointFree": true,
+      "approach": true,
+      "hits": "",
+      "pathHits": ""
+    },
+    {
+      "id": "T1",
+      "fixtureZ": 30,
+      "plateD": 70,
+      "op": "radial -X",
+      "X": -2.296212748401287e-15,
+      "Y": 37.5,
+      "Z": -42.5,
+      "A": 90,
+      "C": 270,
+      "withinStroke": true,
+      "pointFree": true,
+      "approach": true,
+      "hits": "",
+      "pathHits": ""
+    },
+    {
+      "id": "T1",
+      "fixtureZ": 30,
+      "plateD": 70,
+      "op": "oblique 45°",
+      "X": 0,
+      "Y": 17.677669529663685,
+      "Z": -19.644660940672622,
+      "A": 45,
+      "C": 0,
+      "withinStroke": true,
+      "pointFree": true,
+      "approach": false,
+      "hits": "",
+      "pathHits": "fraise / brut témoin"
+    },
+    {
+      "id": "T1",
+      "fixtureZ": 30,
+      "plateD": 70,
+      "op": "angle 110°",
+      "X": 0,
+      "Y": 39.51372507104242,
+      "Z": -56.07959761488871,
+      "A": 110,
+      "C": 0,
+      "withinStroke": true,
+      "pointFree": false,
+      "approach": false,
+      "hits": "broche / berceau A; nez de broche / plateau C",
+      "pathHits": ""
+    },
+    {
+      "id": "T2",
+      "fixtureZ": 30,
+      "plateD": 70,
+      "op": "face / entrée alésage",
+      "X": 0,
+      "Y": 0,
+      "Z": 0,
+      "A": 0,
+      "C": 0,
+      "withinStroke": true,
+      "pointFree": true,
+      "approach": true,
+      "hits": "",
+      "pathHits": ""
+    },
+    {
+      "id": "T2",
+      "fixtureZ": 30,
+      "plateD": 70,
+      "op": "radial +Y",
+      "X": 0,
+      "Y": 42.5,
+      "Z": -40,
+      "A": 90,
+      "C": 0,
+      "withinStroke": true,
+      "pointFree": true,
+      "approach": true,
+      "hits": "",
+      "pathHits": ""
+    },
+    {
+      "id": "T2",
+      "fixtureZ": 30,
+      "plateD": 70,
+      "op": "radial -Y",
+      "X": 0,
+      "Y": -42.5,
+      "Z": -40,
+      "A": -90,
+      "C": 0,
+      "withinStroke": true,
+      "pointFree": true,
+      "approach": true,
+      "hits": "",
+      "pathHits": ""
+    },
+    {
+      "id": "T2",
+      "fixtureZ": 30,
+      "plateD": 70,
+      "op": "radial +X",
+      "X": -9.18485099360515e-16,
+      "Y": 42.5,
+      "Z": -40,
+      "A": 90,
+      "C": 90,
+      "withinStroke": true,
+      "pointFree": true,
+      "approach": true,
+      "hits": "",
+      "pathHits": ""
+    },
+    {
+      "id": "T2",
+      "fixtureZ": 30,
+      "plateD": 70,
+      "op": "radial -X",
+      "X": -2.7554552980815444e-15,
+      "Y": 42.5,
+      "Z": -40,
+      "A": 90,
+      "C": 270,
+      "withinStroke": true,
+      "pointFree": true,
+      "approach": true,
+      "hits": "",
+      "pathHits": ""
+    },
+    {
+      "id": "T2",
+      "fixtureZ": 30,
+      "plateD": 70,
+      "op": "oblique 45°",
+      "X": 0,
+      "Y": 19.445436482630054,
+      "Z": -14.34136008177353,
+      "A": 45,
+      "C": 0,
+      "withinStroke": true,
+      "pointFree": true,
+      "approach": false,
+      "hits": "",
+      "pathHits": "fraise / brut témoin"
+    },
+    {
+      "id": "T2",
+      "fixtureZ": 30,
+      "plateD": 70,
+      "op": "angle 110°",
+      "X": 0,
+      "Y": 45.067238533286144,
+      "Z": -55.44046677955228,
+      "A": 110,
+      "C": 0,
+      "withinStroke": true,
+      "pointFree": true,
+      "approach": false,
+      "hits": "",
+      "pathHits": "fraise / brut témoin"
+    }
+  ],
+  "comparative": [
+    {
+      "id": "T1",
+      "fixtureZ": 22,
+      "plateD": 70,
+      "total": 7,
+      "approach": 1
+    },
+    {
+      "id": "T2",
+      "fixtureZ": 22,
+      "plateD": 70,
+      "total": 7,
+      "approach": 5
+    },
+    {
+      "id": "T1",
+      "fixtureZ": 22,
+      "plateD": 90,
+      "total": 7,
+      "approach": 1
+    },
+    {
+      "id": "T2",
+      "fixtureZ": 22,
+      "plateD": 90,
+      "total": 7,
+      "approach": 5
+    },
+    {
+      "id": "T1",
+      "fixtureZ": 30,
+      "plateD": 70,
+      "total": 7,
+      "approach": 5
+    },
+    {
+      "id": "T2",
+      "fixtureZ": 30,
+      "plateD": 70,
+      "total": 7,
+      "approach": 5
+    },
+    {
+      "id": "T1",
+      "fixtureZ": 30,
+      "plateD": 90,
+      "total": 7,
+      "approach": 5
+    },
+    {
+      "id": "T2",
+      "fixtureZ": 30,
+      "plateD": 90,
+      "total": 7,
+      "approach": 5
+    }
+  ],
+  "undercut": [
+    {
+      "A": 80,
+      "r": 12,
+      "X": 0,
+      "Y": 47.15660951860723,
+      "Z": -34.499898080506995,
+      "C": 0,
+      "free": false,
+      "approach": false,
+      "hits": "surface non orientée vers outil",
+      "pathHits": ""
+    },
+    {
+      "A": 80,
+      "r": 14,
+      "X": 0,
+      "Y": 46.80931316327337,
+      "Z": -32.530282574482555,
+      "C": 0,
+      "free": false,
+      "approach": false,
+      "hits": "surface non orientée vers outil",
+      "pathHits": ""
+    },
+    {
+      "A": 80,
+      "r": 15,
+      "X": 0,
+      "Y": 46.63566498560645,
+      "Z": -31.54547482147035,
+      "C": 0,
+      "free": false,
+      "approach": false,
+      "hits": "surface non orientée vers outil",
+      "pathHits": ""
+    },
+    {
+      "A": 90,
+      "r": 12,
+      "X": 0,
+      "Y": 50,
+      "Z": -43,
+      "C": 0,
+      "free": false,
+      "approach": false,
+      "hits": "surface non orientée vers outil",
+      "pathHits": ""
+    },
+    {
+      "A": 90,
+      "r": 14,
+      "X": 0,
+      "Y": 50,
+      "Z": -41,
+      "C": 0,
+      "free": false,
+      "approach": false,
+      "hits": "surface non orientée vers outil",
+      "pathHits": ""
+    },
+    {
+      "A": 90,
+      "r": 15,
+      "X": 0,
+      "Y": 50,
+      "Z": -40,
+      "C": 0,
+      "free": false,
+      "approach": false,
+      "hits": "surface non orientée vers outil",
+      "pathHits": ""
+    },
+    {
+      "A": 95,
+      "r": 12,
+      "X": 0,
+      "Y": 50.85560381755918,
+      "Z": -47.40345076028197,
+      "C": 0,
+      "free": true,
+      "approach": false,
+      "hits": "",
+      "pathHits": "fraise / brut collerette"
+    },
+    {
+      "A": 95,
+      "r": 14,
+      "X": 0,
+      "Y": 51.029915303054494,
+      "Z": -45.41106136409849,
+      "C": 0,
+      "free": true,
+      "approach": false,
+      "hits": "",
+      "pathHits": "fraise / brut collerette"
+    },
+    {
+      "A": 95,
+      "r": 15,
+      "X": 0,
+      "Y": 51.117071045802156,
+      "Z": -44.41486666600673,
+      "C": 0,
+      "free": true,
+      "approach": true,
+      "hits": "",
+      "pathHits": ""
+    },
+    {
+      "A": 100,
+      "r": 12,
+      "X": 0,
+      "Y": 51.32416578261356,
+      "Z": -51.86471584720002,
+      "C": 0,
+      "free": true,
+      "approach": false,
+      "hits": "",
+      "pathHits": "fraise / brut collerette"
+    },
+    {
+      "A": 100,
+      "r": 14,
+      "X": 0,
+      "Y": 51.67146213794742,
+      "Z": -49.895100341175606,
+      "C": 0,
+      "free": true,
+      "approach": true,
+      "hits": "",
+      "pathHits": ""
+    },
+    {
+      "A": 100,
+      "r": 15,
+      "X": 0,
+      "Y": 51.845110315614356,
+      "Z": -48.9102925881634,
+      "C": 0,
+      "free": true,
+      "approach": true,
+      "hits": "",
+      "pathHits": ""
+    },
+    {
+      "A": 105,
+      "r": 12,
+      "X": 0,
+      "Y": 51.402119855683665,
+      "Z": -56.349842339657215,
+      "C": 0,
+      "free": true,
+      "approach": false,
+      "hits": "",
+      "pathHits": "fraise / brut collerette"
+    },
+    {
+      "A": 105,
+      "r": 14,
+      "X": 0,
+      "Y": 51.919757945888705,
+      "Z": -54.41799068707908,
+      "C": 0,
+      "free": true,
+      "approach": true,
+      "hits": "",
+      "pathHits": ""
+    },
+    {
+      "A": 105,
+      "r": 15,
+      "X": 0,
+      "Y": 52.178576990991225,
+      "Z": -53.45206486079002,
+      "C": 0,
+      "free": true,
+      "approach": true,
+      "hits": "",
+      "pathHits": ""
+    },
+    {
+      "A": 110,
+      "r": 12,
+      "X": 0,
+      "Y": 51.08887275920345,
+      "Z": -60.824695716852546,
+      "C": 0,
+      "free": true,
+      "approach": false,
+      "hits": "",
+      "pathHits": "fraise / brut collerette"
+    },
+    {
+      "A": 110,
+      "r": 14,
+      "X": 0,
+      "Y": 51.772913045854786,
+      "Z": -58.945310475280706,
+      "C": 0,
+      "free": true,
+      "approach": true,
+      "hits": "",
+      "pathHits": ""
+    },
+    {
+      "A": 110,
+      "r": 15,
+      "X": 0,
+      "Y": 52.114933189180455,
+      "Z": -58.0056178544948,
+      "C": 0,
+      "free": true,
+      "approach": true,
+      "hits": "",
+      "pathHits": ""
+    }
+  ]
+}

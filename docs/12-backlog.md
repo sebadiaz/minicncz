@@ -1,5 +1,10 @@
 # Backlog priorisé
 
+## Direction actuelle (31-12-2026)
+[ADR-008](../decisions/ADR-008-fraiseuse-5-axes.md) et [fraiseuse XYZAC](../studies/fraiseuse-5-axes/README.md) remplacent le cap face à face six axes. Priorité P0 : détailler le module table inclinable A + rotatif C (paliers, bridage, rigidité, jeu), puis axes XYZ et portique fixe. Produire tests courts par module, CAO paramétrique et réexaminer les accès sur T1/T2 et collerette témoin. 3+2 indexé avant interpolation simultanée réelle. Aucune commande, impression risquée, rotation ni coupe à ce stade.
+
+**Les sections ci-dessous sont historiques ; elles ne définissent plus l'architecture. Les bancs de mesure peuvent être réutilisés si compatibles.**
+
 ## Nouvelle direction d'étude de la machine complète (30-12-2026)
 [ADR-007](../decisions/ADR-007-face-a-face.md) et [variante face-à-face](../studies/face-a-face/README.md) : commencer par la cinématique et le domaine accessible du porte-pièce à six axes, avec broche de fraisage horizontale fixe. Les anciens lots de la machine simple restent des références de modules et de maquettes réutilisables, pas la CAO de référence de la nouvelle machine. Ne pas commander avant validation. Les contrôles et les garde-fous restent applicables.
 

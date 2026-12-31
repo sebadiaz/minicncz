@@ -1,5 +1,7 @@
 # Face à face V2 — maquette volumique et étude d'accès
 
+**Étude historique : direction rejetée le 31-12-2026. Reprendre [la fraiseuse conventionnelle XYZAC](../../fraiseuse-5-axes/README.md).**
+
 **Avant-projet non constructible. Ne pas imprimer, commander, motoriser ni usiner sur cette base.** Le dessin précédent reste conservé et le brouillon Claude 88a111f n'est pas écrasé.
 
 ## Pourquoi reprendre la disposition
