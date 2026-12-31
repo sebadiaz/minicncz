@@ -1,5 +1,8 @@
 # Backlog priorisé
 
+## Coulant Z : deux défauts de géométrie dans la référence (31-12-2026)
+[Module](../studies/fraiseuse-5-axes/modules/coulant-z/README.md) : broche dans le chariot X au-dessus de 430 mm et dans le coulant. P0, décision du mainteneur : reculer le portique de 80 mm (essayé, tests conservés) et l'intégrer à la référence. Puis retenue Z, portique, revue.
+
 ## Berceau A/C : calculé, FAIL (31-12-2026)
 [Module](../studies/fraiseuse-5-axes/modules/berceau-ac/README.md) : flèche B2/B7 non tenue avec les raideurs supposées. À faire : (1) fiches du palier C, du frein et de la réduction A (100 N·m nominaux) ; (2) équilibrage du pendule de 31 N·m ; (3) prise du cube par dessous ; (4) éléments finis et traverse réelle avec alésage ; (5) mode 5 axes continu.
 

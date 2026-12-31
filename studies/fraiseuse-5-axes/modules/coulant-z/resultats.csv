@@ -1,0 +1,37 @@
+section,demi_ecart_patins_mm,raideur,porte_a_faux_mm,patins_um,flexion_um,total_50N_um,harnais_seul_sans_controle_interne
+plein 102 x 46 (concept),30,souple,400,51.6,21.2,72.8,PASS
+plein 102 x 46 (concept),30,nominal,400,25.8,21.2,47.0,PASS
+plein 102 x 46 (concept),30,raide,400,12.9,21.2,34.1,PASS
+plein 102 x 46 (concept),50,souple,380,18.7,19.9,38.7,PASS
+plein 102 x 46 (concept),50,nominal,380,9.4,19.9,29.3,PASS
+plein 102 x 46 (concept),50,raide,380,4.7,19.9,24.6,PASS
+plein 102 x 46 (concept),75,souple,355,8.5,18.3,26.8,PASS
+plein 102 x 46 (concept),75,nominal,355,4.2,18.3,22.5,PASS
+plein 102 x 46 (concept),75,raide,355,2.1,18.3,20.4,PASS
+plein 102 x 46 (concept),100,souple,330,4.9,16.6,21.5,PASS
+plein 102 x 46 (concept),100,nominal,330,2.4,16.6,19.0,PASS
+plein 102 x 46 (concept),100,raide,330,1.2,16.6,17.8,PASS
+tube 102 x 46 x 5,30,souple,400,51.6,37.3,88.9,PASS
+tube 102 x 46 x 5,30,nominal,400,25.8,37.3,63.1,PASS
+tube 102 x 46 x 5,30,raide,400,12.9,37.3,50.2,PASS
+tube 102 x 46 x 5,50,souple,380,18.7,35.1,53.9,PASS
+tube 102 x 46 x 5,50,nominal,380,9.4,35.1,44.5,PASS
+tube 102 x 46 x 5,50,raide,380,4.7,35.1,39.8,PASS
+tube 102 x 46 x 5,75,souple,355,8.5,32.3,40.7,PASS
+tube 102 x 46 x 5,75,nominal,355,4.2,32.3,36.5,PASS
+tube 102 x 46 x 5,75,raide,355,2.1,32.3,34.4,PASS
+tube 102 x 46 x 5,100,souple,330,4.9,29.3,34.1,PASS
+tube 102 x 46 x 5,100,nominal,330,2.4,29.3,31.7,PASS
+tube 102 x 46 x 5,100,raide,330,1.2,29.3,30.5,PASS
+tube 102 x 60 x 6,30,souple,400,51.6,17.4,69.0,PASS
+tube 102 x 60 x 6,30,nominal,400,25.8,17.4,43.2,PASS
+tube 102 x 60 x 6,30,raide,400,12.9,17.4,30.3,PASS
+tube 102 x 60 x 6,50,souple,380,18.7,16.4,35.1,PASS
+tube 102 x 60 x 6,50,nominal,380,9.4,16.4,25.8,PASS
+tube 102 x 60 x 6,50,raide,380,4.7,16.4,21.1,PASS
+tube 102 x 60 x 6,75,souple,355,8.5,15.1,23.5,PASS
+tube 102 x 60 x 6,75,nominal,355,4.2,15.1,19.3,PASS
+tube 102 x 60 x 6,75,raide,355,2.1,15.1,17.2,PASS
+tube 102 x 60 x 6,100,souple,330,4.9,13.7,18.5,PASS
+tube 102 x 60 x 6,100,nominal,330,2.4,13.7,16.1,PASS
+tube 102 x 60 x 6,100,raide,330,1.2,13.7,14.9,PASS
