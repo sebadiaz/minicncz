@@ -19,11 +19,17 @@ for nom, reste in (("sans equilibrage", 1.0), ("equilibre a 80 %", .2)):
 res["A reduction retenue"] = dict(etages="15/90 puis 15/90 dents, HTD 5M : 36", nominal_Nm=round(MOTEUR_A*36*ETA))
 r = res["A equilibre a 80 %"]["nominal_requis_Nm"]
 res["A reduction retenue"]["B3"] = "PASS (hypotheses)" if res["A reduction retenue"]["nominal_Nm"] >= r else "FAIL"
-# equilibrage : cable du maneton (rayon rm, vers le haut a A = 0) a une poulie a la distance d sous l'axe, ressort a longueur libre nulle equivalente
-rm, d = .08, .20
-k = pendule/(rm*d)
-L = [math.sqrt(rm*rm+d*d+2*rm*d*math.cos(math.radians(a))) for a in (0, 110)]
-res["ressort"] = dict(maneton_mm=80, distance_poulie_mm=200, raideur_N_par_mm=round(k/1000, 2), tension_A0_N=round(k*L[0]), tension_A110_N=round(k*L[1]), course_mm=round(1000*(L[0]-L[1])))
+# equilibrage : verin a gaz a traction (force supposee constante) du maneton (rayon rm, vers le haut a A = 0) a une patte du banc, d sous l'axe
+rm, d = .08, .25
+longueur = lambda A: math.sqrt(rm*rm+d*d+2*rm*d*math.cos(math.radians(A)))
+bras = lambda A: rm*d*math.sin(math.radians(A))/longueur(A)          # couple par newton
+angles = range(-110, 111, 1)
+F = min(range(300, 701, 5), key=lambda f: max(abs(f*bras(a)-pendule*math.sin(math.radians(a))) for a in angles))
+ecart = max(abs(F*bras(a)-pendule*math.sin(math.radians(a))) for a in angles)
+res["equilibrage"] = dict(type="verin a gaz a traction", force_N=F, maneton_mm=80, ancrage_sous_axe_mm=250, longueur_A0_mm=round(1000*longueur(0)),
+                          longueur_A110_mm=round(1000*longueur(110)), course_mm=round(1000*(longueur(0)-longueur(110))),
+                          couple_residuel_max_Nm=round(ecart, 1), part_compensee_pct=round(100*(1-ecart/pendule)),
+                          hypothese="force constante, sans frottement ; un verin reel a une force croissante et une tolerance")
 res["C"] = dict(reduction="24/120 dents = 5", moteur_Nm=round(MOTEUR_C*5*ETA, 1), acceleration_Nm=1.8, coupe_Nm=14.1,
                 verdict="positionnement seulement ; la coupe est tenue par la bride (mode indexe)")
 # retenue Z : masse mobile et couple au frein de vis

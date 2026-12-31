@@ -20,13 +20,13 @@ const ADMIS=[                                                          // [motif
  [/^support moteur X/,/^traverse portique|^moteur X|^vis X/,'moteur X'],[/^moteur X/,/^vis X/,'moteur X'],[/^moteur Y/,/^vis Y/,'moteur Y'],
   [/^rail Y/,/^semelle Y/,'rail pose'],
  [/^arbre relais/,/^support arbre relais|^poulie relais/,'arbre relais'],[/^support arbre relais/,/^banc/,'pose'],[/^moteur A/,/^platine moteur A|^flasque moteur A|^pignon moteur A/,'moteur A'],
- [/^platine moteur A/,/^flasque moteur A|^colonne moteur A/,'support A'],[/^flasque moteur A/,/^colonne moteur A/,'support A'],[/^colonne moteur A/,/^banc/,'pose'],
+ [/^platine moteur A/,/^colonne moteur A|^pignon moteur A/,'support A'],[/^colonne moteur A/,/^banc/,'pose'],
  [/^courroie A2/,/^poulie A|^poulie relais petite/,'courroie'],[/^courroie A1/,/^poulie relais grande|^pignon moteur A/,'courroie'],
- [/^manivelle/,/^arbre A|^maneton/,'manivelle'],[/^maneton/,/^cable maneton/,'cable accroche'],[/^cable/,/^poulie equilibrage|^ressort|^cable/,'cable'],
- [/^axe poulie/,/^poulie equilibrage|^mat poulie/,'poulie'],[/^mat poulie/,/^banc/,'pose'],[/^ancrage ressort/,/^banc|^ressort/,'pose'],
+ [/^manivelle/,/^arbre A|^maneton/,'manivelle'],[/^maneton/,/^verin tige/,'verin accroche'],[/^verin corps/,/^verin tige|^patte verin/,'verin'],[/^patte verin/,/^banc/,'pose'],
  [/^arbre C/,/^plateau C|^palier C|^traverse berceau|^corps motorisation C|^poulie C/,'axe C dans le palier et son logement'],
  [/^poulie C|^pignon C|^courroie C/,/^traverse berceau|^corps motorisation C|^palier C|^courroie C|^poulie C|^pignon C/,'transmission C logee (A DESSINER)'],
  [/^moteur C/,/^pignon C|^courroie C/,'moteur C'],[/^frein Z/,/^moteur Z|^vis Z|^support haut/,'frein sur la vis']];
+const nom=id=>id.replace(/( [+-]?\d+)+$/,'');          // seuls les exemplaires d'une meme piece sont ignores entre eux
 const admis=(a,b)=>ADMIS.some(([x,y])=>(x.test(a)&&y.test(b))||(x.test(b)&&y.test(a)));
 const poses=[M.home];
 for(const X of [-200,0,200])for(const Y of [-200,0,200])poses.push({X,Y,Z:150,A:0,C:0});
@@ -35,7 +35,7 @@ for(const A of [-110,-90,-45,45,90,110])for(const C of [0,45,90,180])poses.push(
 const vus={};
 for(const q of poses){const {m}=M.pose(q);
  for(let i=0;i<m.length;i++)for(let j=i+1;j<m.length;j++){const a=m[i],b=m[j];
-  if(admis(a.id,b.id)||(a.g===b.g&&a.id.slice(0,6)===b.id.slice(0,6)))continue;
+  if(admis(a.id,b.id)||(a.g===b.g&&nom(a.id)===nom(b.id)))continue;
   if(M.overlap(a,b,-0.5)){const k=[a.id,b.id].sort().join(' / ');vus[k]=vus[k]||q;}}}
 // patins sur leurs rails, aux deux bouts de course
 const hors=[];

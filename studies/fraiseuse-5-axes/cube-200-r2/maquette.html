@@ -47,19 +47,13 @@ function pose(q,p=P){
  box('support etrier -1','F',[-276,0,97],[28,40,194],dark);
  for(const t of [-1,1]){box('patte etrier -1 '+t,'F',[-276+t*9,0,200],[10,30,12],dark);
   box('plaquette -1 '+t,'F',[-276+t*9,0,p.pivotZ-62],[10,30,24],'#b54545');}
- // Equilibrage du pendule : maneton vers le haut a A = 0, cable vers une poulie 200 mm sous l'axe, ressort couche sur le banc.
+ // Equilibrage du pendule : verin a gaz a traction, du maneton (en haut a A = 0) a une patte du banc.
  box('manivelle equilibrage','A',[-288,0,40],[10,30,110],steel);
- cyl('maneton equilibrage','A',[-297,0,80],14,8,steel,ry(90));
- box('mat poulie equilibrage','F',[-297,28,36],[10,10,72],dark);
- box('axe poulie equilibrage','F',[-297,16,66],[8,34,8],steel);
- cyl('poulie equilibrage','F',[-297,0,66],28,8,steel,ry(90));
- box('cable vertical','F',[-297,-14,45],[4,3,44],'#222222');
- box('ressort equilibrage','F',[-295,-181,20],[18,314,20],'#7a8a3a');
- box('cable horizontal','F',[-297,-18,23],[4,12,4],'#222222');
- box('ancrage ressort','F',[-297,-343,20],[24,14,40],dark);
- {const pin=add([0,0,p.pivotZ],apply(a,[-297,0,80])),dst=[-297,0,p.pivotZ-200],d=sub(pin,dst),L=Math.hypot(...d),u=mul(d,1/L);
-  const deb=14.2,fin=L-7.2,ang=Math.atan2(-u[1],u[2])*180/Math.PI;    // cable poulie -> maneton, dans le plan yz
-  box('cable maneton','F',add(dst,mul(u,(deb+fin)/2)),[4,3,fin-deb],'#222222',rx(ang));}
+ cyl('maneton equilibrage','A',[-299,0,80],14,12,steel,ry(90));
+ box('patte verin','F',[-300,0,15],[12,30,30],dark);
+ {const pin=add([0,0,p.pivotZ],apply(a,[-300,0,80])),pied=[-300,0,30],d=sub(pin,pied),L=Math.hypot(...d),u=mul(d,1/L),ang=Math.atan2(-u[1],u[2])*180/Math.PI;
+  box('verin corps','F',add(pied,mul(u,85)),[14,14,170],'#7a8a3a',rx(ang));
+  box('verin tige','F',add(pied,mul(u,(160+L)/2)),[7,7,L-160],steel,rx(ang));}
  // Reduction A en deux etages de courroie, 15/90 x 15/90.
  const J=[150,110],MOT=[300,110];                                      // (y, z) arbre relais et moteur
  cyl('poulie A','A',[301,0,0],146,20,'#c98',ry(90));
@@ -69,9 +63,8 @@ function pose(q,p=P){
  cyl('arbre relais','F',[275,J[0],J[1]],12,72,steel,ry(90));
  box('support arbre relais','F',[252,J[0],65],[30,50,130],dark);
  box('moteur A','F',[238,MOT[0],MOT[1]],[76,57,57],rubber);
- box('platine moteur A','F',[277,MOT[0]+42,MOT[1]],[2,40,70],dark);
+ box('platine moteur A','F',[277,MOT[0]+17,MOT[1]],[2,94,70],dark);       // toute la face, 4 vis
  box('colonne moteur A','F',[270,MOT[0]+55,73],[16,18,146],dark);
- box('flasque moteur A','F',[277,MOT[0]+25,MOT[1]+31],[2,40,8],dark);
  const brin=(nom,x,c1,r1,c2,r2,larg)=>{for(const k of [-1,1]){       // tangentes exterieures dans le plan yz (monde)
    const dy=c2[0]-c1[0],dz=c2[1]-c1[1],base=Math.atan2(dz,dy),t=base+k*Math.acos((r1-r2)/Math.hypot(dy,dz));
    const p1=[c1[0]+(r1+2.6)*Math.cos(t),c1[1]+(r1+2.6)*Math.sin(t)],p2=[c2[0]+(r2+2.6)*Math.cos(t),c2[1]+(r2+2.6)*Math.sin(t)];
@@ -80,15 +73,15 @@ function pose(q,p=P){
  brin('courroie A2',301,[0,p.pivotZ],73,J,13,15);
  brin('courroie A1',284,J,73,MOT,13,9);
  // Entrainement C : moteur plat decale dans la traverse, courroie sous le palier. Solides de revolution classes en groupe A.
- cyl('arbre C','A',[0,0,-187],60,26,steel);
- cyl('poulie C','A',[0,0,-194],120,10,'#c98');
- box('moteur C','A',[100,100,-219],[57,57,40],rubber);
- cyl('pignon C','A',[100,100,-194],24,10,'#c98');
- for(const k of [-1,1]){const n=[-Math.SQRT1_2*k,Math.SQRT1_2*k],p1=[n[0]*62.6,n[1]*62.6],p2=[100+n[0]*14.6,100+n[1]*14.6],v=[p2[0]-p1[0],p2[1]-p1[1]];
+ cyl('arbre C','A',[0,0,-182.5],60,35,steel);                        // jusqu'au plateau
+ cyl('poulie C','A',[0,0,-194],110,10,'#c98');                        // HTD 3M 115 dents
+ box('moteur C','A',[80,80,-219],[57,57,40],rubber);
+ cyl('pignon C','A',[80,80,-194],22,10,'#c98');                      // 23 dents
+ for(const k of [-1,1]){const n=[-Math.SQRT1_2*k,Math.SQRT1_2*k],p1=[n[0]*57.6,n[1]*57.6],p2=[80+n[0]*13.6,80+n[1]*13.6],v=[p2[0]-p1[0],p2[1]-p1[1]];
   box('courroie C '+k,'A',[(p1[0]+p2[0])/2,(p1[1]+p2[1])/2,-194],[Math.hypot(...v),3,8],'#222222',rz(Math.atan2(v[1],v[0])*180/Math.PI));}
  box('patte bride C','A',[0,131.5,-181],[50,43,12],steel);
  box('bride plateau C','A',[0,158,-160],[50,30,34],'#b54545');
- box('traverse berceau A','A',[0,0,-201],[398,240,60],aCol);
+ box('traverse berceau A','A',[0,0,-206],[398,240,70],aCol);
  cyl('corps motorisation C','A',[0,0,-210],180,46,cCol);
  cyl('palier C','A',[0,0,-173],180,28,steel);
  cyl('plateau C','C',[0,0,-155],p.tableD,20,cCol);
@@ -121,10 +114,10 @@ function pose(q,p=P){
  box('noix Z fixe','X',[0,-33,650],[32,28,38],steel);
  box('coulant Z','Z',[0,-60,284],[102,46,458],blue);
  for(let s of [-1,1])box('rail Z sur coulant '+s,'Z',[s*46,-35,287.5],[18,14,465],rail);
- cyl('vis Z sur coulant','Z',[0,-36,287.5],14,465,steel);
+ cyl('vis Z sur coulant','Z',[0,-36,302],14,494,steel);
  box('support haut Z','Z',[0,-45,522],[92,62,18],steel);
- box('moteur Z sur coulant','Z',[0,-33,552],[46,46,44],rubber);
- box('frein Z','Z',[0,-33,592],[57,57,36],'#b54545');          // a manque de courant, sur la vis
+ box('moteur Z sur coulant','Z',[0,-33,589],[46,46,44],rubber);
+ box('frein Z','Z',[0,-33,549],[57,57,36],'#b54545');          // a manque de courant, sur la vis, sous le moteur
  box('collier broche bas','Z',[0,-40-D,70],[86,52,24],dark);
  box('collier broche haut','Z',[0,-40-D,128],[86,52,24],dark);
  cyl('broche','Z',[0,-40-D,98],62,120,steel);
@@ -146,7 +139,7 @@ function collision(q,p=P,allowContact=false){
  const {m}=pose(q,p),hits=[];const group=(...g)=>m.filter(o=>g.includes(o.g));const fixed=group('F'),a=group('A'),c=group('C'),tool=group('Y','X','Z');
  function pair(a,b){if(overlap(a,b))hits.push(a.id+' / '+b.id)}
  for(const o of group('A','C')) for(const f of fixed){
-  if(o.id.startsWith('arbre A')&&(f.id.startsWith('palier A')||f.id.startsWith('roulement A')||f.id==='flasque A'))continue;if(o.id==='poulie A'&&f.id.startsWith('courroie A2'))continue;if(o.id==='maneton equilibrage'&&f.id==='cable maneton')continue;pair(o,f);   // courroie sur sa poulie, cable accroche au maneton
+  if(o.id.startsWith('arbre A')&&(f.id.startsWith('palier A')||f.id.startsWith('roulement A')||f.id==='flasque A'))continue;if(o.id==='poulie A'&&f.id.startsWith('courroie A2'))continue;if(o.id==='maneton equilibrage'&&f.id==='verin tige')continue;pair(o,f);   // courroie sur sa poulie, verin accroche au maneton
  }
  for(const o of c.filter(o=>o.id!=='plateau C'))for(const b of a)pair(o,b);
  for(const o of tool)for(const b of group('A','C')){
@@ -161,7 +154,7 @@ function collision(q,p=P,allowContact=false){
  // Z ram vs gantry beam itself; moving rails/patins/nut engage purposely and excluded on X group.
  for(const o of group('Z'))for(const b of group('Y').filter(o=>['traverse portique','plaque rails X'].includes(o.id)))pair(o,b);
   // Tete mobile contre chariot X et portique (absent de la revision 1). Guidages Z et noix : contacts voulus.
- const tete=group('Z').filter(o=>/^(broche|nez|fraise|collier|equerre|moteur Z|support haut)/.test(o.id));
+ const tete=group('Z').filter(o=>/^(broche|nez|fraise|collier|equerre|moteur Z|frein Z|support haut)/.test(o.id));
  for(const o of tete)for(const b of group('X','Y'))pair(o,b);
  // Broche contre coulant : interpenetration interdite.
  pair(m.find(o=>o.id==='broche'),m.find(o=>o.id==='coulant Z'));

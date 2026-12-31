@@ -13,13 +13,17 @@
   "nominal_Nm": 58,
   "B3": "PASS (hypotheses)"
  },
- "ressort": {
+ "equilibrage": {
+  "type": "verin a gaz a traction",
+  "force_N": 420,
   "maneton_mm": 80,
-  "distance_poulie_mm": 200,
-  "raideur_N_par_mm": 2.01,
-  "tension_A0_N": 563,
-  "tension_A110_N": 379,
-  "course_mm": 92
+  "ancrage_sous_axe_mm": 250,
+  "longueur_A0_mm": 330,
+  "longueur_A110_mm": 235,
+  "course_mm": 95,
+  "couple_residuel_max_Nm": 3.7,
+  "part_compensee_pct": 88,
+  "hypothese": "force constante, sans frottement ; un verin reel a une force croissante et une tolerance"
  },
  "C": {
   "reduction": "24/120 dents = 5",
