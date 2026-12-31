@@ -1,5 +1,8 @@
 # Backlog priorisé
 
+## Cas dimensionnant clarifié : cube réel 200 (31-12-2026)
+[ADR-009](../decisions/ADR-009-cube-200.md) : le cube de 200 × 200 × 200 mm doit tourner et atteindre les extrémités. Le [modèle candidat à portique XYZ et berceau AC fixe](../studies/fraiseuse-5-axes/cube-200/README.md) passe les contrôles géométriques échantillonnés de rotation et d'accès aux cinq faces. Priorité P0 : masse réelle du brut, A/C et serrage, rigidité du coulant Z et du portique en extension, composants et protection, sans perdre les accès géométriques. Les autres variantes restent comparatives ; pas de fabrication/commande/usinage avant revue et mesures.
+
 ## Direction actuelle (31-12-2026)
 [ADR-008](../decisions/ADR-008-fraiseuse-5-axes.md) et [fraiseuse XYZAC](../studies/fraiseuse-5-axes/README.md) remplacent le cap face à face six axes. Priorité P0 : détailler le module table inclinable A + rotatif C (paliers, bridage, rigidité, jeu), puis axes XYZ et portique fixe. Produire tests courts par module, CAO paramétrique et réexaminer les accès sur T1/T2 et collerette témoin. 3+2 indexé avant interpolation simultanée réelle. Aucune commande, impression risquée, rotation ni coupe à ce stade.
 

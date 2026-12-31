@@ -82,3 +82,4 @@ Ajouter une entrée par nouveau fichier ; les détails restent dans le fichier d
 | **Nouvelle direction : deux poupées face à face, fraiseuse horizontale fixe (avant-projet)** | [ADR-007](../decisions/ADR-007-face-a-face.md), [studies/face-a-face](../studies/face-a-face/README.md) |
 | Poupées face à face V2 : maquette paramétrique, accès et déport | [étude V2](../studies/face-a-face/v2/README.md) |
 | **Direction actuelle : fraiseuse CNC 5 axes XYZAC** | [ADR-008](../decisions/ADR-008-fraiseuse-5-axes.md), [étude](../studies/fraiseuse-5-axes/README.md) |
+| **Cas dimensionnant : cube réel 200 mm** | [ADR-009](../decisions/ADR-009-cube-200.md), [étude](../studies/fraiseuse-5-axes/cube-200/README.md) |

@@ -7,6 +7,10 @@
 
 [Maquette interactive autonome](maquette.html) · [OpenSCAD paramétrique](maquette.scad) · [résultats](results.json) · [source du modèle](model.js). Le lecteur hébergé privé a été mis à jour avec cette même maquette.
 
+## Cas dimensionnant actuel (31-12-2026)
+
+**[Cube réel 200 : portique XYZ, berceau AC fixe](cube-200/README.md)**. La correction répond au constat du mainteneur : les variantes ci-dessous limitaient la rotation ou les extrémités usinables du cube. La géométrie candidate est désormais testée sur les cinq faces, rotation et coins. Les choix mécaniques restent ouverts.
+
 ## Variantes d'encombrement à comparer (31-12-2026)
 
 - [Courses XYZ 200 mm, plateau Ø70](variante-200/README.md) : 700 × 520 × 560 mm ; petit brut initial conservé.
