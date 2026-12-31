@@ -15,7 +15,7 @@ const {chromium}=require('playwright'),path=require('node:path'),assert=require(
  await pg.evaluate(()=>window.__maq.set({},{coupeOn:false,eclate:'100'}));await shot('eclate');
  await pg.evaluate(()=>window.__maq.set({},{eclate:'0',carters:false,balaye:true,zones:true}));await shot('zones');
  await pg.click('#dCoupe summary');await pg.waitForTimeout(100);if(dir)await (await pg.$('#coupe')).screenshot({path:path.join(dir,'coupe2.png')});
- await pg.mouse.click(520,330);assert.ok((await pg.textContent('#piece')).length>20);
+ await pg.evaluate(()=>window.scrollTo(0,0));await pg.mouse.click(515,420);assert.match(await pg.textContent('#piece'),/brut témoin/);
  await pg.selectOption('#brut','220');assert.ok((await statut()).length>0);
  await pg.setViewportSize({width:390,height:800});await pg.click('#reset');await shot('mobile');
  assert.deepEqual(err,[]);console.log('PASS : commandes, démos, coupe, éclaté, zones, sélection, mobile ; aucune erreur JavaScript.');await b.close();})();
