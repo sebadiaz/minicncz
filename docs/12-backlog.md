@@ -1,6 +1,10 @@
 # Backlog priorisé
 
-## Cube 200 r3 : ouvert
+## Cube 200 r4 : ouvert
+
+[Défauts](../studies/fraiseuse-5-axes/cube-200-r4/BUGS.md), dans l’ordre : mesurer un réducteur (essai 1, demande un accord d’achat) ; obtenir les plans du HHT ; seconde retenue Z ; câbles et sécurité ; références vis, rails, broche.
+
+## Cube 200 r3 (remplacée)
 
 [Défauts](../studies/fraiseuse-5-axes/cube-200-r3/BUGS.md), dans l’ordre : raideur en basculement du RB 8016 (fiche) ; transmission 5 axes (réducteurs à comparer sur fiches, couple C) et codeurs de sortie ; frein A fail-safe et vérin réel ; vis, rails et capteurs X, Y, Z ; revue des corrections post-revue ; calcul par éléments finis de la traverse.
 
