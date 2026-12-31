@@ -1,0 +1,404 @@
+{
+ "note": "flexion = pire configuration XYZAC réellement atteignable (accessible.json) ; total = flexion + somme quadratique du reste",
+ "termes": {
+  "r4_dessine_continu": {
+   "vis X, Y, Z : jeu (C7 non préchargées)": 35,
+   "vis : pas C7 sur 200 mm": 35,
+   "équerrage et alignement": 30,
+   "dilatation (2 K)": 18,
+   "faux-rond broche et fraise": 10,
+   "roulements": 5,
+   "pesanteur (variation avec A)": 67.5,
+   "mouvement perdu A": 50.32366009916983,
+   "mouvement perdu C": 41.015237421866736,
+   "erreur de transmission A": 25.161830049584914,
+   "erreur de transmission C": 20.507618710933368
+  },
+  "r4_dessine_indexe": {
+   "vis X, Y, Z : jeu (C7 non préchargées)": 35,
+   "vis : pas C7 sur 200 mm": 35,
+   "équerrage et alignement": 30,
+   "dilatation (2 K)": 18,
+   "faux-rond broche et fraise": 10,
+   "roulements": 5,
+   "pesanteur (variation avec A)": 67.5,
+   "mouvement perdu A": 12.580915024792457,
+   "mouvement perdu C": 10.253809355466684,
+   "erreur de transmission A": 25.161830049584914,
+   "erreur de transmission C": 20.507618710933368
+  },
+  "r4_ameliore_indexe": {
+   "vis préchargées": 5,
+   "pas de vis compensé": 8,
+   "équerrage mesuré et compensé": 10,
+   "dilatation (1 K)": 9,
+   "faux-rond broche et fraise": 8,
+   "roulements": 5,
+   "pesanteur (variation avec A)": 20.25,
+   "mouvement perdu A": 12.580915024792457,
+   "mouvement perdu C": 10.253809355466684,
+   "erreur de transmission A": 6.03883921190038,
+   "erreur de transmission C": 4.921828490624009
+  }
+ },
+ "scenarios": [
+  {
+   "revision": "r3",
+   "cas": "dessine",
+   "mode": "indexe",
+   "effort_N": 10,
+   "flexion_um": 32,
+   "reste_um_rss": 219,
+   "total_um": 251,
+   "total_si_pires_positions_combinees_um": 260
+  },
+  {
+   "revision": "r3",
+   "cas": "dessine",
+   "mode": "indexe",
+   "effort_N": 20,
+   "flexion_um": 64,
+   "reste_um_rss": 219,
+   "total_um": 283,
+   "total_si_pires_positions_combinees_um": 302
+  },
+  {
+   "revision": "r3",
+   "cas": "dessine",
+   "mode": "indexe",
+   "effort_N": 50,
+   "flexion_um": 160,
+   "reste_um_rss": 219,
+   "total_um": 379,
+   "total_si_pires_positions_combinees_um": 426
+  },
+  {
+   "revision": "r3",
+   "cas": "dessine",
+   "mode": "indexe",
+   "effort_N": 100,
+   "flexion_um": 321,
+   "reste_um_rss": 219,
+   "total_um": 540,
+   "total_si_pires_positions_combinees_um": 632
+  },
+  {
+   "revision": "r3",
+   "cas": "dessine",
+   "mode": "continu",
+   "effort_N": 10,
+   "flexion_um": 61,
+   "reste_um_rss": 361,
+   "total_um": 422,
+   "total_si_pires_positions_combinees_um": 431
+  },
+  {
+   "revision": "r3",
+   "cas": "dessine",
+   "mode": "continu",
+   "effort_N": 20,
+   "flexion_um": 123,
+   "reste_um_rss": 361,
+   "total_um": 483,
+   "total_si_pires_positions_combinees_um": 502
+  },
+  {
+   "revision": "r3",
+   "cas": "dessine",
+   "mode": "continu",
+   "effort_N": 50,
+   "flexion_um": 307,
+   "reste_um_rss": 361,
+   "total_um": 667,
+   "total_si_pires_positions_combinees_um": 714
+  },
+  {
+   "revision": "r3",
+   "cas": "dessine",
+   "mode": "continu",
+   "effort_N": 100,
+   "flexion_um": 613,
+   "reste_um_rss": 361,
+   "total_um": 974,
+   "total_si_pires_positions_combinees_um": 1068
+  },
+  {
+   "revision": "r3",
+   "cas": "ameliore",
+   "mode": "indexe",
+   "effort_N": 10,
+   "flexion_um": 32,
+   "reste_um_rss": 96,
+   "total_um": 128,
+   "total_si_pires_positions_combinees_um": 137
+  },
+  {
+   "revision": "r3",
+   "cas": "ameliore",
+   "mode": "indexe",
+   "effort_N": 20,
+   "flexion_um": 64,
+   "reste_um_rss": 96,
+   "total_um": 160,
+   "total_si_pires_positions_combinees_um": 179
+  },
+  {
+   "revision": "r3",
+   "cas": "ameliore",
+   "mode": "indexe",
+   "effort_N": 50,
+   "flexion_um": 160,
+   "reste_um_rss": 96,
+   "total_um": 256,
+   "total_si_pires_positions_combinees_um": 303
+  },
+  {
+   "revision": "r3",
+   "cas": "ameliore",
+   "mode": "indexe",
+   "effort_N": 100,
+   "flexion_um": 321,
+   "reste_um_rss": 96,
+   "total_um": 417,
+   "total_si_pires_positions_combinees_um": 509
+  },
+  {
+   "revision": "r3",
+   "cas": "ameliore",
+   "mode": "continu",
+   "effort_N": 10,
+   "flexion_um": 61,
+   "reste_um_rss": 302,
+   "total_um": 363,
+   "total_si_pires_positions_combinees_um": 373
+  },
+  {
+   "revision": "r3",
+   "cas": "ameliore",
+   "mode": "continu",
+   "effort_N": 20,
+   "flexion_um": 123,
+   "reste_um_rss": 302,
+   "total_um": 425,
+   "total_si_pires_positions_combinees_um": 444
+  },
+  {
+   "revision": "r3",
+   "cas": "ameliore",
+   "mode": "continu",
+   "effort_N": 50,
+   "flexion_um": 307,
+   "reste_um_rss": 302,
+   "total_um": 609,
+   "total_si_pires_positions_combinees_um": 656
+  },
+  {
+   "revision": "r3",
+   "cas": "ameliore",
+   "mode": "continu",
+   "effort_N": 100,
+   "flexion_um": 613,
+   "reste_um_rss": 302,
+   "total_um": 915,
+   "total_si_pires_positions_combinees_um": 1010
+  },
+  {
+   "revision": "r4",
+   "cas": "dessine",
+   "mode": "indexe",
+   "effort_N": 10,
+   "flexion_um": 22,
+   "reste_um_rss": 98,
+   "total_um": 120,
+   "total_si_pires_positions_combinees_um": 130
+  },
+  {
+   "revision": "r4",
+   "cas": "dessine",
+   "mode": "indexe",
+   "effort_N": 20,
+   "flexion_um": 44,
+   "reste_um_rss": 98,
+   "total_um": 143,
+   "total_si_pires_positions_combinees_um": 161
+  },
+  {
+   "revision": "r4",
+   "cas": "dessine",
+   "mode": "indexe",
+   "effort_N": 50,
+   "flexion_um": 111,
+   "reste_um_rss": 98,
+   "total_um": 209,
+   "total_si_pires_positions_combinees_um": 256
+  },
+  {
+   "revision": "r4",
+   "cas": "dessine",
+   "mode": "indexe",
+   "effort_N": 100,
+   "flexion_um": 221,
+   "reste_um_rss": 98,
+   "total_um": 320,
+   "total_si_pires_positions_combinees_um": 414
+  },
+  {
+   "revision": "r4",
+   "cas": "dessine",
+   "mode": "continu",
+   "effort_N": 10,
+   "flexion_um": 25,
+   "reste_um_rss": 117,
+   "total_um": 141,
+   "total_si_pires_positions_combinees_um": 150
+  },
+  {
+   "revision": "r4",
+   "cas": "dessine",
+   "mode": "continu",
+   "effort_N": 20,
+   "flexion_um": 49,
+   "reste_um_rss": 117,
+   "total_um": 166,
+   "total_si_pires_positions_combinees_um": 183
+  },
+  {
+   "revision": "r4",
+   "cas": "dessine",
+   "mode": "continu",
+   "effort_N": 50,
+   "flexion_um": 123,
+   "reste_um_rss": 117,
+   "total_um": 240,
+   "total_si_pires_positions_combinees_um": 282
+  },
+  {
+   "revision": "r4",
+   "cas": "dessine",
+   "mode": "continu",
+   "effort_N": 100,
+   "flexion_um": 246,
+   "reste_um_rss": 117,
+   "total_um": 363,
+   "total_si_pires_positions_combinees_um": 448
+  },
+  {
+   "revision": "r4",
+   "cas": "ameliore",
+   "mode": "indexe",
+   "effort_N": 10,
+   "flexion_um": 22,
+   "reste_um_rss": 33,
+   "total_um": 55,
+   "total_si_pires_positions_combinees_um": 65
+  },
+  {
+   "revision": "r4",
+   "cas": "ameliore",
+   "mode": "indexe",
+   "effort_N": 20,
+   "flexion_um": 44,
+   "reste_um_rss": 33,
+   "total_um": 77,
+   "total_si_pires_positions_combinees_um": 96
+  },
+  {
+   "revision": "r4",
+   "cas": "ameliore",
+   "mode": "indexe",
+   "effort_N": 50,
+   "flexion_um": 111,
+   "reste_um_rss": 33,
+   "total_um": 144,
+   "total_si_pires_positions_combinees_um": 191
+  },
+  {
+   "revision": "r4",
+   "cas": "ameliore",
+   "mode": "indexe",
+   "effort_N": 100,
+   "flexion_um": 221,
+   "reste_um_rss": 33,
+   "total_um": 254,
+   "total_si_pires_positions_combinees_um": 349
+  },
+  {
+   "revision": "r4",
+   "cas": "ameliore",
+   "mode": "continu",
+   "effort_N": 10,
+   "flexion_um": 25,
+   "reste_um_rss": 71,
+   "total_um": 96,
+   "total_si_pires_positions_combinees_um": 104
+  },
+  {
+   "revision": "r4",
+   "cas": "ameliore",
+   "mode": "continu",
+   "effort_N": 20,
+   "flexion_um": 49,
+   "reste_um_rss": 71,
+   "total_um": 120,
+   "total_si_pires_positions_combinees_um": 137
+  },
+  {
+   "revision": "r4",
+   "cas": "ameliore",
+   "mode": "continu",
+   "effort_N": 50,
+   "flexion_um": 123,
+   "reste_um_rss": 71,
+   "total_um": 194,
+   "total_si_pires_positions_combinees_um": 236
+  },
+  {
+   "revision": "r4",
+   "cas": "ameliore",
+   "mode": "continu",
+   "effort_N": 100,
+   "flexion_um": 246,
+   "reste_um_rss": 71,
+   "total_um": 317,
+   "total_si_pires_positions_combinees_um": 402
+  }
+ ],
+ "cibles": [
+  {
+   "nom": "jalon",
+   "cible_um": 100,
+   "r3_dessine_indexe_effort_max_N": 0,
+   "r3_dessine_continu_effort_max_N": 0,
+   "r3_ameliore_indexe_effort_max_N": 1.2,
+   "r3_ameliore_continu_effort_max_N": 0,
+   "r4_dessine_indexe_effort_max_N": 0.7,
+   "r4_dessine_continu_effort_max_N": 0,
+   "r4_ameliore_indexe_effort_max_N": 30.2,
+   "r4_ameliore_continu_effort_max_N": 11.8
+  },
+  {
+   "nom": "fonctionnelle",
+   "cible_um": 50,
+   "r3_dessine_indexe_effort_max_N": 0,
+   "r3_dessine_continu_effort_max_N": 0,
+   "r3_ameliore_indexe_effort_max_N": 0,
+   "r3_ameliore_continu_effort_max_N": 0,
+   "r4_dessine_indexe_effort_max_N": 0,
+   "r4_dessine_continu_effort_max_N": 0,
+   "r4_ameliore_indexe_effort_max_N": 7.6,
+   "r4_ameliore_continu_effort_max_N": 0
+  },
+  {
+   "nom": "exploratoire",
+   "cible_um": 20,
+   "r3_dessine_indexe_effort_max_N": 0,
+   "r3_dessine_continu_effort_max_N": 0,
+   "r3_ameliore_indexe_effort_max_N": 0,
+   "r3_ameliore_continu_effort_max_N": 0,
+   "r4_dessine_indexe_effort_max_N": 0,
+   "r4_dessine_continu_effort_max_N": 0,
+   "r4_ameliore_indexe_effort_max_N": 0,
+   "r4_ameliore_continu_effort_max_N": 0
+  }
+ ]
+}

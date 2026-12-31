@@ -20,7 +20,7 @@ VALIDÉ : 21 · ÉCHEC : 9 · À CONFIRMER : 11 · DONNÉES INSUFFISANTES : 10
 | courroie A2 : longueur catalogue à l’entraxe dessiné | VALIDÉ | E = 242.79 mm, L = 850 |
 | courroie C : longueur catalogue à l’entraxe dessiné | VALIDÉ | E = 127.31 mm, L = 625 |
 | entraxes du dessin conformes aux courroies | VALIDÉ | A1, A2, C |
-| tournant / fixe : jeu minimal strictement positif (≥ 0,5 mm) | VALIDÉ | 1 mm : disque frein A -1 / colonne butee A -1 |
+| tournant / fixe : jeu minimal d’au moins 1 mm | VALIDÉ | 1 mm : disque frein A -1 / colonne butee A -1 |
 
 ## Volume d’usinage
 
@@ -29,11 +29,11 @@ VALIDÉ : 21 · ÉCHEC : 9 · À CONFIRMER : 11 · DONNÉES INSUFFISANTES : 10
 | balayage A/C raffiné : aucune collision | VALIDÉ | 6060 poses, distance mini 1 mm (disque frein A -1 / colonne butee A -1) |
 | huit sommets du cube accessibles | VALIDÉ | 8 / 8 |
 | face dessus (arêtes comprises) | VALIDÉ | 81 / 81 |
-| face dessous (arêtes comprises) | À CONFIRMER | 0 / 81 : face de bridage, reprise obligatoire |
 | face X+ (arêtes comprises) | VALIDÉ | 81 / 81 |
 | face X- (arêtes comprises) | VALIDÉ | 81 / 81 |
 | face Y+ (arêtes comprises) | VALIDÉ | 81 / 81 |
 | face Y- (arêtes comprises) | VALIDÉ | 81 / 81 |
+| face dessous (arêtes comprises) | À CONFIRMER | 0 / 81 : face de bridage, reprise obligatoire |
 | dégagement de changement d’outil à A = 0, Z en haut | À CONFIRMER | 140 mm ; besoin réel (porte-outil) non défini |
 | changement d’outil à n’importe quel angle A | ÉCHEC | -15.8 mm : le plateau basculé dépasse la pointe ; revenir à A = 0 obligatoire |
 | câbles, flexibles, aspiration, enceinte | DONNÉES INSUFFISANTES | non modélisés |

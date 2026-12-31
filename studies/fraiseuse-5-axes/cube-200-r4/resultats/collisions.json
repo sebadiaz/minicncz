@@ -1,0 +1,183 @@
+{
+ "balayage": {
+  "grille_base_attendue": 1620,
+  "grille_base_evaluee": 1620,
+  "poses": 6060,
+  "dont_raffinage_sous_mm": 15,
+  "collisions": 0,
+  "exemples": [],
+  "distance_min_mm": 1,
+  "paire": [
+   "disque frein A -1",
+   "colonne butee A -1"
+  ],
+  "pose": {
+   "A": -110,
+   "C": 0
+  }
+ },
+ "faces": {
+  "dessus": {
+   "points": 81,
+   "accessibles": 81
+  },
+  "dessous": {
+   "points": 81,
+   "accessibles": 0
+  },
+  "X+": {
+   "points": 81,
+   "accessibles": 81
+  },
+  "X-": {
+   "points": 81,
+   "accessibles": 81
+  },
+  "Y+": {
+   "points": 81,
+   "accessibles": 81
+  },
+  "Y-": {
+   "points": 81,
+   "accessibles": 81
+  }
+ },
+ "sommets": [
+  {
+   "sommet": [
+    -1,
+    -1,
+    -1
+   ],
+   "accessible": true
+  },
+  {
+   "sommet": [
+    -1,
+    -1,
+    1
+   ],
+   "accessible": true
+  },
+  {
+   "sommet": [
+    -1,
+    1,
+    -1
+   ],
+   "accessible": true
+  },
+  {
+   "sommet": [
+    -1,
+    1,
+    1
+   ],
+   "accessible": true
+  },
+  {
+   "sommet": [
+    1,
+    -1,
+    -1
+   ],
+   "accessible": true
+  },
+  {
+   "sommet": [
+    1,
+    -1,
+    1
+   ],
+   "accessible": true
+  },
+  {
+   "sommet": [
+    1,
+    1,
+    -1
+   ],
+   "accessible": true
+  },
+  {
+   "sommet": [
+    1,
+    1,
+    1
+   ],
+   "accessible": true
+  }
+ ],
+ "courses_utilisees_mm": {
+  "X": [
+   -100,
+   100
+  ],
+  "Y": [
+   -100,
+   141
+  ],
+  "Z": [
+   -90,
+   51
+  ]
+ },
+ "tailles": [
+  {
+   "cote_mm": 100,
+   "rotation_libre": "552/552",
+   "approches_5_faces": "189/245",
+   "admis": false
+  },
+  {
+   "cote_mm": 150,
+   "rotation_libre": "552/552",
+   "approches_5_faces": "217/245",
+   "admis": false
+  },
+  {
+   "cote_mm": 200,
+   "rotation_libre": "552/552",
+   "approches_5_faces": "245/245",
+   "admis": true
+  },
+  {
+   "cote_mm": 205,
+   "rotation_libre": "552/552",
+   "approches_5_faces": "245/245",
+   "admis": true
+  },
+  {
+   "cote_mm": 210,
+   "rotation_libre": "552/552",
+   "approches_5_faces": "245/245",
+   "admis": true
+  },
+  {
+   "cote_mm": 220,
+   "rotation_libre": "552/552",
+   "approches_5_faces": "245/245",
+   "admis": true
+  }
+ ],
+ "outils": [
+  {
+   "longueur_mm": 15,
+   "approches": "45/45"
+  },
+  {
+   "longueur_mm": 25,
+   "approches": "45/45"
+  },
+  {
+   "longueur_mm": 40,
+   "approches": "45/45"
+  },
+  {
+   "longueur_mm": 60,
+   "approches": "45/45"
+  }
+ ],
+ "pointe_au_dessus_de_tout_a_Z_max_et_A0_mm": 140,
+ "idem_sur_toute_la_course_A_mm": -14.1
+}

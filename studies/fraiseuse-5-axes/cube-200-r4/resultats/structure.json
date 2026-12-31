@@ -1,0 +1,292 @@
+{
+ "statut": "CALCUL sur HYPOTHÈSES : contacts collés, raideurs d'organes supposées, aucune mesure",
+ "methode": {
+  "maillage_balayage_mm": {
+   "piece": 30,
+   "outil": 20
+  },
+  "elements": "tétraèdres à 10 nœuds (C3D10), CalculiX",
+  "fixations": "outil : quatre appuis sous le banc ; pièce : dessous des semelles A collé",
+  "organes": {
+   "patin": 150000.0,
+   "vis": 60000.0,
+   "broche": 20000.0,
+   "radA": 200000.0,
+   "bascC": 60000000.0
+  },
+  "axes_Nmm_rad": {
+   "r3": {
+    "indexe": [
+     40877727.68726458,
+     50000000.0
+    ],
+    "continu": [
+     7854000,
+     11566000
+    ]
+   },
+   "r4": {
+    "indexe": [
+     40877727.68726458,
+     50000000.0
+    ],
+    "continu": [
+     33500000.0,
+     33500000.0
+    ]
+   }
+  },
+  "roulement_sortie_reducteur_Nmm_rad": 269500000.0
+ },
+ "revisions": {
+  "r3": {
+   "outil_seul_um_par_N": 1.843,
+   "piece_seule_um_par_N": 1.557,
+   "indexe": {
+    "um_par_N": 4.133,
+    "pire_cas": {
+     "A": -45,
+     "C": 45,
+     "coin": [
+      -100,
+      -100,
+      100
+     ],
+     "Z": -150,
+     "X": 0
+    },
+    "deplacement_um": {
+     "10": 41,
+     "20": 83,
+     "50": 207,
+     "100": 413
+    }
+   },
+   "continu": {
+    "um_par_N": 7.078,
+    "pire_cas": {
+     "A": -45,
+     "C": 45,
+     "coin": [
+      -100,
+      -100,
+      100
+     ],
+     "Z": -150,
+     "X": 0
+    },
+    "deplacement_um": {
+     "10": 71,
+     "20": 142,
+     "50": 354,
+     "100": 708
+    }
+   },
+   "modes_structure": {
+    "outil": {
+     "modes_Hz": [
+      48.5,
+      53.4,
+      150.2,
+      168.8
+     ],
+     "masse_kg": 80.3
+    },
+    "piece": {
+     "modes_Hz": [
+      39.7,
+      40.1,
+      124.0,
+      149.8
+     ],
+     "masse_kg": 63.1
+    }
+   },
+   "pesanteur_um": {
+    "outil": 16.6,
+    "piece_par_A": {
+     "-90": 204.6,
+     "-45": 146.1,
+     "0": 11.5,
+     "45": 146.2,
+     "90": 204.4
+    }
+   },
+   "convergence": {
+    "outil": [
+     {
+      "maille": 30,
+      "noeuds": 52363,
+      "um_par_N": 1.264
+     },
+     {
+      "maille": 20,
+      "noeuds": 95968,
+      "um_par_N": 1.066
+     },
+     {
+      "maille": 14,
+      "noeuds": 180348,
+      "um_par_N": 1.086
+     },
+     {
+      "maille": 10,
+      "noeuds": 373456,
+      "um_par_N": 1.1
+     }
+    ],
+    "piece": [
+     {
+      "maille": 30,
+      "noeuds": 31471,
+      "um_par_N": 1.459
+     },
+     {
+      "maille": 20,
+      "noeuds": 55667,
+      "um_par_N": 1.452
+     },
+     {
+      "maille": 14,
+      "noeuds": 108928,
+      "um_par_N": 1.466
+     },
+     {
+      "maille": 10,
+      "noeuds": 212006,
+      "um_par_N": 1.47
+     }
+    ]
+   }
+  },
+  "r4": {
+   "outil_seul_um_par_N": 1.765,
+   "piece_seule_um_par_N": 0.777,
+   "indexe": {
+    "um_par_N": 3.156,
+    "pire_cas": {
+     "A": -45,
+     "C": 45,
+     "coin": [
+      -100,
+      -100,
+      100
+     ],
+     "Z": -150,
+     "X": 0
+    },
+    "deplacement_um": {
+     "10": 32,
+     "20": 63,
+     "50": 158,
+     "100": 316
+    }
+   },
+   "continu": {
+    "um_par_N": 3.309,
+    "pire_cas": {
+     "A": -45,
+     "C": 45,
+     "coin": [
+      -100,
+      -100,
+      100
+     ],
+     "Z": -150,
+     "X": 0
+    },
+    "deplacement_um": {
+     "10": 33,
+     "20": 66,
+     "50": 165,
+     "100": 331
+    }
+   },
+   "modes_structure": {
+    "outil": {
+     "modes_Hz": [
+      51.8,
+      56.2,
+      147.9,
+      172.9
+     ],
+     "masse_kg": 103.0
+    },
+    "piece": {
+     "modes_Hz": [
+      49.5,
+      63.1,
+      125.7,
+      141.8
+     ],
+     "masse_kg": 58.1
+    }
+   },
+   "pesanteur_um": {
+    "outil": 15.5,
+    "piece_par_A": {
+     "-90": 80.1,
+     "-45": 58.8,
+     "0": 12.6,
+     "45": 58.9,
+     "90": 79.7
+    }
+   },
+   "convergence": {
+    "outil": [
+     {
+      "maille": 30,
+      "noeuds": 60007,
+      "um_par_N": 1.073
+     },
+     {
+      "maille": 20,
+      "noeuds": 110156,
+      "um_par_N": 0.968
+     },
+     {
+      "maille": 14,
+      "noeuds": 202009,
+      "um_par_N": 0.993
+     },
+     {
+      "maille": 10,
+      "noeuds": 422088,
+      "um_par_N": 1.004
+     }
+    ],
+    "piece": [
+     {
+      "maille": 30,
+      "noeuds": 31649,
+      "um_par_N": 0.709
+     },
+     {
+      "maille": 20,
+      "noeuds": 59813,
+      "um_par_N": 0.72
+     },
+     {
+      "maille": 14,
+      "noeuds": 113527,
+      "um_par_N": 0.728
+     },
+     {
+      "maille": 10,
+      "noeuds": 201834,
+      "um_par_N": 0.735
+     }
+    ]
+   }
+  }
+ },
+ "sensibilite_basculement_reducteur_um_par_N_piece": {
+  "0.5": 1.003,
+  "2.0": 0.561,
+  "1.0": 0.709
+ },
+ "mode_entrainement_Hz": {
+  "A": 33.3,
+  "C": 66.7
+ }
+}
