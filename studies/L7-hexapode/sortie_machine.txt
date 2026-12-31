@@ -1,0 +1,22 @@
+Pire fleche outil/piece sous 30 N, um (gamma 0/45/90, quatre positions)
+pieces imprimees : elements finis (pieces.py)
+bas    : tige   1.2 N/um | machine  611.7 um  (10 N : 203.9) | sans les broches  599.7
+moyen  : tige   2.2 N/um | machine  416.9 um  (10 N : 139.0) | sans les broches  410.9
+haut   : tige   3.5 N/um | machine  328.8 um  (10 N : 109.6) | sans les broches  326.4
+
+Chape et chariot en aluminium (memes formes, raideur x E_alu/E_PLA) au lieu d'imprimes
+  bas    : tige   2.4 N/um | 30 N  478.7 um | 10 N 159.6 | 5 N  79.8
+  moyen  : tige   5.4 N/um | 30 N  333.8 um | 10 N 111.3 | 5 N  55.6
+  haut   : tige   9.9 N/um | 30 N  270.8 um | 10 N  90.3 | 5 N  45.1
+
+Contributions (moyen) : chaque element rendu quasi rigide
+  tige      : 141.2 um gagnes sur 416.9
+  vis       :  26.0 um gagnes sur 416.9
+  rail      :   1.1 um gagnes sur 416.9
+  rail_rot  :  12.6 um gagnes sur 416.9
+  broche    :   6.0 um gagnes sur 416.9
+
+Sensibilite a la vis et a son support : 2 N/um -> 522 um ; 0,5 N/um -> 920 um
+  nacelles  :  37.1 um gagnes
+  bati ACIER : 169.7 um gagnes
+  bati CP   : 124.0 um gagnes

@@ -1,0 +1,244 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>MiniCNCZ — maquette face à face V2</title>
+<style>
+:root{color-scheme:light;--ink:#172b3a;--nav:#133349;--muted:#526574}
+*{box-sizing:border-box}body{margin:0;background:#eaf0f4;color:var(--ink);font:15px system-ui,sans-serif}
+header{background:var(--nav);color:white;padding:15px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+h1{font-size:21px;margin:0}header span{font-size:12px;color:#c5d8e5}main{max-width:1500px;margin:auto;padding:14px;display:grid;grid-template-columns: minmax(0,1fr) 305px;gap:14px}
+section,aside{background:white;border-radius:12px;box-shadow:0 2px 12px #163c4c16;overflow:hidden}canvas{width:100%;height: min(68vh,670px);display:block;background:linear-gradient(#f7fbfd,#dfeaf1);touch-action:none}
+.panel{padding:14px}.row{display:flex;flex-wrap:wrap;gap:7px;align-items:center}button,select{background:#edf4f8;border:1px solid #aac1ce;color:#153547;padding:8px 10px;border-radius:7px;font:inherit;cursor:pointer}button:hover{background:#d7e8f3}button.primary{background:#126696;color:white}label.axis{display:grid;grid-template-columns:26px 1fr 54px;gap:6px;align-items:center;margin:15px 0}output{text-align:right;font-size:13px;font-variant-numeric:tabular-nums}input[type=range]{width:100%;accent-color:#1474a9}h2{font-size:16px;margin:8px 0}small,p{color:var(--muted);line-height:1.45}p{margin:8px 0}.notice{padding:9px 12px;border-radius:7px;background:#fff2cf;color:#765600;font-size:13px}.status{border-left:5px solid #27875e;background:#e9f4ed;padding:10px;border-radius:5px;margin:10px 0;font-weight:650}.bad{border-color:#b52f37;background:#fbe8e8;color:#8e1824}#hits{max-height:160px;overflow:auto;font-size:12px;padding-left:17px}.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:12px;margin:10px 0}.key::before{content:"";display:inline-block;width:10px;height:10px;border-radius:2px;background:var(--c);margin-right:5px}.foot{font-size:12px;color:#465967} @media(max-width:850px){main{grid-template-columns:1fr;padding:8px}canvas{height:55vh}header{padding:12px}h1{font-size:17px}}
+</style></head>
+<body><header><div><h1>MiniCNCZ · poupées face à face</h1><span>V2 / maquette volumique interactive, non constructible en l'état</span></div><b>6 coordonnées</b></header>
+<main><section><canvas id="view" aria-label="Vue interactive de la machine"></canvas><div class="panel"><div class="row"><button id="iso">Isométrique</button><button id="side">Élévation</button><button id="top">Dessus</button><button id="demo" class="primary">▶ Démonstration</button><button id="reset">Neutre</button></div><div class="legend"><span class="key" style="--c:#477e91">Poupée fixe</span><span class="key" style="--c:#216e9d">XYZ</span><span class="key" style="--c:#cc9f51">A / B</span><span class="key" style="--c:#439685">C motorisé</span><span class="key" style="--c:#df8b42">Pièce</span><span class="key" style="--c:#ef4455">Intersection</span></div><div class="notice">Les solides sont des enveloppes de composants. Rouge = intersection détectée dans le périmètre du modèle ; vert ne signifie ni sécurité, ni rigidité, ni usinage possible.</div><p class="foot">Glisser pour tourner la caméra. Le bâti et l'outil restent fixes. En tournage, le barreau est fixé à côté de la broche arrêtée ; sa présence est modélisée dans ce mode.</p></div></section>
+<aside class="panel"><h2>Mode de travail</h2><select id="mode"><option value="milling">Fraisage</option><option value="turning">Tournage (barreau fixe)</option></select> <select id="stock"><option value="T1">T1 Ø25 × 15</option><option value="T2">T2 Ø30 × 25</option></select><p>Déport du porte-pièce :</p><select id="offset"><option value="0">0 mm (référence)</option><option value="25" selected>25 mm (compromis)</option><option value="45">45 mm (accès)</option></select><h2>Déplacement côté pièce</h2><div id="sliders"></div><div class="row"><button id="contact">Approche face</button><button id="tilt">Test bascule 60°</button><button id="radial">Position tournage</button></div><div id="status" class="status" role="status"></div><div id="singularity" class="foot"></div><ul id="hits"></ul><h2>Hypothèses</h2><p>Courses nominales XYZ : 200 mm chacune. A et B : ±90° à explorer. C : rotation complète. Hauteur outil : 315 mm au lieu des 452 mm du brouillon Claude. Portée fictive de fraise : 25 mm. Déport 25 ou 45 mm : le gain d’accès augmente l’effet du jeu angulaire.</p><p>Les guidages et moteurs sont des volumes approximatifs. Câbles, vitesses, protections, rigidité, efforts et jeux restent à qualifier.</p></aside></main>
+<script>
+/* MODEL_START */
+/* MiniCNCZ — modèle volumique exploratoire, mm/degrés. GPL-3.0-only.
+   Les enveloppes sont des parallélépipèdes conservateurs, PAS des composants qualifiés. */
+const P = {H:315, X0:100, Z0:180, pivot:135, travel:100, tilt:90, blankD:25, blankL:15, toolReach:25, mode:'milling', noseOffset:25};
+const I=[[1,0,0],[0,1,0],[0,0,1]], rad=d=>d*Math.PI/180;
+const add=(a,b)=>a.map((v,i)=>v+b[i]), sub=(a,b)=>a.map((v,i)=>v-b[i]);
+const mul=(a,k)=>a.map(v=>v*k), dot=(a,b)=>a.reduce((s,v,i)=>s+v*b[i],0);
+const cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
+// Matrices represented by columns (local axes in world coordinates).
+const apply=(r,v)=>r.reduce((s,a,i)=>add(s,mul(a,v[i])),[0,0,0]);
+const compose=(a,b)=>b.map(v=>apply(a,v));
+const rx=d=>{let c=Math.cos(rad(d)),s=Math.sin(rad(d));return [[1,0,0],[0,c,s],[0,-s,c]]};
+const ry=d=>{let c=Math.cos(rad(d)),s=Math.sin(rad(d));return [[c,0,-s],[0,1,0],[s,0,c]]};
+const rz=d=>{let c=Math.cos(rad(d)),s=Math.sin(rad(d));return [[c,s,0],[-s,c,0],[0,0,1]]};
+const neutral={X:-30,Y:0,Z:0,A:0,B:0,C:0};
+function pose(q,p=P){
+ const x=p.X0+q.X,y=q.Y,z=p.Z0+q.Z, pivot=[x,y,z+p.pivot];
+ const b=rz(q.B), a=compose(b,ry(q.A)), c=compose(a,rx(q.C));
+ let m=[];
+ function box(id,group,center,size,color,origin=[0,0,0],r=I, solid=true){
+   m.push({id,group,pos:add(origin,apply(r,center)),half:mul(size,.5),r,color,solid});
+ }
+ const fixed=(id,center,size,color)=>box(id,'F',center,size,color);
+ const t=p.toolReach-15;
+ const X=(id,center,size,color)=>box(id,'X',center,size,color,[x,0,0]);
+ const Y=(id,center,size,color)=>box(id,'Y',center,size,color,[x,y,0]);
+ const Z=(id,center,size,color)=>box(id,'Z',center,size,color,[x,y,z]);
+ const B=(id,center,size,color)=>box(id,'B',center,size,color,pivot,b);
+ const A=(id,center,size,color)=>box(id,'A',center,size,color,pivot,a);
+ const C=(id,center,size,color)=>box(id,'C',center,size,color,pivot,c);
+ fixed('banc',[70,0,-12],[680,540,24],'#64748b');
+ fixed('poupée fixe basse',[-155-t,0,p.H/2-20],[130,124,p.H-40],'#3c6476');
+ fixed('support broche',[-135-t,0,p.H-28],[126,110,56],'#477e91');
+ fixed('broche fraisage',[-94-t,0,p.H],[152,64,64],'#aabec8');
+ fixed('porte outil',[-24-t,0,p.H],[18,26,26],'#798891');
+ if(p.mode==='turning'){
+  fixed('support tournage',[-100,105,(p.H-30)/2],[112,66,p.H-30],'#3c6476');
+  fixed('porte barreau',[-64,100,p.H-18],[74,34,36],'#477e91');
+  fixed('outil actif (enveloppe)',[-15,100,p.H],[30,8,8],'#ffce67');
+ } else fixed('outil actif (enveloppe)',[-p.toolReach/2,0,p.H],[p.toolReach,6,6],'#ffce67');
+ for(let s of [-1,1]){
+  fixed('rail X '+s,[160,s*155,12],[420,24,24],'#ccd3d8');
+  fixed('support rail X '+s,[160,s*155,3],[420,32,6],'#435461');
+ }
+ fixed('vis X',[160,0,15],[420,10,10],'#8b7b62');
+ fixed('moteur X',[390,0,22],[40,42,42],'#384750');
+ X('chariot X',[58,0,32],[198,502,16],'#216e9d');
+ for(let i of [-15,130]) for(let s of [-1,1])X('patin X '+i+' '+s,[i,s*155,20],[42,40,24],'#3693c5');
+ X('noix X',[58,0,19],[24,24,24],'#8b7b62');
+ for(let a of [-20,135]){
+  X('rail Y '+a,[a,0,47],[22,498,20],'#ccd3d8');
+  X('support Y '+a,[a,0,41],[30,498,8],'#435461');
+ }
+ X('vis Y',[58,0,48],[10,498,10],'#8b7b62');
+ X('moteur Y',[58,266,48],[42,40,42],'#384750');
+ Y('chariot Y',[60,0,63],[194,328,14],'#3693c5');
+ for(let i of [-20,135])for(let s of [-1,1])Y('patin Y '+i+' '+s,[i,s*100,49],[40,42,24],'#217cad');
+ Y('noix Y',[58,0,50],[24,24,24],'#8b7b62');
+ // Open-sided short elevator. Side guides backed by modeled continuous columns.
+ for(let s of [-1,1]) {
+  Y('colonne Z '+s,[132,s*151,200],[66,32,260],'#3f596b');
+  Y('guidage Z '+s,[107,s*151,200],[20,20,260],'#d2dee6');
+  Y('guidage Z bis '+s,[157,s*151,200],[20,20,260],'#d2dee6');
+  // intentionally mating slider blocks: excluded only for guide/parent contacts
+  Z('patin Z '+s,[132,s*151,20],[72,38,48],'#217cad');
+ }
+ Y('traverse Z basse',[148,0,64],[48,330,12],'#3f596b');
+ Y('traverse Z haute',[148,0,330],[48,330,20],'#3f596b');
+ Y('vis Z',[164,0,205],[10,10,250],'#8b7b62');
+ Y('moteur Z',[164,0,360],[42,42,40],'#384750');
+ Z('tablier Z',[0,0,0],[126,140,16],'#216e9d');
+ Z('traverse mobile Z',[126,0,0],[84,264,16],'#216e9d');
+ for(let s of [-1,1]) Z('bras tablier '+s,[68,s*63,0],[136,40,16],'#216e9d');
+ Z('noix Z',[164,0,14],[26,26,28],'#8b7b62');
+ Z('moteur B (hyp.)',[82,84,24],[40,40,40],'#384750');
+ // B yaw bearing / A trunnion: volume only, central bearing is intentionally mating.
+ B('plateau B',[0,0,-120],[126,126,14],'#b48b44');
+ for(let s of [-1,1]) {
+  B('joue A '+s,[0,s*58,-59],[44,18,120],'#cc9f51');
+  B('tourillon A '+s,[0,s*47,0],[26,12,26],'#e8c67d');
+ }
+ B('moteur A (hyp.)',[0,82,0],[42,38,42],'#384750');
+ A('corps C',[31-p.noseOffset,0,0],[62,56,56],'#439685');
+ for(let t of [-1,1])A('arbre A '+t,[3,t*36,0],[18,24,18],'#8798a0');
+ A('moteur C compact (hyp.)',[81-p.noseOffset,0,0],[38,50,50],'#254944');
+ C('mandrin',[-12-p.noseOffset,0,0],[24,56,56],'#b9cad0');
+ C('pièce témoin',[-24-p.noseOffset-p.blankL/2,0,0],[p.blankL,p.blankD,p.blankD],'#df8b42');
+ return {m,pivot,b,a,c};
+}
+// 15 separating axes, clearance >0 expands each half-box. Contact at boundary is not interference.
+function overlap(a,b,clear=0){
+ const d=sub(b.pos,a.pos);
+ if(Math.hypot(...d)>Math.hypot(...a.half)+Math.hypot(...b.half)+2*clear)return false;
+ for(let v of [...a.r,...b.r,...a.r.flatMap(u=>b.r.map(w=>cross(u,w)))]){
+  let n=Math.hypot(...v);if(n<1e-9)continue;v=mul(v,1/n);
+  const reach=o=>o.r.reduce((s,w,i)=>s+Math.abs(dot(w,v))*(o.half[i]+clear/2),0);
+  if(Math.abs(dot(d,v))>=reach(a)+reach(b)-1e-7)return false;
+ }
+ return true;
+}
+function collision(q,p=P,clear=0){
+ const {m}=pose(q,p);
+ // Scope: named interfaces. Not a complete machine collision model. Intentionally omit moving guide mating
+ // pairs and fixed/F internal contacts; workpiece/cutter contact is evaluated in a separate access check.
+ const moving=m.filter(o=>['B','A','C'].includes(o.group));
+ const fixed=m.filter(o=>o.group==='F' && o.id!=='outil actif (enveloppe)');
+ const obstacles=m.filter(o=>o.group==='Y'||o.group==='Z');
+ const hit=[];
+ function pair(a,b){if(overlap(a,b,clear))hit.push(a.id+' / '+b.id)}
+ for(const a of moving)for(const b of fixed)pair(a,b);
+ const cutter=m.find(o=>o.id==='outil actif (enveloppe)');
+ for(const a of moving.filter(o=>o.id!=='pièce témoin'))pair(a,cutter);
+ for(const a of moving)for(const b of obstacles){
+  if(a.id==='plateau B'&&b.id==='tablier Z')continue;
+  pair(a,b);
+ }
+ for(const a of moving.filter(o=>['A','C'].includes(o.group)))
+  for(const b of moving.filter(o=>o.group==='B')){
+   if(b.id.startsWith('tourillon')&&(a.id==='corps C'||a.id.startsWith('arbre A')))continue;
+   pair(a,b);
+  }
+ for(const a of m.filter(o=>o.group==='Z'||o.group==='Y'||o.group==='X'))
+  for(const b of fixed.filter(o=>o.id!=='banc'&&!o.id.includes('rail X')&&o.id!=='vis X'&&o.id!=='moteur X'))pair(a,b);
+ // Upper/lower moving platform vs fixed cross-braces on Y; guide/stepper interfaces excluded only when mating.
+ for(const a of m.filter(o=>o.group==='Z'&&!o.id.startsWith('patin')&&o.id!=='noix Z'))
+  for(const b of m.filter(o=>o.id.startsWith('traverse Z')||o.id==='moteur Z'||o.id.startsWith('colonne Z')||o.id.startsWith('guidage Z')))pair(a,b);
+ return [...new Set(hit)];
+}
+// Inverse positioning for tool point; this only proves a point can be reached, not milling normal or path.
+function access(A,B,C,point,p=P){
+ const r=compose(compose(rz(B),ry(A)),rx(C)), w=apply(r,point);
+ const q={X:-p.X0-w[0],Y:(p.mode==='turning'?100:0)-w[1],Z:p.H-p.Z0-p.pivot-w[2],A,B,C};
+ const inside=['X','Y','Z'].every(k=>Math.abs(q[k])<=p.travel+1e-7);
+ return {q,inside,hit:inside?collision(q,p):[]};
+}
+function sweep(p=P){
+ const counts={}, examples=[],rows=[];let total=0,free=0;
+ for(const X of [-100,-50,0,50,100])for(const Y of [-100,0,100])for(const Z of [-100,-50,0,50,100])
+ for(const A of [-90,-60,-30,0,30,60,90])for(const B of [-90,-60,-30,0,30,60,90])for(const C of [0,45,90]){
+   let q={X,Y,Z,A,B,C},hit=collision(q,p);
+   total++;if(hit.length===0)free++;
+   for(const h of hit)counts[h]=(counts[h]||0)+1;
+   rows.push({...q,free:hit.length===0,hit:hit.join('; ')});
+ }
+ let accesses=[];
+ for(const a of [-90,-60,-30,0,30,60,90])for(const b of [-90,-60,-30,0,30,60,90])
+ for(const c of [0,90,180,270]){
+  for(const [name,point]of [['face',[-24-p.noseOffset-p.blankL,0,0]],['diamètre',[-24-p.noseOffset-p.blankL/2,p.blankD/2,0]]]){
+   const r=access(a,b,c,point,p);accesses.push({name,A:a,B:b,C:c,...r.q,inside:r.inside,free:r.inside&&!r.hit.length,hit:r.hit.join('; ')});
+  }
+ }
+ return {total,free,counts,rows,accesses};
+}
+function approach(row,p=P){
+ if(!row.free)return false;
+ const q={X:row.X,Y:row.Y,Z:row.Z,A:row.A,B:row.B,C:row.C};
+ for(let i=0;i<=12;i++){
+  const X=60+(q.X-60)*i/12;
+  if(collision({...q,X},p).length)return false;
+ }return true;
+}
+function connected(q,p=P){const {m}=pose(q,p);let seen=new Set([0]),todo=[0];while(todo.length){let i=todo.pop();for(let j=0;j<m.length;j++)if(!seen.has(j)&&overlap(m[i],m[j],.2)){seen.add(j);todo.push(j)}}return m.filter((o,i)=>!seen.has(i)).map(o=>o.id)}
+function orientationDet(A){return Math.cos(rad(A))}
+function turning(p=P){
+ p={...p,mode:'turning'};let rows=[];
+ for(const portion of [0,.5,1]){
+  const q=access(0,0,0,[-24-p.noseOffset-p.blankL+portion*(p.blankL-1),p.blankD/2,0],p).q;
+  for(let C=0;C<360;C+=15){let hit=collision({...q,C},p);rows.push({...q,C,portion,free:['X','Y','Z'].every(k=>Math.abs(q[k])<=p.travel)&&!hit.length,hit:hit.join('; ')})}
+ }return rows;
+}
+function tests(){
+ const box=(pos,r=I)=>({pos,half:[1,1,1],r});
+ function check(name,ok){if(!ok)throw Error(name);return name}
+ const near=(a,b)=>Math.hypot(...sub(a,b))<1e-8;
+ return [
+ check('SAT séparation simple',!overlap(box([0,0,0]),box([3,0,0]))),
+ check('SAT pénétration',overlap(box([0,0,0]),box([1,0,0]))),
+ check('SAT contact non pénétrant',!overlap(box([0,0,0]),box([2,0,0]))),
+ check('SAT rotation et symétrie',overlap(box([0,0,0]),box([1.8,0,0],rz(45)))&&overlap(box([1.8,0,0],rz(45)),box([0,0,0]))),
+ check('C indépendant du corps moteur',near(pose({...neutral,C:0}).m.find(o=>o.id.startsWith('moteur C')).pos,pose({...neutral,C:90}).m.find(o=>o.id.startsWith('moteur C')).pos)),
+ check('A 90 change X vers -Z',near(apply(ry(90),[1,0,0]),[0,0,-1])),
+ check('B 90 change X vers Y',near(apply(rz(90),[1,0,0]),[0,1,0])),
+ check('XYZ indépendants',near(sub(pose({...neutral,X:5,Y:7,Z:-9}).pivot,pose({...neutral,X:0,Y:0,Z:0}).pivot),[5,7,-9])),
+ check('point inverse reconstruit',(()=>{let point=[-39-P.noseOffset,0,0],v=access(30,60,90,point),o=pose(v.q);return near(add(o.pivot,apply(o.c,point)),[0,0,P.H])})()),
+ check('obstacle fixe détecté',collision({...neutral,X:-100,A:0,B:0}).some(s=>s.includes('porte outil')||s.includes('broche fraisage'))),
+ check('pose neutre libre dans le modèle',collision(neutral).length===0),
+ check('coordonnée du barreau fixe',Math.abs(access(0,0,0,[-39-P.noseOffset,12.5,0],{...P,mode:'turning'}).q.Y-87.5)<1e-8),
+ check('contact outil/mandrin non ignoré',collision({...neutral,X:-100}).some(s=>s.includes('outil actif'))),
+ check('singularité A ±90',Math.abs(orientationDet(90))<1e-8&&Math.abs(orientationDet(-90))<1e-8&&orientationDet(0)===1),
+ check('continuité volumique neutre',connected(neutral).length===0),
+ check('continuité volumique inclinée',connected({...neutral,X:55,Z:20,A:60,B:45,C:15}).length===0),
+ check('continuité volumique extrêmes',connected({...neutral,X:80,Y:100,Z:100,A:90,B:90,C:45}).length===0&&connected({...neutral,X:80,Y:-100,Z:-100,A:-90,B:-90,C:45}).length===0)
+ ];
+}
+
+if(typeof module!=='undefined')module.exports={P,neutral,pose,collision,access,sweep,approach,turning,tests,orientationDet,connected};
+ 
+/* MODEL_END */
+const el=id=>document.getElementById(id);let q={...neutral};let p={...P};const axes=['X','Y','Z','A','B','C'];let az=-22, elev=27, frame=null, drag=null;
+for(let k of axes){let label=document.createElement('label');label.className='axis';label.innerHTML='<b>'+k+'</b><input type="range" id="r'+k+'" aria-label="'+k+'" min="'+(k==='C'?0:k==='A'||k==='B'?-90:-100)+'" max="'+(k==='C'?360:k==='A'||k==='B'?90:100)+'" step="1"><output id="o'+k+'"></output>';el('sliders').append(label);el('r'+k).oninput=()=>{stop();q[k]=+el('r'+k).value;draw()}}
+function stop(){if(frame!==null){cancelAnimationFrame(frame);frame=null}el('demo').textContent='▶ Démonstration'}
+function set(v){q={...q,...v};draw()}
+function draw(){
+ for(let k of axes){el('r'+k).value=q[k];el('o'+k).textContent=q[k].toFixed(0)+(k==='A'||k==='B'||k==='C'?'°':' mm')}
+ p={...p,noseOffset:+el('offset').value,mode:el('mode').value,...(el('stock').value==='T2'?{blankD:30,blankL:25}:{blankD:25,blankL:15})};
+ let hits=collision(q,p),bad=new Set(hits.flatMap(v=>v.split(' / ')));el('status').className='status'+(hits.length?' bad':'');el('status').textContent=hits.length?hits.length+' intersection(s) détectée(s)':'Aucune intersection détectée (enveloppes contrôlées)';
+ el('hits').replaceChildren(...hits.map(h=>{let li=document.createElement('li');li.textContent=h;return li}));
+ el('singularity').textContent=Math.abs(orientationDet(q.A))<1e-6?'Singularité A : B et C deviennent colinéaires.':'Déterminant orientation relatif : '+Math.abs(orientationDet(q.A)).toFixed(3);
+ let cn=el('view'),w=cn.clientWidth,h=cn.clientHeight,dpr=Math.min(devicePixelRatio||1,2);cn.width=w*dpr;cn.height=h*dpr;const ctx=cn.getContext('2d');ctx.scale(dpr,dpr);ctx.fillStyle='#e8f1f7';ctx.fillRect(0,0,w,h);
+ const ca=Math.cos(rad(az)),sa=Math.sin(rad(az)),ce=Math.cos(rad(elev)),se=Math.sin(rad(elev));
+ function raw(v){let [x,y,z]=sub(v,[60,0,180]);return [ca*x-sa*y,(sa*x+ca*y)*se-ce*z,(sa*x+ca*y)*ce+se*z]}
+ let bounds=[];for(let x of [-310,470])for(let y of [-310,310])for(let z of [-20,440])bounds.push(raw([x,y,z]));let maxX=Math.max(...bounds.map(v=>Math.abs(v[0]))),maxY=Math.max(...bounds.map(v=>Math.abs(v[1])));let sc=Math.min((w-24)/(2*maxX),(h-34)/(2*maxY));
+ const project=v=>{let t=raw(v);return [w/2+t[0]*sc,h/2+t[1]*sc,t[2]]};
+ const m=pose(q,p).m;let faces=[];
+ const idx=[[0,1,3,2],[4,6,7,5],[0,4,5,1],[2,3,7,6],[0,2,6,4],[1,5,7,3]];
+ for(let o of m){let vs=[];for(let i=0;i<8;i++){let v=o.half.map((x,j)=>x*(i&(1<<j)?1:-1));vs.push(project(add(o.pos,apply(o.r,v))))}
+  idx.forEach((f,i)=>{let v=f.map(j=>vs[j]);faces.push({v,d:v.reduce((s,j)=>s+j[2],0)/4,color:bad.has(o.id)?'#ef4455':o.color,shade:[.80,.97,.72,.90,.65,1.05][i]})});
+ }
+ faces.sort((a,b)=>a.d-b.d);for(let f of faces){ctx.beginPath();f.v.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));ctx.closePath();let rgb=f.color.slice(1).match(/../g).map(v=>Math.min(255,Math.round(parseInt(v,16)*f.shade)));ctx.fillStyle='rgb('+rgb.join(',')+')';ctx.fill();ctx.strokeStyle='#25384960';ctx.lineWidth=.65;ctx.stroke()}
+ function label(id,text,dx,dy){let o=m.find(o=>o.id===id);if(!o)return;let [x,y]=project(o.pos),tx=Math.max(65,Math.min(w-65,x+dx)),ty=Math.max(20,Math.min(h-20,y+dy));ctx.strokeStyle='#25465b';ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(tx,ty);ctx.stroke();ctx.font='600 12px system-ui';let width=ctx.measureText(text).width+14;ctx.fillStyle='#fffef5f3';ctx.fillRect(tx-width/2,ty-11,width,21);ctx.fillStyle='#17354b';ctx.textAlign='center';ctx.fillText(text,tx,ty+4)}
+ label('broche fraisage','BROCHE FIXE',-50,-55);label('moteur C compact (hyp.)','MOTEUR C',45,-50);label('pièce témoin','PIÈCE',-10,45);label('colonne Z 1','GUIDAGES Z',55,0);
+}
+el('offset').onchange=()=>{stop();set({...neutral,X:-55+(+el('offset').value)})};
+el('mode').onchange=()=>{stop();draw()};el('stock').onchange=()=>{stop();draw()};
+el('iso').onclick=()=>{az=-22;elev=27;draw()};el('side').onclick=()=>{az=0;elev=0;draw()};el('top').onclick=()=>{az=0;elev=90;draw()};
+el('reset').onclick=()=>{stop();set({...neutral,X:-55+p.noseOffset})};el('contact').onclick=()=>{stop();set(access(0,0,0,[-24-p.noseOffset-p.blankL,0,0],p).q)};el('tilt').onclick=()=>{stop();set({X:55,Y:0,Z:20,A:60,B:45,C:0})};
+el('radial').onclick=()=>{stop();el('mode').value='turning';draw();set(access(0,0,0,[-24-p.noseOffset-p.blankL/2,p.blankD/2,0],p).q)};
+el('demo').onclick=()=>{if(frame!==null){stop();return}let t0=performance.now();el('demo').textContent='■ Arrêter';function run(t){let s=(t-t0)/1000;q={X:45+40*Math.sin(s*.42),Y:80*Math.sin(s*.58),Z:70*Math.sin(s*.35),A:85*Math.sin(s*.53),B:85*Math.sin(s*.29),C:(s*75)%360};draw();frame=requestAnimationFrame(run)}frame=requestAnimationFrame(run)};
+el('view').onpointerdown=e=>{drag=[e.clientX,e.clientY,az,elev];el('view').setPointerCapture(e.pointerId)};el('view').onpointermove=e=>{if(drag){az=drag[2]+(e.clientX-drag[0])*.4;elev=Math.max(-10,Math.min(90,drag[3]-(e.clientY-drag[1])*.3));draw()}};el('view').onpointerup=()=>drag=null;el('view').onpointercancel=()=>drag=null;
+window.addEventListener('resize',draw);draw();
+</script></body></html>

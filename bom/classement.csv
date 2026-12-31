@@ -1,0 +1,122 @@
+id_besoin,classe,dans_cout_machine,raison
+B001,COMMUN_MACHINE,oui,fonction presente dans toute architecture (porte-piece ou broche outil) ; cotes L10 au statut hypothese
+B002,PROPRE_ARCHITECTURE,oui,quantite et cotes issues du modele L10
+B003,PROPRE_ARCHITECTURE,oui,queue et section imposees par le porte-outil L10
+B004,PROPRE_ARCHITECTURE,oui,queue et section imposees par le porte-outil L10
+B005,PROPRE_ARCHITECTURE,oui,quantite et cotes issues du modele L10
+B006,PROPRE_ARCHITECTURE,oui,quantite et cotes issues du modele L10
+B007,PROPRE_ARCHITECTURE,oui,quantite et cotes issues du modele L10
+B008,COMMUN_MACHINE,oui,fonction presente dans toute architecture (porte-piece ou broche outil) ; cotes L10 au statut hypothese
+B009,PROPRE_ARCHITECTURE,oui,quantite et cotes issues du modele L10
+B010,PROPRE_ARCHITECTURE,oui,quantite et cotes issues du modele L10
+B011,COMMUN_MACHINE,oui,fonction presente dans toute architecture (porte-piece ou broche outil) ; cotes L10 au statut hypothese
+B012,CONSOMMABLE,non,outil coupant qui s use
+B013,COMMUN_MACHINE,oui,fonction presente dans toute architecture (porte-piece ou broche outil) ; cotes L10 au statut hypothese
+B014,PROPRE_ARCHITECTURE,oui,quantite et cotes issues du modele L10
+B015,COMMUN_MACHINE,oui,fonction presente dans toute architecture (porte-piece ou broche outil) ; cotes L10 au statut hypothese
+B016,COMMUN_MACHINE,oui,fonction presente dans toute architecture (porte-piece ou broche outil) ; cotes L10 au statut hypothese
+B017,PROPRE_ARCHITECTURE,oui,quantite et cotes issues du modele L10
+B018,PROPRE_ARCHITECTURE,oui,quantite et cotes issues du modele L10
+B019,PROPRE_ARCHITECTURE,oui,quantite et cotes issues du modele L10
+B020,PROPRE_ARCHITECTURE,oui,quantite et cotes issues du modele L10
+B021,PROPRE_ARCHITECTURE,oui,quantite et cotes issues du modele L10
+B022,PROPRE_ARCHITECTURE,oui,quantite et cotes issues du modele L10
+B023,PROPRE_ARCHITECTURE,oui,quantite et cotes issues du modele L10
+B024,PROPRE_ARCHITECTURE,oui,quantite et cotes issues du modele L10
+B025,PROPRE_ARCHITECTURE,oui,quantite et cotes issues du modele L10
+B026,PROPRE_ARCHITECTURE,oui,"quantite et format du montage L10 (Bp, Bo et C melanges)"
+B027,COMMUN_MACHINE,oui,fonction presente dans toute architecture (porte-piece ou broche outil) ; cotes L10 au statut hypothese
+B028,PROPRE_ARCHITECTURE,oui,quantite et cotes issues du modele L10
+B029,PROPRE_ARCHITECTURE,oui,quantite et cotes issues du modele L10
+B030,PROPRE_ARCHITECTURE,oui,quantite et cotes issues du modele L10
+B031,PROPRE_ARCHITECTURE,oui,quantite et cotes issues du modele L10
+B032,PROPRE_ARCHITECTURE,oui,quantite et cotes issues du modele L10
+B033,PROPRE_ARCHITECTURE,oui,quantite et cotes issues du modele L10
+B034,PROPRE_ARCHITECTURE,oui,quantite et cotes issues du modele L10
+B035,PROPRE_ARCHITECTURE,oui,quantite et cotes issues du modele L10
+B036,PROPRE_ARCHITECTURE,oui,quantite et cotes issues du modele L10
+B037,PROPRE_ARCHITECTURE,oui,quantite et cotes issues du modele L10
+B038,PROPRE_ARCHITECTURE,oui,quantite et cotes issues du modele L10
+B039,PROPRE_ARCHITECTURE,oui,quantite et cotes issues du modele L10
+B040,PROPRE_ARCHITECTURE,oui,quantite et cotes issues du modele L10
+B041,PROPRE_ARCHITECTURE,oui,quantite et cotes issues du modele L10
+B042,PROPRE_ARCHITECTURE,oui,quantite et cotes issues du modele L10
+B043,PROPRE_ARCHITECTURE,oui,quantite et cotes issues du modele L10
+B044,PROPRE_ARCHITECTURE,oui,quantite et cotes issues du modele L10
+B045,PROPRE_ARCHITECTURE,oui,quantite et cotes issues du modele L10
+B046,PROPRE_ARCHITECTURE,oui,quantite et cotes issues du modele L10
+B047,PROPRE_ARCHITECTURE,oui,quantite et cotes issues du modele L10
+B048,PROPRE_ARCHITECTURE,oui,quantite et cotes issues du modele L10
+B049,PROPRE_ARCHITECTURE,oui,quantite et cotes issues du modele L10
+B050,PROPRE_ARCHITECTURE,oui,quantite et cotes issues du modele L10
+B051,PROPRE_ARCHITECTURE,oui,quantite et cotes issues du modele L10
+B052,PROPRE_ARCHITECTURE,oui,quantite et cotes issues du modele L10
+B053,PROPRE_ARCHITECTURE,oui,quantite et cotes issues du modele L10
+B054,PROPRE_ARCHITECTURE,oui,quantite et cotes issues du modele L10
+B055,PROPRE_ARCHITECTURE,oui,quantite et cotes issues du modele L10
+B056,PROPRE_ARCHITECTURE,oui,quantite et cotes issues du modele L10
+B057,PROPRE_ARCHITECTURE,oui,quantite et cotes issues du modele L10
+B058,PROPRE_ARCHITECTURE,oui,quantite et cotes issues du modele L10
+B059,PROPRE_ARCHITECTURE,oui,quantite et cotes issues du modele L10
+B060,PROPRE_ARCHITECTURE,oui,quantite et cotes issues du modele L10
+B061,PROPRE_ARCHITECTURE,oui,quantite et cotes issues du modele L10
+B062,PROPRE_ARCHITECTURE,oui,quantite et cotes issues du modele L10
+B063,PROPRE_ARCHITECTURE,oui,quantite et cotes issues du modele L10
+B064,CONSOMMABLE,oui,matiere des pieces imprimees : entre dans le cout de la machine ; masse inconnue
+B065,CONSOMMABLE,non,outil coupant qui s use
+B066,COMMUN_MACHINE,oui,"accessoire de la broche outil, independant de la structure ; serie a fixer avec l arbre"
+B067,COMMUN_MACHINE,oui,"accessoire de la broche outil, independant de la structure ; serie a fixer avec l arbre"
+B068,CONSOMMABLE,non,outil coupant qui s use
+B069,CONSOMMABLE,non,outil coupant qui s use
+B070,CONSOMMABLE,non,matiere des pieces temoins
+B071,OUTIL_EVENTUELLEMENT_POSSEDE,non,outillage d atelier reutilisable ; non possede (mainteneur 2026-12-30)
+B072,PROPRE_ARCHITECTURE,oui,quantite et cotes issues du modele L10
+B073,COMMUN_MACHINE,oui,assemblage des pieces imprimees ; quantites selon architecture
+B074,CONSOMMABLE,non,"produit d entretien, de montage, d impression ou de coupe"
+B075,CONSOMMABLE,non,"produit d entretien, de montage, d impression ou de coupe"
+B076,COMMUN_MACHINE,oui,fixation a l etabli ; boulonnerie selon architecture
+B077,CONSOMMABLE,non,"produit d entretien, de montage, d impression ou de coupe"
+B078,COMMUN_MACHINE,oui,commande : fonction commune ; nombre et calibre selon le nombre d axes
+B079,COMMUN_MACHINE,oui,commande : fonction commune ; nombre et calibre selon le nombre d axes
+B080,COMMUN_MACHINE,oui,commande : fonction commune ; nombre et calibre selon le nombre d axes
+B081,COMMUN_MACHINE,oui,commande : fonction commune ; nombre et calibre selon le nombre d axes
+B082,COMMUN_MACHINE,oui,commande : fonction commune ; nombre et calibre selon le nombre d axes
+B083,COMMUN_MACHINE,oui,commande : fonction commune ; nombre et calibre selon le nombre d axes
+B084,COMMUN_MACHINE,oui,commande : fonction commune ; nombre et calibre selon le nombre d axes
+B085,COMMUN_MACHINE,oui,commande : fonction commune ; nombre et calibre selon le nombre d axes
+B086,COMMUN_MACHINE,oui,commande : fonction commune ; nombre et calibre selon le nombre d axes
+B087,COMMUN_MACHINE,oui,commande : fonction commune ; nombre et calibre selon le nombre d axes
+B088,COMMUN_MACHINE,oui,commande : fonction commune ; nombre et calibre selon le nombre d axes
+B089,OUTIL_EVENTUELLEMENT_POSSEDE,non,ordinateur existant non inventorie : a confirmer par le mainteneur
+B090,OUTIL_EVENTUELLEMENT_POSSEDE,non,"instrument reutilisable, pas une piece de la machine ; non possede (mainteneur 2026-12-30)"
+B091,OUTIL_EVENTUELLEMENT_POSSEDE,non,"instrument reutilisable, pas une piece de la machine ; non possede (mainteneur 2026-12-30)"
+B092,OUTIL_EVENTUELLEMENT_POSSEDE,non,"instrument reutilisable, pas une piece de la machine ; non possede (mainteneur 2026-12-30)"
+B093,OUTIL_EVENTUELLEMENT_POSSEDE,non,"instrument reutilisable, pas une piece de la machine ; non possede (mainteneur 2026-12-30)"
+B094,OUTIL_EVENTUELLEMENT_POSSEDE,non,"instrument reutilisable, pas une piece de la machine ; non possede (mainteneur 2026-12-30)"
+B095,OUTIL_EVENTUELLEMENT_POSSEDE,non,"instrument reutilisable, pas une piece de la machine ; non possede (mainteneur 2026-12-30)"
+B096,OUTIL_EVENTUELLEMENT_POSSEDE,non,"instrument reutilisable, pas une piece de la machine ; non possede (mainteneur 2026-12-30)"
+B097,OUTIL_EVENTUELLEMENT_POSSEDE,non,"instrument reutilisable, pas une piece de la machine ; non possede (mainteneur 2026-12-30)"
+B098,OUTIL_EVENTUELLEMENT_POSSEDE,non,"controles generaux seulement ; ne qualifie pas +/-0,05 mm ; non possede (mainteneur 2026-12-30)"
+B099,OUTIL_EVENTUELLEMENT_POSSEDE,non,"instrument reutilisable, pas une piece de la machine ; non possede (mainteneur 2026-12-30)"
+B100,OUTIL_EVENTUELLEMENT_POSSEDE,non,"instrument reutilisable, pas une piece de la machine ; non possede (mainteneur 2026-12-30)"
+B101,OUTIL_EVENTUELLEMENT_POSSEDE,non,"instrument reutilisable, pas une piece de la machine ; non possede (mainteneur 2026-12-30)"
+B102,COMMUN_MACHINE,oui,references et palpage portes par la machine
+B103,PROTECTION,oui,protection integree a la machine : entre dans son cout ; revue qualifiee requise
+B104,PROTECTION,oui,protection integree a la machine : entre dans son cout ; revue qualifiee requise
+B105,PROTECTION,oui,protection integree a la machine : entre dans son cout ; revue qualifiee requise
+B106,PROTECTION,oui,protection integree a la machine : entre dans son cout ; revue qualifiee requise
+B107,PROTECTION,oui,protection integree a la machine : entre dans son cout ; revue qualifiee requise
+B108,PROTECTION,oui,protection integree a la machine : entre dans son cout ; revue qualifiee requise
+B109,PROTECTION,oui,protection integree a la machine : entre dans son cout ; revue qualifiee requise
+B110,PROTECTION,oui,protection integree a la machine : entre dans son cout ; revue qualifiee requise
+B111,PROPRE_ARCHITECTURE,oui,blocage des axes Bp / Bo : n existe que dans une architecture a deux berceaux ; revue qualifiee requise
+B112,PROTECTION,non,"protection de la personne ou du local, pas de la machine"
+B113,PROTECTION,non,"protection de la personne ou du local, pas de la machine"
+B114,PROTECTION,non,"protection de la personne ou du local, pas de la machine"
+B115,CONSOMMABLE,non,"produit d entretien, de montage, d impression ou de coupe"
+B116,COMMUN_MACHINE,oui,assemblage des pieces imprimees ; quantites selon architecture
+B117,COMMUN_MACHINE,oui,"precharge des broches, necessaire dans toute architecture"
+B118,OUTIL_EVENTUELLEMENT_POSSEDE,non,outillage d atelier reutilisable ; non possede (mainteneur 2026-12-30)
+B119,PROPRE_ARCHITECTURE,oui,nombres de dents issus des entraxes L10
+B120,COMMUN_MACHINE,oui,interface de tete commune ; principe non choisi
+B121,OUTIL_EVENTUELLEMENT_POSSEDE,non,instrument reutilisable ; non possede (mainteneur 2026-12-30)

@@ -1,0 +1,8 @@
+correction,fraisage_raide_5N_um,fraisage_nominal_5N_um,fraisage_souple_5N_um,tournage_raide_5N_um,tournage_nominal_5N_um,tournage_souple_5N_um
+etat actuel,71,108,263,70,111,280
+"1. berceau : 5 mm sous les tetes M8 au lieu de 2, joue a 0,2 mm du corps",71,108,258,70,110,272
+2. collier d'outil : disque de 15 mm au lieu de 10,71,107,260,69,107,268
+3. fraise sortie de 12 mm au lieu de 20 ; barreau de 30 au lieu de 43,59,97,255,62,100,255
+"4. planche posee partout (table plane), tiges bien pincees",71,108,223,70,111,246
+1 + 2 + 3,59,95,246,62,97,239
+1 + 2 + 3 + 4,59,95,204,62,97,207

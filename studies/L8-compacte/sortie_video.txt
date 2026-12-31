@@ -1,0 +1,2 @@
+930 images ; paires qui se penetrent (une image sur deux controlee) : 0
+video : /home/user/minicncz/studies/L8-compacte/machine.mp4

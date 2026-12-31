@@ -60,3 +60,6 @@ __pycache__/
 .DS_Store
 .env
 .claude/settings.local.json
+
+# Cache des essais
+.essais/

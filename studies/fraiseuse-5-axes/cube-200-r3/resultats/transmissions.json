@@ -1,0 +1,169 @@
+{
+ "A": {
+  "reduction": 21.538,
+  "etages": [
+   5,
+   4.308
+  ],
+  "rendement": 0.846,
+  "couple_moteur_Nm": 1.9,
+  "couple_max_sortie_Nm": 34.6,
+  "gravite_max_Nm": 39.8,
+  "service_Nm": 16.8,
+  "part_du_couple_max": 0.49,
+  "acceleration_disponible_Nm": 3.5,
+  "inertie_berceau_kg_m2": 1.045,
+  "inertie_ramenee_moteur_kg_m2": 0.00253,
+  "part_charge_sur_rotor": 51.78,
+  "jeu_inversion_rad": 0.00145,
+  "jeu_au_coin_um": 250
+ },
+ "C": {
+  "reduction": 6.222,
+  "rendement": 0.92,
+  "couple_moteur_Nm": 1.9,
+  "couple_max_sortie_Nm": 10.9,
+  "service_Nm": 8.8,
+  "part_du_couple_max": 0.81,
+  "coupe_indexee_Nm": 14.1,
+  "inertie_plateau_et_piece_kg_m2": 0.22,
+  "inertie_ramenee_moteur_kg_m2": 0.00575,
+  "jeu_inversion_rad": 0.00112,
+  "jeu_au_coin_um": 158
+ },
+ "equilibrage": {
+  "force_N": 525,
+  "couple_residuel_max_Nm": 4.7,
+  "gravite_compensee_pct": 88,
+  "course_mm": 95,
+  "longueur_A0_mm": 330,
+  "sens": 1,
+  "reference": null
+ },
+ "masses": {
+  "berceau_et_piece_kg": 52.2,
+  "cg_mm": [
+   14.3,
+   0.6,
+   -77.7
+  ]
+ },
+ "etages": [
+  {
+   "nom": "A1",
+   "courroie": "Gates PowerGrip GT3 600-5MGT, 15 mm",
+   "dents": [
+    18,
+    90
+   ],
+   "rapport": 5,
+   "dp_mm": [
+    28.65,
+    143.24
+   ],
+   "entraxe_mm": 154.23,
+   "longueur_verifiee_mm": 600,
+   "enroulement_petite_deg": 136.4,
+   "dents_en_prise": 6.8,
+   "K_prise": 1,
+   "tr_min_petite": 215,
+   "vitesse_courroie_m_s": 0.323,
+   "couple_catalogue_9mm_Nm": 2.73,
+   "couple_corrige_Nm": 5.15,
+   "couple_applique_max_Nm": 1.9,
+   "marge_saut_de_dents": 2.71,
+   "pretension_par_brin_N": 80,
+   "brin_tendu_N": 146,
+   "brin_mou_N": 13,
+   "effort_radial_arbre_N": 156,
+   "portee_libre_mm": 143.2
+  },
+  {
+   "nom": "A2",
+   "courroie": "Gates PowerGrip GT3 850-5MGT, 25 mm",
+   "dents": [
+    26,
+    112
+   ],
+   "rapport": 4.308,
+   "dp_mm": [
+    41.38,
+    178.25
+   ],
+   "entraxe_mm": 242.79,
+   "longueur_verifiee_mm": 850,
+   "enroulement_petite_deg": 147.3,
+   "dents_en_prise": 10.6,
+   "K_prise": 1,
+   "tr_min_petite": 43,
+   "vitesse_courroie_m_s": 0.093,
+   "couple_catalogue_9mm_Nm": 4.65,
+   "couple_corrige_Nm": 15.72,
+   "couple_applique_max_Nm": 8.74,
+   "marge_saut_de_dents": 1.8,
+   "pretension_par_brin_N": 253,
+   "brin_tendu_N": 465,
+   "brin_mou_N": 42,
+   "effort_radial_arbre_N": 501,
+   "portee_libre_mm": 232.9
+  },
+  {
+   "nom": "C",
+   "courroie": "Gates PowerGrip GT3 625-5MGT, 15 mm",
+   "dents": [
+    18,
+    112
+   ],
+   "rapport": 6.222,
+   "dp_mm": [
+    28.65,
+    178.25
+   ],
+   "entraxe_mm": 127.31,
+   "longueur_verifiee_mm": 625,
+   "enroulement_petite_deg": 108,
+   "dents_en_prise": 5.4,
+   "K_prise": 0.8,
+   "tr_min_petite": 124,
+   "vitesse_courroie_m_s": 0.187,
+   "couple_catalogue_9mm_Nm": 2.86,
+   "couple_corrige_Nm": 4.33,
+   "couple_applique_max_Nm": 1.9,
+   "marge_saut_de_dents": 2.28,
+   "pretension_par_brin_N": 80,
+   "brin_tendu_N": 146,
+   "brin_mou_N": 13,
+   "effort_radial_arbre_N": 151,
+   "portee_libre_mm": 103
+  }
+ ],
+ "elasticite": [
+  {
+   "EA_N_par_mm_largeur": 2000,
+   "A_Nm_rad": 3141,
+   "C_Nm_rad": 4626,
+   "erreur_A_coin_um": 476,
+   "erreur_C_coin_um": 215
+  },
+  {
+   "EA_N_par_mm_largeur": 5000,
+   "A_Nm_rad": 7854,
+   "C_Nm_rad": 11566,
+   "erreur_A_coin_um": 191,
+   "erreur_C_coin_um": 86
+  },
+  {
+   "EA_N_par_mm_largeur": 8000,
+   "A_Nm_rad": 12566,
+   "C_Nm_rad": 18505,
+   "erreur_A_coin_um": 119,
+   "erreur_C_coin_um": 54
+  }
+ ],
+ "comparaison_16_pour_1": {
+  "note": "15/90 puis 30/80 : entraxes compatibles avec 600-5M/740-5M, mais ce n’était PAS le dessin du commit 87d6754 (36:1)",
+  "reduction": 16,
+  "couple_max_sortie_Nm": 25.7,
+  "part_du_couple_max": 0.65
+ }
+}

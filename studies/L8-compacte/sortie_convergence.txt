@@ -1,0 +1,9 @@
+  tete             h=6.0 faces fixees  2 (  1319 mm2), chargees  1 (  5637 mm2)
+    12645 noeuds
+  h=6.0 : 85.0 um sous 30 N
+  tete             h=4.0 faces fixees  2 (  1319 mm2), chargees  1 (  5637 mm2)
+    30672 noeuds
+  h=4.0 : 84.8 um sous 30 N
+  tete             h=3.0 faces fixees  2 (  1319 mm2), chargees  1 (  5637 mm2)
+    60588 noeuds
+  h=3.0 : 84.7 um sous 30 N

@@ -1,0 +1,41 @@
+{
+ "couple_pendule_Nm": 32.2,
+ "A sans equilibrage": {
+  "nominal_requis_Nm": 106,
+  "reduction_requise": 66
+ },
+ "A equilibre a 80 %": {
+  "nominal_requis_Nm": 54,
+  "reduction_requise": 34
+ },
+ "A reduction retenue": {
+  "etages": "15/90 puis 15/90 dents, HTD 5M : 36",
+  "nominal_Nm": 58,
+  "B3": "PASS (hypotheses)"
+ },
+ "equilibrage": {
+  "type": "verin a gaz a traction",
+  "force_N": 420,
+  "maneton_mm": 80,
+  "ancrage_sous_axe_mm": 250,
+  "longueur_A0_mm": 330,
+  "longueur_A110_mm": 235,
+  "course_mm": 95,
+  "couple_residuel_max_Nm": 3.7,
+  "part_compensee_pct": 88,
+  "hypothese": "force constante, sans frottement ; un verin reel a une force croissante et une tolerance"
+ },
+ "C": {
+  "reduction": "HTD 3M 23/115 dents = 5",
+  "moteur_Nm": 2.5,
+  "acceleration_Nm": 1.8,
+  "coupe_Nm": 14.1,
+  "verdict": "positionnement seulement ; la coupe est tenue par la bride (mode indexe)"
+ },
+ "Z": {
+  "masse_mobile_kg": 11.3,
+  "couple_descente_vis_Nm": 0.08,
+  "frein_requis_Nm": 0.18,
+  "note": "vis supposee reversible, pas 5 mm ; rupture de vis ou d'ecrou NON couverte"
+ }
+}

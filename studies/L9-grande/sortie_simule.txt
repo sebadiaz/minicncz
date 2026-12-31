@@ -1,0 +1,5 @@
+piece Ø60 x 40 : 224 solides, 464 poses
+  course X utilisee :  -72.5 a  70.0 mm
+  course Y utilisee :  -10.0 a  10.0 mm
+  course Z utilisee :  -10.7 a  44.2 mm
+paires qui se penetrent (> 1 mm3) : 0

@@ -1,0 +1,180 @@
+{
+ "controle": "console analytique, sym\u00e9trie et positivit\u00e9 : v\u00e9rifi\u00e9es",
+ "statut": "CALCUL sur HYPOTH\u00c8SES ; jeux m\u00e9caniques, banc, contacts viss\u00e9s et vibrations NON inclus",
+ "indexe_freine": {
+  "souple": {
+   "um_par_N": 9.82,
+   "outil_seul_um_par_N": 2.05,
+   "piece_seule_um_par_N": 7.77,
+   "outil_par_course_Z_um_par_N": {
+    "-150": 2.05,
+    "0": 1.36,
+    "150": 1.07
+   },
+   "pire_cas": {
+    "X": 0,
+    "Z": -150,
+    "A": -45,
+    "C": 45,
+    "point": [
+     -100,
+     -100,
+     100
+    ]
+   },
+   "deplacement_um": {
+    "10": 98,
+    "20": 196,
+    "50": 491,
+    "100": 982
+   }
+  },
+  "nominal": {
+   "um_par_N": 3.67,
+   "outil_seul_um_par_N": 1.32,
+   "piece_seule_um_par_N": 2.42,
+   "outil_par_course_Z_um_par_N": {
+    "-150": 1.32,
+    "0": 1.02,
+    "150": 0.88
+   },
+   "pire_cas": {
+    "X": 0,
+    "Z": -150,
+    "A": -45,
+    "C": 135,
+    "point": [
+     -100,
+     100,
+     100
+    ]
+   },
+   "deplacement_um": {
+    "10": 37,
+    "20": 73,
+    "50": 183,
+    "100": 367
+   }
+  },
+  "raide": {
+   "um_par_N": 1.9,
+   "outil_seul_um_par_N": 1.1,
+   "piece_seule_um_par_N": 0.92,
+   "outil_par_course_Z_um_par_N": {
+    "-150": 1.1,
+    "0": 0.89,
+    "150": 0.81
+   },
+   "pire_cas": {
+    "X": 0,
+    "Z": -150,
+    "A": -45,
+    "C": 135,
+    "point": [
+     -100,
+     100,
+     100
+    ]
+   },
+   "deplacement_um": {
+    "10": 19,
+    "20": 38,
+    "50": 95,
+    "100": 190
+   }
+  }
+ },
+ "continu_courroies": {
+  "souple": {
+   "um_par_N": 16.11,
+   "outil_seul_um_par_N": 2.05,
+   "piece_seule_um_par_N": 14.09,
+   "outil_par_course_Z_um_par_N": {
+    "-150": 2.05,
+    "0": 1.36,
+    "150": 1.07
+   },
+   "pire_cas": {
+    "X": -200,
+    "Z": -150,
+    "A": 45,
+    "C": 135,
+    "point": [
+     100,
+     -100,
+     100
+    ]
+   },
+   "deplacement_um": {
+    "10": 161,
+    "20": 322,
+    "50": 806,
+    "100": 1611
+   }
+  },
+  "nominal": {
+   "um_par_N": 6.69,
+   "outil_seul_um_par_N": 1.32,
+   "piece_seule_um_par_N": 5.46,
+   "outil_par_course_Z_um_par_N": {
+    "-150": 1.32,
+    "0": 1.02,
+    "150": 0.88
+   },
+   "pire_cas": {
+    "X": 0,
+    "Z": -150,
+    "A": 45,
+    "C": 135,
+    "point": [
+     100,
+     -100,
+     100
+    ]
+   },
+   "deplacement_um": {
+    "10": 67,
+    "20": 134,
+    "50": 334,
+    "100": 669
+   }
+  },
+  "raide": {
+   "um_par_N": 3.96,
+   "outil_seul_um_par_N": 1.1,
+   "piece_seule_um_par_N": 2.99,
+   "outil_par_course_Z_um_par_N": {
+    "-150": 1.1,
+    "0": 0.89,
+    "150": 0.81
+   },
+   "pire_cas": {
+    "X": 0,
+    "Z": -150,
+    "A": 45,
+    "C": 135,
+    "point": [
+     100,
+     -100,
+     100
+    ]
+   },
+   "deplacement_um": {
+    "10": 40,
+    "20": 79,
+    "50": 198,
+    "100": 396
+   }
+  }
+ },
+ "sensibilite_indexe_um_par_N_si_parfait": {
+  "reference": 3.67,
+  "patin": 3.3,
+  "vis": 3.66,
+  "broche": 3.62,
+  "radA": 3.67,
+  "bascC": 2.16,
+  "freinA": 3.27,
+  "brideC": 3.67
+ }
+}

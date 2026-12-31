@@ -1,0 +1,9 @@
+controle,valeur,critere,etat,note
+"courses X Y Z 200 mm, A=B=0",30 poses en collision sur 125,aucune interference,FAIL,"paires FA/FB/FC/FX/FY/FZ ; premiere XYZAB=(-100, -100, -100, 0, 0)"
+"course X seule, tous les 10 mm",8 poses en collision sur 21,aucune interference,FAIL,"paires FC/FX/FY ; premiere XYZAB=(-100, 0, 0, 0, 0)"
+"course Y seule, tous les 10 mm",0 poses en collision sur 21,aucune interference,PASS,
+"course Z seule, tous les 10 mm",0 poses en collision sur 21,aucune interference,PASS,
+"A -90..90 et B -90..90, XYZ au centre",104 poses en collision sur 169,aucune interference,FAIL,"paires ZB ; premiere XYZAB=(0, 0, 0, -90, -75)"
+"A -90..90 et B -90..90, piece reculee X=+100",104 poses en collision sur 169,aucune interference,FAIL,"paires ZB ; premiere XYZAB=(100, 0, 0, -90, -75)"
+domaine complet echantillonne,269 poses en collision sur 1125,aucune interference,FAIL,"paires FA/FB/FC/FX/FY/FZ ; premiere XYZAB=(-100, -100, -100, -90, -90)"
+part du domaine complet sans collision,76 %,-,INFO,1125 poses

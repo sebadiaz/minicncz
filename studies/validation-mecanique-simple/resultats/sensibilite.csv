@@ -1,0 +1,63 @@
+parametre,mode,fleche_5N_um,ecart_reference_pct
+reference,fraisage,108.1,+0.0
+reference,tournage,110.8,+0.0
+module du plastique|raide,fraisage,93.6,-13.4
+module du plastique|raide,tournage,91.8,-17.2
+module du plastique|souple,fraisage,139.9,+29.5
+module du plastique|souple,tournage,153.4,+38.4
+anisotropie entre couches|raide,fraisage,101.6,-6.0
+anisotropie entre couches|raide,tournage,103.1,-7.0
+anisotropie entre couches|souple,fraisage,120.9,+11.9
+anisotropie entre couches|souple,tournage,126.4,+14.1
+raideur des douilles|raide,fraisage,99.4,-8.0
+raideur des douilles|raide,tournage,104.3,-5.9
+raideur des douilles|souple,fraisage,125.9,+16.5
+raideur des douilles|souple,tournage,125.0,+12.8
+alignement des douilles|raide,fraisage,105.9,-2.0
+alignement des douilles|raide,tournage,109.0,-1.6
+alignement des douilles|souple,fraisage,109.6,+1.4
+alignement des douilles|souple,tournage,112.1,+1.2
+tiges pincees / posees|raide,fraisage,108.1,+0.0
+tiges pincees / posees|raide,tournage,110.8,+0.0
+tiges pincees / posees|souple,fraisage,128.5,+19.0
+tiges pincees / posees|souple,tournage,129.2,+16.6
+part de la face qui porte|raide,fraisage,103.6,-4.1
+part de la face qui porte|raide,tournage,105.4,-4.9
+part de la face qui porte|souple,fraisage,126.4,+17.0
+part de la face qui porte|souple,tournage,135.0,+21.8
+planche sur table plane / quatre coins|raide,fraisage,108.1,+0.0
+planche sur table plane / quatre coins|raide,tournage,110.8,+0.0
+planche sur table plane / quatre coins|souple,fraisage,118.2,+9.4
+planche sur table plane / quatre coins|souple,tournage,118.4,+6.9
+roulements de broche|raide,fraisage,107.9,-0.2
+roulements de broche|raide,tournage,110.3,-0.4
+roulements de broche|souple,fraisage,108.7,+0.6
+roulements de broche|souple,tournage,112.7,+1.7
+ecrou laiton|raide,fraisage,107.9,-0.1
+ecrou laiton|raide,tournage,110.7,-0.1
+ecrou laiton|souple,fraisage,108.8,+0.7
+ecrou laiton|souple,tournage,111.6,+0.7
+butee 608|raide,fraisage,107.7,-0.3
+butee 608|raide,tournage,110.5,-0.3
+butee 608|souple,fraisage,109.1,+1.0
+butee 608|souple,tournage,111.9,+0.9
+articulations serrees au centre seulement|souple,fraisage,127.9,+18.4
+articulations serrees au centre seulement|souple,tournage,167.1,+50.7
+douilles laches dans la fente (1000 N/mm)|souple,fraisage,195.0,+80.5
+douilles laches dans la fente (1000 N/mm)|souple,tournage,182.0,+64.2
+matiere PETG,fraisage,146.3,+35.4
+matiere PETG,tournage,162.0,+46.2
+matiere ABS,fraisage,139.9,+29.5
+matiere ABS,tournage,153.4,+38.4
+"matiere PLA, jeu raide",fraisage,71.4,-33.9
+"matiere PLA, jeu raide",tournage,70.1,-36.8
+"matiere PLA, jeu souple",fraisage,263.4,+143.7
+"matiere PLA, jeu souple",tournage,280.1,+152.7
+"matiere PETG, jeu raide",fraisage,96.6,-10.6
+"matiere PETG, jeu raide",tournage,104.3,-5.9
+"matiere PETG, jeu souple",fraisage,351.0,+224.9
+"matiere PETG, jeu souple",tournage,400.7,+261.5
+"matiere ABS, jeu raide",fraisage,90.4,-16.3
+"matiere ABS, jeu raide",tournage,95.8,-13.5
+"matiere ABS, jeu souple",fraisage,329.2,+204.6
+"matiere ABS, jeu souple",tournage,370.6,+234.3

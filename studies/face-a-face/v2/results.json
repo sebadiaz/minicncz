@@ -1,0 +1,187 @@
+{
+  "tests": [
+    "SAT séparation simple",
+    "SAT pénétration",
+    "SAT contact non pénétrant",
+    "SAT rotation et symétrie",
+    "C indépendant du corps moteur",
+    "A 90 change X vers -Z",
+    "B 90 change X vers Y",
+    "XYZ indépendants",
+    "point inverse reconstruit",
+    "obstacle fixe détecté",
+    "pose neutre libre dans le modèle",
+    "coordonnée du barreau fixe",
+    "contact outil/mandrin non ignoré",
+    "singularité A ±90",
+    "continuité volumique neutre",
+    "continuité volumique inclinée",
+    "continuité volumique extrêmes"
+  ],
+  "grid": {
+    "total": 11025,
+    "free": 9635,
+    "blocked": 1390,
+    "top": [
+      [
+        "tablier Z / broche fraisage",
+        441
+      ],
+      [
+        "moteur A (hyp.) / broche fraisage",
+        378
+      ],
+      [
+        "plateau B / broche fraisage",
+        315
+      ],
+      [
+        "corps C / broche fraisage",
+        264
+      ],
+      [
+        "mandrin / broche fraisage",
+        249
+      ],
+      [
+        "mandrin / porte outil",
+        203
+      ],
+      [
+        "joue A -1 / broche fraisage",
+        189
+      ],
+      [
+        "joue A 1 / broche fraisage",
+        189
+      ],
+      [
+        "corps C / porte outil",
+        180
+      ],
+      [
+        "corps C / outil actif (enveloppe)",
+        147
+      ],
+      [
+        "moteur A (hyp.) / support broche",
+        126
+      ],
+      [
+        "mandrin / outil actif (enveloppe)",
+        118
+      ],
+      [
+        "pièce témoin / broche fraisage",
+        99
+      ],
+      [
+        "moteur C compact (hyp.) / outil actif (enveloppe)",
+        84
+      ],
+      [
+        "plateau B / support broche",
+        84
+      ],
+      [
+        "moteur A (hyp.) / outil actif (enveloppe)",
+        63
+      ],
+      [
+        "tourillon A -1 / broche fraisage",
+        63
+      ],
+      [
+        "tourillon A 1 / broche fraisage",
+        63
+      ],
+      [
+        "joue A -1 / outil actif (enveloppe)",
+        63
+      ],
+      [
+        "joue A 1 / outil actif (enveloppe)",
+        63
+      ]
+    ]
+  },
+  "results": [
+    {
+      "id": "T1",
+      "toolReach": 15,
+      "n": 392,
+      "inside": 360,
+      "free": 84,
+      "approach": 84,
+      "face": 52,
+      "diameter": 32,
+      "turningFree": 72,
+      "turningTotal": 72
+    },
+    {
+      "id": "T2",
+      "toolReach": 15,
+      "n": 392,
+      "inside": 360,
+      "free": 73,
+      "approach": 73,
+      "face": 52,
+      "diameter": 21,
+      "turningFree": 72,
+      "turningTotal": 72
+    },
+    {
+      "id": "T1",
+      "toolReach": 25,
+      "n": 392,
+      "inside": 360,
+      "free": 154,
+      "approach": 154,
+      "face": 84,
+      "diameter": 70,
+      "turningFree": 72,
+      "turningTotal": 72
+    },
+    {
+      "id": "T2",
+      "toolReach": 25,
+      "n": 392,
+      "inside": 360,
+      "free": 208,
+      "approach": 208,
+      "face": 132,
+      "diameter": 76,
+      "turningFree": 72,
+      "turningTotal": 72
+    },
+    {
+      "id": "T1",
+      "toolReach": 35,
+      "n": 392,
+      "inside": 360,
+      "free": 237,
+      "approach": 237,
+      "face": 132,
+      "diameter": 105,
+      "turningFree": 72,
+      "turningTotal": 72
+    },
+    {
+      "id": "T2",
+      "toolReach": 35,
+      "n": 392,
+      "inside": 360,
+      "free": 247,
+      "approach": 247,
+      "face": 132,
+      "diameter": 115,
+      "turningFree": 72,
+      "turningTotal": 72
+    }
+  ],
+  "limits": {
+    "singular_A_pm90": true,
+    "physical": false,
+    "structural": false
+  }
+}

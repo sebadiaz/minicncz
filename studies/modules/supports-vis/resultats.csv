@@ -1,0 +1,5 @@
+phase,forme,axe_h_mm,semelle_mm,p_mm,maille_mm,noeuds,masse_g,E_MPa,couches,peau_mm,remplissage,kn_N_mm3,serrage,vis_kb,souplesse_x_um_N,souplesse_y_um_N,souplesse_z_um_N,bascule_urad_N,appui_ouvert,note
+optimise,actuel,20.0,4.5,21.3,3.5,11114,26.13,2300.0,x,,,300.0,1.0,1.0,0.5782,,,32.67,0.47,
+optimise,actuel,20.0,5.5,19.23,3.5,11116,26.12,2300.0,x,,,300.0,1.0,1.0,0.5494,,,32.71,0.40,
+optimise,actuel,20.0,6.5,16.95,3.5,11772,26.11,2300.0,x,,,300.0,1.0,1.0,0.5656,,,35.65,0.35,
+optimise,nervure,20.0,4.5,7.85,3.5,11756,26.08,2300.0,x,,,300.0,1.0,1.0,0.3222,,,16.48,0.58,

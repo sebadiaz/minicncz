@@ -1,0 +1,5 @@
+theta=  10 psi=  20 : ecart relatif 3.6e-07
+theta=  30 psi=  60 : ecart relatif 3.6e-07
+theta=  45 psi= 180 : ecart relatif 2.2e-07
+theta=  45 psi=  37 : ecart relatif 4.3e-07
+OK

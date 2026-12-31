@@ -1,0 +1,45 @@
+== Tournage : Fc = kc(f) x ap x f (arete a 90 deg) ==
+ap=0.10 mm  f=0.02 mm/tr : Fc =   4.3 N
+ap=0.20 mm  f=0.05 mm/tr : Fc =  16.9 N
+ap=0.50 mm  f=0.05 mm/tr : Fc =  42.3 N
+ap=1.00 mm  f=0.10 mm/tr : Fc = 142.3 N
+
+== Fraisage de meplat : une dent engagee, Fc = kc(fz) x ap x fz ==
+ap=0.20 mm  fz=0.010 mm : Fc =   5.1 N
+ap=0.50 mm  fz=0.010 mm : Fc =  12.6 N
+ap=1.00 mm  fz=0.020 mm : Fc =  42.5 N
+
+== Percage axial : poussee ~ 0,63 x kc(h) x f x D/2, h = f/2 x sin(59 deg) ==
+D=2 mm  f=0.01 mm/tr : F =  19.7 N
+D=3 mm  f=0.02 mm/tr : F =  49.7 N
+D=6 mm  f=0.02 mm/tr : F =  99.4 N
+D=8 mm  f=0.02 mm/tr : F = 132.5 N
+
+== Pire fleche outil/piece (um), beta=30, gamma 0/45/90, k=10 N/um ==
+compacte 45/45/90 kt=10.0 : 10 N ->  10.7  30 N ->  32.0  50 N ->  53.3
+compacte 45/45/90 kt= 1.0 : 10 N ->  32.2  30 N ->  96.7  50 N -> 161.2
+moyenne 55/55/110 kt=10.0 : 10 N ->   7.9  30 N ->  23.6  50 N ->  39.3
+moyenne 55/55/110 kt= 1.0 : 10 N ->  26.4  30 N ->  79.3  50 N -> 132.2
+
+== Variante compacte ==
+emprise plateforme 95 mm, tige en diagonale 92 mm
+premiere singularite 65 deg ; rotule a 30 deg 32.0 deg
+courses beta=30 : X=45  Y=50  actionneurs O=106  P=35 mm
+
+== Percage etage : poussee du foret final, approximation haute (ame supposee pleine) ==
+D=2 mm  f=0.01 mm/tr : F <=  19.7 N
+D=2 mm  f=0.02 mm/tr : F <=  33.1 N
+D=4 mm  f=0.01 mm/tr : F <=  39.4 N
+D=4 mm  f=0.02 mm/tr : F <=  66.3 N
+D=5 mm  f=0.01 mm/tr : F <=  49.2 N
+D=5 mm  f=0.02 mm/tr : F <=  82.8 N
+D=7 mm  f=0.01 mm/tr : F <=  68.9 N
+D=7 mm  f=0.02 mm/tr : F <= 115.9 N
+
+== Barre d'alesage en console : fleche F L^3 / (3 E I), F = 5 N radial (HYPOTHESE) ==
+d=1.5 mm  porte-a-faux=18 mm : acier rapide  186.3 um ; carbure   65.2 um
+d=4 mm  porte-a-faux=18 mm : acier rapide    3.7 um ; carbure    1.3 um
+d=5 mm  porte-a-faux=18 mm : acier rapide    1.5 um ; carbure    0.5 um
+d=4 mm  porte-a-faux=28 mm : acier rapide   13.9 um ; carbure    4.9 um
+d=5 mm  porte-a-faux=28 mm : acier rapide    5.7 um ; carbure    2.0 um
+d=6 mm  porte-a-faux=28 mm : acier rapide    2.7 um ; carbure    1.0 um

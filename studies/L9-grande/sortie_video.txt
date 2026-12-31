@@ -1,0 +1,3 @@
+Controle (lancement du 2026-12-29, meme scenario ; seul le percage des vis de coupleur_z a change depuis) :
+930 images ; paires qui se penetrent (une image sur deux controlee) : 0
+Rendu : maillage allege (351388 triangles), video_grand.py --rendu-seul

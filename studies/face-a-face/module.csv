@@ -1,0 +1,10 @@
+controle,valeur,critere,etat,note
+F1 corps_c (x1),87 x 58 x 112,"140 mm, un corps",PASS,223 g plein
+F1 flasque (x2),100 x 14 x 140,"140 mm, un corps",PASS,223 g plein
+F1 plateau_b (x1),140 x 140 x 22,"140 mm, un corps",PASS,260 g plein
+F1 palier_b (x1),68 x 68 x 40,"140 mm, un corps",PASS,118 g plein
+F1 potence_a (x1),62 x 28 x 56,"140 mm, un corps",PASS,44 g plein
+K2 basculement A libre (module seul),-120 a 120 degres,-90 a 90,PASS,
+K3 distance P - milieu du brut degage,58 mm,60 mm,PASS,"0,1 degre donne 101 um au milieu du brut"
+rayon balaye par la broche autour de A,121 mm,-,INFO,
+rayon balaye par le module autour de B,114 mm,-,INFO,

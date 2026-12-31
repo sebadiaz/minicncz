@@ -1,0 +1,29 @@
+piece,maillage,noeuds,noeuds_maillage_fin,ecart_median_pct,ecart_maxi_pct
+bout_moteur,grossier,25060,85223,1.6,13.8
+bout_moteur,reference,42383,85223,0.8,3.7
+bout_palier,grossier,15717,57315,2.2,9.4
+bout_palier,reference,28379,57315,0.7,6.7
+chariot,grossier,34712,97703,3.8,10.6
+chariot,reference,55878,97703,1.8,8.9
+colonne,grossier,57588,208732,1.7,14.2
+colonne,reference,108857,208732,1.0,4.4
+berceau,grossier,21085,67741,3.3,12.3
+berceau,reference,35094,67741,2.1,8.5
+corps_broche,grossier,33014,67216,25.4,104.5
+corps_broche,reference,46968,67216,12.6,46.0
+support_outil,grossier,19208,52548,3.5,101.3
+support_outil,reference,28412,52548,1.2,56.1
+collier_outil,grossier,14782,46300,15.1,38.6
+collier_outil,reference,24904,46300,3.0,13.2
+bague_reduction,grossier,2172,8498,39.1,149.4
+bague_reduction,reference,4175,8498,20.2,55.6
+porte_barreau,grossier,6790,27383,4.2,29.2
+porte_barreau,reference,13600,27383,2.1,11.7
+planche,grossier,15682,67560,1.0,10.0
+planche,reference,37404,67560,0.6,5.3
+"machine entiere, fraisage",grossier,,,107.54 um,
+"machine entiere, tournage",grossier,,,109.72 um,
+"machine entiere, fraisage",reference,,,108.05 um,
+"machine entiere, tournage",reference,,,110.84 um,
+"machine entiere, fraisage",fin,,,108.33 um,
+"machine entiere, tournage",fin,,,111.46 um,

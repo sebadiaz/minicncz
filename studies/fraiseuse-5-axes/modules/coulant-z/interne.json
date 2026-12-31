@@ -1,0 +1,99 @@
+[
+ {
+  "recul_mm": 0,
+  "broche_dans_coulant": true,
+  "interne": {
+   "paires": [
+    "broche / chariot X",
+    "collier broche haut / chariot X",
+    "broche / rail X -1",
+    "broche / patin Z -1 -1",
+    "broche / patin Z 1 -1",
+    "collier broche haut / patin X -1 -1",
+    "collier broche haut / patin X 1 -1",
+    "collier broche haut / rail X -1",
+    "collier broche haut / patin Z -1 -1",
+    "collier broche haut / patin Z 1 -1",
+    "broche / noix Z fixe",
+    "broche / noix X",
+    "broche / vis X",
+    "collier broche haut / noix Z fixe",
+    "collier broche haut / noix X",
+    "collier broche bas / chariot X",
+    "collier broche haut / vis X",
+    "broche / patin Z -1 1",
+    "broche / patin Z 1 1",
+    "collier broche bas / patin X -1 -1",
+    "collier broche bas / patin X 1 -1"
+   ],
+   "pointe": [
+    430,
+    520
+   ],
+   "etat": "FAIL"
+  },
+  "harnais": "3240/3240 81/81 605/605 121/121 855/855"
+ },
+ {
+  "recul_mm": 45,
+  "broche_dans_coulant": true,
+  "interne": {
+   "paires": [],
+   "pointe": null,
+   "etat": "PASS"
+  },
+  "harnais": "3240/3240 81/81 605/605 121/121 855/855"
+ },
+ {
+  "recul_mm": 80,
+  "broche_dans_coulant": false,
+  "interne": {
+   "paires": [],
+   "pointe": null,
+   "etat": "PASS"
+  },
+  "harnais": "3240/3240 81/81 605/605 121/121 855/855"
+ },
+ {
+  "recul_mm": 80,
+  "demi_ecart_patins_mm": 50,
+  "interne": {
+   "paires": [],
+   "pointe": null,
+   "etat": "PASS"
+  },
+  "harnais": "3240/3240 81/81 605/605 121/121 855/855"
+ },
+ {
+  "recul_mm": 80,
+  "demi_ecart_patins_mm": 75,
+  "interne": {
+   "paires": [
+    "support haut Z / patin Z -1 1",
+    "support haut Z / patin Z 1 1"
+   ],
+   "pointe": [
+    220,
+    225
+   ],
+   "etat": "FAIL"
+  },
+  "harnais": "3240/3240 81/81 605/605 121/121 855/855"
+ },
+ {
+  "recul_mm": 80,
+  "demi_ecart_patins_mm": 100,
+  "interne": {
+   "paires": [
+    "support haut Z / patin Z -1 1",
+    "support haut Z / patin Z 1 1"
+   ],
+   "pointe": [
+    220,
+    250
+   ],
+   "etat": "FAIL"
+  },
+  "harnais": "3240/3240 81/81 605/605 121/121 855/855"
+ }
+]

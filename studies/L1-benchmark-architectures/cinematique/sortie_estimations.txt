@@ -1,0 +1,41 @@
+== Parasite 3-PRS/3-RPS : numerique vs a(1-cos th)/2 ==
+th=10 deg : a=50:  0.38 mm  a=75:  0.57 mm  a=100:  0.76 mm | num a=75 max=0.570
+th=20 deg : a=50:  1.51 mm  a=75:  2.26 mm  a=100:  3.02 mm | num a=75 max=2.262
+th=30 deg : a=50:  3.35 mm  a=75:  5.02 mm  a=100:  6.70 mm | num a=75 max=5.024
+th=45 deg : a=50:  7.32 mm  a=75: 10.98 mm  a=100: 14.64 mm | num a=75 max=10.983
+ecart max analytique/numerique (parasite, torsion) = 1.6e-14
+signe a psi=0 : px,py = [-5.024  0.   ]
+h=80 th=30: course x=  80.0 y=  82.3 mm pour compenser la pointe ; + D80 => x= 160.0
+h=80 th=45: course x= 113.1 y= 120.4 mm pour compenser la pointe ; + D80 => x= 193.1
+h=100 th=30: course x= 100.0 y= 101.9 mm pour compenser la pointe ; + D80 => x= 180.0
+h=100 th=45: course x= 141.4 y= 147.6 mm pour compenser la pointe ; + D80 => x= 221.4
+h=150 th=30: course x= 150.0 y= 151.2 mm pour compenser la pointe ; + D80 => x= 230.0
+h=150 th=45: course x= 212.1 y= 216.4 mm pour compenser la pointe ; + D80 => x= 292.1
+
+== Courses P, debattements, conditionnement (a=75 Rb=120 L=150) ==
+th<=20: course P (inclinaison seule)   51.3 mm ; rotule max 22.7 deg ; pivot R max  2.7 deg ; cond(J) 1.41..1.75
+th<=30: course P (inclinaison seule)   75.0 mm ; rotule max 36.2 deg ; pivot R max  6.2 deg ; cond(J) 1.41..2.22
+th<=35: course P (inclinaison seule)   86.0 mm ; rotule max 43.4 deg ; pivot R max  8.4 deg ; cond(J) 1.41..2.67
+th<=45: course P (inclinaison seule)  106.1 mm ; rotule max 58.9 deg ; pivot R max 13.9 deg ; cond(J) 1.41..5.35
+aller-retour IK/FK, erreur : 1.1102230246251565e-16
+
+== C : percage radial, partage 45/45, C=180 deg, point a r=10 mm ==
+h=80: th_O=45.0 ; glissieres x=   -7.1 y=   0.0 mm ; ecartement des plans de pivot=120.2 mm
+h=100: th_O=45.0 ; glissieres x=   -7.1 y=   0.0 mm ; ecartement des plans de pivot=148.5 mm
+h=150: th_O=45.0 ; glissieres x=   -7.1 y=   0.0 mm ; ecartement des plans de pivot=219.2 mm
+foret radial de 8 mm a 45/45 : avance relative = (x, z) combines, 5.7 mm chacun
+
+== Compliance au point outil, HYPOTHESE k=10 N/um par actionneur et par contrainte tangentielle, F=100 N ==
+h=80 th= 0: 1 tripode   10.5 um ; 2 identiques en serie   21.1 um ; sigma_min/max(G) 0.430
+h=80 th=30: 1 tripode   15.6 um ; 2 identiques en serie   31.2 um ; sigma_min/max(G) 0.247
+h=80 th=45: 1 tripode  117.6 um ; 2 identiques en serie  235.2 um ; sigma_min/max(G) 0.081
+h=100 th= 0: 1 tripode   14.1 um ; 2 identiques en serie   28.2 um ; sigma_min/max(G) 0.334
+h=100 th=30: 1 tripode   24.1 um ; 2 identiques en serie   48.3 um ; sigma_min/max(G) 0.195
+h=100 th=45: 1 tripode  177.8 um ; 2 identiques en serie  355.7 um ; sigma_min/max(G) 0.064
+h=150 th= 0: 1 tripode   27.6 um ; 2 identiques en serie   55.2 um ; sigma_min/max(G) 0.189
+h=150 th=30: 1 tripode   56.7 um ; 2 identiques en serie  113.4 um ; sigma_min/max(G) 0.111
+h=150 th=45: 1 tripode  396.6 um ; 2 identiques en serie  793.1 um ; sigma_min/max(G) 0.037
+
+== Percage/meplats : divers ==
+corde d'un meplat sur piece D12, profondeur 1 mm : 6.63 mm
+vitesse C interpolation polaire v=5 mm/s : r=0.5 mm: 95 tr/min, r=2 mm: 24 tr/min, r=20 mm: 2 tr/min

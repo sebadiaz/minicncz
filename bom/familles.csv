@@ -1,0 +1,138 @@
+rang,famille,id_article,id_besoin,mots_cles_exacts,statut
+1,palier croise 30,A019,B026,roulement à rouleaux croisés RB3010 30x55x10,NON_VERIFIE
+1,palier croise 30,A055,B025 B026,roulement à rouleaux croisés RU42 20x70x12,NON_VERIFIE
+1,palier croise 30,A113,B025 B026,roulement à rouleaux croisés RB2508 25x41x8,NON_VERIFIE
+2,mandrin et prise de piece,A013,B013,mandrin 3 mors autocentrant 50 mm mini tour,NON_VERIFIE
+2,mandrin et prise de piece,A014,B013,mandrin de tour 3 mors K11-80 80 mm autocentrant,NON_VERIFIE
+2,mandrin et prise de piece,A015,B013,mandrin 4 mors indépendants K72-80 80 mm,NON_VERIFIE
+2,mandrin et prise de piece,A016,B013,porte-pince ER40 queue cylindrique ou plateau pinces ER40 25 mm,NON_VERIFIE
+3,patins precharges,A048,B020,rail linéaire MGN12 350 mm avec chariot MGN12H,NON_VERIFIE
+3,patins precharges,A049,B021,rail linéaire MGN12 150 mm avec chariot MGN12H,NON_VERIFIE
+3,patins precharges,A050,B022,rail linéaire MGN12 250 mm avec chariot MGN12H,NON_VERIFIE
+3,patins precharges,A051,B023,chariot MGN12H précharge Z1,NON_VERIFIE
+3,patins precharges,A052,B020 B021 B022 B023,rail linéaire HGR15 chariot HGH15CA,NON_VERIFIE
+3,patins precharges,A053,B020 B021 B022 B023,arbre linéaire 12 mm trempé support SBR12 douille,NON_VERIFIE
+4,broche compacte,A004,B001,porte-pince ER11 queue cylindrique 12 mm C12 ER11A 100,NON_VERIFIE
+4,broche compacte,A005,B001,porte-pince ER16 queue cylindrique 16 mm C16 ER16 100,NON_VERIFIE
+4,broche compacte,A007,B001 B015 B027,moteur broche CNC ER11 basse tension 48V refroidi par air,NON_VERIFIE
+4,broche compacte,A008,B015,moteur 775 12V 24V arbre 5 mm roulement à billes,NON_VERIFIE
+5,ecrou anti-jeu,A026,B009,écrou laiton Tr8x2 un filet avance 2 mm flasque 22 mm,NON_VERIFIE
+5,ecrou anti-jeu,A027,B009,écrou anti-jeu Tr8x2 avance 2 mm ressort,NON_VERIFIE
+5,ecrou anti-jeu,A028,B009,écrou anti-jeu POM Tr8 avance 2 mm réglable,NON_VERIFIE
+5,ecrou anti-jeu,A029,B029 B009,vis à billes SFU1204 350 mm avec écrou,NON_VERIFIE
+5,ecrou anti-jeu,A030,B030 B009,vis à billes SFU1204 200 mm avec écrou,NON_VERIFIE
+5,ecrou anti-jeu,A031,B031 B009,vis à billes SFU1204 250 mm avec écrou,NON_VERIFIE
+5,ecrou anti-jeu,A124,B009,ressort de compression acier diamètre intérieur 10 mm assortiment raideur N/mm,NON_VERIFIE
+6,instruments,A059,B090,micromètre extérieur 0-25 mm 0.001 mm,NON_VERIFIE
+6,instruments,A060,B091,micromètre extérieur 25-50 mm 0.001 mm étalon,NON_VERIFIE
+6,instruments,A061,B092,micromètre intérieur 3 touches 6-8 mm 0.001,NON_VERIFIE
+6,instruments,A062,B092,piges étalons 5.90-6.10 mm pas 0.01 jeu tampons lisses,NON_VERIFIE
+6,instruments,A063,B093,comparateur 0.001 mm course 1 mm,NON_VERIFIE
+6,instruments,A064,B093,support magnétique comparateur bras articulé blocage hydraulique,NON_VERIFIE
+6,instruments,A067,B094,cales étalons jeu acier classe 1 ISO 3650,NON_VERIFIE
+6,instruments,A119,B092,piges étalons 7.90-8.10 mm pas 0.01 jeu tampons lisses,NON_VERIFIE
+6,instruments,A137,B121,cylindre étalon rectifié mandrin de contrôle 25 mm,NON_VERIFIE
+9,attend : bâti,A074,B064,filament PLA 1.75 mm 1 kg,NON_VERIFIE
+9,attend : bâti,A075,B077,buse 0.4 mm filetage M6 filament 1.75,NON_VERIFIE
+9,attend : bâti,A078,B075,frein filet compatible plastique ABS polycarbonate Loctite 425,NON_VERIFIE
+9,attend : bâti,A083,B010,tube rectangulaire aluminium 150x50x3,NON_VERIFIE
+9,attend : bâti,A084,B028,tube rectangulaire aluminium 80x40x3,NON_VERIFIE
+9,attend : bâti,A085,B010 B028,profilé aluminium 4080 rainure 8 400 mm,NON_VERIFIE
+9,attend : bâti,A086,B017,plaque aluminium 10 mm 330x120 fraisée,NON_VERIFIE
+9,attend : bâti,A087,B033 B034 B035 B036 B037 B038,assortiment vis M3 DIN 912 8 10 12 16 25 30 mm 12.9,NON_VERIFIE
+9,attend : bâti,A088,B039 B040 B041 B042,vis M4 DIN 912 12 14 18 35 40 mm,NON_VERIFIE
+9,attend : bâti,A089,B043,vis M5x16 DIN 912,NON_VERIFIE
+9,attend : commande,A097,B078,carte contrôleur CNC 6 axes grblHAL pas à pas,NON_VERIFIE
+9,attend : commande,A098,B079,pilote pas à pas TMC5160 module,NON_VERIFIE
+9,attend : commande,A099,B080,variateur moteur broche CC 24V 48V PWM entrée 0-10V,NON_VERIFIE
+9,attend : commande,A100,B081,capteur inductif LJ12A3 NC ou microrupteur fin de course précision,NON_VERIFIE
+9,attend : commande,A101,B082,capteur hall ou microrupteur NC tête montée,NON_VERIFIE
+9,attend : commande,A102,B083,alimentation 24V rail DIN certifiée EN 61010 SELV,NON_VERIFIE
+9,attend : commande,A103,B084,alimentation 5V 12V rail DIN SELV,NON_VERIFIE
+9,attend : commande,A104,B085,câble blindé 4x0.5 mm² chaîne porte-câbles souple,NON_VERIFIE
+9,attend : commande,A105,B086,chaîne porte-câbles 10x15 mm 1 m ouvrante,NON_VERIFIE
+9,attend : commande,A106,B087,connecteur aviation GX16 4 broches verrouillable,NON_VERIFIE
+9,attend : commande,A107,B088,coffret électrique IP54 métal rail DIN,NON_VERIFIE
+9,attend : métrologie,A065,B094,marbre de contrôle granit 300x200 DIN 876,NON_VERIFIE
+9,attend : métrologie,A066,B094,vés de contrôle paire rectifiés V,NON_VERIFIE
+9,attend : métrologie,A068,B095,thermomètre sonde contact thermocouple K 0.1 °C,NON_VERIFIE
+9,attend : métrologie,A069,B096,dynamomètre numérique 10 N traction compression,NON_VERIFIE
+9,attend : métrologie,A070,B097,équerre de précision à chapeau 100x70 DIN 875,NON_VERIFIE
+9,attend : métrologie,A071,B099,tachymètre laser numérique sans contact,NON_VERIFIE
+9,attend : métrologie,A072,B100,rapporteur d'angle vernier 5 minutes,NON_VERIFIE
+9,attend : métrologie,A073,B102,pinule de centrage queue 6 mm edge finder,NON_VERIFIE
+9,attend : porte-outil,A009,B067,jeu pinces ER11 1 à 7 mm précision 0.008,NON_VERIFIE
+9,attend : porte-outil,A010,B067,jeu pinces ER16 1 à 10 mm précision,NON_VERIFIE
+9,attend : porte-outil,A011,B067,écrou ER11 clé ER11 A M,NON_VERIFIE
+9,attend : porte-outil,A012,B066,mini mandrin de perçage queue cylindrique 6 mm 0.3-4 mm,NON_VERIFIE
+9,attend : porte-outil,A056,B004,porte-outil tournage SCLCR 0808 plaquette CCMT 0602,NON_VERIFIE
+9,attend : porte-outil,A057,B004,barreau acier rapide HSS 8x8 mm carré,NON_VERIFIE
+9,attend : porte-outil,A058,B003,barre d'alésage carbure monobloc queue 4 mm alésage mini,NON_VERIFIE
+9,attend : porte-outil,A093,B012,fraise carbure 6 mm queue 6 mm aluminium 3 dents non revêtue,NON_VERIFIE
+9,attend : porte-outil,A094,B068,fraise carbure 2 mm queue 4 mm 2 dents aluminium,NON_VERIFIE
+9,attend : porte-outil,A095,B065,foret carbure monobloc court DIN 6539,NON_VERIFIE
+9,attend : porte-outil,A096,B069,plaquette CCGT 060202 aluminium polie,NON_VERIFIE
+9,attend : porte-outil,A117,B004,porte-outil tournage SDJCR 0808 plaquette DCMT 0702,NON_VERIFIE
+9,attend : porte-outil,A118,B003,barre d'alésage carbure queue 6 mm alésage mini 7 mm,NON_VERIFIE
+9,attend : porte-outil,A128,B120,goupille cylindrique rectifiée ISO 8734 m6 trempée 8 mm,NON_VERIFIE
+9,attend : porte-outil,A129,B120,bille acier roulement 100Cr6 10 mm G25,NON_VERIFIE
+9,attend : porte-pièce,A017,B026,roulement 6806-ZZ 61806-ZZ 30x42x7,NON_VERIFIE
+9,attend : porte-pièce,A018,B026,roulement contact oblique 71806 30x42x7 paire,NON_VERIFIE
+9,attend : porte-pièce,A020,B117,rondelle ondulée roulement 42 mm ressort précharge,NON_VERIFIE
+9,attend : porte-pièce,A021,B117,clinquant acier assortiment 0.01 0.02 0.05 0.1 mm,NON_VERIFIE
+9,attend : porte-pièce,A022,B008,écrou à encoches KM4 M20x1,NON_VERIFIE
+9,attend : porte-pièce,A076,B070,barre ronde laiton CW614N 28 mm,NON_VERIFIE
+9,attend : porte-pièce,A077,B070,barre ronde aluminium 6082 32 mm,NON_VERIFIE
+9,attend : porte-pièce,A091,B060 B061 B062 B063,vis sans tête M5 DIN 915 10 16 20 mm,NON_VERIFIE
+9,attend : porte-pièce,A120,B117,rondelle ondulée ressort arbre 30 mm précharge,NON_VERIFIE
+9,attend : porte-pièce,A130,B016,moyeu de serrage à bride arbre 30 mm aluminium acier,NON_VERIFIE
+9,attend : porte-pièce,A131,B016,arbre rectifié trempé h6 30 mm longueur 200 mm,NON_VERIFIE
+9,attend : sécurité,A081,B112,lunettes de protection EN 166 incolore impact écran latéral,NON_VERIFIE
+9,attend : sécurité,A108,B103,arrêt d'urgence coup de poing EN ISO 13850 2 contacts NF,NON_VERIFIE
+9,attend : sécurité,A109,B104,relais de sécurité arrêt d'urgence 24V EN ISO 13849,NON_VERIFIE
+9,attend : sécurité,A110,B105,interrupteur sectionneur cadenassable rail DIN,NON_VERIFIE
+9,attend : sécurité,A111,B109,interrupteur de sécurité à clé porte EN ISO 14119,NON_VERIFIE
+9,attend : sécurité,A112,B108,plaque polycarbonate transparent,NON_VERIFIE
+9,attend : transmissions,A023,B029,vis trapézoïdale Tr8x2 un filet avance 2 mm 350 mm,NON_VERIFIE
+9,attend : transmissions,A024,B030,vis trapézoïdale Tr8x2 un filet avance 2 mm 150 mm,NON_VERIFIE
+9,attend : transmissions,A025,B031,vis trapézoïdale Tr8x2 un filet avance 2 mm 250 mm,NON_VERIFIE
+9,attend : transmissions,A032,B029 B030 B031,support vis à billes BK10,NON_VERIFIE
+9,attend : transmissions,A033,B024,roulement 688-2RS 8x16x5,NON_VERIFIE
+9,attend : transmissions,A034,B024,butée à billes F8-16M 8x16x5,NON_VERIFIE
+9,attend : transmissions,A035,B024,roulement contact oblique 708 8x22x7,NON_VERIFIE
+9,attend : transmissions,A036,B002,bague d'arrêt fendue alésage 8 mm serrage à vis,NON_VERIFIE
+9,attend : transmissions,A037,B002,bague d'arrêt fendue alésage 12 mm serrage à vis,NON_VERIFIE
+9,attend : transmissions,A038,B005,accouplement flexible aluminium 5x8 mm D19 L25,NON_VERIFIE
+9,attend : transmissions,A039,B005,accouplement à membrane 5x8 mm sans jeu D19,NON_VERIFIE
+9,attend : transmissions,A040,B007,courroie GT2 fermée 200 mm 6 mm 100 dents,NON_VERIFIE
+9,attend : transmissions,A041,B006,courroie GT2 fermée 272 mm 6 mm 136 dents,NON_VERIFIE
+9,attend : transmissions,A042,B006,courroie GT2 fermée 252 mm 6 mm 126 dents,NON_VERIFIE
+9,attend : transmissions,A043,B006,courroie GT2 fermée 180 mm 6 mm 90 dents,NON_VERIFIE
+9,attend : transmissions,A044,B018,poulie GT2 60 dents alésage 20 mm largeur 6 mm,NON_VERIFIE
+9,attend : transmissions,A045,B019,poulie GT2 16 dents alésage 5 mm largeur 6 mm,NON_VERIFIE
+9,attend : transmissions,A046,B072,galet tendeur GT2 lisse alésage 5 mm largeur 6 mm roulement,NON_VERIFIE
+9,attend : transmissions,A047,B014 B018 B019 B007,moteur NEMA 17 réducteur planétaire faible jeu arcmin,NON_VERIFIE
+9,attend : transmissions,A079,B073,insert laiton à chaud M3 impression 3D,NON_VERIFIE
+9,attend : transmissions,A080,B073,insert laiton à chaud M4 M5 impression 3D,NON_VERIFIE
+9,attend : transmissions,A082,B014,moteur pas à pas NEMA 17 40 mm 1.8° arbre 5 mm 40 N.cm,NON_VERIFIE
+9,attend : transmissions,A090,B044 B045 B046 B047 B048 B049 B050 B051 B052 B053 B054 B055 B056 B057 B058 B059,assortiment vis sans tête M3 DIN 913 916 3 à 16 mm,NON_VERIFIE
+9,attend : transmissions,A092,B116,rondelle plate étroite DIN 433 M3,NON_VERIFIE
+9,attend : transmissions,A114,B024,roulement contact oblique 7000 10x26x8,NON_VERIFIE
+9,attend : transmissions,A115,B007,courroie GT2 fermée 200 mm largeur 9 mm 100 dents,NON_VERIFIE
+9,attend : transmissions,A116,B019,poulie GT2 20 dents alésage 5 mm largeur 6 mm,NON_VERIFIE
+9,attend : transmissions,A121,B029 B030 B031,support vis à billes BF10,NON_VERIFIE
+9,attend : transmissions,A122,B116,rondelle plate étroite DIN 433 M4,NON_VERIFIE
+9,attend : transmissions,A123,B116,rondelle plate étroite DIN 433 M5,NON_VERIFIE
+9,attend : transmissions,A125,B111,garniture de frein plaque friction sans amiante 3 mm,NON_VERIFIE
+9,attend : transmissions,A126,B111,goupille conique ISO 2339 acier rectifiée conicité 1:50,NON_VERIFIE
+9,attend : transmissions,A127,B111,douille de positionnement conique acier trempé indexage,NON_VERIFIE
+9,attend : transmissions,A132,B006,courroie GT2 fermée 260 mm 6 mm 130 dents,NON_VERIFIE
+9,attend : transmissions,A133,B006,courroie GT2 fermée 240 mm 6 mm 120 dents,NON_VERIFIE
+9,attend : transmissions,A134,B119,poulie GT2 80 dents largeur 6 mm,NON_VERIFIE
+9,attend : transmissions,A135,B119,poulie GT2 44 dents largeur 6 mm,NON_VERIFIE
+9,attend : transmissions,A136,B119,poulie GT2 32 dents largeur 6 mm,NON_VERIFIE
+9,attend : tête,A001,B027,roulement 6001-2RS 12x28x8,NON_VERIFIE
+9,attend : tête,A002,B027,roulement contact oblique 7001 12x28x8 P5 paire,NON_VERIFIE
+9,attend : tête,A003,B117,rondelle ondulée roulement 28 mm ressort précharge,NON_VERIFIE
+9,attend : tête,A006,B027,roulement à billes alésage 16 mm,NON_VERIFIE
+9,attend : tête,A054,B025,roulement 6805-2RS 61805 25x37x7,NON_VERIFIE

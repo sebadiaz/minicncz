@@ -1,0 +1,16 @@
+== Mobilite tripodes (posture theta=17 deg, psi=37 deg) ==
+3-PRS     G-K= 3  noyau total= 3  rang torseurs plateforme=3
+3-RPS     G-K= 3  noyau total= 3  rang torseurs plateforme=3
+3-UPS+PU  G-K= 3  noyau total= 3  rang torseurs plateforme=3
+
+== Rang relatif outil/piece ==
+A XYZ+B+C  (B=0 deg)                         act=5  rang5=4 red5=1  rang6=5 red6=0
+A XYZ+B+C  (B=30 deg)                        act=5  rang5=5 red5=0  rang6=5 red6=0
+B XY+3-PRS, sans C (theta=0)                 act=5  rang5=5 red5=0  rang6=5 red6=0
+B XY+3-PRS+C        (theta=0)                act=6  rang5=5 red5=1  rang6=6 red6=0
+C XY+2x3-PRS+C      (theta=0)                act=9  rang5=5 red5=4  rang6=6 red6=3
+B XY+3-PRS, sans C (theta=30)                act=5  rang5=5 red5=0  rang6=5 red6=0
+B XY+3-PRS+C        (theta=30)               act=6  rang5=5 red5=1  rang6=6 red6=0
+C XY+2x3-PRS+C      (theta=30)               act=9  rang5=5 red5=4  rang6=6 red6=3
+D X,Z,C (tel que decrit, sans Y)             act=3  rang5=3 red5=0  rang6=3 red6=0
+D X,Y,Z,C (variante avec Y)                  act=4  rang5=4 red5=0  rang6=4 red6=0

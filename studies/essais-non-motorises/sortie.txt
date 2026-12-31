@@ -1,0 +1,57 @@
+CALCUL SUR HYPOTHESES. U (k = 2), um ; critere U <= seuil/4
+grandeur                       S   S/4   direct bas/central/haut     retenu bas/central/haut   x
+GT-T2 hysteresis              10  2.50    1.82 /  4.45 / 10.78       0.47 /  1.08 /  2.45   5   haut tenu
+GT-T2 saut                    10  2.50    3.27 /  7.03 / 15.32       0.72 /  1.53 /  3.28   5   haut NON TENU : essai a blanc decisif
+GT-T1 retour a zero           10  2.50    1.82 /  4.45 / 10.78       0.47 /  1.08 /  2.45   5   haut tenu
+GT-T1 +50/-50 N               25  6.25    1.93 /  4.56 / 10.94       0.66 /  1.19 /  2.52   5   haut tenu
+GT-T4 decalage au serrage     10  2.50    4.33 /  9.02 / 19.04       0.92 /  1.90 /  3.98   5   haut NON TENU : essai a blanc decisif
+GT-T5 goupille                10  2.50    3.27 /  7.03 / 15.32       0.72 /  1.53 /  3.28   5   haut NON TENU : essai a blanc decisif
+GT-T4 glissement 24 h          5  1.25    3.29 /  7.04 / 15.34       0.33 /  0.43 /  0.74   25   haut tenu
+E1 repose                     20  5.00    3.29 /  7.04 / 15.32       0.80 /  1.57 /  3.30   5   haut tenu
+PP-T1 fleche 5 N               5  1.25    0.94 /  2.27 /  5.47       0.24 /  0.55 /  1.24   5   haut tenu
+glissement, U bas/central/haut : a 80 mm sans levier 3.3 / 7.0 / 15.3 ; bras de 400 seul 0.7 / 1.4 / 3.1
+
+Moyennes : vraie valeur S/2, puissance 90 %, risque 5 %
+GT-T2 hysteresis            n mini pour s = S/10, S/5, 0,3 S, 0,4 S : [3, 5, 7, 11] ; avec n = 10, s admissible 3.9 um ; vraie valeur 1,2 S acceptee a tort : 2.6e-10
+GT-T1 retour a zero         n mini pour s = S/10, S/5, 0,3 S, 0,4 S : [3, 5, 7, 11] ; avec n = 10, s admissible 3.9 um ; vraie valeur 1,2 S acceptee a tort : 2.6e-10
+GT-T1 +50/-50 N             n mini pour s = S/10, S/5, 0,3 S, 0,4 S : [3, 4, 6, 9] ; avec n = 10, s admissible 11.3 um ; vraie valeur 1,2 S acceptee a tort : 5.6e-08
+PP-T1 fleche 5 N            n mini pour s = S/10, S/5, 0,3 S, 0,4 S : [3, 5, 7, 11] ; avec n = 10, s admissible 1.9 um ; vraie valeur 1,2 S acceptee a tort : 2.3e-10
+
+Etendues : ecart type de pose accepte / refuse 9 fois sur 10 ; couverture de 90 % des poses futures
+GT-T5 goupille              n 10 : PASS si s <= 2.1 ; FAIL si s >= 5.5 um ; confiance 26 %
+GT-T4 decalage au serrage   n 10 : PASS si s <= 2.0 ; FAIL si s >= 5.7 um ; confiance 26 %
+E1 repose                   n 20 : PASS si s <= 3.9 ; FAIL si s >= 7.6 um ; confiance 61 %
+   3 series de 10 : etendue commune, confiance 82 % ; 38 poses pour 90 %
+glissement, 3 essais tous <= 4.6 um : vraie valeur 2.5 um, s 0,5 um -> PASS 1
+glissement, 3 essais tous <= 4.6 um : vraie valeur 5.0 um, s 0,5 um -> PASS 0.0071
+   3 succes sur 3 prouvent seulement un taux de succes >= 37 % (confiance 95 %)
+
+Masses (g = 9,81)
+       5 N :   510 g
+      10 N :  1019 g
+      18 N :  1835 g
+      20 N :  2039 g
+    22.5 N :  2294 g
+      30 N :  3058 g
+    32.5 N :  3313 g
+      36 N :  3670 g
+      40 N :  4077 g
+      50 N :  5097 g
+      60 N :  6116 g
+   Bo : 1.8 N.m a 80 mm = 22.5 N, 2294 g ; serrage du disque R43 (rayon 38) >= 158 N
+   Bp : 2.6 N.m a 80 mm = 32.5 N, 3313 g ; serrage du disque R43 (rayon 38) >= 228 N
+
+Predictions (a comparer APRES mesure)
+   GT-T1 bas     : jeu commun 0.002 mm -> 10 um crete a crete ; raideur 14.5 N/um ; +50/-50 N 17 um, sans jeu 7 um
+   GT-T1 central : jeu commun 0.005 mm -> 25 um crete a crete ; raideur 9.2 N/um ; +50/-50 N 36 um, sans jeu 11 um
+   GT-T1 haut    : jeu commun 0.015 mm -> 76 um crete a crete ; raideur 4.6 N/um ; +50/-50 N 97 um, sans jeu 22 um
+   GT-T1 : 10 um crete a crete correspondent a 2.0 um de jeu par patin
+   GT-T2 : ecrou simple 50 a 300 um (H commune) ; double ecrou : saut attendu au-dela de 40 N moins frottement
+   PP-T1 : PB1 3 / 6,8 / 35 um (module porte-piece) : FAIL attendu au central ; E1 : etendue centrale 2 x 10,3 = 21 um : zone grise attendue
+   PP-T1 : flexion propre de l'arbre Ø30 a 84,5 mm sous 5 N : 0.12 um (comptee dans la fleche, prudent)
+   GT-T2 : allongement de la vis Tr8 sur 40 mm sous 60 N : 0.48 um
+   levier : lame acier 0,1 x 10 x 5 mm, 0.18 N.mm et 10 MPa pour 0,1 mm a la touche
+
+materiel : 27 lignes, 19 pour GT-T2 et GT-T1, 7 absentes de la BOM
+
+controles : PASS

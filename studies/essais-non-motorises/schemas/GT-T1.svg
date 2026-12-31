@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 450" width="760" height="450" font-family="sans-serif" font-size="13">
+<title>GT-T1 : quatre patins 90 × 90, effort transverse à 182 mm</title>
+<defs><marker id="f" markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8z" fill="#b00020"/></marker></defs>
+<rect width="760" height="450" fill="#fff"/>
+<text x="14" y="22" font-size="15" font-weight="bold">GT-T1 : quatre patins 90 × 90, effort transverse à 182 mm</text>
+<text x="14" y="440" font-size="11" fill="#555">Schéma de principe, hors échelle, cotes en mm. Pour revue qualifiée ; rien n'est autorisé.</text>
+<rect x="180" y="350" width="400" height="30" fill="#999" stroke="#333"/>
+<text x="300" y="370" fill="#111">semelle rigide bridée</text>
+<rect x="282" y="330" width="16" height="20" fill="#aaa" stroke="#333"/>
+<rect x="270" y="308" width="40" height="26" fill="#ccc" stroke="#333"/>
+<rect x="422" y="330" width="16" height="20" fill="#aaa" stroke="#333"/>
+<rect x="410" y="308" width="40" height="26" fill="#ccc" stroke="#333"/>
+<text x="20" y="325" fill="#111">plateau 135 × 135,</text>
+<text x="20" y="341" fill="#111">patins MGN12H, rails</text>
+<rect x="250" y="288" width="220" height="20" fill="#ffe2b8" stroke="#333"/>
+<rect x="330" y="110" width="16" height="178" fill="#ccc" stroke="#333"/>
+<text x="215" y="105" fill="#111">bras chargé</text>
+<rect x="400" y="110" width="8" height="178" fill="#cfe3ff" stroke="#333"/>
+<text x="415" y="240" fill="#0057b8">bras témoin</text>
+<text x="415" y="256" fill="#0057b8">NON chargé (sa</text>
+<text x="415" y="272" fill="#0057b8">flexion est exclue)</text>
+<line x1="330" y1="120" x2="200" y2="120" stroke="#b00020" stroke-width="2.5" marker-end="url(#f)"/>
+<line x1="346" y1="120" x2="392" y2="120" stroke="#b00020" stroke-width="2.5" marker-end="url(#f)"/>
+<polyline points="330,120 110,120" fill="none" stroke="#333" stroke-width="1.5"/>
+<circle cx="90" cy="132" r="14" fill="#fff" stroke="#333"/>
+<polyline points="76,132 76,260" fill="none" stroke="#333" stroke-width="1.5"/>
+<rect x="58" y="260" width="36" height="34" fill="#bbb" stroke="#333"/>
+<text x="62" y="282" fill="#111">−F</text>
+<polyline points="346,120 650,120" fill="none" stroke="#333" stroke-width="1.5"/>
+<circle cx="670" cy="132" r="14" fill="#fff" stroke="#333"/>
+<polyline points="684,132 684,260" fill="none" stroke="#333" stroke-width="1.5"/>
+<rect x="666" y="260" width="36" height="34" fill="#bbb" stroke="#333"/>
+<text x="670" y="282" fill="#111">+F</text>
+<polyline points="440,150 410,150" fill="none" stroke="#0057b8" stroke-width="3"/>
+<circle cx="456" cy="150" r="16" fill="#fff" stroke="#333"/>
+<rect x="560" y="150" width="12" height="200" fill="#ffe2b8" stroke="#333"/>
+<polyline points="472,150 560,150" fill="none" stroke="#0057b8" stroke-width="3"/>
+<text x="580" y="190" fill="#111">potence bridée</text>
+<text x="580" y="206" fill="#111">SUR LES RAILS,</text>
+<text x="580" y="222" fill="#111">levier + comparateur</text>
+<polyline points="300,120 300,320" fill="none" stroke="#0057b8" stroke-width="1.5" stroke-dasharray="4 3"/>
+<text x="270" y="210" fill="#0057b8">182</text>
+<text x="180" y="410" fill="#111">Fils horizontaux de part et d'autre : ±50 N. Bac sous chaque masse, chute ≤ 30 mm.</text>
+</svg>

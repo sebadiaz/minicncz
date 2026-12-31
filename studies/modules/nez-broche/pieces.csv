@@ -1,0 +1,49 @@
+solution,piece,quantite,fabrication,imprimee,raison_exception,repere_extrait,cout_verifie_eur,source
+PB1,"nez-arbre acier (entraxe 25), filete a l'arriere",1,tourneur : sous-traitance,non,"organe tournant de maintien, jamais FDM",INCONNU,INCONNU,AUCUNE
+PB1,6806 ZZ,2,commerce,non,chemins de roulement,15 EUR piece,INCONNU,S22
+PB1,rondelle elastique arbre 30,1,commerce,non,ressort stable sans fluage,INCONNU,INCONNU,AUCUNE
+PB1,"ecrou M30x1,5 (Ø45 : gene la poulie de PB1)",1,commerce,non,"organe tournant de maintien, jamais FDM","9,02 EUR HT",INCONNU,S23
+PB1,port et devis de sous-traitance,1,plateforme,non,"prestation, pas une piece",INCONNU,INCONNU,AUCUNE
+PB1,corps de berceau et chapeaux,1,"mainteneur, FDM",oui,sans objet,INCONNU,INCONNU,AUCUNE
+PB1,poulie 60 dents a moyeu fendu (PC6),1,"mainteneur, FDM",oui,sans objet,INCONNU,INCONNU,AUCUNE
+PB1,mandrin Ø50 ou 63 a 3 vis arriere,1,commerce,non,"organe tournant de maintien, jamais FDM",INCONNU,INCONNU,AUCUNE
+PB1,"outillage commun : comparateur, pied, cle dynamometrique, cales",1,commerce,non,mesure et serrage mesure,INCONNU,INCONNU,AUCUNE
+PB3,"nez-arbre acier (entraxe 47, nez de 65 mm environ), filete a l'arriere",1,tourneur : sous-traitance,non,"organe tournant de maintien, jamais FDM",INCONNU,INCONNU,AUCUNE
+PB3,6806 ZZ,2,commerce,non,chemins de roulement,15 EUR piece,INCONNU,S22
+PB3,rondelle elastique arbre 30,1,commerce,non,ressort stable sans fluage,INCONNU,INCONNU,AUCUNE
+PB3,"ecrou M30x1,5 (Ø45 : gene la poulie de PB1)",1,commerce,non,"organe tournant de maintien, jamais FDM","9,02 EUR HT",INCONNU,S23
+PB3,port et devis de sous-traitance,1,plateforme,non,"prestation, pas une piece",INCONNU,INCONNU,AUCUNE
+PB3,corps de berceau et chapeaux,1,"mainteneur, FDM",oui,sans objet,INCONNU,INCONNU,AUCUNE
+PB3,poulie 60 dents a moyeu fendu (PC6),1,"mainteneur, FDM",oui,sans objet,INCONNU,INCONNU,AUCUNE
+PB3,mandrin Ø50 ou 63 a 3 vis arriere,1,commerce,non,"organe tournant de maintien, jamais FDM",INCONNU,INCONNU,AUCUNE
+PB3,"outillage commun : comparateur, pied, cle dynamometrique, cales",1,commerce,non,mesure et serrage mesure,INCONNU,INCONNU,AUCUNE
+PB3T,arbre Ø30 h6 L 57 taraude M8 / M6,1,"commerce, longueur a la demande",non,"organe tournant de maintien, jamais FDM","34,09 EUR HT pour un Ø12 x 100 : ordre de grandeur seulement",INCONNU,S12
+PB3T,disque avant acier Ø48 x 5,1,"mainteneur : scie, lime, percage sous gabarit imprime",non,"organe tournant de maintien, jamais FDM",INCONNU,INCONNU,AUCUNE
+PB3T,bague de calage 30/34 x 1,1,"commerce, format a trouver",non,appui sur la seule bague interieure,INCONNU,INCONNU,AUCUNE
+PB3T,2 goupilles Ø4 percees ensemble disque + bout d'arbre,2,"mainteneur, gabarit imprime",non,anti-rotation positive ; faisabilite du percage du bout traite inconnue,INCONNU,INCONNU,AUCUNE
+PB3T,"plaque arriere acier, vis fraisee M8 et vis basse M6",1,mainteneur et commerce,non,"organe tournant de maintien, jamais FDM",INCONNU,INCONNU,AUCUNE
+PB3T,6806 ZZ,2,commerce,non,chemins de roulement,15 EUR piece,INCONNU,S22
+PB3T,rondelle elastique arbre 30,1,commerce,non,ressort stable sans fluage,INCONNU,INCONNU,AUCUNE
+PB3T,"foret, taraud, fraise conique, gabarit",1,commerce et FDM,non,outils coupants,INCONNU,INCONNU,AUCUNE
+PB3T,corps de berceau et chapeaux,1,"mainteneur, FDM",oui,sans objet,INCONNU,INCONNU,AUCUNE
+PB3T,poulie 60 dents a moyeu fendu (PC6),1,"mainteneur, FDM",oui,sans objet,INCONNU,INCONNU,AUCUNE
+PB3T,mandrin Ø50 ou 63 a 3 vis arriere,1,commerce,non,"organe tournant de maintien, jamais FDM",INCONNU,INCONNU,AUCUNE
+PB3T,"outillage commun : comparateur, pied, cle dynamometrique, cales",1,commerce,non,mesure et serrage mesure,INCONNU,INCONNU,AUCUNE
+PB10T,"rouleaux croises 30x55x10, jeu -8/0",1,commerce,non,chemins de roulement,"79,49 EUR HT ou 146,64 GBP",INCONNU,S1;S8
+PB10T,"arbre Ø30 h6 L 57 taraude M8 / M6 (le meme que PB3T)",1,"commerce, longueur a la demande",non,"organe tournant de maintien, jamais FDM",INCONNU,INCONNU,AUCUNE
+PB10T,disque avant acier Ø48 x 5,1,"mainteneur : scie, lime, percage sous gabarit imprime",non,"organe tournant de maintien, jamais FDM",INCONNU,INCONNU,AUCUNE
+PB10T,bague de calage 30/34 x 1,1,"commerce, format a trouver",non,appui sur la seule bague interieure,INCONNU,INCONNU,AUCUNE
+PB10T,2 goupilles Ø4 percees ensemble,2,"mainteneur, gabarit imprime",non,anti-rotation positive,INCONNU,INCONNU,AUCUNE
+PB10T,"bague d'arret fendue Ø30 en deux parties, serre la bague interieure et sert de frein",1,commerce,non,"organe tournant de maintien, jamais FDM",INCONNU,INCONNU,AUCUNE
+PB10T,bride ou pattes acier sur la bague exterieure,1,mainteneur : tole percee,non,le PLA serre flue ; acier conseille (extrait S7),INCONNU,INCONNU,AUCUNE
+PB10T,plaque et vis arriere de secours,1,mainteneur et commerce,non,"organe tournant de maintien, jamais FDM",INCONNU,INCONNU,AUCUNE
+PB10T,"foret, taraud, fraise conique, gabarit",1,commerce et FDM,non,outils coupants,INCONNU,INCONNU,AUCUNE
+PB10T,corps de berceau et chapeaux,1,"mainteneur, FDM",oui,sans objet,INCONNU,INCONNU,AUCUNE
+PB10T,poulie 60 dents a moyeu fendu (PC6),1,"mainteneur, FDM",oui,sans objet,INCONNU,INCONNU,AUCUNE
+PB10T,mandrin Ø50 ou 63 a 3 vis arriere,1,commerce,non,"organe tournant de maintien, jamais FDM",INCONNU,INCONNU,AUCUNE
+PB10T,"outillage commun : comparateur, pied, cle dynamometrique, cales",1,commerce,non,mesure et serrage mesure,INCONNU,INCONNU,AUCUNE
+NB1,"cartouche de broche Ø57,15 x 76,2",1,"commerce (commandes suspendues, S15)",non,"organe tournant de maintien, jamais FDM","267,17 GBP",INCONNU,S16
+NB1,"mandrin 4 mors Ø63, 3/4-16",1,commerce,non,"organe tournant de maintien, jamais FDM","132,73 a 144,80 USD",INCONNU,S17
+NB1,blocage positif du filetage 3/4-16,1,a definir,non,la coupe agit dans les deux sens,INCONNU,INCONNU,AUCUNE
+NB1,corps de berceau et chapeaux,1,"mainteneur, FDM",oui,sans objet,INCONNU,INCONNU,AUCUNE
+NB1,"outillage commun : comparateur, pied, cle dynamometrique, cales",1,commerce,non,mesure et serrage mesure,INCONNU,INCONNU,AUCUNE

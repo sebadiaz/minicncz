@@ -1,0 +1,9 @@
+mode alesage : 94 solides, 163 vis (7 sans objet dans ce mode)
+vis en defaut : 0
+recouvrements au repos : 0 []
+demontage par translation : 82 sorties, 0 coincees []
+pieces sans vis et non captives : 0 []
+vis T8 : 0 defaut []
+changement d'outil par le bas (X=60, Z=60, 100 mm) : 0 obstacle []
+trajet vers la pose de changement (collisions, jeux, guidages) : 0 defaut []
+VERDICT : PASS

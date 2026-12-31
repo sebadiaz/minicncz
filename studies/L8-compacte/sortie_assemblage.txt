@@ -1,0 +1,6 @@
+63 solides
+429 poses (Bp 0..90, Bo -30..30, points de surface de la piece, abord <= 75 deg)
+  course X utilisee :  -54.6 a  52.5 mm
+  course Y utilisee :   -8.0 a   8.0 mm
+  course Z utilisee :  -23.2 a  14.6 mm
+paires qui se penetrent (> 1 mm3) : 0

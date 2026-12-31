@@ -1,0 +1,34 @@
+terme,classes,central_min,central_max,haut_max,raison
+fl,P,2,300,600,"5 N sur une boucle de 0,02 à 2 N/µm ; jamais nulle"
+vis,C,5,400,900,"jeu total d'écrou de 0,01 à 0,8 mm"
+pvis,C,2,200,500,"jeu axial d'un petit roulement à gorge, 0,004 à 0,4 mm"
+pat,C,0.5,300,900,"jeu de patin de quelques µm, bras de levier 1 à 10"
+roul,C,1,300,700,"jeu interne de quelques µm, bras de levier 1 à 8"
+rbp,C,0.3,150,400,"jeu interne, bras de levier voisin de 1"
+rbo,C,0.5,200,500,"jeu interne, porte-à-faux de tête"
+rout,C,0.5,200,500,"jeu interne, porte-à-faux d'outil"
+c,C,5,300,700,"jeu de denture GT2 de 0,02 à 0,5 mm au primitif"
+cbp,C,3,500,1200,jeu de courroie GT2 ramené de 26 mm à 15 à 30 mm de Bp
+cbo,C,5,900,2000,jeu de courroie GT2 ramené de 26 mm à 80 mm de Bo
+rep,V,0.5,50,150,"dispersion de contact, sous le jeu"
+th_m,P,1,300,900,10 µm/K sur 1 à 30 K
+th_p,P,0.05,20,40,"alpha.L.dT : 0,2 à 0,7 µm/K"
+fr,R,2,200,400,faux-rond d'une petite broche
+geo,P,0.5,300,700,"0,1 à 1 mrad sur 80 mm"
+grav,R,0.5,150,300,fléchissement sous poids propre
+pas,P,2,150,400,au plus quelques pas entiers de 10 µm
+orig,R,3,300,600,repose manuelle d'outil
+r_out,R,1,100,200,tolérance de diamètre d'outil
+usure,V,0.5,50,150,recul d'arête sur une passe de finition
+hpte,R,0.02,50,200,second ordre : dh2/R
+serr,V,0.3,50,150,ovalisation élastique
+bav,V,0.5,50,150,crêtes de rugosité
+flu,V,,,,aucune donnée
+vib,V,,,,aucune donnée
+repr,K,10,300,500,faux-rond total d'un 3 mors
+repr_z,V,,,,assise jamais mesurée face à face
+foret,V,,,,aucun foret choisi
+ang,V,,,,indexage non mesuré
+rbec,V,,,,aucun outil choisi
+mes,M,2,60,120,"instrument d'atelier, k = 2"
+passe,M,1,60,150,rayon d'arête de quelques µm

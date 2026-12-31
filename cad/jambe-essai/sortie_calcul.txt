@@ -1,0 +1,4 @@
+barre PLA 20x20 mm :  332.8 um sous 30 N, kt =  0.09 N/um
+barre PLA 40x20 mm :   41.6 um sous 30 N, kt =  0.72 N/um
+barre PLA 60x20 mm :   12.3 um sous 30 N, kt =  2.43 N/um
+triangle 2 tiges M8 (base 60 mm) : kt =  8.9 N/um, soit  3.4 um sous 30 N

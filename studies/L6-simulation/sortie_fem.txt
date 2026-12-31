@@ -1,0 +1,32 @@
+Fleche au centre de rotule sous 30 N
+
+=== V0 dessin livre, rotule M6 ; maille 3.5 mm ===
+bas    : lateral  131.9 um (k= 0.23 N/um, PLA 1.9 MPa) ; axial   12.8 um (k= 2.34 N/um, PLA 0.4 MPa)
+moyen  : lateral   76.5 um (k= 0.39 N/um, PLA 1.9 MPa) ; axial    7.2 um (k= 4.18 N/um, PLA 0.4 MPa)
+haut   : lateral   55.2 um (k= 0.54 N/um, PLA 1.9 MPa) ; axial    5.0 um (k= 6.03 N/um, PLA 0.4 MPa)
+  (PLA quasi rigide          : lateral   15.4 um (k= 1.95 N/um) ; axial    0.9 um (k=33.39 N/um))
+  (roulements quasi rigides  : lateral   68.5 um (k= 0.44 N/um) ; axial    6.4 um (k= 4.68 N/um))
+
+=== V1 tete renforcee, M6 ; maille 3.5 mm ===
+bas    : lateral   82.1 um (k= 0.37 N/um, PLA 1.0 MPa) ; axial    7.2 um (k= 4.17 N/um, PLA 0.4 MPa)
+moyen  : lateral   44.4 um (k= 0.68 N/um, PLA 1.1 MPa) ; axial    3.5 um (k= 8.53 N/um, PLA 0.4 MPa)
+haut   : lateral   32.3 um (k= 0.93 N/um, PLA 1.1 MPa) ; axial    2.3 um (k=12.82 N/um, PLA 0.4 MPa)
+  (PLA quasi rigide          : lateral   15.3 um (k= 1.96 N/um) ; axial    0.9 um (k=33.58 N/um))
+  (roulements quasi rigides  : lateral   36.4 um (k= 0.82 N/um) ; axial    2.8 um (k=10.91 N/um))
+
+=== V2 tete et pied renforces, M6 ; maille 3.5 mm ===
+bas    : lateral   79.6 um (k= 0.38 N/um, PLA 1.0 MPa) ; axial    6.9 um (k= 4.34 N/um, PLA 0.4 MPa)
+moyen  : lateral   42.8 um (k= 0.70 N/um, PLA 1.0 MPa) ; axial    3.3 um (k= 9.00 N/um, PLA 0.4 MPa)
+haut   : lateral   31.0 um (k= 0.97 N/um, PLA 1.1 MPa) ; axial    2.2 um (k=13.61 N/um, PLA 0.4 MPa)
+  (PLA quasi rigide          : lateral   15.3 um (k= 1.96 N/um) ; axial    0.9 um (k=33.59 N/um))
+  (roulements quasi rigides  : lateral   34.8 um (k= 0.86 N/um) ; axial    2.6 um (k=11.72 N/um))
+
+=== V3 tete et pied renforces, M8 ; maille 3.5 mm ===
+bas    : lateral   83.1 um (k= 0.36 N/um, PLA 1.0 MPa) ; axial    7.4 um (k= 4.07 N/um, PLA 0.4 MPa)
+moyen  : lateral   44.1 um (k= 0.68 N/um, PLA 1.0 MPa) ; axial    3.6 um (k= 8.31 N/um, PLA 0.4 MPa)
+haut   : lateral   31.5 um (k= 0.95 N/um, PLA 1.0 MPa) ; axial    2.4 um (k=12.56 N/um, PLA 0.4 MPa)
+  (PLA quasi rigide          : lateral   13.7 um (k= 2.18 N/um) ; axial    0.9 um (k=34.72 N/um))
+  (roulements quasi rigides  : lateral   36.1 um (k= 0.83 N/um) ; axial    2.8 um (k=10.58 N/um))
+
+=== V0 dessin livre, rotule M6 ; maille 2.5 mm ===
+moyen  : lateral   77.9 um (k= 0.39 N/um, PLA 2.0 MPa) ; axial    7.2 um (k= 4.15 N/um, PLA 0.4 MPa)

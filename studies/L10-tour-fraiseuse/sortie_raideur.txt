@@ -1,0 +1,132 @@
+Elements finis L9
+  support_berceau  h=6.0 faces fixees  4 (  4860 mm2), chargees  2 (  1860 mm2)
+    43369 noeuds
+  berceau          h=6.0 faces fixees  2 (  1319 mm2), chargees  1 (  3798 mm2)
+    14805 noeuds
+  table_y          h=6.0 faces fixees  4 (  4860 mm2), chargees  5 ( 10472 mm2)
+    17992 noeuds
+  chariot_z        h=6.0 faces fixees  4 (  4860 mm2), chargees  2 (  2922 mm2)
+    20281 noeuds
+  tete             h=6.0 faces fixees  2 (  1210 mm2), chargees  1 (  7596 mm2)
+    10954 noeuds
+Elements finis : berceau L10
+  berceau_l10      h=6.0 faces fixees  2 (  1319 mm2), chargees  2 (  1728 mm2)
+    16381 noeuds
+Elements finis : variantes
+  support_ep       h=6.0 faces fixees  4 (  4860 mm2), chargees  2 (  1860 mm2)
+    51696 noeuds
+  berceau_l10_ep   h=6.0 faces fixees  2 (  1319 mm2), chargees  2 (  1728 mm2)
+    17259 noeuds
+  tete_col         h=6.0 faces fixees  2 (  1210 mm2), chargees  1 (  7596 mm2)
+    11123 noeuds
+
+Fleche sous 5 N aux poses de travail, um : norme (composante normale)
+
+L9 (6001, plateau, C 14/8)
+  alesage   alesage    bas  119.1 (119.1) | moyen   57.5 ( 57.5) | haut   33.9 ( 33.9)
+  fraisage  meplat     bas  170.4 ( 77.1) | moyen   90.4 ( 36.6) | haut   56.4 ( 21.6)
+  fraisage  percage    bas  160.0 ( 61.0) | moyen   85.8 ( 31.8) | haut   53.8 ( 20.0)
+  tournage  chariotage bas  170.0 (115.2) | moyen   86.6 ( 53.0) | haut   54.2 ( 29.1)
+  tournage  dressage   bas  188.2 ( 34.3) | moyen   97.5 ( 16.1) | haut   58.6 (  9.0)
+  PIRE (norme) : bas 188.2 / moyen 97.5 / haut 58.6 -> C8 (<= 15 um, moyen) : FAIL
+
+L9 avec C 60/16
+  alesage   alesage    bas  119.1 (119.1) | moyen   57.5 ( 57.5) | haut   33.9 ( 33.9)
+  fraisage  meplat     bas  119.8 ( 77.1) | moyen   62.5 ( 36.6) | haut   39.5 ( 21.6)
+  fraisage  percage    bas  115.6 ( 61.0) | moyen   61.3 ( 31.8) | haut   39.0 ( 20.0)
+  tournage  chariotage bas  125.6 (115.2) | moyen   62.1 ( 53.0) | haut   36.6 ( 29.1)
+  tournage  dressage   bas  131.1 ( 34.3) | moyen   66.0 ( 16.1) | haut   39.5 (  9.0)
+  PIRE (norme) : bas 131.1 / moyen 66.0 / haut 39.5 -> C8 (<= 15 um, moyen) : FAIL
+
+L10 (6806, mandrin, C 14/8)
+  alesage   alesage    bas  113.8 (113.8) | moyen   57.4 ( 57.4) | haut   35.9 ( 35.9)
+  fraisage  meplat     bas  168.1 ( 74.3) | moyen   91.2 ( 37.1) | haut   58.3 ( 23.4)
+  fraisage  percage    bas  159.0 ( 59.6) | moyen   86.9 ( 31.4) | haut   55.8 ( 20.0)
+  tournage  chariotage bas  164.3 (109.5) | moyen   88.1 ( 52.8) | haut   56.1 ( 31.1)
+  tournage  dressage   bas  183.0 ( 31.3) | moyen   97.3 ( 15.2) | haut   60.5 (  9.0)
+  PIRE (norme) : bas 183.0 / moyen 97.3 / haut 60.5 -> C8 (<= 15 um, moyen) : FAIL
+
+L10 C 60/16
+  alesage   alesage    bas  113.8 (113.8) | moyen   57.4 ( 57.4) | haut   35.9 ( 35.9)
+  fraisage  meplat     bas  117.4 ( 74.3) | moyen   63.2 ( 37.1) | haut   41.4 ( 23.4)
+  fraisage  percage    bas  114.6 ( 59.6) | moyen   62.4 ( 31.4) | haut   40.9 ( 20.0)
+  tournage  chariotage bas  119.8 (109.5) | moyen   61.7 ( 52.8) | haut   38.4 ( 31.1)
+  tournage  dressage   bas  125.9 ( 31.3) | moyen   65.8 ( 15.2) | haut   41.3 (  9.0)
+  PIRE (norme) : bas 125.9 / moyen 65.8 / haut 41.4 -> C8 (<= 15 um, moyen) : FAIL
+
+L10 C 60/16 + frein indexe
+  alesage   alesage    bas  113.8 (113.8) | moyen   57.4 ( 57.4) | haut   35.9 ( 35.9)
+  fraisage  meplat     bas   93.2 ( 74.3) | moyen   47.7 ( 37.1) | haut   30.5 ( 23.4)
+  fraisage  percage    bas  107.2 ( 59.6) | moyen   53.5 ( 31.4) | haut   33.1 ( 20.0)
+  tournage  chariotage bas  119.8 (109.5) | moyen   61.7 ( 52.8) | haut   38.4 ( 31.1)
+  tournage  dressage   bas  125.9 ( 31.3) | moyen   65.8 ( 15.2) | haut   41.3 (  9.0)
+  PIRE (norme) : bas 125.9 / moyen 65.8 / haut 41.3 -> C8 (<= 15 um, moyen) : FAIL
+
+V2 montants + bras de berceau epaissis (EF)
+  alesage   alesage    bas  104.6 (104.6) | moyen   51.6 ( 51.6) | haut   31.7 ( 31.7)
+  fraisage  meplat     bas   89.9 ( 70.6) | moyen   45.7 ( 34.8) | haut   29.0 ( 21.8)
+  fraisage  percage    bas   99.1 ( 56.7) | moyen   48.6 ( 29.6) | haut   30.3 ( 18.7)
+  tournage  chariotage bas  116.5 (100.2) | moyen   59.6 ( 46.8) | haut   36.9 ( 26.9)
+  tournage  dressage   bas  122.6 ( 30.0) | moyen   63.7 ( 14.5) | haut   39.8 (  8.5)
+  PIRE (norme) : bas 122.6 / moyen 63.7 / haut 39.8 -> C8 (<= 15 um, moyen) : FAIL
+
+V3 barre d'alesage carbure O5 (T2 seul)
+  alesage   alesage    bas  110.9 (110.9) | moyen   54.6 ( 54.6) | haut   33.0 ( 33.0)
+  fraisage  meplat     bas   93.2 ( 74.3) | moyen   47.7 ( 37.1) | haut   30.5 ( 23.4)
+  fraisage  percage    bas  107.2 ( 59.6) | moyen   53.5 ( 31.4) | haut   33.1 ( 20.0)
+  tournage  chariotage bas  119.8 (109.5) | moyen   61.7 ( 52.8) | haut   38.4 ( 31.1)
+  tournage  dressage   bas  125.9 ( 31.3) | moyen   65.8 ( 15.2) | haut   41.3 (  9.0)
+  PIRE (norme) : bas 125.9 / moyen 65.8 / haut 41.3 -> C8 (<= 15 um, moyen) : FAIL
+
+V4 = V2 + V3
+  alesage   alesage    bas  101.7 (101.7) | moyen   48.7 ( 48.7) | haut   28.8 ( 28.8)
+  fraisage  meplat     bas   89.9 ( 70.6) | moyen   45.7 ( 34.8) | haut   29.0 ( 21.8)
+  fraisage  percage    bas   99.1 ( 56.7) | moyen   48.6 ( 29.6) | haut   30.3 ( 18.7)
+  tournage  chariotage bas  116.5 (100.2) | moyen   59.6 ( 46.8) | haut   36.9 ( 26.9)
+  tournage  dressage   bas  122.6 ( 30.0) | moyen   63.7 ( 14.5) | haut   39.8 (  8.5)
+  PIRE (norme) : bas 122.6 / moyen 63.7 / haut 39.8 -> C8 (<= 15 um, moyen) : FAIL
+
+S1 scenario : PLA a module effectif moitie (remplissage)
+  alesage   alesage    bas  154.5 (154.5) | moyen   83.5 ( 83.5) | haut   54.5 ( 54.5)
+  fraisage  meplat     bas  131.1 (104.0) | moyen   72.3 ( 56.2) | haut   48.1 ( 37.0)
+  fraisage  percage    bas  145.1 ( 81.8) | moyen   77.9 ( 45.6) | haut   50.6 ( 30.2)
+  tournage  chariotage bas  159.6 (150.3) | moyen   87.2 ( 78.9) | haut   56.6 ( 49.8)
+  tournage  dressage   bas  165.6 ( 40.8) | moyen   91.2 ( 21.3) | haut   59.5 ( 13.4)
+  PIRE (norme) : bas 165.6 / moyen 91.2 / haut 59.5 -> C8 (<= 15 um, moyen) : sans verdict (scenario ou variante ecartee)
+
+S2 scenario : pieces imprimees 10 fois plus raides (metal), V3
+  alesage   alesage    bas   74.3 ( 74.3) | moyen   31.1 ( 31.1) | haut   16.3 ( 16.3)
+  fraisage  meplat     bas   59.8 ( 47.9) | moyen   26.5 ( 20.7) | haut   15.0 ( 11.1)
+  fraisage  percage    bas   73.3 ( 39.6) | moyen   31.7 ( 18.7) | haut   17.5 ( 10.9)
+  tournage  chariotage bas   84.2 ( 72.8) | moyen   39.0 ( 29.2) | haut   22.1 ( 14.3)
+  tournage  dressage   bas   90.4 ( 23.1) | moyen   43.1 ( 10.0) | haut   25.1 (  5.2)
+  PIRE (norme) : bas 90.4 / moyen 43.1 / haut 25.1 -> C8 (<= 15 um, moyen) : sans verdict (scenario ou variante ecartee)
+
+X1 ecartee : tete a collier (heurte la poulie Bo)
+  alesage   alesage    bas  101.1 (101.1) | moyen   49.3 ( 49.3) | haut   30.1 ( 30.1)
+  fraisage  meplat     bas   84.4 ( 66.2) | moyen   42.5 ( 32.8) | haut   26.7 ( 19.7)
+  fraisage  percage    bas   95.4 ( 50.5) | moyen   45.9 ( 25.6) | haut   28.1 ( 15.8)
+  tournage  chariotage bas  111.9 ( 96.9) | moyen   56.7 ( 44.7) | haut   34.8 ( 25.4)
+  tournage  dressage   bas  118.0 ( 29.5) | moyen   60.7 ( 14.0) | haut   37.7 (  8.1)
+  PIRE (norme) : bas 118.0 / moyen 60.7 / haut 37.7 -> C8 (<= 15 um, moyen) : sans verdict (scenario ou variante ecartee)
+
+Sensibilite sur la pire de toutes les poses (65.8 um), un element a la fois, souplesse x0 / x1/3 / x3
+  table X + montants               55.9   59.2   85.5
+  axe C                            57.4   57.4  106.2
+  tete                             57.7   60.4   83.5
+  broche piece 6806                59.7   61.7   78.1
+  berceau                          61.4   62.9   74.6
+  roulements Bo + blocage          62.7   63.7   72.7
+  serrage mandrin                  62.7   63.8   71.9
+  table Y                          63.5   64.2   71.0
+  fixation pied colonne            63.7   64.4   70.4
+  guidage Y + vis                  64.1   64.6   69.4
+  porte-outil dans la tete         64.3   64.8   68.8
+  embase tube 150x50               64.9   65.2   67.6
+  guidage X + vis                  65.1   65.4   67.1
+  colonne tube 80x40               65.3   65.5   66.8
+  chariot Z                        65.5   65.6   66.4
+  guidage Z + vis                  65.6   65.7   66.2
+  roulements Bp + blocage          65.6   65.7   66.1
+  barre d'alesage                  65.8   65.8   67.1
+  broche outil                     65.8   65.8   65.8

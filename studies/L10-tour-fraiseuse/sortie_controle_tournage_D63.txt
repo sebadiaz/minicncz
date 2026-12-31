@@ -1,0 +1,12 @@
+mode tournage, piece T2, mandrin Ø63 : 228 solides, 1481 echantillons
+rayons mobiles : {'bp': np.float32(123.1), 'bo': np.float32(86.4), 'c': np.float32(31.9)} ; depassements : {}
+INTERFERENCES (> 1 mm3) : 0
+JEUX SOUS LE SEUIL (hors contacts nommes) : 0
+COURSES sans 2.0 mm de marge : 0
+  X- extreme    0.0 : ok
+  X+ extreme   17.0 : ok
+  Y- extreme    0.0 : ok
+  Y+ extreme    0.0 : ok
+  Z- extreme    0.0 : ok
+  Z+ extreme   44.0 : ok
+VERDICT : PASS

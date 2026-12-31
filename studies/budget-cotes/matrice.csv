@@ -1,0 +1,15 @@
+operation,obligatoires,classes_propres,raison
+tournage_diametre,fl vis pvis pat roul rbp rbo rep th_m th_p geo grav pas usure serr bav flu vib mes passe orig hpte cbp cbo,,tous les jeux de la boucle suivant X changent le rayon
+tournage_longueur,fl vis pvis pat roul rbp rbo rep th_m th_p geo grav pas usure serr bav flu vib mes passe cbp,,boucle suivant Z ; l'origine ne s'annule qu'entre deux faces d'une même arête
+longueur_totale,fl vis pvis pat roul rbp rbo rep th_m th_p geo grav pas usure serr bav flu vib mes passe orig repr_z cbp,,"comme une longueur, plus la face cachée par l'appui"
+fraisage,fl vis pvis pat roul rbp rbo rout rep th_m th_p geo grav pas orig serr flu vib mes usure passe cbp,,"boucle complète, broche outil comprise"
+fraisage_lateral,fl vis pvis pat roul rbp rbo rout rep th_m th_p geo grav pas orig serr flu vib mes usure passe cbp cbo r_out fr,,fraisage suivant X par le flanc de la fraise : le pivotement de la tête compte
+fraisage_angulaire,fl vis pvis pat roul rbp rbo rout rep th_m th_p geo grav pas orig serr flu vib mes usure passe c r_out fr,,"fraisage, plus l'indexage de C"
+percage_position,fl vis pvis pat roul rbp rbo rout rep th_m th_p geo grav pas orig serr flu vib mes c fr foret cbp cbo,orig:V,"boucle complète, indexage et dérive du foret ; outil reposé à chaque pièce"
+percage_profondeur,fl vis pvis pat roul rbp rbo rout rep th_m th_p geo grav pas orig serr flu vib mes usure passe foret cbp,foret:R,boucle suivant l'axe du foret ; longueur de pointe constante
+percage_diametre,roul rout fr usure bav vib foret,,ce qui tourne ou s'use au bout du foret
+percage_angle,fl pat roul rbp rbo rout rep th_m geo grav flu vib foret ang mes cbp cbo,geo:R,toute rotation de la boucle ; la pente est la grandeur corrigée
+raccord,rbec usure bav vib,,forme du bec
+coaxialite,roul rep serr bav flu vib,,mouvement de l'axe de C
+coaxialite_reprise,roul rep serr bav flu vib repr mes,,mouvement de l'axe et nouvelle prise
+perpendicularite,fl pat roul rep geo usure serr bav flu vib repr_z mes cbp,geo:R,pente de la face sur l'axe ; la pente est la grandeur corrigée

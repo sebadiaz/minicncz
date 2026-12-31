@@ -1,0 +1,14 @@
+Pire fleche outil/piece sous 30 N, deux tripodes, sans bati, broches ni jeux (um)
+raideurs en N/um : k lateral jambe (kt), k axial jambe ; actionneur 5 / 30
+jambe V0 (dessin livre), PLA moyen   k=  4.2 kt=0.39 :    235 /    206
+jambe V2 renforcee, PLA bas          k=  4.3 kt=0.38 :    238 /    209
+jambe V2 renforcee, PLA moyen        k=  9.0 kt=0.70 :    143 /    114
+jambe V2 renforcee, PLA haut         k= 13.6 kt=0.97 :    111 /     82
+noeuds metalliques (borne)           k= 33.0 kt=1.96 :     72 /     43
+
+Raideur laterale de jambe necessaire (k axial 9, actionneur 30) :
+  kt= 1 N/um :  87.0 um
+  kt= 2 N/um :  56.1 um
+  kt= 4 N/um :  40.6 um
+  kt= 8 N/um :  32.9 um
+  kt=16 N/um :  29.0 um

@@ -1,0 +1,29 @@
+== Premiere inclinaison singuliere (det G change de signe), pas 0,5 deg ==
+Rb=75: theta=65.0 deg (psi=0)
+Rb=105: theta=57.5 deg (psi=0)
+Rb=120: theta=53.5 deg (psi=0)
+
+== Pire fleche d'un tripode (um), theta = 0 / 30 / 45 deg ==
+reference k_t=10           Rb=120 :   14 /   24 /  178
+reference k_t=10           Rb= 75 :   19 /   26 /   35
+k_t=3                      Rb=120 :   19 /   26 /  249
+k_t=3                      Rb= 75 :   34 /   46 /   61
+k_t=1                      Rb=120 :   34 /   52 /  464
+k_t=1                      Rb= 75 :   79 /  104 /  141
+rotule 10 N/um en serie    Rb=120 :   27 /   53 /  373
+rotule 10 N/um en serie    Rb= 75 :   30 /   45 /   69
+h=150 mm                   Rb=120 :   28 /   57 /  397
+h=150 mm                   Rb= 75 :   33 /   45 /   77
+Rb=120, reference, theta = 35/40/45/48/50 : 36 / 67 / 178 / 456 / 1249
+
+== Courses (mm), a=75 Rb=120 L=150, h=100, pointe tenue en un point ; hors course d'usinage ==
+theta<=30 sans C, tous azimuts    : X=100.0  Y=101.9  actionneurs= 75.2
+theta<=30 avec C, azimut psi=0    : X= 45.0  Y=  0.0  actionneurs= 50.8
+theta<=30 avec C, azimut psi=90   : X=  5.0  Y= 50.0  actionneurs= 65.2
+theta<=45 sans C, tous azimuts    : X=141.4  Y=147.6  actionneurs=116.0
+theta<=45 avec C, azimut psi=0    : X= 59.7  Y=  0.0  actionneurs= 74.5
+theta<=45 avec C, azimut psi=90   : X= 11.0  Y= 70.7  actionneurs= 99.8
+
+== Rotule : demi-cone minimal (logement oriente au mieux), a=75 Rb=120 L=150 ==
+theta<=30: 31.4 deg
+theta<=45: 48.5 deg

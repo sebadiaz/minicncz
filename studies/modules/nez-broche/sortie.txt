@@ -1,0 +1,52 @@
+== Erreur radiale a la face sous 5 N, um : bas / central / haut (a comparer a 25)
+   PB1                    avant mors 6.2 / 11.8 / 50.9   TOTAL 7.0 / 14.9 / 63.1
+   PB3                    avant mors 5.2 / 9.1 / 36.4   TOTAL 6.0 / 12.2 / 48.6
+   PB3T arbre h6          avant mors 5.2 / 9.1 / 36.4   TOTAL 6.0 / 12.2 / 48.6
+   PB3T arbre g6          avant mors 5.2 / 15.4 / 42.7   TOTAL 6.0 / 18.5 / 54.9
+   PB10 sans jeu -8/0     avant mors 4.6 / 6.8 / 22.4   TOTAL 5.3 / 9.9 / 34.6
+   PB10 ordinaire 0/15    avant mors 5.2 / 27.3 / 61.3   TOTAL 5.9 / 30.4 / 73.6
+   PB10 ordinaire 0/24    avant mors 5.2 / 38.7 / 84.3   TOTAL 5.9 / 41.8 / 96.5
+   PB10 large 15/35       avant mors 44.1 / 71.8 / 112.3   TOTAL 44.9 / 74.9 / 124.5
+   NB1 cartouche          avant mors 7.3 / 12.6 / 32.9   TOTAL 8.0 / 15.7 / 45.2
+== PB10 : jeu radial maximal admissible
+   pour egaler PB3 central avant mors (9.1) : 0.6 um
+   pour rester sous 25 um au total, autres termes centraux : 5.4 um ; termes hauts : deja 34.6 um a jeu nul
+   jeu 15 um plaque par 40 N de courroie (H) a -89 : 0.5 um dans le plan de la courroie, contre 39.8 sans ; moment 5 N 430 contre 1120 N.mm
+   axial, jeu 15 / 24 um : +/-7.5 / 12.0 um a 5 N ; sans jeu 0.02
+   vitesse a la graisse : 80000 (X THK) / 41,5 = 1928 tr/min, besoin 1300
+   si le bridage PLA perd le benefice EF (berceau L10, 28.03 um) : PB10 sans jeu, haut, avant mors 28.9 contre PB3 36.4
+== Ajustement bague interieure / arbre Ø30, jeu total um : mini / milieu / maxi
+   h6 : 0.0 / 1.5 / 13.0
+   g6 : 0.0 / 8.5 / 20.0
+   h5 : 0.0 / 0.0 / 9.0
+== Fond de l'empilement (limite -120, contact CAO vers -130)
+   PB3T   -119.3 : tient
+   PB10T  -119.3 : tient
+   NB1    -146.2 : DEPASSE de 26.2
+== Bout d'arbre taraude : regle lue en extrait (3,5.M+4) par bout, comparee a la longueur 57 de PB3T
+   M8 / M8 : 64 mm, trop long
+   M8 / M6 : 57 mm, tient (limite)
+   M6 / M6 : 50 mm, tient
+   liaison disque / arbre, M8 a 8000 N (H) : decolle a 30 N.m pour 1.8 N.m (20 N de coupe + mandrin 0,8 kg) ; glisse a 12 N.m pour 0.3 N.m. Statique seulement : ni choc, ni desserrage, ni fatigue
+   PB10T : serrage axial de la bague interieure pour ne pas basculer, 4.M/D, marge 3 : 751 N a 20 N de coupe
+   perpendicularite 0,03 (X Misumi) sur Ø30 : 80 um a la face ; ne compte qu'a la reprise
+== Unite a arbre creux : 200 tr/min (X), besoin 500 a 1300 ; axe rotatif 4:1 ou 6:1 : moteur a 2000 ... 7800 tr/min
+== Pieces : lignes, exceptions a l'impression, lignes sans aucun repere de prix
+   PB1     9 lignes, 7 exceptions, 7 sans repere ; cout complet INCONNU
+   PB3     9 lignes, 7 exceptions, 7 sans repere ; cout complet INCONNU
+   PB3T    12 lignes, 10 exceptions, 10 sans repere ; cout complet INCONNU
+   PB10T   13 lignes, 11 exceptions, 12 sans repere ; cout complet INCONNU
+   NB1     5 lignes, 4 exceptions, 3 sans repere ; cout complet INCONNU
+== Controles internes (pas une validation physique)
+   ok  PB1 et PB3 : totaux identiques a porte-piece/erreurs_totales.csv (0,06 um)
+   ok  PB10 au jeu commun : total identique au module
+   ok  bas <= central <= haut pour chaque solution
+   ok  rouleaux croises : l'ecart croit avec le jeu
+   ok  cartouche : debattement axial 2.66 um pour la moitie de 5,1 um (10 %)
+   ok  classe sans jeu : jamais de jeu positif
+   ok  sources : adresse, date, statut ; aucune amazon.fr
+   ok  un prix n'existe qu'avec une source, et reste « extrait » ; sinon INCONNU
+   ok  cout verifie INCONNU partout (aucune page ouverte)
+   ok  chaque exception a l'impression a une raison
+   ok  erreurs.csv identique au calcul
+   ok  empilements.csv identique au calcul

@@ -1,0 +1,12 @@
+mode fraisage, piece T2, mandrin Ø50 : 235 solides, 1047 echantillons
+rayons mobiles : {'bp': np.float32(123.1), 'bo': np.float32(86.4), 'c': np.float32(25.5)} ; depassements : {}
+INTERFERENCES (> 1 mm3) : 0
+JEUX SOUS LE SEUIL (hors contacts nommes) : 0
+COURSES sans 2.0 mm de marge : 0
+  X- extreme  -19.0 : ok
+  X+ extreme    0.0 : ok
+  Y- extreme  -10.0 : ok
+  Y+ extreme   10.0 : ok
+  Z- extreme   11.0 : ok
+  Z+ extreme   44.0 : ok
+VERDICT : PASS

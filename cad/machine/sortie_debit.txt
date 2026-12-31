@@ -1,0 +1,23 @@
+colonnes : 12 x tube carre 30x30x2, longueur 300
+vis : 12 x T8x8, longueur utile 240 (hypothese : montage moteur a verifier sur piece recue)
+tiges : 12 x M6, entraxe des rotules REGLE a 105 (+- meme valeur pour les douze)
+cage : tube carre 20x20x1,5, coupes (entre fonds de douille) :
+  T00  215.3  de noeud_P0haut a noeud_P5bas
+  T01  336.9  de noeud_P1bas a noeud_O3haut
+  T02  370.2  de noeud_P1haut a noeud_O3bas
+  T03  221.0  de noeud_P3bas a noeud_P3haut
+  T04  329.7  de noeud_P3haut a noeud_O0bas
+  T05  103.6  de noeud_P3haut a noeud_O1haut
+  T06  246.7  de noeud_P5bas a noeud_O0haut
+  T07  233.8  de noeud_P5haut a noeud_O4bas
+  T08  197.8  de noeud_P5haut a noeud_O5bas
+  T09  191.2  de noeud_O0haut a noeud_O5bas
+  T10  212.4  de noeud_O1bas a noeud_O2haut
+  T11  233.2  de noeud_O1haut a noeud_O2bas
+  T12  215.3  de noeud_O3haut a noeud_O4bas
+  T13  270.0  de noeud_P0bas a noeud_O4haut
+  T14  305.8  de noeud_P4haut a noeud_O1bas
+  T15  239.3  de noeud_P4bas a noeud_O0haut
+  T16  233.2  de noeud_P1haut a noeud_P2bas
+  T17  498.2  de noeud_P0bas a noeud_O0bas
+  total 4.65 m en 18 tubes

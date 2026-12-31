@@ -1,0 +1,2 @@
+effort maximal dans une tige : 58 N ; effort sur une vis : 50 N ; couple : 0.21 N.m
+resolution d une vis : 2.5 um par micro-pas (200 pas, 1/16)

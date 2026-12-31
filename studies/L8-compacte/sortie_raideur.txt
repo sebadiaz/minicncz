@@ -1,0 +1,33 @@
+Elements finis des pieces imprimees
+  support_berceau  h=6.0 faces fixees  4 (  4860 mm2), chargees  2 (  1860 mm2)
+    47960 noeuds
+  berceau          h=6.0 faces fixees  2 (  1319 mm2), chargees  1 (  3798 mm2)
+    28424 noeuds
+  table_y          h=6.0 faces fixees  4 (  4860 mm2), chargees  5 ( 10472 mm2)
+    17212 noeuds
+  chariot_z        h=6.0 faces fixees  4 (  4860 mm2), chargees  2 (  1860 mm2)
+    23489 noeuds
+  tete             h=6.0 faces fixees  2 (  1319 mm2), chargees  1 (  5637 mm2)
+    12645 noeuds
+
+Pire fleche outil/piece sous 30 N sur 107 poses, um
+  bas    : 30 N  434.8 | 10 N 144.9 | 5 N  72.5   (Bp=45 Bo=30)
+  moyen  : 30 N  240.8 | 10 N  80.3 | 5 N  40.1   (Bp=45 Bo=30)
+  haut   : 30 N  153.1 | 10 N  51.0 | 5 N  25.5   (Bp=45 Bo=30)
+
+A la pire pose (moyen, 241 um) : gain si l'element etait rigide
+  tete                       74.5
+  table X + montants         31.4
+  roulements Bo + blocage    28.5
+  fixation pied colonne      22.9
+  berceau                    15.8
+  colonne tube 80x40         11.3
+  table Y                    11.1
+  guidage Y + vis             9.7
+  guidage X + vis             5.4
+  embase tube 150x50          5.3
+  chariot Z                   4.7
+  guidage Z + vis             3.5
+  broche piece                3.0
+  broche outil                3.0
+  roulements Bp + blocage     1.0
