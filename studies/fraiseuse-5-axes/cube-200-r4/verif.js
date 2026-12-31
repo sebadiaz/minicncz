@@ -17,4 +17,12 @@ const complet=(o,n,cle='free')=>!!o&&fini(n)&&n>0&&o.total===n&&o[cle]===n;
 /* balayage : toute la grille de base évaluée, sans collision */
 function balayage(b,attendues){return !!b&&b.grille_base_attendue===attendues&&b.grille_base_evaluee===attendues&&fini(b.poses)&&b.poses>=attendues&&b.collisions===0;}
 const jeu=(b,min)=>!!b&&fini(b.distance_min_mm)&&b.distance_min_mm>=min;
-module.exports={FACES,fini,sommets,faces,surfaces,complet,balayage,jeu};
+/* valeur physique : un nombre fini strictement positif (null <= 3,67 vaut vrai en JavaScript) */
+const positif=v=>fini(v)&&v>0;
+/* témoin : au moins deux maillages, chacun avec sa flèche et sa théorie */
+const temoin=l=>Array.isArray(l)&&l.length>=2&&l.every(x=>x&&positif(x.fleche_mm)&&positif(x.fleche_theorie_mm));
+/* montage : verdict ET listes présentes et vides ET nombre de poses */
+const montage=(o,poses)=>!!o&&o.etat==='PASS'&&fini(o.poses)&&o.poses>=poses&&['interpenetrations','en_mouvement_relatif','patins_hors_rail'].every(k=>Array.isArray(o[k])&&o[k].length===0);
+/* plus petit premier mode, ou null si l'un des deux côtés manque */
+const premierMode=o=>{const l=['outil','piece'].map(k=>o&&o[k]&&Array.isArray(o[k].modes_Hz)?o[k].modes_Hz[0]:null);return l.every(positif)?Math.min(...l):null;};
+module.exports={positif,temoin,montage,premierMode,FACES,fini,sommets,faces,surfaces,complet,balayage,jeu};

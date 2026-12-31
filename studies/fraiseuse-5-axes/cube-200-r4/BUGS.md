@@ -10,6 +10,19 @@
 | r3 : plateau C basculant sur le roulement | roulement de sortie du réducteur |
 | r4 en cours : palette de 220 mm gênant la fraise, molette du frein dans le disque, chariot X dans le support du moteur Z | cotes reprises |
 
+## Constats de la revue indépendante du 31-12-2026 (verdict : FAIL)
+| Gravité | Défaut | État |
+|---|---|---|
+| bloquant | vis de palette impossibles à poser | ouvert en r4 (la r5 supprime les entretoises) |
+| bloquant | gain 3+2 sur r3 dû à la raideur supposée du réducteur : 2,32 / 2,63 / 3,40 µm/N à 270 / 135 / 60 kN·m/rad (r3 : 3,21) | statut abaissé ; mesure nécessaire |
+| bloquant | aucune interface moteur (Ø8) / réducteur (alésage 19) | ouvert |
+| bloquant | quatre contrôles « VALIDÉ » sans données | **corrigé**, tests négatifs ajoutés |
+| majeur | pesanteur : différence de normes au lieu de vecteurs ; 83 à 160 µm et non 67 (total 5 axes à 50 N jusqu'à 309 µm) | ouvert en r4 |
+| majeur | moteurs X et Z absents des modes : 49,99 Hz au lieu de 51,8 | ouvert en r4 |
+| majeur | banc : semelles encastrées côté pièce, matière non décidée | ouvert |
+| majeur | arbre A gauche sans liaison à la joue ; sa torsion oubliée (+20 % sur ce terme) | ouvert |
+| majeur | réducteur C : 1,11 kg dans les masses, 2,2 dans la FEM, 3,2 au catalogue | ouvert en r4 |
+
 ## Ouverts, par gravité
 1. Précision : aucun objectif tenu sous 50 N.
 2. Raideur, hystérésis, perçages et alésage d'entrée du réducteur HHT inconnus.

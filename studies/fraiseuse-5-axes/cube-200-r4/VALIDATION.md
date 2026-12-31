@@ -2,7 +2,7 @@
 
 Statuts : **VALIDÉ** (vérifié dans le modèle), **ÉCHEC**, **À CONFIRMER** (passe sur hypothèse), **DONNÉES INSUFFISANTES** (jamais compté comme réussi). Aucune mesure physique.
 
-VALIDÉ : 17 · À CONFIRMER : 10 · ÉCHEC : 18 · DONNÉES INSUFFISANTES : 4
+VALIDÉ : 15 · À CONFIRMER : 12 · ÉCHEC : 19 · DONNÉES INSUFFISANTES : 5
 
 ## Géométrie
 
@@ -48,7 +48,7 @@ VALIDÉ : 17 · À CONFIRMER : 10 · ÉCHEC : 18 · DONNÉES INSUFFISANTES : 4
 | poutre témoin contre théorie | VALIDÉ | 1.6 % au plus |
 | souplesse aux configurations atteignables r3 (8 sommets couverts) | À CONFIRMER | 144 configurations : 3+2 3.206 µm/N, 5 axes 6.132 µm/N (pires positions combinées : 4.133 et 7.078) |
 | souplesse aux configurations atteignables r4 (8 sommets couverts) | À CONFIRMER | 136 configurations : 3+2 2.214 µm/N, 5 axes 2.464 µm/N (pires positions combinées : 3.156 et 3.309) |
-| premier mode de structure ≥ 50 Hz | ÉCHEC | outil 51.8 Hz, pièce 49.5 Hz ; liaisons collées (optimiste) |
+| premier mode de structure ≥ 50 Hz | ÉCHEC | au plus bas 49.5 Hz ; liaisons collées et masses de moteurs omises (optimiste : 49,99 Hz avec elles, revue) |
 | premier mode avec la souplesse des réducteurs (5 axes) | ÉCHEC | A 33.3 Hz, C 66.7 Hz : résonance basse sur les axes rotatifs |
 
 ## Précision au coin
@@ -68,13 +68,15 @@ VALIDÉ : 17 · À CONFIRMER : 10 · ÉCHEC : 18 · DONNÉES INSUFFISANTES : 4
 | Contrôle | Statut | Détail |
 |---|---|---|
 | berceau hors brut ≤ 30.4 kg | VALIDÉ | 20.1 kg |
-| souplesse 3+2 pas pire que r3 (même méthode) | VALIDÉ | 2.214 µm/N contre 3.206 (r3 par éléments finis) |
-| souplesse 3+2 ≤ 3.67 µm/N (seuil r3 à poutres) | VALIDÉ | 3.156 µm/N en pires positions combinées, comme le seuil r3 |
+| souplesse 3+2 pas pire que r3 (même méthode) | À CONFIRMER | 2.214 µm/N contre 3.206 (r3 par éléments finis) ; dépend de la raideur supposée du réducteur : 3,40 à 60 kN·m/rad (revue) |
+| souplesse 3+2 ≤ 3.67 µm/N (seuil r3 à poutres) | À CONFIRMER | 3.156 µm/N en pires positions combinées, comme le seuil r3 |
 
 ## Montage et sécurité
 
 | Contrôle | Statut | Détail |
 |---|---|---|
+| vis de palette posables | ÉCHEC | posées par dessous : 42 mm libres pour au moins 48 mm à traverser (revue) |
+| liaison moteur / réducteur | DONNÉES INSUFFISANTES | alésage 19 mm, arbres moteur 8 mm : adaptateur non dessiné ; pont sans passage d’arbre |
 | bridage du cube modélisé | À CONFIRMER | 4 vis M8 dans la face de dessous ; taraudage du brut requis, tenue non calculée |
 | course Z complète sans contact | VALIDÉ | patins sur rails aux deux bouts |
 | accès de serrage de chaque vis | DONNÉES INSUFFISANTES | non contrôlé automatiquement ; brides des réducteurs non cotées |
