@@ -1,22 +1,25 @@
-ajout,raideurs,fleche_50N_um,poids_cube_alu_um,poids_cube_acier_um,B2,B7
-concept,souple,604.2,1141.3,2844.2,FAIL,FAIL
-concept,nominal,155.6,350.5,862.5,FAIL,FAIL
-concept,raide,85.8,208.2,483.6,FAIL,FAIL
-frein2,souple,588.6,974.4,3354.8,FAIL,FAIL
-frein2,nominal,155.0,320.0,1001.0,FAIL,FAIL
-frein2,raide,84.6,206.1,541.8,FAIL,FAIL
-traverse,souple,564.8,874.9,3088.5,FAIL,FAIL
-traverse,nominal,131.5,217.6,731.1,FAIL,FAIL
-traverse,raide,61.5,94.0,263.0,FAIL,FAIL
-joues,souple,550.1,839.8,3006.0,FAIL,FAIL
-joues,nominal,97.2,182.4,648.4,FAIL,FAIL
-joues,raide,26.2,51.2,172.5,FAIL,FAIL
-brideC,souple,304.7,839.8,3006.0,FAIL,FAIL
-brideC,nominal,65.8,182.4,648.4,FAIL,FAIL
-brideC,raide,18.7,51.2,172.5,PASS,FAIL
-palierC,souple,151.7,530.1,764.6,FAIL,FAIL
-palierC,nominal,35.2,122.8,200.5,FAIL,FAIL
-palierC,raide,12.7,47.4,84.1,PASS,PASS
-"toutes, en acier",souple,148.9,525.3,721.1,FAIL,FAIL
-"toutes, en acier",nominal,32.4,117.7,156.8,FAIL,FAIL
-"toutes, en acier",raide,9.8,41.5,48.1,PASS,PASS
+ajout,berceau,raideurs,fleche_50N_um,poids_cube_alu_um,poids_cube_acier_um,B2,B7,position
+concept,aluminium,souple,585.6,1163.4,2484.6,FAIL,FAIL,"{""A"": -90, ""C"": 45, ""point"": [100.0, -100.0, 100.0], ""direction"": ""Z""}"
+concept,aluminium,nominal,113.1,288.8,603.7,sensibilite,sensibilite,"{""A"": -110, ""C"": 45, ""point"": [-100.0, -100.0, 100.0], ""direction"": ""X""}"
+concept,aluminium,raide,43.2,129.1,227.8,sensibilite,sensibilite,"{""A"": -110, ""C"": 45, ""point"": [100.0, 100.0, 100.0], ""direction"": ""X""}"
+frein2,aluminium,souple,556.6,784.0,3003.9,FAIL,FAIL,"{""A"": -90, ""C"": 45, ""point"": [-100.0, 100.0, 100.0], ""direction"": ""Z""}"
+frein2,aluminium,nominal,113.0,199.4,728.6,sensibilite,sensibilite,"{""A"": -110, ""C"": 45, ""point"": [-100.0, -100.0, 100.0], ""direction"": ""X""}"
+frein2,aluminium,raide,42.8,79.9,270.7,sensibilite,sensibilite,"{""A"": -110, ""C"": 45, ""point"": [-100.0, -100.0, 100.0], ""direction"": ""X""}"
+traverse,aluminium,souple,552.9,794.7,2984.8,FAIL,FAIL,"{""A"": -90, ""C"": 45, ""point"": [-100.0, 100.0, 100.0], ""direction"": ""Z""}"
+traverse,aluminium,nominal,107.7,184.8,677.2,sensibilite,sensibilite,"{""A"": -110, ""C"": 45, ""point"": [-100.0, -100.0, 100.0], ""direction"": ""X""}"
+traverse,aluminium,raide,37.7,59.5,211.8,sensibilite,sensibilite,"{""A"": -110, ""C"": 45, ""point"": [-100.0, -100.0, 100.0], ""direction"": ""X""}"
+joues,aluminium,souple,550.7,778.8,2946.0,FAIL,FAIL,"{""A"": -90, ""C"": 45, ""point"": [-100.0, 100.0, 100.0], ""direction"": ""Z""}"
+joues,aluminium,nominal,98.0,171.8,641.9,sensibilite,sensibilite,"{""A"": -110, ""C"": 45, ""point"": [-100.0, -100.0, 100.0], ""direction"": ""X""}"
+joues,aluminium,raide,28.0,51.5,176.7,sensibilite,sensibilite,"{""A"": -110, ""C"": 45, ""point"": [-100.0, -100.0, 100.0], ""direction"": ""X""}"
+brideC,aluminium,souple,305.3,778.8,2946.0,FAIL,FAIL,"{""A"": -60, ""C"": 45, ""point"": [100.0, 100.0, 100.0], ""direction"": ""Z""}"
+brideC,aluminium,nominal,66.4,171.8,641.9,sensibilite,sensibilite,"{""A"": -30, ""C"": 45, ""point"": [-100.0, -100.0, 100.0], ""direction"": ""Y""}"
+brideC,aluminium,raide,19.3,51.5,176.7,sensibilite,sensibilite,"{""A"": -50, ""C"": 45, ""point"": [100.0, 100.0, 100.0], ""direction"": ""Z""}"
+palierC,aluminium,souple,152.3,534.5,749.7,FAIL,FAIL,"{""A"": -50, ""C"": 45, ""point"": [100.0, 100.0, 100.0], ""direction"": ""Z""}"
+palierC,aluminium,nominal,35.8,123.8,202.7,sensibilite,sensibilite,"{""A"": -50, ""C"": 45, ""point"": [100.0, 100.0, 100.0], ""direction"": ""Z""}"
+palierC,aluminium,raide,14.0,48.0,89.8,sensibilite,sensibilite,"{""A"": -110, ""C"": 45, ""point"": [-100.0, -100.0, 100.0], ""direction"": ""X""}"
+toutes,acier,souple,149.5,529.9,706.9,FAIL,FAIL,"{""A"": -50, ""C"": 45, ""point"": [100.0, 100.0, 100.0], ""direction"": ""Z""}"
+toutes,acier,nominal,33.0,118.9,159.7,sensibilite,sensibilite,"{""A"": -50, ""C"": 45, ""point"": [100.0, 100.0, 100.0], ""direction"": ""Z""}"
+toutes,acier,raide,10.4,42.0,50.0,sensibilite,sensibilite,"{""A"": -50, ""C"": 45, ""point"": [100.0, 100.0, 100.0], ""direction"": ""Z""}"
+toutes,PLA,souple,297.8,766.1,2241.6,FAIL,FAIL,"{""A"": -110, ""C"": 45, ""point"": [-100.0, -100.0, 100.0], ""direction"": ""X""}"
+toutes,PLA,nominal,216.1,635.6,1739.6,sensibilite,sensibilite,"{""A"": -110, ""C"": 45, ""point"": [-100.0, -100.0, 100.0], ""direction"": ""X""}"
+toutes,PLA,raide,201.2,645.5,1643.0,sensibilite,sensibilite,"{""A"": -110, ""C"": 0, ""point"": [100.0, -100.0, 100.0], ""direction"": ""X""}"

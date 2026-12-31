@@ -3,7 +3,7 @@
 // Repere : origine au croisement des axes A et C, mm. ecart = 0 assemble ; ecart = 1 eclate.
 ecart = 0;  A = 0;  C = 0;  cube = true;  $fn = 64;
 traverse = [398, 180, 60]; e_trav = 10;  z_trav = -201;
-joue = [36, 140, 195];     e_joue = 8;   x_joue = 181;
+joue = [36, 140, 241];     e_joue = 8;   x_joue = 181;
 module caisson_x(t, e) difference() { cube(t, center=true); cube([t.x+1, t.y-2*e, t.z-2*e], center=true); }
 module caisson_z(t, e) difference() { cube(t, center=true); cube([t.x-2*e, t.y-2*e, t.z+1], center=true); }
 module cx(d, h) rotate([0, 90, 0]) cylinder(d=d, h=h, center=true);
@@ -21,8 +21,8 @@ for (s = [-1, 1]) {
 d([360, 180, -260]) color("#26313e") translate([278, 122, -200]) cube([56, 76, 57], center=true);                                  // moteur A
 rotate([A, 0, 0]) {
   for (s = [-1, 1]) {
-    d([s*110, 0, 40]) color("#d29a3d") translate([s*x_joue, 0, -97.5]) caisson_z(joue, e_joue);
-    d([s*165, 0, 120]) color("#97a7b3") translate([s*210, 0, 0]) cx(40, 60);                                                       // tourillons
+    d([s*110, 0, 40]) color("#d29a3d") translate([s*x_joue, 0, -80]) caisson_z(joue, e_joue);
+    d([s*165, 0, 120]) color("#97a7b3") translate([s*(s > 0 ? 250 : 238), 0, 0]) cx(40, s > 0 ? 114 : 90);                                                       // tourillons
     d([s*330, 0, 80]) color("#97a7b3") translate([s*272, 0, 0]) cx(160, 8);                                                        // disques de frein
   }
   d([420, 0, 160]) color("#c98") translate([296, 0, 0]) cx(150, 20);                                                                // grande poulie A

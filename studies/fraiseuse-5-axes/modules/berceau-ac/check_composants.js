@@ -22,9 +22,9 @@ function lancer(script,M){
  vm.runInNewContext(fs.readFileSync(path.join(BASE,script),'utf8'),{require:req,__dirname:d,console:{log(){}},process:{exit:c=>{code=c}},Math,JSON,Object,Number,Set});
  fs.rmSync(d,{recursive:true});return res;
 }
-const C='berceau corrige';
+const C='berceau corrige',R='tourillons prolonges';
 const cas=[[],[C],[C,'freins A'],[C,'entrainement A par courroie'],[C,'moteur C'],[C,'bride C'],[C,'mors lateraux'],
- [C,'freins A','entrainement A par courroie','moteur C','bride C']];
+ [C,R,'freins A','entrainement A par courroie','moteur C','bride C']];                 // dernier cas = configuration retenue
 const out=[];
 for(const noms of cas){
  const M=modele(noms),a=lancer('analyse.js',M),b=lancer('check_path.js',M);
@@ -39,4 +39,5 @@ for(const noms of cas){
 {const M=modele(cas.at(-1));let n=0,bad=new Set();for(let A=-110;A<=110;A+=10){const {m}=M.pose({X:0,Y:0,Z:150,A,C:0});const p=m.find(o=>o.id==='plateau C');
  for(const o of m.filter(o=>o.g==='A'&&o.id!=='cylinder'))if(!['corps motorisation C','palier C'].includes(o.id)){n++;if(M.overlap({...p,r:p.collisionR||p.r},o))bad.add(o.id);}}
  out.push({lots:'plateau C contre berceau (hors palier)',paires:[...bad],essais:n,etat:bad.size?'FAIL':'PASS'});console.log(JSON.stringify(out.at(-1)));}
+if(out.at(-2).etat!=='PASS'||out.at(-1).etat!=='PASS')process.exitCode=1;             // les mors lateraux restent un FAIL documente
 fs.writeFileSync(path.join(__dirname,'composants.json'),JSON.stringify(out,null,1)+'\n');

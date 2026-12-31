@@ -1,5 +1,8 @@
 # Backlog priorisé
 
+## Berceau A/C : calculé, FAIL (31-12-2026)
+[Module](../studies/fraiseuse-5-axes/modules/berceau-ac/README.md) : flèche B2/B7 non tenue avec les raideurs supposées. À faire : (1) fiches du palier C, du frein et de la réduction A (100 N·m nominaux) ; (2) équilibrage du pendule de 31 N·m ; (3) prise du cube par dessous ; (4) éléments finis et traverse réelle avec alésage ; (5) mode 5 axes continu.
+
 ## Cas dimensionnant clarifié : cube réel 200 (31-12-2026)
 [ADR-009](../decisions/ADR-009-cube-200.md) : le cube de 200 × 200 × 200 mm doit tourner et atteindre les extrémités. Le [modèle candidat à portique XYZ et berceau AC fixe](../studies/fraiseuse-5-axes/cube-200/README.md) passe les contrôles géométriques échantillonnés de rotation et d'accès aux cinq faces. Priorité P0 : masse réelle du brut, A/C et serrage, rigidité du coulant Z et du portique en extension, composants et protection, sans perdre les accès géométriques. Les autres variantes restent comparatives ; pas de fabrication/commande/usinage avant revue et mesures.
 

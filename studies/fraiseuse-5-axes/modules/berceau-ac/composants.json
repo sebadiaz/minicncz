@@ -75,7 +75,7 @@
   ]
  },
  {
-  "lots": "berceau corrige + freins A + entrainement A par courroie + moteur C + bride C",
+  "lots": "berceau corrige + tourillons prolonges + freins A + entrainement A par courroie + moteur C + bride C",
   "rotation": "3240/3240",
   "xy": "81/81",
   "approches": "605/605",
@@ -87,7 +87,7 @@
  {
   "lots": "plateau C contre berceau (hors palier)",
   "paires": [],
-  "essais": 230,
+  "essais": 276,
   "etat": "PASS"
  }
 ]
