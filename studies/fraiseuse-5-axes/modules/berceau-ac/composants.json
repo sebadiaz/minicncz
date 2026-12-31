@@ -1,0 +1,93 @@
+[
+ {
+  "lots": "reference",
+  "rotation": "3240/3240",
+  "xy": "81/81",
+  "approches": "605/605",
+  "coordonne": "121/121",
+  "parcours": "855/855",
+  "etat": "PASS",
+  "paires": []
+ },
+ {
+  "lots": "berceau corrige",
+  "rotation": "3240/3240",
+  "xy": "81/81",
+  "approches": "605/605",
+  "coordonne": "121/121",
+  "parcours": "855/855",
+  "etat": "PASS",
+  "paires": []
+ },
+ {
+  "lots": "berceau corrige + freins A",
+  "rotation": "3240/3240",
+  "xy": "81/81",
+  "approches": "605/605",
+  "coordonne": "121/121",
+  "parcours": "855/855",
+  "etat": "PASS",
+  "paires": []
+ },
+ {
+  "lots": "berceau corrige + entrainement A par courroie",
+  "rotation": "3240/3240",
+  "xy": "81/81",
+  "approches": "605/605",
+  "coordonne": "121/121",
+  "parcours": "855/855",
+  "etat": "PASS",
+  "paires": []
+ },
+ {
+  "lots": "berceau corrige + moteur C",
+  "rotation": "3240/3240",
+  "xy": "81/81",
+  "approches": "605/605",
+  "coordonne": "121/121",
+  "parcours": "855/855",
+  "etat": "PASS",
+  "paires": []
+ },
+ {
+  "lots": "berceau corrige + bride C",
+  "rotation": "3240/3240",
+  "xy": "81/81",
+  "approches": "605/605",
+  "coordonne": "121/121",
+  "parcours": "855/855",
+  "etat": "PASS",
+  "paires": []
+ },
+ {
+  "lots": "berceau corrige + mors lateraux",
+  "rotation": "3240/3240",
+  "xy": "81/81",
+  "approches": "593/605",
+  "coordonne": "121/121",
+  "parcours": "855/855",
+  "etat": "FAIL",
+  "paires": [
+   "fraise / mors 0 -108",
+   "fraise / mors 0 108",
+   "fraise / mors 108 0",
+   "fraise / mors -108 0"
+  ]
+ },
+ {
+  "lots": "berceau corrige + freins A + entrainement A par courroie + moteur C + bride C",
+  "rotation": "3240/3240",
+  "xy": "81/81",
+  "approches": "605/605",
+  "coordonne": "121/121",
+  "parcours": "855/855",
+  "etat": "PASS",
+  "paires": []
+ },
+ {
+  "lots": "plateau C contre berceau (hors palier)",
+  "paires": [],
+  "essais": 230,
+  "etat": "PASS"
+ }
+]

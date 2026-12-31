@@ -1,0 +1,22 @@
+ajout,raideurs,fleche_50N_um,poids_cube_alu_um,poids_cube_acier_um,B2,B7
+concept,souple,604.2,1141.3,2844.2,FAIL,FAIL
+concept,nominal,155.6,350.5,862.5,FAIL,FAIL
+concept,raide,85.8,208.2,483.6,FAIL,FAIL
+frein2,souple,588.6,974.4,3354.8,FAIL,FAIL
+frein2,nominal,155.0,320.0,1001.0,FAIL,FAIL
+frein2,raide,84.6,206.1,541.8,FAIL,FAIL
+traverse,souple,564.8,874.9,3088.5,FAIL,FAIL
+traverse,nominal,131.5,217.6,731.1,FAIL,FAIL
+traverse,raide,61.5,94.0,263.0,FAIL,FAIL
+joues,souple,550.1,839.8,3006.0,FAIL,FAIL
+joues,nominal,97.2,182.4,648.4,FAIL,FAIL
+joues,raide,26.2,51.2,172.5,FAIL,FAIL
+brideC,souple,304.7,839.8,3006.0,FAIL,FAIL
+brideC,nominal,65.8,182.4,648.4,FAIL,FAIL
+brideC,raide,18.7,51.2,172.5,PASS,FAIL
+palierC,souple,151.7,530.1,764.6,FAIL,FAIL
+palierC,nominal,35.2,122.8,200.5,FAIL,FAIL
+palierC,raide,12.7,47.4,84.1,PASS,PASS
+"toutes, en acier",souple,148.9,525.3,721.1,FAIL,FAIL
+"toutes, en acier",nominal,32.4,117.7,156.8,FAIL,FAIL
+"toutes, en acier",raide,9.8,41.5,48.1,PASS,PASS

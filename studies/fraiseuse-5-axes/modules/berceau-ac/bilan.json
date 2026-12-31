@@ -1,0 +1,89 @@
+{
+ "bilans": {
+  "aluminium": {
+   "cube_kg": 21.6,
+   "tournant_kg": 42.2775550741116,
+   "cg_z_mm": -78.61383116079207,
+   "couple_gravite_A_Nm": 32.60452165534039,
+   "inertie_A": 0.7324642299374089,
+   "inertie_C": 0.21694164458375553,
+   "couple_accel_A": 2.556782493098521,
+   "couple_accel_C": 0.7572691965355715,
+   "excentration_C_par_mm_Nm": 0.21189600000000003
+  },
+  "acier": {
+   "cube_kg": 62.800000000000004,
+   "tournant_kg": 83.4775550741116,
+   "cg_z_mm": -39.81430186277732,
+   "couple_gravite_A_Nm": 32.60452165534039,
+   "inertie_A": 1.0071308966040757,
+   "inertie_C": 0.49160831125042226,
+   "couple_accel_A": 3.5155500288607398,
+   "couple_accel_C": 1.71603673229779,
+   "excentration_C_par_mm_Nm": 0.6160680000000001
+  },
+  "laiton": {
+   "cube_kg": 68.0,
+   "tournant_kg": 88.6775550741116,
+   "cg_z_mm": -37.47961447188777,
+   "couple_gravite_A_Nm": 32.60452165534039,
+   "inertie_A": 1.0417975632707424,
+   "inertie_C": 0.5262749779170889,
+   "couple_accel_A": 3.63655952366568,
+   "couple_accel_C": 1.8370462271027301,
+   "excentration_C_par_mm_Nm": 0.66708
+  },
+  "POM": {
+   "cube_kg": 11.28,
+   "tournant_kg": 31.957555074111596,
+   "cg_z_mm": -104.00046464066658,
+   "couple_gravite_A_Nm": 32.60452165534039,
+   "inertie_A": 0.6636642299374089,
+   "inertie_C": 0.1481416445837555,
+   "couple_accel_A": 2.3166251880241013,
+   "couple_accel_C": 0.5171118914611517,
+   "excentration_C_par_mm_Nm": 0.1106568
+  }
+ },
+ "reactions": {
+  "aluminium": {
+   "radial_A_N": 294.9801032906913,
+   "moment_C_Nm": 69.26292235338663,
+   "charge_C_N": 514.7428152770349,
+   "couple_A_Nm": 49.90452165534039,
+   "couple_C_Nm": 14.099999999999998
+  },
+  "acier": {
+   "radial_A_N": 497.06610329069133,
+   "moment_C_Nm": 139.18467835338663,
+   "charge_C_N": 918.9148152770349,
+   "couple_A_Nm": 49.90452165534039,
+   "couple_C_Nm": 14.099999999999998
+  },
+  "laiton": {
+   "radial_A_N": 522.5721032906913,
+   "moment_C_Nm": 148.00975435338665,
+   "charge_C_N": 969.9268152770347,
+   "couple_A_Nm": 49.90452165534039,
+   "couple_C_Nm": 14.099999999999998
+  },
+  "POM": {
+   "radial_A_N": 244.3605032906913,
+   "moment_C_Nm": 51.74854075338663,
+   "charge_C_N": 413.5036152770348,
+   "couple_A_Nm": 49.90452165534039,
+   "couple_C_Nm": 14.099999999999998
+  }
+ },
+ "par_effort_nominal_um": {
+  "20": 62.2,
+  "50": 155.6,
+  "100": 311.2
+ },
+ "sensibilite_um_si_parfait": {
+  "radial": 155.3,
+  "bascC": 118.4,
+  "torsC": 110.1,
+  "freinA": 155.6
+ }
+}

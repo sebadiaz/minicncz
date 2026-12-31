@@ -1,0 +1,13 @@
+berceau,traverse_mm,joue_mm,raideurs,fleche_50N_um,position,poids_cube_alu_um,poids_cube_acier_um,B2,B7
+aluminium,30,20,souple,604.2,"{""A"": -90, ""C"": 45, ""point"": [100.0, -100.0, 100.0], ""direction"": ""Z""}",1141.3,2844.2,FAIL,FAIL
+aluminium,30,20,nominal,155.6,"{""A"": -110, ""C"": 45, ""point"": [-100.0, -100.0, 100.0], ""direction"": ""X""}",350.5,862.5,FAIL,FAIL
+aluminium,30,20,raide,85.8,"{""A"": -110, ""C"": 45, ""point"": [-100.0, -100.0, 100.0], ""direction"": ""X""}",208.2,483.6,FAIL,FAIL
+aluminium,44,28,souple,584.8,"{""A"": -90, ""C"": 45, ""point"": [100.0, -100.0, 100.0], ""direction"": ""Z""}",1083.4,2616.6,FAIL,FAIL
+aluminium,44,28,nominal,111.9,"{""A"": -90, ""C"": 45, ""point"": [100.0, -100.0, 100.0], ""direction"": ""Z""}",270.2,625.6,FAIL,FAIL
+aluminium,44,28,raide,41.4,"{""A"": -110, ""C"": 45, ""point"": [-100.0, -100.0, 100.0], ""direction"": ""X""}",119.7,229.6,FAIL,FAIL
+acier,30,20,souple,582.2,"{""A"": -90, ""C"": 45, ""point"": [100.0, -100.0, 100.0], ""direction"": ""Z""}",1073.4,2594.5,FAIL,FAIL
+acier,30,20,nominal,110.3,"{""A"": -110, ""C"": 45, ""point"": [-100.0, -100.0, 100.0], ""direction"": ""X""}",258.5,603.0,FAIL,FAIL
+acier,30,20,raide,40.3,"{""A"": -110, ""C"": 45, ""point"": [-100.0, -100.0, 100.0], ""direction"": ""X""}",108.4,205.3,FAIL,FAIL
+PLA,44,28,souple,1074.5,"{""A"": -110, ""C"": 45, ""point"": [-100.0, -100.0, 100.0], ""direction"": ""X""}",2363.5,6001.7,FAIL,FAIL
+PLA,44,28,nominal,642.4,"{""A"": -110, ""C"": 45, ""point"": [-100.0, -100.0, 100.0], ""direction"": ""X""}",1657.4,4145.7,FAIL,FAIL
+PLA,44,28,raide,572.8,"{""A"": -110, ""C"": 45, ""point"": [-100.0, -100.0, 100.0], ""direction"": ""X""}",1582.6,3812.0,FAIL,FAIL
