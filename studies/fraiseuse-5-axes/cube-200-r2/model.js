@@ -23,25 +23,24 @@ function pose(q,p=P){
  // Static bed, double supported A trunnion. Stock centre coincides with tilt axis.
  box('banc','F',[0,80,-12],[820,860,24],base);
  for(let s of [-1,1]){
-  box('semelle A '+s,'F',[s*230,0,12],[84,168,24],steel);
-  box('palier A '+s,'F',[s*230,0,148],[60,132,248],dark);
+  box('semelle A '+s,'F',[s*231,0,12],[62,168,24],steel);
+  box('palier A '+s,'F',[s*230,0,177],[60,132,306],dark);
   cyl('roulement A '+s,'F',[s*230,0,p.pivotZ],76,44,steel,ry(90));
-  cyl('arbre A '+s,'A',[s*215,0,0],40,50,steel,ry(90));
+  cyl('arbre A '+s,'A',[s*237,0,0],40,148,steel,ry(90));
   box('joue berceau '+s,'A',[s*181,0,-80],[36,140,241],aCol);      // caisson, entoure le tourillon
-  cyl('arbre A rallonge '+s,'A',[s*273,0,0],40,66,steel,ry(90));
-  cyl('disque frein A '+s,'A',[s*272,0,0],160,8,steel,ry(90));
-  box('support etrier '+s,'F',[s*272,0,97],[28,40,194],dark);
-  for(const t of [-1,1]){box('patte etrier '+s+' '+t,'F',[s*272+t*9,0,200],[10,30,12],dark);
-   box('plaquette '+s+' '+t,'F',[s*272+t*9,0,p.pivotZ-62],[10,30,24],'#b54545');}
+  cyl('disque frein A '+s,'A',[s*276,0,0],160,8,steel,ry(90));
+  box('support etrier '+s,'F',[s*276,0,97],[28,40,194],dark);
+  for(const t of [-1,1]){box('patte etrier '+s+' '+t,'F',[s*276+t*9,0,200],[10,30,12],dark);
+   box('plaquette '+s+' '+t,'F',[s*276+t*9,0,p.pivotZ-62],[10,30,24],'#b54545');}
  }
  cyl('flasque A','F',[256,0,p.pivotZ],65,14,steel,ry(90));
- cyl('poulie A','A',[296,0,0],150,20,'#c98',ry(90));
+ cyl('poulie A','A',[301,0,0],150,20,'#c98',ry(90));
  box('moteur A','F',[278,122,p.pivotZ-200],[56,76,57],rubber);
  box('support moteur A','F',[278,122,26],[56,76,52],dark);
  box('moteur C','A',[100,118,-198],[57,57,60],rubber);
- box('patte bride C','A',[0,121.5,-181],[50,63,12],steel);
- box('bride plateau C','A',[0,168,-160],[50,30,34],'#b54545');
- box('traverse berceau A','A',[0,0,-201],[398,180,60],aCol);
+ box('patte bride C','A',[0,131.5,-181],[50,43,12],steel);
+ box('bride plateau C','A',[0,158,-160],[50,30,34],'#b54545');
+ box('traverse berceau A','A',[0,0,-201],[398,240,60],aCol);
  cyl('corps motorisation C','A',[0,0,-210],180,46,cCol);
  cyl('palier C','A',[0,0,-173],180,28,steel);
  cyl('plateau C','C',[0,0,-155],p.tableD,20,cCol);
@@ -51,30 +50,30 @@ function pose(q,p=P){
  // Y rails fixed on the bed; a rigid moving portal carries X and Z.
  for(let s of [-1,1]){
   box('semelle Y '+s,'F',[s*350,40+D,5],[42,692,10],dark);
-  box('rail Y '+s,'F',[s*350,40+D,16],[22,680,22],rail);
+  box('rail Y '+s,'F',[s*350,40+D,21],[22,680,22],rail);
   cyl('vis Y '+s,'F',[s*350+(s>0?32:-32),40+D,18],14,680,steel,rx(90));
-  box('moteur Y '+s,'F',[s*350+(s>0?32:-32),-326+D,30],[48,44,48],rubber);
-  box('patte moteur Y '+s,'F',[s*350+(s>0?32:-32),-326+D,5],[52,50,10],steel);
-  box('pied portique '+s,'Y',[s*350,0,46],[86,180,30],blue);
+  box('moteur Y '+s,'F',[s*350+(s>0?32:-32),-330+D,30],[48,44,48],rubber);
+  box('patte moteur Y '+s,'F',[s*350+(s>0?32:-32),-330+D,5],[52,50,10],steel);
+  box('pied portique '+s,'Y',[s*350,0,47],[86,180,30],blue);
   for(let t of [-1,1])box('patin Y '+s+' '+t,'Y',[s*350,t*65,25],[44,42,30],blue);
   box('noix Y '+s,'Y',[s*350+(s>0?32:-32),0,29],[30,35,34],steel);
   box('montant portique '+s,'Y',[s*350,60,365],[60,112,610],dark);
  }
  box('traverse portique','Y',[0,60,650],[760,100,150],dark);
- box('plaque rails X','Y',[0,4,650],[640,12,126],steel);
- for(let t of [-1,1])box('rail X '+t,'Y',[0,-8,650+t*38],[620,14,18],rail);
- cyl('vis X','Y',[0,-9,650],14,620,steel,ry(90));
- box('moteur X','Y',[330,-9,650],[42,52,52],rubber);
- box('support moteur X','Y',[328,6,650],[54,22,56],steel);
+ box('plaque rails X','Y',[0,11,650],[640,12,126],steel);
+ for(let t of [-1,1])box('rail X '+t,'Y',[0,-5,650+t*38],[620,20,18],rail);
+ cyl('vis X','Y',[37.5,-9,650],14,695,steel,ry(90));
+ box('moteur X','Y',[405,-9,650],[42,52,52],rubber);
+ box('support moteur X','Y',[392,6,650],[30,22,56],steel);
  // X carriage bearing the fixed Z guide blocks. Z is a reciprocating ram on these blocks.
- box('chariot X','X',[0,-18,650],[160,20,134],blue);
+ box('chariot X','X',[0,-22,650],[160,12,134],blue);
  for(let s of [-1,1])for(let t of [-1,1])box('patin X '+s+' '+t,'X',[s*54,-8,650+t*38],[40,26,34],blue);
- box('noix X','X',[0,-9,650],[34,30,30],steel);
+ box('noix X','X',[0,-11,650],[34,30,30],steel);
  for(let s of [-1,1])for(let t of [-1,1])box('patin Z '+s+' '+t,'X',[s*46,-33,650+t*50],[34,24,34],blue);
  box('noix Z fixe','X',[0,-33,650],[32,28,38],steel);
- box('coulant Z','Z',[0,-60,290],[102,46,440],blue);
- for(let s of [-1,1])box('rail Z sur coulant '+s,'Z',[s*46,-35,295],[18,14,450],rail);
- cyl('vis Z sur coulant','Z',[0,-33,295],14,450,steel);
+ box('coulant Z','Z',[0,-60,284],[102,46,458],blue);
+ for(let s of [-1,1])box('rail Z sur coulant '+s,'Z',[s*46,-35,287.5],[18,14,465],rail);
+ cyl('vis Z sur coulant','Z',[0,-36,287.5],14,465,steel);
  box('support haut Z','Z',[0,-45,522],[92,62,18],steel);
  box('moteur Z sur coulant','Z',[0,-33,552],[46,46,44],rubber);
  box('collier broche bas','Z',[0,-40-D,70],[86,52,24],dark);
@@ -118,7 +117,7 @@ function collision(q,p=P,allowContact=false){
  // Broche contre coulant : interpenetration interdite.
  pair(m.find(o=>o.id==='broche'),m.find(o=>o.id==='coulant Z'));
  // Plateau C contre le berceau (le palier et son logement le portent).
- for(const b of a.filter(o=>!['corps motorisation C','palier C'].includes(o.id)))pair(c.find(o=>o.id==='plateau C'),b);
+ for(const b of a.filter(o=>!['corps motorisation C','palier C','bride plateau C'].includes(o.id)))pair(c.find(o=>o.id==='plateau C'),b);
  return [...new Set(hits)];
 }
 function linked(q,p=P){let {m}=pose(q,p);let seen=new Set([0]),todo=[0];while(todo.length){let i=todo.pop();for(let j=0;j<m.length;j++)if(!seen.has(j)&&overlap(m[i],m[j],.25)){seen.add(j);todo.push(j)}}return m.filter((o,i)=>!seen.has(i)).map(o=>o.id)}
@@ -133,5 +132,5 @@ function cornerWaypoints(p=P){
  let way=[{...home}];for(let [A,C,pt] of cases){let prev=way[way.length-1],loc=inverse(A,C,pt,p);way.push({...prev,Z:150});way.push({...home,A:prev.A,C:prev.C});way.push({...home,A,C});way.push({...loc,Z:150});way.push({...loc,Z:loc.Z+1});way.push({...loc,Z:150})}
  let last=way[way.length-1];way.push({...home,A:last.A,C:last.C});way.push({...home});return way;
 }
-if(typeof module!=='undefined')module.exports={P,home,pose,collision,access,inverse,inside,linked,coordinated,cornerWaypoints};
+if(typeof module!=='undefined')module.exports={P,home,pose,overlap,collision,access,inverse,inside,linked,coordinated,cornerWaypoints};
 
