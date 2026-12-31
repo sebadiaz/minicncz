@@ -7,6 +7,11 @@
 
 [Maquette interactive autonome](maquette.html) · [OpenSCAD paramétrique](maquette.scad) · [résultats](results.json) · [source du modèle](model.js). Le lecteur hébergé privé a été mis à jour avec cette même maquette.
 
+## Variantes d'encombrement à comparer (31-12-2026)
+
+- [Courses XYZ 200 mm, plateau Ø70](variante-200/README.md) : 700 × 520 × 560 mm ; petit brut initial conservé.
+- [Courses XYZ 200 mm, plateau Ø200](plateau-200/README.md) : 820 × 620 × 610 mm ; brut 160 × 160 × 80 et disque Ø200 × 30 étudiés ; cube 200 non accessible. Variante candidate, pas de choix final ni de qualification mécanique.
+
 ## 1. Architecture retenue pour l'étude
 
 Fraiseuse soustractive **5 axes** : trois translations et deux orientations du brut. Broche verticale ; portique fixe, pas de tête orientable et pas de tournage. La rotation de coupe de la fraise (S) n'est pas un axe de position.
