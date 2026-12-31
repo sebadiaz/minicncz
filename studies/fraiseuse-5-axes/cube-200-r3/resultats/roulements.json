@@ -1,0 +1,75 @@
+{
+ "C": {
+  "roulement": "THK RB 8016",
+  "effort_de_coupe_N": 100,
+  "moment_de_renversement_max_Nm": 70.4,
+  "pire_statique": {
+   "fs": 21.9,
+   "A": -105,
+   "C": 45,
+   "coin": [
+    -100,
+    -100,
+    100
+   ],
+   "dir": [
+    0,
+    0,
+    -1
+   ],
+   "Fr_N": 436,
+   "Fa_N": 110,
+   "M_Nm": 70.3,
+   "P0_N": 1918
+  },
+  "duree_de_vie_h_a_20_tr_min": 2081831,
+  "Pc_dimensionnant_N": 1919,
+  "fw": 1.5,
+  "note": "P0 = Fr + 2M/dp + 0,44 Fa ; Pc = X(Fr + 2M/dp) + Y Fa ; L = (C/(fw·Pc))^(10/3) Mtr. La charge statique n’est jamais comparée directement à un moment."
+ },
+ "A": {
+  "palier_fixe": {
+   "ref": "SKF 7008 ACD/P4ADBA (paire dos à dos)",
+   "Fr_max_N": 778,
+   "Fa_N": 100,
+   "P_N": 870,
+   "fs_statique": 24.3,
+   "duree_h_a_10_tr_min": 53144364
+  },
+  "palier_libre": {
+   "ref": "SKF 6008",
+   "Fr_max_N": 869,
+   "fs_statique": 12.7,
+   "duree_h_a_10_tr_min": 14308525
+  },
+  "arbre_sortie": {
+   "d_mm": 40,
+   "porte_a_faux_mm": 64,
+   "fleche_poulie_um": 13.6,
+   "contrainte_flexion_MPa": 5.1
+  },
+  "dilatation": {
+   "delta_T_K": 10,
+   "delta_mm": 0.106,
+   "conclusion": "palier libre obligatoire côté 6008 (bague extérieure coulissante)"
+  }
+ },
+ "relais": {
+  "roulements": "SKF 6004",
+  "entraxe_mm": 22.5,
+  "reactions_N": [
+   782,
+   1145
+  ],
+  "fs_statique": 4.4,
+  "duree_h_a_43_tr_min": 254639,
+  "arbre": {
+   "d_mm": 20,
+   "d_bout_mm": 16,
+   "porte_a_faux_mm": 23,
+   "fleche_poulie_um": 4.2,
+   "contrainte_flexion_MPa": 22.4,
+   "contrainte_sur_portee_MPa": 14.7
+  }
+ }
+}

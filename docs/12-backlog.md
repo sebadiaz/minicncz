@@ -1,5 +1,9 @@
 # Backlog priorisé
 
+## Cube 200 r3 : ouvert
+
+[Défauts](../studies/fraiseuse-5-axes/cube-200-r3/BUGS.md), dans l’ordre : raideur en basculement du RB 8016 (fiche) ; transmission 5 axes (réducteurs à comparer sur fiches, couple C) et codeurs de sortie ; frein A fail-safe et vérin réel ; vis, rails et capteurs X, Y, Z ; revue des corrections post-revue ; calcul par éléments finis de la traverse.
+
 ## Transmissions A, C et retenue Z (31-12-2026)
 [Module](../studies/fraiseuse-5-axes/modules/transmissions/README.md) : à faire : ressort d'équilibrage réel et sa sécurité, tendeurs et portées, paliers de vis, seconde retenue Z, fiches moteurs.
 

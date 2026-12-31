@@ -83,7 +83,9 @@ Ajouter une entrée par nouveau fichier ; les détails restent dans le fichier d
 | Poupées face à face V2 : maquette paramétrique, accès et déport | [étude V2](../studies/face-a-face/v2/README.md) |
 | **Direction actuelle : fraiseuse CNC 5 axes XYZAC** | [ADR-008](../decisions/ADR-008-fraiseuse-5-axes.md), [étude](../studies/fraiseuse-5-axes/README.md) |
 | **Cas dimensionnant : cube réel 200 mm** | [ADR-009](../decisions/ADR-009-cube-200.md), [étude](../studies/fraiseuse-5-axes/cube-200/README.md) |
-| **Modèle de référence actuel : cube 200, révision 2** | [cube-200-r2](../studies/fraiseuse-5-axes/cube-200-r2/README.md) |
+| **Modèle de référence actuel : cube 200, révision 3** | [cube-200-r3](../studies/fraiseuse-5-axes/cube-200-r3/README.md) |
+| r3 : validation, précision, collisions, nomenclature, sécurité | [VALIDATION](../studies/fraiseuse-5-axes/cube-200-r3/VALIDATION.md), [précision](../studies/fraiseuse-5-axes/cube-200-r3/ACCURACY_BUDGET.md), [collisions](../studies/fraiseuse-5-axes/cube-200-r3/COLLISIONS.md), [BOM](../studies/fraiseuse-5-axes/cube-200-r3/BOM.md), [sécurité](../studies/fraiseuse-5-axes/cube-200-r3/SAFETY.md) |
+| Cube 200, révision 2 (historique) | [cube-200-r2](../studies/fraiseuse-5-axes/cube-200-r2/README.md) |
 | Module berceau A/C chargé : flèches, corrections, composants | [berceau-ac](../studies/fraiseuse-5-axes/modules/berceau-ac/README.md) |
 | Coulant Z : interpénétrations du concept, correction, flèche | [coulant-z](../studies/fraiseuse-5-axes/modules/coulant-z/README.md) |
 | Transmissions A et C, retenue Z : couples et encombrements | [transmissions](../studies/fraiseuse-5-axes/modules/transmissions/README.md) |

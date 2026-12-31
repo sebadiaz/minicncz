@@ -11,10 +11,10 @@ const ADMIS=[                                                          // [motif
  [/^rail Z|^vis Z/,/^coulant Z|^support haut|^moteur Z/,'monte sur le coulant'],[/^support haut/,/^coulant Z|^moteur Z/,'assemblage Z'],
  [/^arbre A/,/^roulement A|^palier A|^couvercle A|^entretoise A|^ecrou|^joue|^disque|^poulie A|^aile|^pont/,'arbre A'],
  [/^roulement A/,/^palier A|^couvercle A|^entretoise A|^ecrou/,'logement A'],[/^couvercle A|^entretoise A/,/^palier A|^ecrou/,'logement A'],
- [/^joue/,/^pont|^aile|^carter poulie/,'berceau'],[/^pont|^traverse logement/,/^aile|^pont|^fond de logement|^logement|^patte bride|^traverse logement/,'traverse fabriquee'],
+ [/^joue/,/^pont|^aile|^fond berceau/,'berceau'],[/^pont|^traverse logement/,/^aile|^pont|^fond de logement|^logement|^patte bride|^traverse logement/,'traverse fabriquee'],
  [/^colonnette C/,/^pont|^platine moteur C|^aile|^traverse logement/,'support moteur C'],[/^platine moteur C/,/^moteur C|^pignon C|^vis blocage moteur C|^vis tension C|^colonnette/,'platine C'],
  [/^vis tension C/,/^platine moteur C|^joue berceau 1|^tete vis tension C/,'vis en traction, percage de la joue'],[/^tete vis tension C/,/^joue berceau 1/,'tete logee'],
- [/^carter poulie C/,/^aile|^joue/,'carter pose'],
+ [/^fond berceau/,/^aile|^joue|^fond berceau/,'fond visse'],
  [/^graisseur/,/^logement C/,'graisseur visse'],[/^patte bride/,/^bride plateau|^pont|^couvercle C|^logement C/,'patte'],[/^bride plateau C/,/^bride plateau C/,'etrier de bride'],
  [/^plateau C/,/^interface/,'fixation'],[/^interface/,/^palette|^vis palette/,'fixation'],[/^palette/,/^brut|^vis palette/,'fixation'],
  [/^bout d arbre C/,/^poulie C/,'poulie sur son arbre'],[/^pignon C/,/^moteur C|^courroie C/,'moteur C'],[/^poulie C/,/^courroie C/,'courroie C'],
@@ -48,12 +48,22 @@ for(const q of poses){const {m}=M.pose(q,q.p||M.P);
  for(let i=0;i<m.length;i++)for(let j=i+1;j<m.length;j++){const a=m[i],b=m[j];
   if(admis(a.id,b.id)||(a.g===b.g&&nom(a.id)===nom(b.id))||(COAXIAL.has(a.id)&&COAXIAL.has(b.id)))continue;
   if(M.overlap(a,b,-0.5)){const k=[a.id,b.id].sort().join(' / ');vus[k]=vus[k]||q;}}}
+// Pièces en mouvement RELATIF : aucune interpénétration de plus de 0,5 mm hors des guidages nommés ici, quoi que dise ADMIS.
+const GUIDES=[[/^patin Y/,/^rail Y/],[/^patin X/,/^rail X/],[/^patin Z/,/^rail Z/],[/^noix Y/,/^vis Y/],[/^noix X/,/^vis X/],[/^noix Z/,/^vis Z/],
+ [/^arbre A/,/^(roulement A|couvercle A|entretoise A|palier A)/],[/^ecrou/,/^(palier A|roulement A|couvercle A)/],[/^arbre relais/,/^(roulement relais|logement relais|bride logement relais|platine relais)/],
+ [/^poulie A/,/^courroie A2/],[/^maneton/,/^verin tige/],[/^poulie C/,/^courroie C/]];
+const guide=(a,b)=>GUIDES.some(([x,y])=>(x.test(a)&&y.test(b))||(x.test(b)&&y.test(a)));
+const relatif={},groupe=o=>o.g;
+for(const q of poses){const {m}=M.pose(q,q.p||M.P);
+ for(let i=0;i<m.length;i++)for(let j=i+1;j<m.length;j++){const a=m[i],b=m[j];
+  if(groupe(a)===groupe(b)||guide(a.id,b.id)||(COAXIAL.has(a.id)&&COAXIAL.has(b.id)))continue;
+  if(M.overlap(a,b,-0.5))relatif[[a.id,b.id].sort().join(' / ')]=1;}}
 // patins sur leurs rails, aux deux bouts de course
 const hors=[];
 for(const [patin,rail,axe,cle,lim] of [['patin X','rail X',0,'X',200],['patin Y','rail Y',1,'Y',200],['patin Z','rail Z',2,'Z',150]])
  for(const v of [-lim,0,lim]){const {m}=M.pose({X:0,Y:0,Z:150,A:0,C:0,[cle]:v});
   for(const p of m.filter(o=>o.id.startsWith(patin))){const d=o=>[o.pos[axe]-o.half[axe],o.pos[axe]+o.half[axe]],[a,b]=d(p);
    if(!m.filter(o=>o.id.startsWith(rail)).some(r=>{const [c,e]=d(r);return a>=c-1e-6&&b<=e+1e-6&&Math.abs(r.pos[(axe+1)%3]-p.pos[(axe+1)%3])<80}))hors.push(p.id+' a '+cle+'='+v);}}
-const res={poses:poses.length,interpenetrations:Object.keys(vus).sort(),patins_hors_rail:hors};
-res.etat=res.interpenetrations.length||hors.length?'FAIL':'PASS';
+const res={poses:poses.length,interpenetrations:Object.keys(vus).sort(),en_mouvement_relatif:Object.keys(relatif).sort(),patins_hors_rail:hors};
+res.etat=res.interpenetrations.length||res.en_mouvement_relatif.length||hors.length?'FAIL':'PASS';
 fs.writeFileSync(path.join(__dirname,'montage.json'),JSON.stringify(res,null,1)+'\n');console.log(res);

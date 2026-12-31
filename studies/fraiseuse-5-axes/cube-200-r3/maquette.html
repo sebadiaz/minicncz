@@ -1,0 +1,448 @@
+<!doctype html><html lang="fr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MiniCNCZ 5 axes r3</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#163245;background:#eaf0f3;font:14px system-ui,Arial,sans-serif}
+header{background:#102e42;color:#fff;padding:12px 18px}h1{font-size:20px;margin:0}header p{margin:3px 0 0;color:#b5d3e2;font-size:12px}
+main{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:10px;padding:10px;max-width:1600px;margin:auto}
+section,aside{background:#fff;border-radius:10px;min-width:0}canvas#view{display:block;width:100%;height:clamp(340px,68vh,760px);touch-action:none;background:#eef4f7;border-radius:10px 10px 0 0}
+.bar{display:flex;gap:6px;flex-wrap:wrap;padding:8px}button,select{font:inherit;background:#f1f5f7;border:1px solid #b8cbd3;border-radius:6px;color:#183c50;padding:7px 9px;min-height:36px}
+button.on{background:#166e8d;color:#fff;border-color:#166e8d}aside{padding:10px;max-height:94vh;overflow:auto}details{border-top:1px solid #dde8ec;padding:6px 0}summary{font-weight:700;cursor:pointer;padding:3px 0}
+.axis{display:grid;grid-template-columns:70px 1fr 62px;gap:6px;align-items:center;margin:8px 0}input[type=range]{width:100%;accent-color:#287c9c}output{text-align:right;font-variant-numeric:tabular-nums;font-size:12px}
+.st{border-left:4px solid #258063;background:#e6f4ee;padding:8px;border-radius:5px;margin:8px 0;font-weight:650}.st.bad{border-color:#c43c43;background:#fce5e7;color:#9e2530}
+table{border-collapse:collapse;width:100%;font-size:12px}td{border-bottom:1px solid #eef2f4;padding:3px 4px;vertical-align:top}td:first-child{color:#526677;width:42%}
+label.chk{display:inline-flex;gap:4px;align-items:center;margin:3px 8px 3px 0}.warn{color:#755100;background:#fff2ce;border-radius:5px;padding:8px;font-size:12px}#coupe{width:100%;height:auto;border:1px solid #dde8ec;border-radius:6px}ul{margin:4px 0;padding-left:16px;font-size:12px;max-height:120px;overflow:auto}
+@media(max-width:850px){main{grid-template-columns:1fr;padding:6px}aside{max-height:none}canvas#view{height:56vh}}
+</style></head><body>
+<header><h1>MiniCNCZ · 5 axes · révision 3</h1><p>Maquette d’encombrement aux dimensions du modèle. Non dimensionnée pour la fabrication, aucune performance mesurée.</p></header>
+<main><section><canvas id="view" aria-label="Maquette 3D de la fraiseuse"></canvas>
+<div class="bar"><button data-v="26,26">3D</button><button data-v="0,0">Face</button><button data-v="90,0">Profil droit</button><button data-v="0,90">Dessus</button><button data-v="180,15">Arrière</button><button id="zin">+</button><button id="zout">−</button><button id="focus">Zoom courroies</button></div>
+<div class="bar"><button id="demo5">▶ 5 axes simultanés</button><button id="demoU">▶ Usinage face dessus</button><button id="demoC">▶ Parcours des coins</button><button id="reset">Réinitialiser</button></div></section>
+<aside>
+<div id="status" class="st" role="status"></div><table id="info"></table><ul id="hits"></ul>
+<details open><summary>Axes</summary><div id="axes"></div></details>
+<details><summary>Tendeurs de courroie</summary><div id="regl"></div><p>A2 : logement de l’arbre relais dans des lumières (tendre d’abord). A1 : équerre moteur. C : platine sous la poulie, vis en traction dans la joue droite.</p></details>
+<details open><summary>Affichage</summary>
+<label class="chk"><input type="checkbox" id="carters" checked>Carters</label><label class="chk"><input type="checkbox" id="cotes" checked>Cotes</label><label class="chk"><input type="checkbox" id="balaye">Volume balayé</label><label class="chk"><input type="checkbox" id="zones">Zones d’accès</label><label class="chk"><input type="checkbox" id="coupeOn">Coupe des paliers</label><label class="chk"><input type="checkbox" id="trans">Transmissions seules</label>
+<div class="axis"><span>Éclaté</span><input type="range" id="eclate" min="0" max="100" value="0"><output id="oe"></output></div>
+<div class="axis"><span>Brut (cube)</span><select id="brut"><option>100</option><option>150</option><option selected>200</option><option>210</option><option>220</option></select><output></output></div></details>
+<details id="dCoupe"><summary>Coupe cotée : cartouche C et paliers A</summary><canvas id="coupe" width="640" height="520"></canvas></details>
+<details open><summary>Pièce sélectionnée</summary><table id="piece"><tr><td>Toucher une pièce</td><td></td></tr></table></details>
+<div class="warn">Contrôle de collision sur boîtes et cylindres enveloppants. Flexibles, câbles, copeaux et capots d’enceinte non modélisés. Précision et rigidité : voir les calculs, jamais cette image.</div>
+</aside></main>
+<script>
+/* SPDX-License-Identifier: GPL-3.0-only
+   Paramètres centralisés, révision 3. Quatre familles séparées : DATA (constructeur), GEOM (dessin),
+   HYP (hypothèses) ; les résultats calculés sont dans resultats/. Unités : mm, N, N·m, kg, degrés. */
+const SRC={
+ thk:'valeurs transmises par le mainteneur (catalogue THK 513K, p. 24) ; PDF non relu : le site répond 503',
+ skfSP:'valeurs transmises par le mainteneur (catalogue SKF Super-precision, p. 220) ; PDF non relu',
+ skfRB:'catalogue SKF « Rolling bearings » fourni en PDF par le mainteneur ; lu',
+ gatesMan:'valeurs transmises par le mainteneur (manuel Gates Light Power and Precision, p. 42-43) ; PDF non relu',
+ gatesCat:'catalogue Gates 20211 (2020), https://docs.rs-online.com/7951/A700000007254824.pdf ; lu',
+ so:'fiche StepperOnline lue le 31-12-2026'};
+const DATA={
+ rb8016:{ref:'THK RB 8016',d:80,D:120,B:16,dp:98,C:30100,C0:42100,masse:.7,r:.6,epaulements:[[88,110],[91,111]],src:SRC.thk},
+ p7008:{ref:'SKF 7008 ACD/P4ADBA (paire dos à dos)',d:40,D:68,B:30,angle:25,C:27600,C0:20800,src:SRC.skfSP},
+ r6008:{ref:'SKF 6008',d:40,D:68,B:15,C:17800,C0:11000,src:SRC.skfRB},
+ r6004:{ref:'SKF 6004',d:20,D:42,B:12,C:9950,C0:5000,src:SRC.skfRB},
+ kmt8:{ref:'SKF KMT 8',filetage:'M40×1,5',D:65,B:22,masse:.3,src:SRC.skfRB},
+ poulie:{ // Gates PCGT, profil 5MGT ; dp et alésages lus. Flasques et moyeux NON cotés au catalogue.
+  P112_25:{ref:'PCGT 5M 112S 25',z:112,dp:178.26,larg:25,alesage:'douille 2012, 12,7 à 53,975',masse:2.74,mat:'fonte GS'},
+  P26_25:{ref:'PCGT 5M 26S 25 PB',z:26,dp:41.38,larg:25,alesage:'à aléser, 9,5 à 17,46 : trop petit pour Ø20',masse:.35,mat:'acier'},
+  P90_15:{ref:'PCGT 5M 90S 15',z:90,dp:143.24,larg:15,alesage:'douille 1610, 12,7 à 42,86',masse:1.9,mat:'fonte GS'},
+  P18_15:{ref:'PCGT 5M 18S 15 PB',z:18,dp:28.66,larg:15,alesage:'à aléser, 6,35 à 9,5',masse:.11,mat:'acier'},
+  P112_15:{ref:'PCGT 5M 112S 15',z:112,dp:178.26,larg:15,alesage:'douille 2012, 12,7 à 53,975',masse:2.35,mat:'fonte GS'},
+  src:SRC.gatesCat},
+ courroie:{A1:{ref:'Gates PowerGrip GT3 600-5MGT, 15 mm',L:600,larg:15},A2:{ref:'Gates PowerGrip GT3 850-5MGT, 25 mm',L:850,larg:25},C:{ref:'Gates PowerGrip GT3 625-5MGT, 15 mm',L:625,larg:15},src:SRC.gatesCat},
+ // Couples Gates HTD 5M, largeur 9 mm, N·m sur la petite poulie. Appliqués au GT3, plus capable selon Gates : À CONFIRMER.
+ htd5m:{rpm:[100,500,1000,3000],dents:{14:[2.1,1.7,1.5,1.1],16:[2.5,2,1.7,1.3],20:[3.3,2.6,2.2,1.7],24:[4.2,3.3,2.8,2.1],28:[5.1,4,3.4,2.5],32:[6.1,4.8,4,2.9],40:[8.3,6.4,5.3,3.8]},
+  largeur:{9:1,15:1.89,25:3.38},src:SRC.gatesMan},
+ moteur:{A:{ref:'StepperOnline 23HS30-2804S',T:1.9,L:76.5,arbre:8,prix_usd:18.26},C:{ref:'StepperOnline 23HS30-2804S',T:1.9,L:76.5,arbre:8,prix_usd:18.26},
+  Z:{ref:'StepperOnline 23HS22-2804D-B200',T:1.26,L:88,frein:2,prix_usd:50.7},src:SRC.so}};
+const GEOM={pivotZ:330,recul:80,
+ // dentures : [menante, menée] ; identiques au dessin
+ A1:[18,90],A2:[26,112],C:[18,112],
+ J:[null,150],            // axe relais (y,z) ; y déduit de l'entraxe A2
+
+ // plans des poulies et des roulements relais le long de x
+ X:{sortie:294,entree:222,r1:248.5,r2:271,palierA:230,freinA:-276},
+ reglage:6};              // course de tension, ± mm
+const HYP={etaEtage:.92,       // rendement par étage de courroie
+ effortSimultane:50,effortIndexe:100,rayonCoin:.173,rayonC:.141,accA:3.5,accC:1.8,
+ Ks:2,                  // facteur de service pas à pas avec inversions (non lu chez Gates)
+ KL:1,                  // facteur de longueur des courroies GT3 (non lu)
+ EAsurLargeur:[2000,5000,8000],   // N par mm de largeur : raideur de courroie, FOURCHETTE (non lue)
+ jeuCourroie:.1,        // mm au primitif, à l'inversion (non lu)
+ rpmA:10,rpmC:20};
+/* entraxe exact d'une courroie ouverte de longueur L */
+function longueur(E,z1,z2,pas=5){const R=Math.max(z1,z2)*pas/Math.PI/2,r=Math.min(z1,z2)*pas/Math.PI/2;return 2*Math.sqrt(E*E-(R-r)**2)+Math.PI*(R+r)+2*(R-r)*Math.asin((R-r)/E);}
+function entraxe(L,z1,z2,pas=5){let lo=Math.abs(z2-z1)*pas/Math.PI/2+1,hi=2000;for(let i=0;i<80;i++){const m=(lo+hi)/2;if(longueur(m,z1,z2,pas)<L)lo=m;else hi=m;}return (lo+hi)/2;}
+const E={A1:entraxe(600,...GEOM.A1),A2:entraxe(850,...GEOM.A2),C:entraxe(625,...GEOM.C)};
+GEOM.J[0]=Math.sqrt(E.A2**2-(GEOM.pivotZ-GEOM.J[1])**2);
+const MOT=[GEOM.J[0]+E.A1,GEOM.J[1]];
+if(typeof module!=='undefined')module.exports={SRC,DATA,GEOM,HYP,E,MOT,longueur,entraxe};
+/* SPDX-License-Identifier: GPL-3.0-only
+   MiniCNCZ cube 200, révision 3. XYZ sur outil (portique mobile), AC sur pièce, mm/degrés.
+   Modèle de boîtes, cylindres et tubes ; NON validé pour la fabrication. r2 : ../cube-200-r2 (inchangée).
+   Les cotes partagées viennent de params.js. */
+var PRM=typeof require==='function'?require('./params'):{DATA,GEOM,HYP,E,MOT};
+const H=PRM.GEOM.pivotZ-280;            // rehausse du pivot par rapport à r2 (moteur C sous le plateau)
+const P={pivotZ:PRM.GEOM.pivotZ,tipZ:370+H,limitX:200,limitY:200,limitZ:150,limitA:110,stockD:200,stockW:200,stockL:200,stockKind:'box',tableD:300,fixtureTop:-100,toolLength:25,
+ regA1:0,regA2:0,regC:0};           // réglages des tendeurs, mm
+const D=PRM.GEOM.recul,E12=12;           // E12 : recul du portique pour loger le chariot X entre les patins
+/* Pile coaxiale de l'axe C (repère du berceau, z sous le pivot) : [nom, Ø int, Ø ext, z bas, z haut, groupe]. Vérifiée par test.js. */
+const COAX=[
+ ['plateau C',0,300,-165,-145,'C'],
+ ['jupe anti-copeaux',184,190,-185,-165,'C'],
+ ['bossage de centrage',0,PRM.DATA.rb8016.epaulements[1][0],-173,-165,'C'],
+ ['moyeu C',0,80,-189,-173,'C'],
+ ['RB8016 bague int',80,97,-189,-173,'C'],
+ ['RB8016 bague ext',99,120,-189,-173,'A'],
+ ['couvercle C',PRM.DATA.rb8016.epaulements[1][1],180,-173,-168,'A'],
+ ['logement C',120,180,-189,-173,'A'],
+ ['fond de logement C',PRM.DATA.rb8016.epaulements[1][1],180,-193,-189,'A'],
+ ['bride interne C',40,PRM.DATA.rb8016.epaulements[1][0],-195,-189,'C'],
+ ['bout d arbre C',0,40,-231,-195,'C']];
+const I=[[1,0,0],[0,1,0],[0,0,1]],rad=d=>d*Math.PI/180;
+const add=(a,b)=>a.map((v,i)=>v+b[i]),sub=(a,b)=>a.map((v,i)=>v-b[i]),mul=(a,k)=>a.map(v=>v*k),dot=(a,b)=>a.reduce((s,v,i)=>s+v*b[i],0),cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
+const apply=(r,v)=>r.reduce((s,a,i)=>add(s,mul(a,v[i])),[0,0,0]),compose=(a,b)=>b.map(v=>apply(a,v));
+const rx=d=>{let c=Math.cos(rad(d)),s=Math.sin(rad(d));return [[1,0,0],[0,c,s],[0,-s,c]]};
+const ry=d=>{let c=Math.cos(rad(d)),s=Math.sin(rad(d));return [[c,0,-s],[0,1,0],[s,0,c]]};
+const rz=d=>{let c=Math.cos(rad(d)),s=Math.sin(rad(d));return [[c,s,0],[-s,c,0],[0,0,1]]};
+const home={X:0,Y:0,Z:150,A:0,C:0};
+function transmissions(p=P){
+ const G=PRM.GEOM,E=PRM.E,dz=p.pivotZ-G.J[1],u=[G.J[0]/E.A2,-dz/E.A2];
+ const J=[u[0]*(E.A2+p.regA2),p.pivotZ+u[1]*(E.A2+p.regA2)];
+ const MOT=[J[0]+Math.sqrt((E.A1+p.regA1)**2-(J[1]-G.J[1])**2),G.J[1]];
+ return {J,MOT,u,C:E.C+p.regC};
+}
+function pose(q,p=P){
+ const x=q.X,y=q.Y,z=p.tipZ+q.Z,pivot=[0,0,p.pivotZ],a=rx(q.A),c=compose(a,rz(q.C));const m=[];
+ const origins={F:[0,0,0],A:pivot,C:pivot,Y:[0,y+40+D,0],X:[x,y+40+D,0],Z:[x,y+40+D,z]};
+ const rot={F:I,A:a,C:c,Y:I,X:I,Z:I};
+ function box(id,g,center,size,color,localR=I,shape='box',extra){
+  let r=rot[g];m.push({id,g,pos:add(origins[g],apply(r,center)),half:mul(size,.5),r:compose(r,localR),color,shape,
+   collisionR:shape==='box'?undefined:g==='C'?a:g==='A'&&center[1]===0&&center[2]===0?localR:undefined,...extra});
+ }
+ const cyl=(id,g,center,d,l,color,localR=I,extra)=>box(id,g,center,[d,d,l],color,localR,'cyl',extra);
+ const tube=(id,g,center,di,d,l,color,localR=I,extra)=>box(id,g,center,[d,d,l],color,localR,'tube',{di,...extra});
+ const steel='#97a7b3',rail='#cbd8e1',dark='#3e5164',base='#344853',blue='#2c749b',aCol='#d29a3d',cCol='#278f85',stock='#ddba68',rubber='#26313e',pou='#c9a277',red='#b54545',joint='#222222',cart='#7fa7c4';
+ const carter={carter:true};
+ /* ---- banc, paliers A ---- */
+ box('banc','F',[0,80,-12],[820,860,24],base);
+ for(let s of [-1,1]){
+  box('semelle A '+s,'F',[s*231,0,12],[62,168,24],steel);
+  box('palier A '+s,'F',[s*230,0,(24+p.pivotZ+50)/2],[60,132,p.pivotZ+26],dark);
+  box('joue berceau '+s,'A',[s*181,0,-106.5],[36,140,293],aCol);
+ }
+ tube('roulement A 6008','F',[-230,0,p.pivotZ],40,68,15,'#e8edf1',ry(90));
+ tube('roulement A 7008 paire','F',[230,0,p.pivotZ],40,68,30,'#e8edf1',ry(90));
+ tube('couvercle A -1','F',[-262.5,0,p.pivotZ],44,92,5,steel,ry(90));
+ tube('entretoise A -1','F',[-248.75,0,p.pivotZ],40,48,22.5,steel,ry(90));
+ tube('ecrou KMT8','A',[256,0,0],40,65,22,'#5d6b77',ry(90));
+ tube('couvercle A 1','F',[269.5,0,p.pivotZ],69,92,5,steel,ry(90));
+ cyl('arbre A -1','A',[-223,0,0],40,120,steel,ry(90));
+ cyl('arbre A 1','A',[237.5,0,0],40,149,steel,ry(90));                   // x 163 à 312
+ /* ---- frein, butées, référencement ---- */
+ cyl('disque frein A -1','A',[-276,0,0],160,8,steel,ry(90));
+ box('support etrier -1','F',[-276,0,(p.pivotZ-86)/2],[28,120,p.pivotZ-86],dark);
+ for(const t of [-1,1]){box('patte etrier -1 '+t,'F',[-276+t*9,0,p.pivotZ-80],[10,30,12],dark);
+  box('plaquette -1 '+t,'F',[-276+t*9,0,p.pivotZ-62],[10,30,24],red);}
+ box('doigt butee A','A',[-268,0,88],[8,16,16],red);
+ for(const t of [-1,1]){box('butee A '+t,'F',[-267,t*71.2,p.pivotZ-51.7],[8,16,16],red);
+  box('colonne butee A '+t,'F',[-267,t*71.2,(p.pivotZ-59.7)/2],[8,14,p.pivotZ-59.7],dark);
+  box('pied butee A '+t,'F',[-267,t*71.2,8],[8,20,16],dark);}
+ /* ---- équilibrage : vérin à gaz à traction ---- */
+ box('manivelle equilibrage','A',[-288,0,40],[10,30,110],steel);
+ cyl('maneton equilibrage','A',[-299,0,80],14,12,steel,ry(90));
+ box('patte verin','F',[-300,0,(H+30)/2],[12,30,H+30],dark);
+ {const pin=add([0,0,p.pivotZ],apply(a,[-300,0,80])),pied=[-300,0,H+30],d=sub(pin,pied),L=Math.hypot(...d),u=mul(d,1/L),ang=Math.atan2(-u[1],u[2])*180/Math.PI;
+  box('verin corps','F',add(pied,mul(u,85)),[14,14,170],'#7a8a3a',rx(ang));
+  box('verin tige','F',add(pied,mul(u,(160+L)/2)),[7,7,L-160],steel,rx(ang));}
+ /* ---- transmission A ---- */
+ const T=transmissions(p),J=T.J,MOT=T.MOT,XA=PRM.GEOM.X.sortie,XR=PRM.GEOM.X.entree;
+ const poulie=(id,g,x,y,z,dp,larg,ref)=>cyl(id,g,[x,y,z],dp+6,larg+6,pou,ry(90),{ref,dp});
+ poulie('poulie A','A',XA,0,0,178.26,25,'P112_25');
+ poulie('poulie relais petite','F',XA,J[0],J[1],41.38,25,'P26_25');
+ poulie('poulie relais grande','F',XR,J[0],J[1],143.24,15,'P90_15');
+ poulie('pignon moteur A','F',XR,MOT[0],MOT[1],28.66,15,'P18_15');
+ cyl('arbre relais','F',[243.5,J[0],J[1]],20,65,steel,ry(90));                      // x 211 à 276, portées Ø20
+ cyl('arbre relais bout','F',[293.5,J[0],J[1]],16,35,steel,ry(90));                   // Ø16 : alésage admis par la PCGT 5M 26S
+ for(const [n,xr] of [['int',PRM.GEOM.X.r1],['ext',PRM.GEOM.X.r2]])tube('roulement relais 6004 '+n,'F',[xr,J[0],J[1]],20,42,12,'#e8edf1',ry(90));
+ box('logement relais','F',[259.5,J[0],J[1]],[35,56,56],dark);
+ // Platine relais : plaque yz, lumières parallèles à la droite pivot-relais (tension A2) ; le logement y est boulonné.
+ box('platine relais','F',[239,PRM.GEOM.J[0],(PRM.GEOM.J[1]+75)/2],[6,110,PRM.GEOM.J[1]+75],steel);
+ box('pied platine relais','F',[254,PRM.GEOM.J[0],6],[36,130,12],dark);
+ {const ang=Math.atan2(T.u[1],T.u[0])*180/Math.PI,at=d=>[J[0]+T.u[0]*d,J[1]+T.u[1]*d];
+  box('bride logement relais','F',[243.5,J[0],J[1]],[3,84,84],dark,rx(ang));
+  box('vis tension A2','F',[247,...at(-59)],[6,34,6],'#d0d6da',rx(ang));
+  box('contre-ecrou A2','F',[247,...at(-72)],[10,5,10],'#59656e',rx(ang));
+  box('butee vis A2','F',[247,...at(-81)],[10,10,16],dark,rx(ang));
+  for(const k of [-1,1])for(const t of [-1,1]){const o=[T.u[0]*k*34-T.u[1]*t*34,T.u[1]*k*34+T.u[0]*t*34];
+   cyl('vis blocage relais '+k+' '+t,'F',[247.5,J[0]+o[0],J[1]+o[1]],10,5,'#59656e',ry(90));}}
+ // Platine moteur A : équerre, pied à lumières suivant y (tension A1).
+ box('moteur A','F',[161.75,MOT[0],MOT[1]],[76.5,57,57],rubber);
+ box('platine moteur A','F',[203,MOT[0],(MOT[1]+36)/2],[6,84,MOT[1]+36],dark);
+ box('pied platine moteur A','F',[221,MOT[0],5],[36,84,10],dark);
+ for(const k of [-1,1])for(const t of [-1,1])cyl('vis blocage moteur A '+k+' '+t,'F',[221+k*9,MOT[0]+t*30,12.5],10,5,'#59656e');
+ box('butee vis A1','F',[221,MOT[0]-66,8],[16,8,16],dark);
+ box('vis tension A1','F',[221,MOT[0]-52,6],[6,24,6],'#d0d6da');
+ box('contre-ecrou A1','F',[221,MOT[0]-59,6],[10,5,10],'#59656e');
+ const brin=(nom,g,x,c1,r1,c2,r2,larg)=>{for(const k of [-1,1]){   // tangentes extérieures dans le plan yz
+   const dy=c2[0]-c1[0],dz=c2[1]-c1[1],b0=Math.atan2(dz,dy),t=b0+k*Math.acos((r1-r2)/Math.hypot(dy,dz));
+   const p1=[c1[0]+(r1+1.8)*Math.cos(t),c1[1]+(r1+1.8)*Math.sin(t)],p2=[c2[0]+(r2+1.8)*Math.cos(t),c2[1]+(r2+1.8)*Math.sin(t)];
+   const vy=p2[0]-p1[0],vz=p2[1]-p1[1],l=Math.hypot(vy,vz);
+   box(nom+' '+k,g,[x,(p1[0]+p2[0])/2,(p1[1]+p2[1])/2],[larg,3.6,l],joint,rx(Math.atan2(-vy,vz)*180/Math.PI),'box',{p1:[x,...p1],p2:[x,...p2],courroie:nom});}};
+ brin('courroie A2','F',XA,[0,p.pivotZ],89.13,J,20.69,25);
+ brin('courroie A1','F',XR,J,71.62,MOT,14.33,15);
+ // Carter de l'étage de sortie (le montant de portique passe à x = 320).
+ box('carter A face','F',[316,45,p.pivotZ-75],[2,300,362],cart,I,'box',carter);
+ box('carter A dessus','F',[296,0,p.pivotZ+107],[38,212,2],cart,I,'box',carter);
+ box('patte carter A','F',[304,45,38],[2,20,76],dark);
+ box('patte carter A haut','F',[309,45,75],[12,20,4],dark);
+ /* ---- axe C : cartouche RB 8016 ---- */
+ for(const [id,di,d,z0,z1,g] of COAX){const h=z1-z0,zc=(z0+z1)/2;
+  const col=/RB8016/.test(id)?'#e8edf1':id==='plateau C'?cCol:g==='C'?'#3aa89c':'#8295a3';
+  (di?tube:(i,g,c,di,d,h,col,R,e)=>cyl(i,g,c,d,h,col,R,e))(id,g,[0,0,zc],di,d,h,col,I,id==='jupe anti-copeaux'?carter:{});}
+ cyl('graisseur C','A',[0,-95,-189.5],6,10,'#e0c040',rx(90));
+ const cx=T.C;
+ cyl('poulie C','C',[0,0,-218],184.3,22,pou,I,{ref:'P112_15',dp:178.26});
+ cyl('pignon C','A',[cx,0,-218],34.7,22,pou,I,{ref:'P18_15',dp:28.66});
+ box('moteur C','A',[cx,0,-277.25],[57,57,76.5],rubber);
+ // Platine moteur C : sous la poulie, sur quatre colonnettes FIXES à l'entraxe nominal, lumières suivant x.
+ // Tension par une vis M6 en traction logée dans la joue droite, accessible berceau basculé à ±90°.
+ const c0=PRM.E.C;
+ box('platine moteur C','A',[cx,0,-235],[58,104,8],steel);
+ for(const k of [-1,1])for(const t of [-1,1]){box('colonnette C '+k+' '+t,'A',[c0+k*18,t*46,-217],[10,10,28],steel);
+  cyl('vis blocage moteur C '+k+' '+t,'A',[c0+k*18,t*46,-241.5],10,5,'#59656e');}
+ box('vis tension C','A',[(cx+29+170)/2,0,-235],[170-cx-29,6,6],'#d0d6da');
+ cyl('tete vis tension C','A',[172.5,0,-235],10,5,'#59656e',ry(90));
+ for(const k of [-1,1]){const R=89.13+1.8,r=14.33+1.8,t=Math.acos((R-r)/cx),p1=[R*Math.cos(t),k*R*Math.sin(t)],p2=[cx+r*Math.cos(t),k*r*Math.sin(t)],v=[p2[0]-p1[0],p2[1]-p1[1]];
+  box('courroie C '+k,'A',[(p1[0]+p2[0])/2,(p1[1]+p2[1])/2,-218],[Math.hypot(...v),3.6,15],joint,rz(Math.atan2(v[1],v[0])*180/Math.PI),'box',{p1:[...p1,-218],p2:[...p2,-218],courroie:'courroie C'});}
+ /* ---- traverse fabriquée : pont supérieur ajouré, deux ailes ; carter inférieur ---- */
+ for(const t of [-1,1]){box('pont berceau A cote '+t,'A',[0,t*92.5,-198],[398,55,10],aCol);
+  box('pont berceau A bout '+t,'A',[t*132,0,-198],[134,130,10],aCol);
+  box('aile berceau A '+t,'A',[0,t*115,-228],[398,10,50],aCol);
+  box('traverse logement C '+t,'A',[0,t*63,-198],[130,10,10],aCol);}
+  // Fond structurel : ferme la section (torsion) ; découpe 73 × 104 pour le moteur C et sa tension.
+ box('fond berceau A plein','A',[-54.5,0,-249],[289,240,8],aCol);
+ for(const t of [-1,1])box('fond berceau A rive '+t,'A',[126.5,t*86,-249],[73,68,8],aCol);
+ box('fond berceau A bout','A',[181,0,-249],[36,240,8],aCol);
+ box('patte bride C','A',[0,131.5,-185],[50,50,16],steel);
+ box('bride plateau C dos','A',[0,163,-158],[50,20,38],red);
+ box('bride plateau C mors haut','A',[0,148,-142],[50,10,5],red);
+ box('bride plateau C mors bas','A',[0,148,-169],[50,10,6],red);
+ /* ---- montage pièce ---- */
+ box('interface de fixation','C',[0,0,-130],[180,180,30],steel);
+ box('palette','C',[0,0,-107.5],[180,180,15],'#b9c6cf');
+ for(const s of [-1,1]){cyl('vis palette x'+s,'C',[s*92,0,-107.5],10,4,'#59656e',ry(90));cyl('vis palette y'+s,'C',[0,s*92,-107.5],10,4,'#59656e',rx(90));}
+ if(p.stockKind==='cyl')cyl('brut témoin','C',[0,0,p.fixtureTop+p.stockL/2],p.stockD,p.stockL,stock);
+ else box('brut témoin','C',[0,0,p.fixtureTop+p.stockL/2],[p.stockD,p.stockW,p.stockL],stock);
+ // Y rails fixed on the bed; a rigid moving portal carries X and Z.
+ for(let s of [-1,1]){
+  box('semelle Y '+s,'F',[s*350,40+D,5],[42,692,10],dark);
+  box('rail Y '+s,'F',[s*350,40+D,21],[22,680,22],rail);
+  cyl('vis Y '+s,'F',[s*350+(s>0?32:-32),40+D,18],14,680,steel,rx(90));
+  box('moteur Y '+s,'F',[s*350+(s>0?32:-32),-330+D,30],[48,44,48],rubber);
+  box('patte moteur Y '+s,'F',[s*350+(s>0?32:-32),-330+D,5],[52,50,10],steel);
+  box('pied portique '+s,'Y',[s*350,E12,47],[86,180,30],blue);
+  for(let t of [-1,1])box('patin Y '+s+' '+t,'Y',[s*350,t*65+E12,25],[44,42,30],blue);
+  box('noix Y '+s,'Y',[s*350+(s>0?32:-32),E12,29],[30,35,34],steel);
+  box('montant portique '+s,'Y',[s*350,60+E12,(60+670+H)/2],[60,112,610+H],dark);
+ }
+ box('traverse portique','Y',[0,60+E12,650+H],[760,100,150],dark);
+ box('plaque rails X','Y',[0,11+E12,650+H],[640,12,126],steel);
+ for(let t of [-1,1])box('rail X '+t,'Y',[0,-5+E12,650+H+t*38],[620,20,18],rail);
+ cyl('vis X','Y',[37.5,-9+E12,650+H],14,695,steel,ry(90));
+ box('moteur X','Y',[405,-9+E12,650+H],[42,52,52],rubber);
+ box('support moteur X','Y',[392,6+E12,650+H],[30,22,56],steel);
+ // X carriage bearing the fixed Z guide blocks. Z is a reciprocating ram on these blocks.
+ box('chariot X','X',[0,-15,650+H],[160,12,134],blue);
+ for(let s of [-1,1])for(let t of [-1,1])box('patin X '+s+' '+t,'X',[s*54,-8+E12,650+H+t*38],[40,26,34],blue);
+ box('noix X','X',[0,-9+E12,650+H],[34,22,30],steel);
+ for(let s of [-1,1])for(let t of [-1,1])box('patin Z '+s+' '+t,'X',[s*46,-33,650+H+t*50],[34,24,34],blue);
+ box('noix Z fixe','X',[0,-34,650+H],[32,26,38],steel);
+ box('coulant Z','Z',[0,-65,284],[102,36,458],blue);
+ for(let s of [-1,1])box('rail Z sur coulant '+s,'Z',[s*46,-40,287.5],[18,14,465],rail);
+ cyl('vis Z sur coulant','Z',[0,-36,293],14,476,steel);
+ box('support haut Z','Z',[0,-45,522],[92,62,18],steel);
+ box('moteur Z sur coulant','Z',[0,-33,559],[57,57,56],rubber);      // 23HS22-2804D-B200 : moteur + frein = 88
+ box('frein Z','Z',[0,-33,603],[57,57,32],'#b54545');          // a manque de courant, integre a l'arriere du moteur
+ box('collier broche bas','Z',[0,-40-D,70],[86,52,24],dark);
+ box('collier broche haut','Z',[0,-40-D,128],[86,52,24],dark);
+ cyl('broche','Z',[0,-40-D,98],62,120,steel);
+ cyl('nez de broche','Z',[0,-40-D,32],26,14,dark);
+ for(const h of [70,128])box('equerre broche '+h,'Z',[0,-88.5,h],[86,11,24],dark);
+ cyl('fraise','Z',[0,-40-D,p.toolLength/2],6,p.toolLength,'#cfb26b');
+ return {m,pivot,a,c,tip:[x,y,z]};
+}
+function overlap(a,b,clear=0){
+ if(a.collisionR)a={...a,r:a.collisionR};if(b.collisionR)b={...b,r:b.collisionR};
+ const d=sub(b.pos,a.pos);if(Math.hypot(...d)>Math.hypot(...a.half)+Math.hypot(...b.half)+2*clear)return false;
+ for(let v of [...a.r,...b.r,...a.r.flatMap(u=>b.r.map(w=>cross(u,w)))]){
+  let n=Math.hypot(...v);if(n<1e-9)continue;v=mul(v,1/n);
+  const reach=o=>o.r.reduce((s,w,i)=>s+Math.abs(dot(w,v))*(o.half[i]+clear/2),0);
+  if(Math.abs(dot(d,v))>=reach(a)+reach(b)-1e-7)return false;
+ }return true;
+}
+const COAXIAL=new Set(COAX.map(c=>c[0]));
+function collision(q,p=P,allowContact=false){
+ const {m}=pose(q,p),hits=[];const group=(...g)=>m.filter(o=>g.includes(o.g));const fixed=group('F'),a=group('A'),c=group('C'),tool=group('Y','X','Z');
+ function pair(a,b){if(overlap(a,b))hits.push(a.id+' / '+b.id)}
+ const starts=(o,...l)=>l.some(v=>o.id.startsWith(v));
+ // Contacts voulus entre le berceau mobile et le bâti : arbres dans leurs roulements et couvercles, courroie sur sa poulie, vérin.
+ for(const o of group('A','C'))for(const f of fixed){
+  if(starts(o,'arbre A','ecrou KMT8')&&starts(f,'palier A','roulement A','couvercle A','entretoise A'))continue;
+  if(o.id==='poulie A'&&f.id.startsWith('courroie A2'))continue;if(o.id==='maneton equilibrage'&&f.id==='verin tige')continue;pair(o,f);
+ }
+ // Pile coaxiale de l'axe C : exclue ici, contrôlée en (rayon, z) par test.js.
+ for(const o of c)for(const b of a)if(!(COAXIAL.has(o.id)&&COAXIAL.has(b.id))&&!(o.id==='poulie C'&&b.id.startsWith('courroie C')))pair(o,b);
+ for(const o of tool)for(const b of group('A','C')){if(o.id==='fraise'&&b.id==='brut témoin'&&allowContact)continue;pair(o,b);}
+ for(const o of tool)for(const f of fixed){
+  if(o.g==='Y'&&starts(o,'patin Y','noix Y','pied portique')&&starts(f,'rail Y','vis Y','semelle Y'))continue;
+  pair(o,f);
+ }
+ for(const o of group('Z'))for(const b of group('Y').filter(o=>['traverse portique','plaque rails X'].includes(o.id)))pair(o,b);
+ const tete=group('Z').filter(o=>/^(broche|nez|fraise|collier|equerre|moteur Z|frein Z|support haut)/.test(o.id));
+ for(const o of tete)for(const b of group('X','Y'))pair(o,b);
+ pair(m.find(o=>o.id==='broche'),m.find(o=>o.id==='coulant Z'));
+ return [...new Set(hits)];
+}
+function separation(a,b){if(a.collisionR)a={...a,r:a.collisionR};if(b.collisionR)b={...b,r:b.collisionR};
+ const d=sub(b.pos,a.pos);let best=-1e9;const cross=(u,v)=>[u[1]*v[2]-u[2]*v[1],u[2]*v[0]-u[0]*v[2],u[0]*v[1]-u[1]*v[0]];
+ for(let v of [...a.r,...b.r,...a.r.flatMap(u=>b.r.map(w=>cross(u,w)))]){const n=Math.hypot(...v);if(n<1e-9)continue;v=mul(v,1/n);
+  const reach=o=>o.r.reduce((s,w,i)=>s+Math.abs(dot(w,v))*o.half[i],0);best=Math.max(best,Math.abs(dot(d,v))-reach(a)-reach(b));}
+ return best;}
+/* paires mobiles (A, C) / fixes et tête, hors contacts présents à toutes les poses (arbres, courroie, vérin) */
+const fixeOk=(o,f)=>!(/^(arbre A|ecrou|poulie A|maneton|manivelle)/.test(o.id)&&/^(palier A|roulement A|couvercle A|entretoise A|courroie A2|verin)/.test(f.id))&&!(/^disque/.test(o.id)&&/^(patte etrier|plaquette)/.test(f.id));
+function distanceMin(q,p=P){const {m}=pose(q,p),mob=m.filter(o=>o.g==='A'||o.g==='C'),autres=m.filter(o=>o.g!=='A'&&o.g!=='C');
+ let best={d:1e9};for(const a of mob){const ra=Math.hypot(...a.half);for(const b of autres){
+  if(Math.hypot(...sub(a.pos,b.pos))-ra-Math.hypot(...b.half)>best.d||!fixeOk(a,b))continue;const d=separation(a,b);if(d<best.d)best={d,a:a.id,b:b.id};}}
+ return best;}
+function linked(q,p=P){let {m}=pose(q,p);let seen=new Set([0]),todo=[0];while(todo.length){let i=todo.pop();for(let j=0;j<m.length;j++)if(!seen.has(j)&&overlap(m[i],m[j],.25)){seen.add(j);todo.push(j)}}return m.filter((o,i)=>!seen.has(i)).map(o=>o.id)}
+function inside(q,p=P){return Math.abs(q.X)<=p.limitX+1e-7&&Math.abs(q.Y)<=p.limitY+1e-7&&Math.abs(q.Z)<=p.limitZ+1e-7&&Math.abs(q.A)<=p.limitA+1e-7&&Number.isFinite(q.C)}
+function inverse(A,C,point,p=P){const v=apply(compose(rx(A),rz(C)),point);return {X:v[0],Y:v[1],Z:p.pivotZ+v[2]-p.tipZ,A,C}}
+function access(A,C,point,p=P,normal=null){let q=inverse(A,C,point,p),hits=inside(q,p)?collision(q,p,true):['hors course'];if(normal&&apply(compose(rx(A),rz(C)),normal)[2]<=1e-8)hits.push('surface non orientée vers outil');
+ let approach=false,pathHits=[];if(!hits.length){approach=true;let n=Math.max(16,Math.ceil(Math.abs(p.limitZ-q.Z)/3));for(let i=0;i<=n;i++){let k={...q,Z:p.limitZ+(q.Z-p.limitZ)*i/n};let h=collision(k,p,i===n);if(h.length){approach=false;pathHits=h;break}}}return {q,inside:inside(q,p),free:!hits.length,approach,hits,pathHits}}
+function near(a,b){return Math.hypot(...sub(a,b))<1e-7}
+function coordinated(t,p=P){const A=-20-25*Math.sin(t*2*Math.PI),C=t*360,point=[40,30,100],q=inverse(A,C,point,p);q.Z+=15;return {q,point}}
+function cornerWaypoints(p=P){
+ const cases=[[0,0,[100,100,100]],[0,0,[-100,-100,100]],[-90,0,[100,-100,-100]],[-90,0,[-100,-100,100]],[-90,180,[100,100,-100]],[-90,270,[100,100,-100]],[-90,90,[-100,-100,-100]]];
+ let way=[{...home}];for(let [A,C,pt] of cases){let prev=way[way.length-1],loc=inverse(A,C,pt,p);way.push({...prev,Z:150});way.push({...home,A:prev.A,C:prev.C});way.push({...home,A,C});way.push({...loc,Z:150});way.push({...loc,Z:loc.Z+1});way.push({...loc,Z:150})}
+ let last=way[way.length-1];way.push({...home,A:last.A,C:last.C});way.push({...home});return way;
+}
+if(typeof module!=='undefined')module.exports={P,COAX,separation,distanceMin,transmissions,apply,compose,rx,rz,add,sub,mul,dot,home,pose,overlap,collision,access,inverse,inside,linked,coordinated,cornerWaypoints};
+
+
+const ACCES=[[-100,-100,100,1],[-100,-75,100,1],[-100,-50,100,1],[-100,-25,100,1],[-100,0,100,1],[-100,25,100,1],[-100,50,100,1],[-100,75,100,1],[-100,100,100,1],[-75,-100,100,1],[-75,-75,100,1],[-75,-50,100,1],[-75,-25,100,1],[-75,0,100,1],[-75,25,100,1],[-75,50,100,1],[-75,75,100,1],[-75,100,100,1],[-50,-100,100,1],[-50,-75,100,1],[-50,-50,100,1],[-50,-25,100,1],[-50,0,100,1],[-50,25,100,1],[-50,50,100,1],[-50,75,100,1],[-50,100,100,1],[-25,-100,100,1],[-25,-75,100,1],[-25,-50,100,1],[-25,-25,100,1],[-25,0,100,1],[-25,25,100,1],[-25,50,100,1],[-25,75,100,1],[-25,100,100,1],[0,-100,100,1],[0,-75,100,1],[0,-50,100,1],[0,-25,100,1],[0,0,100,1],[0,25,100,1],[0,50,100,1],[0,75,100,1],[0,100,100,1],[25,-100,100,1],[25,-75,100,1],[25,-50,100,1],[25,-25,100,1],[25,0,100,1],[25,25,100,1],[25,50,100,1],[25,75,100,1],[25,100,100,1],[50,-100,100,1],[50,-75,100,1],[50,-50,100,1],[50,-25,100,1],[50,0,100,1],[50,25,100,1],[50,50,100,1],[50,75,100,1],[50,100,100,1],[75,-100,100,1],[75,-75,100,1],[75,-50,100,1],[75,-25,100,1],[75,0,100,1],[75,25,100,1],[75,50,100,1],[75,75,100,1],[75,100,100,1],[100,-100,100,1],[100,-75,100,1],[100,-50,100,1],[100,-25,100,1],[100,0,100,1],[100,25,100,1],[100,50,100,1],[100,75,100,1],[100,100,100,1],[-100,-100,-100,0],[-100,-75,-100,0],[-100,-50,-100,0],[-100,-25,-100,0],[-100,0,-100,0],[-100,25,-100,0],[-100,50,-100,0],[-100,75,-100,0],[-100,100,-100,0],[-75,-100,-100,0],[-75,-75,-100,0],[-75,-50,-100,0],[-75,-25,-100,0],[-75,0,-100,0],[-75,25,-100,0],[-75,50,-100,0],[-75,75,-100,0],[-75,100,-100,0],[-50,-100,-100,0],[-50,-75,-100,0],[-50,-50,-100,0],[-50,-25,-100,0],[-50,0,-100,0],[-50,25,-100,0],[-50,50,-100,0],[-50,75,-100,0],[-50,100,-100,0],[-25,-100,-100,0],[-25,-75,-100,0],[-25,-50,-100,0],[-25,-25,-100,0],[-25,0,-100,0],[-25,25,-100,0],[-25,50,-100,0],[-25,75,-100,0],[-25,100,-100,0],[0,-100,-100,0],[0,-75,-100,0],[0,-50,-100,0],[0,-25,-100,0],[0,0,-100,0],[0,25,-100,0],[0,50,-100,0],[0,75,-100,0],[0,100,-100,0],[25,-100,-100,0],[25,-75,-100,0],[25,-50,-100,0],[25,-25,-100,0],[25,0,-100,0],[25,25,-100,0],[25,50,-100,0],[25,75,-100,0],[25,100,-100,0],[50,-100,-100,0],[50,-75,-100,0],[50,-50,-100,0],[50,-25,-100,0],[50,0,-100,0],[50,25,-100,0],[50,50,-100,0],[50,75,-100,0],[50,100,-100,0],[75,-100,-100,0],[75,-75,-100,0],[75,-50,-100,0],[75,-25,-100,0],[75,0,-100,0],[75,25,-100,0],[75,50,-100,0],[75,75,-100,0],[75,100,-100,0],[100,-100,-100,0],[100,-75,-100,0],[100,-50,-100,0],[100,-25,-100,0],[100,0,-100,0],[100,25,-100,0],[100,50,-100,0],[100,75,-100,0],[100,100,-100,0],[100,-100,-100,1],[100,-100,-75,1],[100,-100,-50,1],[100,-100,-25,1],[100,-100,0,1],[100,-100,25,1],[100,-100,50,1],[100,-100,75,1],[100,-100,100,1],[100,-75,-100,1],[100,-75,-75,1],[100,-75,-50,1],[100,-75,-25,1],[100,-75,0,1],[100,-75,25,1],[100,-75,50,1],[100,-75,75,1],[100,-75,100,1],[100,-50,-100,1],[100,-50,-75,1],[100,-50,-50,1],[100,-50,-25,1],[100,-50,0,1],[100,-50,25,1],[100,-50,50,1],[100,-50,75,1],[100,-50,100,1],[100,-25,-100,1],[100,-25,-75,1],[100,-25,-50,1],[100,-25,-25,1],[100,-25,0,1],[100,-25,25,1],[100,-25,50,1],[100,-25,75,1],[100,-25,100,1],[100,0,-100,1],[100,0,-75,1],[100,0,-50,1],[100,0,-25,1],[100,0,0,1],[100,0,25,1],[100,0,50,1],[100,0,75,1],[100,0,100,1],[100,25,-100,1],[100,25,-75,1],[100,25,-50,1],[100,25,-25,1],[100,25,0,1],[100,25,25,1],[100,25,50,1],[100,25,75,1],[100,25,100,1],[100,50,-100,1],[100,50,-75,1],[100,50,-50,1],[100,50,-25,1],[100,50,0,1],[100,50,25,1],[100,50,50,1],[100,50,75,1],[100,50,100,1],[100,75,-100,1],[100,75,-75,1],[100,75,-50,1],[100,75,-25,1],[100,75,0,1],[100,75,25,1],[100,75,50,1],[100,75,75,1],[100,75,100,1],[100,100,-100,1],[100,100,-75,1],[100,100,-50,1],[100,100,-25,1],[100,100,0,1],[100,100,25,1],[100,100,50,1],[100,100,75,1],[100,100,100,1],[-100,-100,-100,1],[-100,-100,-75,1],[-100,-100,-50,1],[-100,-100,-25,1],[-100,-100,0,1],[-100,-100,25,1],[-100,-100,50,1],[-100,-100,75,1],[-100,-100,100,1],[-100,-75,-100,1],[-100,-75,-75,1],[-100,-75,-50,1],[-100,-75,-25,1],[-100,-75,0,1],[-100,-75,25,1],[-100,-75,50,1],[-100,-75,75,1],[-100,-75,100,1],[-100,-50,-100,1],[-100,-50,-75,1],[-100,-50,-50,1],[-100,-50,-25,1],[-100,-50,0,1],[-100,-50,25,1],[-100,-50,50,1],[-100,-50,75,1],[-100,-50,100,1],[-100,-25,-100,1],[-100,-25,-75,1],[-100,-25,-50,1],[-100,-25,-25,1],[-100,-25,0,1],[-100,-25,25,1],[-100,-25,50,1],[-100,-25,75,1],[-100,-25,100,1],[-100,0,-100,1],[-100,0,-75,1],[-100,0,-50,1],[-100,0,-25,1],[-100,0,0,1],[-100,0,25,1],[-100,0,50,1],[-100,0,75,1],[-100,0,100,1],[-100,25,-100,1],[-100,25,-75,1],[-100,25,-50,1],[-100,25,-25,1],[-100,25,0,1],[-100,25,25,1],[-100,25,50,1],[-100,25,75,1],[-100,25,100,1],[-100,50,-100,1],[-100,50,-75,1],[-100,50,-50,1],[-100,50,-25,1],[-100,50,0,1],[-100,50,25,1],[-100,50,50,1],[-100,50,75,1],[-100,50,100,1],[-100,75,-100,1],[-100,75,-75,1],[-100,75,-50,1],[-100,75,-25,1],[-100,75,0,1],[-100,75,25,1],[-100,75,50,1],[-100,75,75,1],[-100,75,100,1],[-100,100,-100,1],[-100,100,-75,1],[-100,100,-50,1],[-100,100,-25,1],[-100,100,0,1],[-100,100,25,1],[-100,100,50,1],[-100,100,75,1],[-100,100,100,1],[-100,100,-100,1],[-100,100,-75,1],[-100,100,-50,1],[-100,100,-25,1],[-100,100,0,1],[-100,100,25,1],[-100,100,50,1],[-100,100,75,1],[-100,100,100,1],[-75,100,-100,1],[-75,100,-75,1],[-75,100,-50,1],[-75,100,-25,1],[-75,100,0,1],[-75,100,25,1],[-75,100,50,1],[-75,100,75,1],[-75,100,100,1],[-50,100,-100,1],[-50,100,-75,1],[-50,100,-50,1],[-50,100,-25,1],[-50,100,0,1],[-50,100,25,1],[-50,100,50,1],[-50,100,75,1],[-50,100,100,1],[-25,100,-100,1],[-25,100,-75,1],[-25,100,-50,1],[-25,100,-25,1],[-25,100,0,1],[-25,100,25,1],[-25,100,50,1],[-25,100,75,1],[-25,100,100,1],[0,100,-100,1],[0,100,-75,1],[0,100,-50,1],[0,100,-25,1],[0,100,0,1],[0,100,25,1],[0,100,50,1],[0,100,75,1],[0,100,100,1],[25,100,-100,1],[25,100,-75,1],[25,100,-50,1],[25,100,-25,1],[25,100,0,1],[25,100,25,1],[25,100,50,1],[25,100,75,1],[25,100,100,1],[50,100,-100,1],[50,100,-75,1],[50,100,-50,1],[50,100,-25,1],[50,100,0,1],[50,100,25,1],[50,100,50,1],[50,100,75,1],[50,100,100,1],[75,100,-100,1],[75,100,-75,1],[75,100,-50,1],[75,100,-25,1],[75,100,0,1],[75,100,25,1],[75,100,50,1],[75,100,75,1],[75,100,100,1],[100,100,-100,1],[100,100,-75,1],[100,100,-50,1],[100,100,-25,1],[100,100,0,1],[100,100,25,1],[100,100,50,1],[100,100,75,1],[100,100,100,1],[-100,-100,-100,1],[-100,-100,-75,1],[-100,-100,-50,1],[-100,-100,-25,1],[-100,-100,0,1],[-100,-100,25,1],[-100,-100,50,1],[-100,-100,75,1],[-100,-100,100,1],[-75,-100,-100,1],[-75,-100,-75,1],[-75,-100,-50,1],[-75,-100,-25,1],[-75,-100,0,1],[-75,-100,25,1],[-75,-100,50,1],[-75,-100,75,1],[-75,-100,100,1],[-50,-100,-100,1],[-50,-100,-75,1],[-50,-100,-50,1],[-50,-100,-25,1],[-50,-100,0,1],[-50,-100,25,1],[-50,-100,50,1],[-50,-100,75,1],[-50,-100,100,1],[-25,-100,-100,1],[-25,-100,-75,1],[-25,-100,-50,1],[-25,-100,-25,1],[-25,-100,0,1],[-25,-100,25,1],[-25,-100,50,1],[-25,-100,75,1],[-25,-100,100,1],[0,-100,-100,1],[0,-100,-75,1],[0,-100,-50,1],[0,-100,-25,1],[0,-100,0,1],[0,-100,25,1],[0,-100,50,1],[0,-100,75,1],[0,-100,100,1],[25,-100,-100,1],[25,-100,-75,1],[25,-100,-50,1],[25,-100,-25,1],[25,-100,0,1],[25,-100,25,1],[25,-100,50,1],[25,-100,75,1],[25,-100,100,1],[50,-100,-100,1],[50,-100,-75,1],[50,-100,-50,1],[50,-100,-25,1],[50,-100,0,1],[50,-100,25,1],[50,-100,50,1],[50,-100,75,1],[50,-100,100,1],[75,-100,-100,1],[75,-100,-75,1],[75,-100,-50,1],[75,-100,-25,1],[75,-100,0,1],[75,-100,25,1],[75,-100,50,1],[75,-100,75,1],[75,-100,100,1],[100,-100,-100,1],[100,-100,-75,1],[100,-100,-50,1],[100,-100,-25,1],[100,-100,0,1],[100,-100,25,1],[100,-100,50,1],[100,-100,75,1],[100,-100,100,1]];
+
+(function(){
+const $=id=>document.getElementById(id);let q={...home},p={...P},yaw=26,elev=24,zoom=1,centre=[0,40,380],anim=null,drag=null,choisi=null,trace=[],faces=[];
+const INFO=[[/^RB8016|^moyeu C|^couvercle C|^logement C|^bride interne|^fond de logement/,'Cartouche C : THK RB 8016 (80×120×16, C 30,1 kN, C0 42,1 kN, 0,7 kg)'],
+[/^roulement A 7008/,'SKF 7008 ACD/P4ADBA, paire dos à dos, 40×68×30, C 27,6 kN, C0 20,8 kN'],[/^roulement A 6008/,'SKF 6008, palier libre, 40×68×15, C 17,8 kN, C0 11 kN'],[/^roulement relais/,'SKF 6004, 20×42×12, C 9,95 kN, C0 5 kN'],
+[/^ecrou KMT8/,'SKF KMT 8, écrou de précision M40×1,5, Ø65 × 22'],[/^poulie A/,'Gates PCGT 5M 112S 25 : 112 dents, dp 178,26, douille 2012, 2,74 kg'],[/^poulie relais petite/,'Gates PCGT 5M 26S 25 PB : 26 dents, dp 41,38 ; alésage catalogue trop petit pour Ø20 (à réaléser, à confirmer)'],
+[/^poulie relais grande/,'Gates PCGT 5M 90S 15 : 90 dents, dp 143,24, douille 1610'],[/^pignon moteur A|^pignon C/,'Gates PCGT 5M 18S 15 PB : 18 dents, dp 28,66, alésage 6,35 à 9,5'],[/^poulie C/,'Gates PCGT 5M 112S 15 : 112 dents, dp 178,26, douille 2012'],
+[/^courroie A2/,'Gates PowerGrip GT3 850-5MGT, 25 mm (26/112)'],[/^courroie A1/,'Gates PowerGrip GT3 600-5MGT, 15 mm (18/90)'],[/^courroie C/,'Gates PowerGrip GT3 625-5MGT, 15 mm (18/112)'],
+[/^moteur [AC]$/,'StepperOnline 23HS30-2804S, 1,9 N·m, 57×57×76,5'],[/^moteur Z|^frein Z/,'StepperOnline 23HS22-2804D-B200, 1,26 N·m, frein 2 N·m'],[/^verin/,'Vérin à gaz à traction : AUCUNE référence choisie (465 N)'],
+[/^plaquette|^support etrier|^disque|^patte etrier/,'Frein A : actionneur NON choisi'],[/^butee|^doigt|^colonne butee|^pied butee/,'Butées mécaniques A (contact vers ±115°)'],[/^bride plateau/,'Bride du plateau C : actionneur NON choisi'],[/^carter/,'Carter (masquable)'],[/^brut/,'Brut : cube aluminium 21,6 kg (hypothèse de masse)']];
+const axes={X:P.limitX,Y:P.limitY,Z:P.limitZ,A:P.limitA,C:360};
+function curseur(boite,id,nom,min,max,fn){const l=document.createElement('label');l.className='axis';l.innerHTML='<span>'+nom+'</span><input type="range" id="'+id+'" min="'+min+'" max="'+max+'" step="1"><output id="o'+id+'"></output>';$(boite).append(l);$(id).oninput=()=>{stop();fn(+$(id).value);draw();};}
+for(const k in axes)curseur('axes','r'+k,'Axe '+k,k==='C'?0:-axes[k],axes[k],v=>q[k]=v);
+for(const [k,n] of [['regA2','A2'],['regA1','A1'],['regC','C']])curseur('regl','t'+k,'Tension '+n,-PRM.GEOM.reglage,PRM.GEOM.reglage,v=>p[k]=v);
+const EXPL={joue:s=>[s*160,0,0],palier:s=>[s*230,0,0]};
+function eclate(o){const k=+$('eclate').value/100;if(!k)return o.pos;let d=[0,0,0];
+ if(o.g==='Z')d=[0,-250,250];else if(o.g==='X')d=[0,-160,200];else if(o.g==='Y')d=[0,160,230];
+ else if(o.g==='C')d=[0,0,330+(o.pos[2]-p.pivotZ)*1.2];
+ else if(o.g==='A'){if(/^moteur C|platine moteur C|colonnette|vis blocage moteur C/.test(o.id))d=[0,0,-200];else if(/^fond|pignon C|courroie C/.test(o.id))d=[0,0,-90];else if(/logement|couvercle C|RB8016/.test(o.id))d=[0,0,170+(o.pos[2]-p.pivotZ)*1.5];else d=[Math.sign(o.pos[0])*(Math.abs(o.pos[0])>120?150:0),0,0];}
+ else if(o.pos[0]>150&&!/^semelle|^palier A/.test(o.id))d=[220+(o.pos[0]-230),0,60];else if(/roulement A|couvercle A|entretoise/.test(o.id))d=[Math.sign(o.pos[0])*110,0,0];else if(o.pos[0]<-240)d=[-200,0,40];
+ return add(o.pos,mul(d,k));}
+const raw=v=>{const ca=Math.cos(rad(yaw)),sa=Math.sin(rad(yaw)),ce=Math.cos(rad(elev)),se=Math.sin(rad(elev)),[x,y,z]=sub(v,centre),d=sa*x-ca*y;return [ca*x+sa*y,se*d-ce*z,ce*d+se*z];};
+function scene(hits){
+ const cn=$('view'),w=cn.clientWidth||600,h=cn.clientHeight||500,R=Math.min(window.devicePixelRatio||1,2);cn.width=w*R;cn.height=h*R;const ctx=cn.getContext('2d');ctx.setTransform(R,0,0,R,0,0);ctx.clearRect(0,0,w,h);
+ const scale=Math.min(w,h*1.15)/1250*zoom,screen=v=>{const b=raw(v);return [w/2+b[0]*scale,h/2+b[1]*scale,b[2]];};
+ const camera=[Math.sin(rad(yaw))*Math.cos(rad(elev)),-Math.cos(rad(yaw))*Math.cos(rad(elev)),Math.sin(rad(elev))];
+ const ps=pose(q,p),bad=new Set(hits.flatMap(v=>v.split(' / ')));faces=[];const coupe=$('coupeOn').checked,transm=$('trans').checked;
+ const estT=o=>/poulie|pignon|courroie|arbre|roulement|moteur [AC]|platine|vis tension|contre-ecrou|butee vis|logement relais|colonnette|ecrou/.test(o.id);
+ for(const o of ps.m){if(o.carter&&!$('carters').checked)continue;if(transm&&!estT(o))continue;
+  const pos=eclate(o),sel=choisi===o.id,col=bad.has(o.id)?'#e54e56':sel?'#ffd23f':o.color;
+  const face=(arr,n)=>{const nw=apply(o.r,n);if(dot(nw,camera)<-1e-8)return;const v=arr.map(a=>screen(add(pos,apply(o.r,a))));
+   faces.push({v,d:v.reduce((s,j)=>s+j[2],0)/v.length,color:col,light:.72+.28*Math.max(0,dot(nw,[-.35,-.52,.78])),id:o.id,alpha:o.carter?.35:1});};
+  const [x,y,z]=o.half;
+  if(o.shape==='box'){const v=[[-x,-y,-z],[x,-y,-z],[x,y,-z],[-x,y,-z],[-x,-y,z],[x,-y,z],[x,y,z],[-x,y,z]];
+   for(const [ids,n] of [[[0,1,2,3],[0,0,-1]],[[4,5,6,7],[0,0,1]],[[0,1,5,4],[0,-1,0]],[[1,2,6,5],[1,0,0]],[[2,3,7,6],[0,1,0]],[[3,0,4,7],[-1,0,0]]])face(ids.map(i=>v[i]),n);}
+  else{const N=32,ri=o.shape==='tube'?o.di/2:0,pt=(r,i,h)=>[r*Math.cos(i*2*Math.PI/N),r*Math.sin(i*2*Math.PI/N),h];
+   for(let i=0;i<N;i++){const m=(i+.5)*2*Math.PI/N,mil=add(pos,apply(o.r,[x*Math.cos(m),x*Math.sin(m),0]));
+    if(coupe&&(o.shape==='tube'||COAX.some(c=>c[0]===o.id))&&dot(apply(o.r,[Math.cos(m),Math.sin(m),0]),[0,-1,0])>.05)continue;
+    face([pt(x,i,-z),pt(x,i+1,-z),pt(x,i+1,z),pt(x,i,z)],[Math.cos(m),Math.sin(m),0]);
+    if(ri)face([pt(ri,i+1,-z),pt(ri,i,-z),pt(ri,i,z),pt(ri,i+1,z)],[-Math.cos(m),-Math.sin(m),0]);
+    for(const s of [-1,1])face(s>0?[pt(ri,i,z),pt(x,i,z),pt(x,i+1,z),pt(ri,i+1,z)]:[pt(ri,i,-z),pt(ri,i+1,-z),pt(x,i+1,-z),pt(x,i,-z)],[0,0,s]);}}
+ }
+ faces.sort((a,b)=>a.d-b.d);
+ for(const f of faces){ctx.beginPath();f.v.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));ctx.closePath();const rgb=f.color.slice(1).match(/../g).map(v=>Math.min(255,Math.round(parseInt(v,16)*f.light)));
+  ctx.fillStyle='rgba('+rgb.join(',')+','+f.alpha+')';ctx.fill();ctx.strokeStyle='#20384c2b';ctx.lineWidth=.5;ctx.stroke();}
+ const ligne=(pts,color,lw=1.5,dash=[],off=0)=>{ctx.beginPath();pts.forEach((v,i)=>{const [x,y]=screen(v);i?ctx.lineTo(x,y):ctx.moveTo(x,y);});ctx.strokeStyle=color;ctx.lineWidth=lw;ctx.setLineDash(dash);ctx.lineDashOffset=off;ctx.stroke();ctx.setLineDash([]);};
+ const texte=(v,t)=>{const [x,y]=screen(v);ctx.font='600 11px system-ui';const l=ctx.measureText(t).width+8;ctx.fillStyle='#ffffffe0';ctx.fillRect(x-l/2,y-8,l,16);ctx.fillStyle='#173f55';ctx.textAlign='center';ctx.fillText(t,x,y+4);};
+ if(!+$('eclate').value){
+  /* repères tournants des poulies et défilement des courroies (vitesses dans les rapports réels) */
+  const r1=PRM.GEOM.A1[1]/PRM.GEOM.A1[0],r2=PRM.GEOM.A2[1]/PRM.GEOM.A2[0],rc=PRM.GEOM.C[1]/PRM.GEOM.C[0],ang={'poulie A':q.A,'poulie relais petite':q.A*r2,'poulie relais grande':q.A*r2,'pignon moteur A':q.A*r2*r1,'poulie C':q.C,'pignon C':q.C*rc};
+  for(const o of ps.m)if(o.id in ang){const axeZ=apply(o.r,[0,0,1]),s=dot(axeZ,camera)>0?1:-1;if(Math.abs(dot(axeZ,camera))<.15)continue;
+   for(let k=0;k<3;k++){const t=rad(ang[o.id])+k*2*Math.PI/3,e=o.half[2]*s*1.03,r=o.half[0]*.82,loc=o.r===undefined?null:null;
+    const a=Math.abs(axeZ[0])>.9?[0,Math.cos(t),Math.sin(t)]:apply(o.r,[Math.cos(t-(o.id==='poulie C'?rad(q.C):0)),Math.sin(t-(o.id==='poulie C'?rad(q.C):0)),0]);
+    ligne([add(o.pos,mul(axeZ,e)),add(add(o.pos,mul(axeZ,e)),mul(a,r))],k?'#6b4f2a':'#c0392b',2);}}
+  const defil={'courroie A2':rad(q.A)*89.13,'courroie A1':rad(q.A*r2)*71.6,'courroie C':rad(q.C)*89.13};
+  for(const o of ps.m)if(o.courroie){const monde=o.g==='A'?v=>add(ps.pivot,apply(ps.a,v)):v=>v,sens=o.id.endsWith('-1')?-1:1;ligne([monde(o.p1),monde(o.p2)],'#ffd23f',2,[5*scale*2,5*scale*2],-defil[o.courroie]*sens*scale);}
+ }
+ if($('balaye').checked){const h2=p.stockD/2,zt=p.fixtureTop+p.stockL;
+  for(const sx of [-1,1])for(const sy of [-1,1])for(const z of [p.fixtureTop,zt]){const c=[];for(let a=0;a<=360;a+=6)c.push(add(ps.pivot,apply(compose(rx(q.A),rz(a)),[sx*h2,sy*h2,z])));ligne(c,'#e07b00',1);
+   const d=[];for(let a=-p.limitA;a<=p.limitA;a+=5)d.push(add(ps.pivot,apply(compose(rx(a),rz(q.C)),[sx*h2,sy*h2,z])));ligne(d,'#8e44ad',1);}}
+ if($('zones').checked&&p.stockD===200)for(const [x,y,z,ok] of ACCES){const v=add(ps.pivot,apply(ps.c,[x,y,z])),[sx,sy]=screen(v);ctx.fillStyle=ok?'#17834f':'#d0021b';ctx.beginPath();ctx.arc(sx,sy,ok?2:3.5,0,7);ctx.fill();}
+ if(trace.length>1)ligne(trace,'#d6006c',1.5);
+ if($('cotes').checked&&!+$('eclate').value){const cote=(a,b,t)=>{ligne([a,b],'#40657a',1);texte(mul(add(a,b),.5),t);};
+  cote([-410,-350,-24],[410,-350,-24],'banc 820');cote([410,-350,-24],[410,510,-24],'860');cote([-430,-350,0],[-430,-350,p.pivotZ],'axe A '+p.pivotZ);
+  cote(add(ps.pivot,[-150,0,-145]),add(ps.pivot,[150,0,-145]),'plateau Ø300');cote([-230,-95,p.pivotZ+60],[230,-95,p.pivotZ+60],'paliers A 460');
+  cote(add(ps.pivot,apply(ps.c,[-p.stockD/2,-p.stockD/2,p.fixtureTop+p.stockL])),add(ps.pivot,apply(ps.c,[p.stockD/2,-p.stockD/2,p.fixtureTop+p.stockL])),'brut '+p.stockD);}
+}
+function ligneT(t,l){$(t).replaceChildren(...l.map(([a,b])=>{const tr=document.createElement('tr'),x=document.createElement('td'),y=document.createElement('td');x.textContent=a;y.textContent=b;tr.append(x,y);return tr;}));}
+function draw(){
+ for(const k in axes){$('r'+k).value=q[k];$('or'+k).textContent=Math.round(q[k])+(k==='A'||k==='C'?'°':' mm');}
+ for(const k of ['regA1','regA2','regC']){$('t'+k).value=p[k];$('ot'+k).textContent=(p[k]>0?'+':'')+p[k]+' mm';}
+ $('oe').textContent=$('eclate').value+' %';
+ const hits=collision(q,p,anim==='usinage'),d=distanceMin(q,p);
+ $('status').className='st'+(hits.length?' bad':'');$('status').textContent=hits.length?hits.length+' collision(s)':'Aucune collision à cette pose';
+ $('hits').replaceChildren(...hits.slice(0,30).map(h=>{const li=document.createElement('li');li.textContent=h;return li;}));
+ const reste=k=>Math.round(axes[k]+q[k])+' ← → '+Math.round(axes[k]-q[k]);
+ ligneT('info',[['Courses restantes X',reste('X')+' mm'],['Y',reste('Y')+' mm'],['Z',reste('Z')+' mm'],['A',reste('A')+' °'],['C','illimité'],['Distance berceau / reste',d.d<1e8?d.d.toFixed(1)+' mm (minorant) : '+d.a+' ↔ '+d.b:'-']]);
+ scene(hits);if($('dCoupe').open)coupeCotee();
+}
+function coupeCotee(){const c=$('coupe').getContext('2d');c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,640,520);c.font='12px system-ui';
+ const X=r=>320+r*2,Z=z=>70-(z+145)*3.4;
+ c.fillStyle='#163245';c.fillText('Cartouche C (rayon × hauteur, mm), cotes du modèle',10,16);
+ for(const [n,di,de,z0,z1,g] of COAX){c.fillStyle=/RB8016/.test(n)?'#b7c3cc':g==='C'?'#4fb3a4':'#c9a15a';for(const s of [-1,1]){const x0=X(s*di/2),x1=X(s*de/2);c.fillRect(Math.min(x0,x1),Z(z1),Math.abs(x1-x0),Z(z0)-Z(z1));c.strokeStyle='#20384c';c.strokeRect(Math.min(x0,x1),Z(z1),Math.abs(x1-x0),Z(z0)-Z(z1));}}
+ c.fillStyle='#163245';for(const [txt,z] of [['plateau Ø300',-155],['couvercle, épaulement Ø'+PRM.DATA.rb8016.epaulements[1][1],-170.5],['RB 8016 : 80×120×16, dp 98',-181],['bride interne Ø'+PRM.DATA.rb8016.epaulements[1][0],-192],['bout d’arbre Ø40 → poulie',-215]])c.fillText(txt,452,Z(z)+4);
+ /* paliers A en demi-coupe, 3 px/mm : axe horizontal */
+ const bloc=(x,ri,re,l,col,y)=>{for(const s of [-1,1]){const y0=y+s*ri*1.6,y1=y+s*re*1.6;c.fillStyle=col;c.fillRect(x,Math.min(y0,y1),l*3,Math.abs(y1-y0));c.strokeStyle='#20384c';c.strokeRect(x,Math.min(y0,y1),l*3,Math.abs(y1-y0));}};
+ c.fillStyle='#163245';c.fillText('Palier A fixe : SKF 7008 en paire (30) + écrou KMT 8 (22)',10,372);c.fillText('Palier libre : SKF 6008 (15)',420,372);
+ const y=445;bloc(40,0,20,85,'#c6cdd3',y);bloc(70,20,34,15,'#8fb4c9',y);bloc(115,20,34,15,'#8fb4c9',y);bloc(160,20,32.5,22,'#c9a15a',y);
+ bloc(420,0,20,40,'#c6cdd3',y);bloc(450,20,34,15,'#8fb4c9',y);
+ c.fillStyle='#163245';c.fillText('Ø40 / Ø68',70,512);c.fillText('Ø65',185,512);c.fillText('Ø40 / Ø68, bague extérieure coulissante',400,512);}
+function stop(){if(window.__r){cancelAnimationFrame(window.__r);window.__r=null;}anim=null;for(const b of ['demo5','demoU','demoC'])$(b).classList.remove('on');}
+function lancer(nom,bouton,f){const actif=anim===nom;stop();if(actif){draw();return;}trace=[];anim=nom;$(bouton).classList.add('on');const t0=performance.now();const run=t=>{f((t-t0)/1000);draw();window.__r=requestAnimationFrame(run);};window.__r=requestAnimationFrame(run);}
+$('demo5').onclick=()=>lancer('cinq','demo5',s=>{const r=coordinated((s/24)%1,p);q=r.q;});
+$('demoC').onclick=()=>lancer('coins','demoC',s=>{const w=cornerWaypoints(p),k=(s/.8)%(w.length-1),i=Math.floor(k),f=k-i;q=Object.fromEntries(Object.keys(axes).map(a=>[a,w[i][a]+(w[i+1][a]-w[i][a])*f]));});
+$('demoU').onclick=()=>lancer('usinage','demoU',s=>{const n=9,u=(s/3)%n,i=Math.floor(u),f=u-i,x=-100+200*(i%2?1-f:f),y=-100+200*i/(n-1),z=p.fixtureTop+p.stockL;q=inverse(0,0,[x,y,z],p);const t=pose(q,p).tip;if(u<.05)trace=[];trace.push(t);});
+$('reset').onclick=()=>{stop();trace=[];q={...home};p={...P};$('brut').value='200';$('eclate').value=0;choisi=null;$('piece').replaceChildren();draw();};
+$('brut').onchange=()=>{const c=+$('brut').value;p={...p,stockD:c,stockW:c,stockL:c};draw();};
+for(const b of document.querySelectorAll('[data-v]'))b.onclick=()=>{[yaw,elev]=b.dataset.v.split(',').map(Number);draw();};
+$('zin').onclick=()=>{zoom*=1.3;draw();};$('zout').onclick=()=>{zoom/=1.3;draw();};
+$('focus').onclick=()=>{if($('trans').checked){$('trans').checked=false;zoom=1;centre=[0,40,380];[yaw,elev]=[26,24];}else{$('trans').checked=true;zoom=2;centre=[120,120,230];[yaw,elev]=[78,12];}draw();};
+for(const id of ['carters','cotes','balaye','zones','coupeOn','trans','eclate'])$(id).oninput=()=>draw();$('dCoupe').ontoggle=()=>draw();
+function choisir(x,y){const dedans=v=>{let c=false;for(let i=0,j=v.length-1;i<v.length;j=i++)if((v[i][1]>y)!==(v[j][1]>y)&&x<(v[j][0]-v[i][0])*(y-v[i][1])/(v[j][1]-v[i][1])+v[i][0])c=!c;return c;};
+ let f=null;for(let i=faces.length-1;i>=0;i--)if(dedans(faces[i].v)){f=faces[i];break;}choisi=f?f.id:null;
+ if(!f){$('piece').replaceChildren();draw();return;}const o=pose(q,p).m.find(o=>o.id===f.id),d=o.half.map(v=>+(2*v).toFixed(1)),info=INFO.find(([r])=>r.test(o.id));
+ ligneT('piece',[['Pièce',o.id],['Ensemble',{F:'bâti',A:'berceau A',C:'plateau C',Y:'portique Y',X:'chariot X',Z:'coulant Z'}[o.g]],['Encombrement',o.shape==='box'?d.join(' × ')+' mm':(o.shape==='tube'?'tube Ø'+o.di+'/':'Ø')+d[0]+' × '+d[2]+' mm'],['Référence',info?info[1]:'pièce à fabriquer ou à choisir (aucune référence)']]);draw();}
+const cv=$('view');cv.onpointerdown=e=>{drag=[e.clientX,e.clientY,yaw,elev,false];cv.setPointerCapture(e.pointerId);};
+cv.onpointermove=e=>{if(!drag)return;if(Math.hypot(e.clientX-drag[0],e.clientY-drag[1])>4)drag[4]=true;if(drag[4]){yaw=drag[2]+(e.clientX-drag[0])*.45;elev=Math.max(-20,Math.min(90,drag[3]-(e.clientY-drag[1])*.35));draw();}};
+cv.onpointerup=e=>{if(drag&&!drag[4]){const r=cv.getBoundingClientRect();choisir(e.clientX-r.left,e.clientY-r.top);}drag=null;};cv.onpointercancel=()=>drag=null;
+cv.onwheel=e=>{e.preventDefault();zoom*=e.deltaY<0?1.1:1/1.1;draw();};
+window.addEventListener('resize',draw);window.__maq={set:(v,o)=>{q={...q,...v};for(const k in (o||{})){const el=$(k);if(el.type==='checkbox')el.checked=o[k];else el.value=o[k];}draw();},choisir};draw();
+})();
+</script></body></html>

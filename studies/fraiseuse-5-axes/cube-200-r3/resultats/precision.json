@@ -1,0 +1,163 @@
+{
+ "note": "erreur linéaire = rayon × angle (rad) ; 0,01° à 150 mm = 26,2 µm. Flexion ajoutée linéairement à la somme quadratique du reste.",
+ "cas": {
+  "dessine_boucle_ouverte": {
+   "texte": "dessin actuel, moteurs pas à pas sans codeur en sortie",
+   "termes": {
+    "erreur de pas A": 13,
+    "erreur de pas C": 36,
+    "vis X, Y, Z : jeu (classe C7 non préchargée)": 35,
+    "vis : erreur de pas C7 sur 200 mm": 35,
+    "équerrage et alignement après réglage": 30,
+    "dilatation (2 K)": 18,
+    "faux-rond broche et fraise": 10,
+    "roulements A et C": 5
+   }
+  },
+  "ameliore": {
+   "texte": "codeurs absolus sur A et C, vis préchargées, géométrie mesurée et compensée (NON dessiné, NON chiffré en références)",
+   "termes": {
+    "codeur A (±0,002°)": 6,
+    "codeur C (±0,002°)": 5,
+    "vis préchargées": 5,
+    "pas de vis compensé": 8,
+    "équerrage mesuré et compensé": 10,
+    "dilatation (1 K)": 9,
+    "faux-rond broche et fraise": 8,
+    "roulements A et C": 5
+   }
+  }
+ },
+ "scenarios": [
+  {
+   "cas": "dessine_boucle_ouverte",
+   "mode": "indexé (freiné)",
+   "effort_N": 10,
+   "flexion_um": 37,
+   "geometrie_um_rss": 104,
+   "total_um": 141
+  },
+  {
+   "cas": "dessine_boucle_ouverte",
+   "mode": "indexé (freiné)",
+   "effort_N": 20,
+   "flexion_um": 73,
+   "geometrie_um_rss": 104,
+   "total_um": 177
+  },
+  {
+   "cas": "dessine_boucle_ouverte",
+   "mode": "indexé (freiné)",
+   "effort_N": 50,
+   "flexion_um": 183,
+   "geometrie_um_rss": 104,
+   "total_um": 287
+  },
+  {
+   "cas": "dessine_boucle_ouverte",
+   "mode": "5 axes continu",
+   "effort_N": 10,
+   "flexion_um": 67,
+   "geometrie_um_rss": 305,
+   "total_um": 372
+  },
+  {
+   "cas": "dessine_boucle_ouverte",
+   "mode": "5 axes continu",
+   "effort_N": 20,
+   "flexion_um": 134,
+   "geometrie_um_rss": 305,
+   "total_um": 439
+  },
+  {
+   "cas": "dessine_boucle_ouverte",
+   "mode": "5 axes continu",
+   "effort_N": 50,
+   "flexion_um": 334,
+   "geometrie_um_rss": 305,
+   "total_um": 639
+  },
+  {
+   "cas": "ameliore",
+   "mode": "indexé (freiné)",
+   "effort_N": 10,
+   "flexion_um": 37,
+   "geometrie_um_rss": 77,
+   "total_um": 114
+  },
+  {
+   "cas": "ameliore",
+   "mode": "indexé (freiné)",
+   "effort_N": 20,
+   "flexion_um": 73,
+   "geometrie_um_rss": 77,
+   "total_um": 150
+  },
+  {
+   "cas": "ameliore",
+   "mode": "indexé (freiné)",
+   "effort_N": 50,
+   "flexion_um": 183,
+   "geometrie_um_rss": 77,
+   "total_um": 260
+  },
+  {
+   "cas": "ameliore",
+   "mode": "5 axes continu",
+   "effort_N": 10,
+   "flexion_um": 67,
+   "geometrie_um_rss": 296,
+   "total_um": 363
+  },
+  {
+   "cas": "ameliore",
+   "mode": "5 axes continu",
+   "effort_N": 20,
+   "flexion_um": 134,
+   "geometrie_um_rss": 296,
+   "total_um": 430
+  },
+  {
+   "cas": "ameliore",
+   "mode": "5 axes continu",
+   "effort_N": 50,
+   "flexion_um": 334,
+   "geometrie_um_rss": 296,
+   "total_um": 630
+  }
+ ],
+ "cibles": [
+  {
+   "cible_um": 100,
+   "atteint": [],
+   "raideur_A_requise_Nm_rad": 29929,
+   "erreur_angulaire_admise_deg": 0.0382,
+   "effort_max_N_indexe_nominal": 27.2,
+   "effort_max_N_continu_nominal": 14.9
+  },
+  {
+   "cible_um": 50,
+   "atteint": [],
+   "raideur_A_requise_Nm_rad": 59858,
+   "erreur_angulaire_admise_deg": 0.0191,
+   "effort_max_N_indexe_nominal": 13.6,
+   "effort_max_N_continu_nominal": 7.5
+  },
+  {
+   "cible_um": 20,
+   "atteint": [],
+   "raideur_A_requise_Nm_rad": 149645,
+   "erreur_angulaire_admise_deg": 0.0076,
+   "effort_max_N_indexe_nominal": 5.4,
+   "effort_max_N_continu_nominal": 3
+  },
+  {
+   "cible_um": 10,
+   "atteint": [],
+   "raideur_A_requise_Nm_rad": 299290,
+   "erreur_angulaire_admise_deg": 0.0038,
+   "effort_max_N_indexe_nominal": 2.7,
+   "effort_max_N_continu_nominal": 1.5
+  }
+ ]
+}

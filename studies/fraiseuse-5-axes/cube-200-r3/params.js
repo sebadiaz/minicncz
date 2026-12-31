@@ -31,6 +31,9 @@ const GEOM={pivotZ:330,recul:80,
  // dentures : [menante, menée] ; identiques au dessin
  A1:[18,90],A2:[26,112],C:[18,112],
  J:[null,150],            // axe relais (y,z) ; y déduit de l'entraxe A2
+
+ // plans des poulies et des roulements relais le long de x
+ X:{sortie:294,entree:222,r1:248.5,r2:271,palierA:230,freinA:-276},
  reglage:6};              // course de tension, ± mm
 const HYP={etaEtage:.92,       // rendement par étage de courroie
  effortSimultane:50,effortIndexe:100,rayonCoin:.173,rayonC:.141,accA:3.5,accC:1.8,
