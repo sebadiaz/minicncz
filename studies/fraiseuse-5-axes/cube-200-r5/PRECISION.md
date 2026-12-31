@@ -1,5 +1,7 @@
 # Précision au coin, sous 50 N
 
+> **Revue indépendante : FAIL.** La comparaison 3+2 n’est pas à périmètre égal et la pesanteur est sous-estimée : lire [BUGS](BUGS.md) avant d’utiliser ces chiffres.
+
 31-12-2026. [calc/precision.js](calc/precision.js) → [precision.json](resultats/precision.json). Flexion (éléments finis) + somme quadratique d'un « reste » **entièrement supposé**.
 
 | brut | 50 | 100 | 200 |

@@ -41,7 +41,7 @@ t(G,'retenue A si le frein ou le réducteur cède',E,'aucune seconde retenue : l
 t(G,'butées A capables d’arrêter cette chute',D,'énergie de choc non calculée, butées non dimensionnées');
 G='Simulation';
 if(st){for(const [c,l] of Object.entries(st.convergence)){const a=l.at(-2).um_par_N,b=l.at(-1).um_par_N,e=100*Math.abs(a-b)/b;t(G,'convergence côté '+c,si(e<C.simulation.convergence_maillage_max_pct),e.toFixed(1)+' % entre '+l.at(-2).maille+' et '+l.at(-1).maille+' mm');}
- const pm=VF.premierMode(st.modes_structure);t(G,'premier mode de structure ≥ '+C.simulation.premier_mode_min_Hz+' Hz',pm===null?D:pm>=C.simulation.premier_mode_min_Hz?A:E,pm===null?'absent':'au plus bas '+pm+' Hz ; contacts collés');
+ const pm=VF.premierMode(st.modes_structure);t(G,'premier mode de structure ≥ '+C.simulation.premier_mode_min_Hz+' Hz',pm===null?D:pm>=C.simulation.premier_mode_min_Hz?A:E,pm===null?'absent':'au plus bas '+pm+' Hz, contacts collés et A rigide en torsion : la résonance de A (lignes suivantes) est plus basse');
  for(const c of TAILLES){const x=st.tailles[c],ok=!!x&&x.sommets_couverts===8&&VF.positif(x.indexe.um_par_N_pire)&&VF.positif(x.continu.um_par_N_pire);
   t(G,'brut '+c+' : souplesse aux 8 sommets atteignables',ok?A:D,ok?x.configurations+' configurations : 3+2 '+x.indexe.um_par_N_pire+', 5 axes '+x.continu.um_par_N_pire+' µm/N':'absent');}
  const s5=st.tailles['200'].indexe.um_par_N_pire,s3=r3?.revisions.r3.indexe.um_par_N_pire;
@@ -62,6 +62,8 @@ t(G,'berceau hors brut ≤ '+C.masse.berceau_hors_brut_max_kg+' kg',VF.positif(b
 t(G,'liaison moteur / réducteur',D,'alésage 19 mm, arbres moteur 8 mm : adaptateur non dessiné, pont sans passage d’arbre');
 t(G,'bridage du cube de 200',A,'4 vis M8 dans la face de dessous taraudée ; tenue non calculée');
 t(G,'bridage des bruts de 50 et 100',D,'rehausse dessinée, fixation du brut dessus non conçue');
+t(G,'bride C serrable avec le brut de 200',E,'vis verticale à 2 mm sous le cube : aucune clé ne s’engage (revue)');
+t(G,'rappel réalisable avec un vérin du commerce',E,'course 103 mm pour 150 mm de longueur fermée (revue)');
 t(G,'retenue Z en cas de rupture de vis',E,'aucune seconde retenue');
 t(G,'câbles, arrêt d’urgence, fins de course, enceinte',D,'non dessinés');
 t(G,'mise en mouvement réelle',E,'interdite avant revue qualifiée');

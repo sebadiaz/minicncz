@@ -1,5 +1,7 @@
 # Structure (éléments finis)
 
+> **Revue indépendante : FAIL.** La comparaison 3+2 n’est pas à périmètre égal et la pesanteur est sous-estimée : lire [BUGS](BUGS.md) avant d’utiliser ces chiffres.
+
 31-12-2026. [fem/etude.py](fem/etude.py) → [structure.json](resultats/structure.json). Gmsh + CalculiX, C3D10. **Calculs sur hypothèses, aucune mesure** : contacts vissés collés, patins et vis supposés, raideur du réducteur supposée (0,5 × CSF-32 d'un autre fabricant).
 
 Déplacement outil / pièce aux huit sommets réellement atteignables, pire cas, µm/N :

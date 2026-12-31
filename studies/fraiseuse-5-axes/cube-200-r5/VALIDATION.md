@@ -2,7 +2,7 @@
 
 Statuts : **VALIDÉ** (vérifié dans le modèle), **ÉCHEC**, **À CONFIRMER** (passe sur hypothèse), **DONNÉES INSUFFISANTES** (jamais compté comme réussi). Aucune mesure physique.
 
-VALIDÉ : 20 · ÉCHEC : 31 · À CONFIRMER : 19 · DONNÉES INSUFFISANTES : 4
+VALIDÉ : 20 · ÉCHEC : 33 · À CONFIRMER : 19 · DONNÉES INSUFFISANTES : 4
 
 ## Géométrie
 
@@ -57,7 +57,7 @@ VALIDÉ : 20 · ÉCHEC : 31 · À CONFIRMER : 19 · DONNÉES INSUFFISANTES : 4
 |---|---|---|
 | convergence côté outil | VALIDÉ | 1.5 % entre 14 et 10 mm |
 | convergence côté piece | VALIDÉ | 1.5 % entre 14 et 10 mm |
-| premier mode de structure ≥ 50 Hz | À CONFIRMER | au plus bas 56.2 Hz ; contacts collés |
+| premier mode de structure ≥ 50 Hz | À CONFIRMER | au plus bas 56.2 Hz, contacts collés et A rigide en torsion : la résonance de A (lignes suivantes) est plus basse |
 | brut 50 : souplesse aux 8 sommets atteignables | À CONFIRMER | 96 configurations : 3+2 1.574, 5 axes 1.605 µm/N |
 | brut 100 : souplesse aux 8 sommets atteignables | À CONFIRMER | 100 configurations : 3+2 1.994, 5 axes 1.999 µm/N |
 | brut 200 : souplesse aux 8 sommets atteignables | À CONFIRMER | 112 configurations : 3+2 3.524, 5 axes 3.39 µm/N |
@@ -99,6 +99,8 @@ VALIDÉ : 20 · ÉCHEC : 31 · À CONFIRMER : 19 · DONNÉES INSUFFISANTES : 4
 | liaison moteur / réducteur | DONNÉES INSUFFISANTES | alésage 19 mm, arbres moteur 8 mm : adaptateur non dessiné, pont sans passage d’arbre |
 | bridage du cube de 200 | À CONFIRMER | 4 vis M8 dans la face de dessous taraudée ; tenue non calculée |
 | bridage des bruts de 50 et 100 | DONNÉES INSUFFISANTES | rehausse dessinée, fixation du brut dessus non conçue |
+| bride C serrable avec le brut de 200 | ÉCHEC | vis verticale à 2 mm sous le cube : aucune clé ne s’engage (revue) |
+| rappel réalisable avec un vérin du commerce | ÉCHEC | course 103 mm pour 150 mm de longueur fermée (revue) |
 | retenue Z en cas de rupture de vis | ÉCHEC | aucune seconde retenue |
 | câbles, arrêt d’urgence, fins de course, enceinte | DONNÉES INSUFFISANTES | non dessinés |
 | mise en mouvement réelle | ÉCHEC | interdite avant revue qualifiée |

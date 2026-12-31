@@ -1,5 +1,7 @@
 # r5 (pivot bas) contre r3 et r4
 
+> **Revue indépendante : FAIL.** La comparaison 3+2 n’est pas à périmètre égal et la pesanteur est sous-estimée : lire [BUGS](BUGS.md) avant d’utiliser ces chiffres.
+
 31-12-2026. Brut de 200. Calculs sur hypothèses ; détails : [comparaison.json](resultats/comparaison.json), [STRUCTURE](STRUCTURE.md), [COUPLES](COUPLES.md).
 
 | | r3 (courroies, pivot au centre) | r4 (réducteurs, pivot au centre) | r5 (réducteurs, pivot bas) |

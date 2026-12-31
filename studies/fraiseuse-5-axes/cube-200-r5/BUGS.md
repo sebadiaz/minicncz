@@ -2,6 +2,17 @@
 
 31-12-2026. Géométrie : aucune collision connue dans les contrôles.
 
+## Revue indépendante du 31-12-2026 : **FAIL**
+| Gravité | Constat (non corrigé) |
+|---|---|
+| bloquant | bride C impossible à serrer avec le brut de 200 (2 mm entre la vis et le cube) |
+| bloquant | pesanteur sans la torsion de l'axe A : écart réel d'environ 169 µm (rappel 155 N) ou 89 µm (335 N), pas 63,5 ; total 3+2 dessiné d'environ 363 ou 296 µm, pas 278 ; la r4 a la même omission |
+| majeur | comparaison 3+2 à périmètre inégal : 2,25 à 3,49 µm/N selon la convention de serrage ; « pire que r3 » **non établi**. En 5 axes, r5 reste 38 % plus souple que r4 |
+| majeur | rappel dessiné irréalisable avec un vérin à gaz (course 103 mm, longueur fermée 150) |
+| majeur | premier mode de machine : résonance de A à 37 Hz, donc sous les 50 Hz |
+| mineur | pile coaxiale C sans contrôle dans `test.js` ; résultats JSON sans empreinte du modèle |
+
+## Autres défauts
 | Gravité | Défaut |
 |---|---|
 | bloquant | aucune interface moteur (Ø8) / réducteur (alésage 19), pont sans passage d'arbre |
