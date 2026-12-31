@@ -85,7 +85,9 @@ Ajouter une entrée par nouveau fichier ; les détails restent dans le fichier d
 | **Cas dimensionnant : cube réel 200 mm** | [ADR-009](../decisions/ADR-009-cube-200.md), [étude](../studies/fraiseuse-5-axes/cube-200/README.md) |
 | Cube 200, révision 3 | [cube-200-r3](../studies/fraiseuse-5-axes/cube-200-r3/README.md) |
 | r3 : validation, précision, collisions, nomenclature, sécurité | [VALIDATION](../studies/fraiseuse-5-axes/cube-200-r3/VALIDATION.md), [précision](../studies/fraiseuse-5-axes/cube-200-r3/ACCURACY_BUDGET.md), [collisions](../studies/fraiseuse-5-axes/cube-200-r3/COLLISIONS.md), [BOM](../studies/fraiseuse-5-axes/cube-200-r3/BOM.md), [sécurité](../studies/fraiseuse-5-axes/cube-200-r3/SAFETY.md) |
-| **Révision 4 (réducteurs harmoniques, éléments finis)** | [cube-200-r4](../studies/fraiseuse-5-axes/cube-200-r4/README.md) |
+| **Révision 5 : pivot bas sous le plateau** | [cube-200-r5](../studies/fraiseuse-5-axes/cube-200-r5/README.md) |
+| r5 : comparaison, cinématique, couples | [comparaison](../studies/fraiseuse-5-axes/cube-200-r5/COMPARAISON.md), [cinématique](../studies/fraiseuse-5-axes/cube-200-r5/CINEMATIQUE.md), [couples](../studies/fraiseuse-5-axes/cube-200-r5/COUPLES.md) |
+| Révision 4 (réducteurs harmoniques, éléments finis) | [cube-200-r4](../studies/fraiseuse-5-axes/cube-200-r4/README.md) |
 | r4 : précision, structure, essais | [budget](../studies/fraiseuse-5-axes/cube-200-r4/ACCURACY_BUDGET.md), [structure](../studies/fraiseuse-5-axes/cube-200-r4/STRUCTURAL_ANALYSIS.md), [essais](../studies/fraiseuse-5-axes/cube-200-r4/ESSAIS.md) |
 | Cube 200, révision 2 (historique) | [cube-200-r2](../studies/fraiseuse-5-axes/cube-200-r2/README.md) |
 | Module berceau A/C chargé : flèches, corrections, composants | [berceau-ac](../studies/fraiseuse-5-axes/modules/berceau-ac/README.md) |

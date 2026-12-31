@@ -1,0 +1,125 @@
+{
+ "statut": "CALCUL sur HYPOTHÈSES (masses par densités, rendement, couple moteur à 1000 tr/min, accélérations)",
+ "ressort": {
+  "force_N": 155,
+  "maneton_mm": 70,
+  "entraxe_mm": 220,
+  "reference": null
+ },
+ "bruts": {
+  "50": {
+   "masse_tournante_kg": 17.4,
+   "cg_au_dessus_de_l_axe_mm": -21,
+   "inertie_A_kg_m2": 0.09,
+   "inertie_C_kg_m2": 0.01,
+   "gravite_max_Nm": 3.6,
+   "residuel_ressort_unique_Nm": 14.4,
+   "force_reglee_N": 0,
+   "residuel_regle_Nm": 3.6,
+   "A": {
+    "service_Nm": 21.2,
+    "disponible_Nm": 29.3,
+    "part_du_disponible": 0.72,
+    "rayon_coin_mm": 130,
+    "mouvement_perdu_um": 38,
+    "flexion_reducteur_50N_um": 25,
+    "momentane_sur_couple_moteur_max": 5.13
+   },
+   "C": {
+    "service_Nm": 1.8,
+    "disponible_Nm": 39,
+    "part_du_disponible": 0.05,
+    "rayon_coin_mm": 35,
+    "mouvement_perdu_um": 10,
+    "flexion_reducteur_50N_um": 2,
+    "momentane_sur_couple_moteur_max": 3.41
+   },
+   "A_ressort_regle": {
+    "service_Nm": 10.4,
+    "part_du_disponible": 0.36
+   },
+   "A_sans_ressort": {
+    "service_Nm": 10.4,
+    "part_du_disponible": 0.36
+   }
+  },
+  "100": {
+   "masse_tournante_kg": 19.6,
+   "cg_au_dessus_de_l_axe_mm": -6,
+   "inertie_A_kg_m2": 0.12,
+   "inertie_C_kg_m2": 0.014,
+   "gravite_max_Nm": 1.2,
+   "residuel_ressort_unique_Nm": 12,
+   "force_reglee_N": 0,
+   "residuel_regle_Nm": 1.2,
+   "A": {
+    "service_Nm": 21.2,
+    "disponible_Nm": 29.3,
+    "part_du_disponible": 0.72,
+    "rayon_coin_mm": 175,
+    "mouvement_perdu_um": 51,
+    "flexion_reducteur_50N_um": 46,
+    "momentane_sur_couple_moteur_max": 5.13
+   },
+   "C": {
+    "service_Nm": 3.6,
+    "disponible_Nm": 39,
+    "part_du_disponible": 0.09,
+    "rayon_coin_mm": 71,
+    "mouvement_perdu_um": 21,
+    "flexion_reducteur_50N_um": 7,
+    "momentane_sur_couple_moteur_max": 3.41
+   },
+   "A_ressort_regle": {
+    "service_Nm": 10.4,
+    "part_du_disponible": 0.35
+   },
+   "A_sans_ressort": {
+    "service_Nm": 10.4,
+    "part_du_disponible": 0.35
+   }
+  },
+  "200": {
+   "masse_tournante_kg": 38.2,
+   "cg_au_dessus_de_l_axe_mm": 65,
+   "inertie_A_kg_m2": 0.62,
+   "inertie_C_kg_m2": 0.154,
+   "gravite_max_Nm": 24.4,
+   "residuel_ressort_unique_Nm": 14.4,
+   "force_reglee_N": 335,
+   "residuel_regle_Nm": 3.9,
+   "A": {
+    "service_Nm": 30.3,
+    "disponible_Nm": 29.3,
+    "part_du_disponible": 1.04,
+    "rayon_coin_mm": 274,
+    "mouvement_perdu_um": 80,
+    "flexion_reducteur_50N_um": 112,
+    "momentane_sur_couple_moteur_max": 5.13
+   },
+   "C": {
+    "service_Nm": 7.7,
+    "disponible_Nm": 39,
+    "part_du_disponible": 0.2,
+    "rayon_coin_mm": 141,
+    "mouvement_perdu_um": 41,
+    "flexion_reducteur_50N_um": 30,
+    "momentane_sur_couple_moteur_max": 3.41
+   },
+   "A_ressort_regle": {
+    "service_Nm": 19.8,
+    "part_du_disponible": 0.68
+   },
+   "A_sans_ressort": {
+    "service_Nm": 40.3,
+    "part_du_disponible": 1.38
+   }
+  }
+ },
+ "perte_d_energie": {
+  "couple_tenu_Nm": 200,
+  "gravite_max_Nm": 24.4,
+  "note": "frein moteur (2 N.m) à travers le réducteur ; sans frein la tenue dépend de la réversibilité du réducteur, non mesurée",
+  "chute_sans_frein_ni_ressort": "le plateau bascule jusqu’en butée à ±110°"
+ }
+}

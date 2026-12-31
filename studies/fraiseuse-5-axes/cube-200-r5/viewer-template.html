@@ -1,0 +1,133 @@
+<!doctype html><html lang="fr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MiniCNCZ 5 axes r5 pivot bas</title><meta name="claude:search" content="Maquette interactive en 3D d’une petite fraiseuse 5 axes (XYZAC) pour un brut cube de 200 mm. On déplace les axes, on éclate la vue et on sélectionne les pièces. Modèle d’encombrement, non dimensionné pour la fabrication.">
+<style>
+*{box-sizing:border-box}body{margin:0;color:#163245;background:#eaf0f3;font:14px system-ui,Arial,sans-serif}
+header{background:#102e42;color:#fff;padding:12px 18px}h1{font-size:20px;margin:0}header p{margin:3px 0 0;color:#b5d3e2;font-size:12px}
+main{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:10px;padding:10px;max-width:1600px;margin:auto}
+section,aside{background:#fff;border-radius:10px;min-width:0}canvas#view{display:block;width:100%;height:clamp(340px,68vh,760px);touch-action:none;background:#eef4f7;border-radius:10px 10px 0 0}
+.bar{display:flex;gap:6px;flex-wrap:wrap;padding:8px}button,select{font:inherit;background:#f1f5f7;border:1px solid #b8cbd3;border-radius:6px;color:#183c50;padding:7px 9px;min-height:36px}
+button.on{background:#166e8d;color:#fff;border-color:#166e8d}aside{padding:10px;max-height:94vh;overflow:auto}details{border-top:1px solid #dde8ec;padding:6px 0}summary{font-weight:700;cursor:pointer;padding:3px 0}
+.axis{display:grid;grid-template-columns:70px 1fr 62px;gap:6px;align-items:center;margin:8px 0}input[type=range]{width:100%;accent-color:#287c9c}output{text-align:right;font-variant-numeric:tabular-nums;font-size:12px}
+.st{border-left:4px solid #258063;background:#e6f4ee;padding:8px;border-radius:5px;margin:8px 0;font-weight:650}.st.bad{border-color:#c43c43;background:#fce5e7;color:#9e2530}
+table{border-collapse:collapse;width:100%;font-size:12px}td{border-bottom:1px solid #eef2f4;padding:3px 4px;vertical-align:top}td:first-child{color:#526677;width:42%}
+label.chk{display:inline-flex;gap:4px;align-items:center;margin:3px 8px 3px 0}.warn{color:#755100;background:#fff2ce;border-radius:5px;padding:8px;font-size:12px}#coupe{width:100%;height:auto;border:1px solid #dde8ec;border-radius:6px}ul{margin:4px 0;padding-left:16px;font-size:12px;max-height:120px;overflow:auto}
+@media(max-width:850px){main{grid-template-columns:1fr;padding:6px}aside{max-height:none}canvas#view{height:56vh}}
+</style></head><body>
+<header><h1>MiniCNCZ · 5 axes · révision 5 · pivot bas sous le plateau</h1><p>Maquette d’encombrement aux dimensions du modèle. Non dimensionnée pour la fabrication, aucune performance mesurée.</p></header>
+<main><section><canvas id="view" aria-label="Maquette 3D de la fraiseuse"></canvas>
+<div class="bar"><button data-v="26,26">3D</button><button data-v="0,0">Face</button><button data-v="90,0">Profil droit</button><button data-v="0,90">Dessus</button><button data-v="180,15">Arrière</button><button id="zin">+</button><button id="zout">−</button><button id="focus">Zoom réducteurs</button></div>
+<div class="bar"><button id="demo5">▶ 5 axes simultanés</button><button id="demoU">▶ Usinage face dessus</button><button id="demoC">▶ Parcours des coins</button><button id="reset">Réinitialiser</button></div></section>
+<aside>
+<div id="status" class="st" role="status"></div><table id="info"></table><ul id="hits"></ul>
+<details open><summary>Axes</summary><div id="axes"></div></details>
+<details open><summary>Affichage</summary>
+<label class="chk"><input type="checkbox" id="carters" checked>Carters</label><label class="chk"><input type="checkbox" id="cotes" checked>Cotes</label><label class="chk"><input type="checkbox" id="balaye">Volume balayé</label><label class="chk"><input type="checkbox" id="zones">Zones d’accès</label><label class="chk"><input type="checkbox" id="coupeOn">Coupe</label><label class="chk"><input type="checkbox" id="trans">Entraînements seuls</label>
+<div class="axis"><span>Éclaté</span><input type="range" id="eclate" min="0" max="100" value="0"><output id="oe"></output></div>
+<div class="axis"><span>Brut (cube)</span><select id="brut"><option>50</option><option>100</option><option selected>200</option></select><output></output></div></details>
+<details id="dCoupe"><summary>Coupe cotée : axe A sous le plateau</summary><canvas id="coupe" width="640" height="520"></canvas></details>
+<details open><summary>Pièce sélectionnée</summary><table id="piece"><tr><td>Toucher une pièce</td><td></td></tr></table></details>
+<div class="warn">Contrôle de collision sur boîtes et cylindres enveloppants. Flexibles, câbles, copeaux et capots d’enceinte non modélisés. Précision et rigidité : voir les calculs, jamais cette image.</div>
+</aside></main>
+<script>
+/* MODEL */
+(function(){
+const $=id=>document.getElementById(id);let q={...home},p={...P},yaw=26,elev=24,zoom=1,centre=[0,40,330],anim=null,drag=null,choisi=null,trace=[],faces=[];
+const INFO=[[/^reducteur [AC]/,'Réducteur harmonique StepperOnline HHT 32-100 : Ø142 × 42, 137 N·m nominal, jeu annoncé ≤ 20″, 315,60 USD lu (« Backorder »). Raideur NON publiée.'],
+[/^roulement A 6008/,'SKF 6008, palier libre, 40×68×15, C 17,8 kN, C0 11 kN'],[/^moteur A$/,'StepperOnline 23HS22-2804D-B200, 1,26 N·m, frein à manque de courant 2 N·m'],
+[/^moteur C$/,'StepperOnline 23HS30-2804S, 1,9 N·m, 57×57×76,5'],[/^moteur Z|^frein Z/,'StepperOnline 23HS22-2804D-B200, 1,26 N·m, frein 2 N·m'],[/^verin/,'Rappel élastique sous l’axe : à régler selon le brut (environ 335 N pour 200 mm, à retirer pour 50 et 100). Aucune référence.'],
+[/^montant|^traverse portique/,'Tube acier 120×60×4 (standard vu chez Castorama, vendeur tiers : à sourcer autrement)'],[/^vis cube/,'Vis M8 sous la palette, dans le dessous taraudé du brut : les cinq autres faces restent libres'],
+[/^vis serrage|^bride plateau|^plaquette|^support etrier|^disque|^patte etrier/,'Serrage manuel pour le 3+2'],[/^butee|^doigt|^colonne butee|^pied butee/,'Butées mécaniques A (contact vers ±115°)'],[/^brut/,'Brut : cube aluminium 21,6 kg (hypothèse de masse)']];
+const axes={X:P.limitX,Y:P.limitY,Z:P.limitZ,A:P.limitA,C:360};
+function curseur(boite,id,nom,min,max,fn){const l=document.createElement('label');l.className='axis';l.innerHTML='<span>'+nom+'</span><input type="range" id="'+id+'" min="'+min+'" max="'+max+'" step="1"><output id="o'+id+'"></output>';$(boite).append(l);$(id).oninput=()=>{stop();fn(+$(id).value);draw();};}
+for(const k in axes)curseur('axes','r'+k,'Axe '+k,k==='C'?0:-axes[k],axes[k],v=>q[k]=v);
+const EXPL={joue:s=>[s*160,0,0],palier:s=>[s*230,0,0]};
+function eclate(o){const k=+$('eclate').value/100;if(!k)return o.pos;let d=[0,0,0];
+ if(o.g==='Z')d=[0,-250,250];else if(o.g==='X')d=[0,-160,200];else if(o.g==='Y')d=[0,160,230];
+ else if(o.g==='C')d=[0,0,260+(o.pos[2]-p.pivotZ)*1.2];
+ else if(o.g==='A'){if(/^moteur C|flasque moteur/.test(o.id))d=[0,0,-190];else if(/^fond|^aile/.test(o.id))d=[0,0,-80];else if(/reducteur C|bride|serrage C/.test(o.id))d=[0,0,110];else d=[Math.sign(o.pos[0])*(Math.abs(o.pos[0])>120?120:0),0,0];}
+ else if(/^moteur A|^reducteur A|^nervure/.test(o.id))d=[/^moteur/.test(o.id)?330:240,0,0];else if(/roulement A|couvercle A|entretoise/.test(o.id))d=[-110,0,0];else if(o.pos[0]<-240)d=[-200,0,40];
+ return add(o.pos,mul(d,k));}
+const raw=v=>{const ca=Math.cos(rad(yaw)),sa=Math.sin(rad(yaw)),ce=Math.cos(rad(elev)),se=Math.sin(rad(elev)),[x,y,z]=sub(v,centre),d=sa*x-ca*y;return [ca*x+sa*y,se*d-ce*z,ce*d+se*z];};
+function scene(hits){
+ const cn=$('view'),w=cn.clientWidth||600,h=cn.clientHeight||500,R=Math.min(window.devicePixelRatio||1,2);cn.width=w*R;cn.height=h*R;const ctx=cn.getContext('2d');ctx.setTransform(R,0,0,R,0,0);ctx.clearRect(0,0,w,h);
+ const scale=Math.min(w,h*1.15)/1340*zoom,screen=v=>{const b=raw(v);return [w/2+b[0]*scale,h/2+b[1]*scale,b[2]];};
+ const camera=[Math.sin(rad(yaw))*Math.cos(rad(elev)),-Math.cos(rad(yaw))*Math.cos(rad(elev)),Math.sin(rad(elev))];
+ const ps=pose(q,p),bad=new Set(hits.flatMap(v=>v.split(' / ')));faces=[];const coupe=$('coupeOn').checked,transm=$('trans').checked;
+ const estT=o=>/reducteur|arbre|roulement|moteur [AC]|flasque|disque/.test(o.id);
+ for(const o of ps.m){if(o.carter&&!$('carters').checked)continue;if(transm&&!estT(o))continue;
+  const pos=eclate(o),sel=choisi===o.id,col=bad.has(o.id)?'#e54e56':sel?'#ffd23f':o.color;
+  const face=(arr,n)=>{const nw=apply(o.r,n);if(dot(nw,camera)<-1e-8)return;const v=arr.map(a=>screen(add(pos,apply(o.r,a))));
+   faces.push({v,d:v.reduce((s,j)=>s+j[2],0)/v.length,color:col,light:.72+.28*Math.max(0,dot(nw,[-.35,-.52,.78])),id:o.id,alpha:o.carter?.35:1});};
+  const [x,y,z]=o.half;
+  if(o.shape==='box'){const v=[[-x,-y,-z],[x,-y,-z],[x,y,-z],[-x,y,-z],[-x,-y,z],[x,-y,z],[x,y,z],[-x,y,z]];
+   for(const [ids,n] of [[[0,1,2,3],[0,0,-1]],[[4,5,6,7],[0,0,1]],[[0,1,5,4],[0,-1,0]],[[1,2,6,5],[1,0,0]],[[2,3,7,6],[0,1,0]],[[3,0,4,7],[-1,0,0]]])face(ids.map(i=>v[i]),n);}
+  else{const N=32,ri=o.shape==='tube'?o.di/2:0,pt=(r,i,h)=>[r*Math.cos(i*2*Math.PI/N),r*Math.sin(i*2*Math.PI/N),h];
+   for(let i=0;i<N;i++){const m=(i+.5)*2*Math.PI/N,mil=add(pos,apply(o.r,[x*Math.cos(m),x*Math.sin(m),0]));
+    if(coupe&&(o.shape==='tube'||COAX.some(c=>c[0]===o.id))&&dot(apply(o.r,[Math.cos(m),Math.sin(m),0]),[0,-1,0])>.05)continue;
+    face([pt(x,i,-z),pt(x,i+1,-z),pt(x,i+1,z),pt(x,i,z)],[Math.cos(m),Math.sin(m),0]);
+    if(ri)face([pt(ri,i+1,-z),pt(ri,i,-z),pt(ri,i,z),pt(ri,i+1,z)],[-Math.cos(m),-Math.sin(m),0]);
+    for(const s of [-1,1])face(s>0?[pt(ri,i,z),pt(x,i,z),pt(x,i+1,z),pt(ri,i+1,z)]:[pt(ri,i,-z),pt(ri,i+1,-z),pt(x,i+1,-z),pt(x,i,-z)],[0,0,s]);}}
+ }
+ faces.sort((a,b)=>a.d-b.d);
+ for(const f of faces){ctx.beginPath();f.v.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));ctx.closePath();const rgb=f.color.slice(1).match(/../g).map(v=>Math.min(255,Math.round(parseInt(v,16)*f.light)));
+  ctx.fillStyle='rgba('+rgb.join(',')+','+f.alpha+')';ctx.fill();ctx.strokeStyle='#20384c2b';ctx.lineWidth=.5;ctx.stroke();}
+ const ligne=(pts,color,lw=1.5,dash=[],off=0)=>{ctx.beginPath();pts.forEach((v,i)=>{const [x,y]=screen(v);i?ctx.lineTo(x,y):ctx.moveTo(x,y);});ctx.strokeStyle=color;ctx.lineWidth=lw;ctx.setLineDash(dash);ctx.lineDashOffset=off;ctx.stroke();ctx.setLineDash([]);};
+ const texte=(v,t)=>{const [x,y]=screen(v);ctx.font='600 11px system-ui';const l=ctx.measureText(t).width+8;ctx.fillStyle='#ffffffe0';ctx.fillRect(x-l/2,y-8,l,16);ctx.fillStyle='#173f55';ctx.textAlign='center';ctx.fillText(t,x,y+4);};
+ if(!+$('eclate').value){
+  /* repères tournants sur les sorties des réducteurs */
+  for(const [id,ang,u,v,n,r] of [['reducteur A sortie',q.A,[0,1,0],[0,0,1],[1,0,0],45],['reducteur C sortie',q.C,[1,0,0],[0,1,0],[0,0,1],45]]){
+   const o=ps.m.find(o=>o.id===id),monde=w=>o.g==='A'?apply(ps.a,w):w,c=id[10]==='A'?add(ps.pivot,apply(ps.a,[196,0,0])):o.pos;
+   for(let k=0;k<3;k++){const t=rad(ang)+k*2*Math.PI/3;ligne([c,add(c,monde(add(mul(u,r*Math.cos(t)),mul(v,r*Math.sin(t)))))],k?'#6b4f2a':'#c0392b',2);}}
+}
+ if($('balaye').checked){const h2=p.stockD/2,zt=p.fixtureTop+p.stockL;
+  for(const sx of [-1,1])for(const sy of [-1,1])for(const z of [p.fixtureTop,zt]){const c=[];for(let a=0;a<=360;a+=6)c.push(add(ps.pivot,apply(compose(rx(q.A),rz(a)),[sx*h2,sy*h2,z])));ligne(c,'#e07b00',1);
+   const d=[];for(let a=-p.limitA;a<=p.limitA;a+=5)d.push(add(ps.pivot,apply(compose(rx(a),rz(q.C)),[sx*h2,sy*h2,z])));ligne(d,'#8e44ad',1);}}
+ if($('zones').checked&&p.stockD===200)for(const [x,y,z,ok] of ACCES){const v=add(ps.pivot,apply(ps.c,[x,y,z])),[sx,sy]=screen(v);ctx.fillStyle=ok?'#17834f':'#d0021b';ctx.beginPath();ctx.arc(sx,sy,ok?2:3.5,0,7);ctx.fill();}
+ if(trace.length>1)ligne(trace,'#d6006c',1.5);
+ if($('cotes').checked&&!+$('eclate').value){const cote=(a,b,t)=>{ligne([a,b],'#40657a',1);texte(mul(add(a,b),.5),t);};
+  cote([-440,-390,-24],[440,-390,-24],'banc 880');cote([440,-390,-24],[440,550,-24],'940');cote([-460,-350,0],[-460,-350,p.pivotZ],'axe A '+p.pivotZ);
+  cote(add(ps.pivot,[-100,0,P.fixtureTop-15]),add(ps.pivot,[100,0,P.fixtureTop-15]),'plateau Ø200 à +'+(P.fixtureTop-15));cote([-230,-95,p.pivotZ+150],[207,-95,p.pivotZ+150],'paliers A 437');
+  cote(add(ps.pivot,apply(ps.c,[-p.stockD/2,-p.stockD/2,p.fixtureTop+p.stockL])),add(ps.pivot,apply(ps.c,[p.stockD/2,-p.stockD/2,p.fixtureTop+p.stockL])),'brut '+p.stockD);}
+}
+function ligneT(t,l){$(t).replaceChildren(...l.map(([a,b])=>{const tr=document.createElement('tr'),x=document.createElement('td'),y=document.createElement('td');x.textContent=a;y.textContent=b;tr.append(x,y);return tr;}));}
+function draw(){
+ for(const k in axes){$('r'+k).value=q[k];$('or'+k).textContent=Math.round(q[k])+(k==='A'||k==='C'?'°':' mm');}
+ 
+ $('oe').textContent=$('eclate').value+' %';
+ const hits=collision(q,p,anim==='usinage'),d=distanceMin(q,p);
+ $('status').className='st'+(hits.length?' bad':'');$('status').textContent=hits.length?hits.length+' collision(s)':'Aucune collision à cette pose';
+ $('hits').replaceChildren(...hits.slice(0,30).map(h=>{const li=document.createElement('li');li.textContent=h;return li;}));
+ const reste=k=>Math.round(axes[k]+q[k])+' ← → '+Math.round(axes[k]-q[k]);
+ ligneT('info',[['Courses restantes X',reste('X')+' mm'],['Y',reste('Y')+' mm'],['Z',reste('Z')+' mm'],['A',reste('A')+' °'],['C','illimité'],['Distance berceau / reste',d.d<1e8?d.d.toFixed(1)+' mm (minorant) : '+d.a+' ↔ '+d.b:'-']]);
+ scene(hits);if($('dCoupe').open)coupeCotee();
+}
+function coupeCotee(){const c=$('coupe').getContext('2d');c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,640,520);c.font='12px system-ui';
+ /* coupe par le plan contenant C et perpendiculaire à A : hauteurs comptées depuis l'axe A */
+ const k=1.05,x=y=>260+y*k,y=z=>330-z*k,bloc=(y0,y1,z0,z1,col)=>{c.fillStyle=col;c.fillRect(x(y0),y(z1),(y1-y0)*k,(z1-z0)*k);c.strokeStyle='#20384c';c.strokeRect(x(y0),y(z1),(y1-y0)*k,(z1-z0)*k);};
+ const d=P.fixtureTop-15,h=p.fixtureTop+p.stockL;
+ for(const [n,di,de,z0,z1,g] of COAX)bloc(-de/2,de/2,z0,z1,g==='C'?'#4fb3a4':'#c9a15a');
+ bloc(-65,65,d,d+15,'#b9c6cf');if(p.fixtureTop>d+15)bloc(-20,20,d+15,p.fixtureTop,'#97a7b3');bloc(-p.stockD/2,p.stockD/2,p.fixtureTop,h,'#ddba68');
+ c.beginPath();c.arc(x(0),y(0),6,0,7);c.fillStyle='#c0392b';c.fill();c.strokeStyle='#c0392b';c.beginPath();c.moveTo(x(-200),y(0));c.lineTo(x(200),y(0));c.setLineDash([6,4]);c.stroke();c.setLineDash([]);
+ c.fillStyle='#163245';for(const [t,z] of [['brut '+p.stockD,(p.fixtureTop+h)/2],['palette',d+7],['plateau Ø200, dessus à +'+d+' mm',d-8],['axe A (0)',0],['réducteur C',d-45]])c.fillText(t,x(150),y(z)+4);
+ c.fillText('centre du brut : '+Math.round(p.fixtureTop+p.stockL/2)+' mm au-dessus de l’axe',12,18);}
+function stop(){if(window.__r){cancelAnimationFrame(window.__r);window.__r=null;}anim=null;for(const b of ['demo5','demoU','demoC'])$(b).classList.remove('on');}
+function lancer(nom,bouton,f){const actif=anim===nom;stop();if(actif){draw();return;}trace=[];anim=nom;$(bouton).classList.add('on');const t0=performance.now();const run=t=>{f((t-t0)/1000);draw();window.__r=requestAnimationFrame(run);};window.__r=requestAnimationFrame(run);}
+$('demo5').onclick=()=>lancer('cinq','demo5',s=>{const r=coordinated((s/24)%1,p);q=r.q;});
+$('demoC').onclick=()=>lancer('coins','demoC',s=>{const w=cornerWaypoints(p),k=(s/.8)%(w.length-1),i=Math.floor(k),f=k-i;q=Object.fromEntries(Object.keys(axes).map(a=>[a,w[i][a]+(w[i+1][a]-w[i][a])*f]));});
+$('demoU').onclick=()=>lancer('usinage','demoU',s=>{const n=9,u=(s/3)%n,i=Math.floor(u),f=u-i,x=-100+200*(i%2?1-f:f),y=-100+200*i/(n-1),z=p.fixtureTop+p.stockL;q=inverse(0,0,[x,y,z],p);const t=pose(q,p).tip;if(u<.05)trace=[];trace.push(t);});
+$('reset').onclick=()=>{stop();trace=[];q={...home};p={...P};$('brut').value='200';$('eclate').value=0;choisi=null;$('piece').replaceChildren();draw();};
+$('brut').onchange=()=>{stop();p=brut(+$('brut').value);draw();};
+for(const b of document.querySelectorAll('[data-v]'))b.onclick=()=>{[yaw,elev]=b.dataset.v.split(',').map(Number);draw();};
+$('zin').onclick=()=>{zoom*=1.3;draw();};$('zout').onclick=()=>{zoom/=1.3;draw();};
+$('focus').onclick=()=>{if($('trans').checked){$('trans').checked=false;zoom=1;centre=[0,40,330];[yaw,elev]=[26,24];}else{$('trans').checked=true;zoom=1.8;centre=[40,0,290];[yaw,elev]=[20,14];}draw();};
+for(const id of ['carters','cotes','balaye','zones','coupeOn','trans','eclate'])$(id).oninput=()=>draw();$('dCoupe').ontoggle=()=>draw();
+function choisir(x,y){const dedans=v=>{let c=false;for(let i=0,j=v.length-1;i<v.length;j=i++)if((v[i][1]>y)!==(v[j][1]>y)&&x<(v[j][0]-v[i][0])*(y-v[i][1])/(v[j][1]-v[i][1])+v[i][0])c=!c;return c;};
+ let f=null;for(let i=faces.length-1;i>=0;i--)if(dedans(faces[i].v)){f=faces[i];break;}choisi=f?f.id:null;
+ if(!f){$('piece').replaceChildren();draw();return;}const o=pose(q,p).m.find(o=>o.id===f.id),d=o.half.map(v=>+(2*v).toFixed(1)),info=INFO.find(([r])=>r.test(o.id));
+ ligneT('piece',[['Pièce',o.id],['Ensemble',{F:'bâti',A:'berceau A',C:'plateau C',Y:'portique Y',X:'chariot X',Z:'coulant Z'}[o.g]],['Encombrement',o.shape==='box'?d.join(' × ')+' mm':(o.shape==='tube'?'tube Ø'+o.di+'/':'Ø')+d[0]+' × '+d[2]+' mm'],['Référence',info?info[1]:'pièce à fabriquer ou à choisir (aucune référence)']]);draw();}
+const cv=$('view');cv.onpointerdown=e=>{drag=[e.clientX,e.clientY,yaw,elev,false];cv.setPointerCapture(e.pointerId);};
+cv.onpointermove=e=>{if(!drag)return;if(Math.hypot(e.clientX-drag[0],e.clientY-drag[1])>4)drag[4]=true;if(drag[4]){yaw=drag[2]+(e.clientX-drag[0])*.45;elev=Math.max(-20,Math.min(90,drag[3]-(e.clientY-drag[1])*.35));draw();}};
+cv.onpointerup=e=>{if(drag&&!drag[4]){const r=cv.getBoundingClientRect();choisir(e.clientX-r.left,e.clientY-r.top);}drag=null;};cv.onpointercancel=()=>drag=null;
+cv.onwheel=e=>{e.preventDefault();zoom*=e.deltaY<0?1.1:1/1.1;draw();};
+window.addEventListener('resize',draw);window.__maq={set:(v,o)=>{q={...q,...v};for(const k in (o||{})){const el=$(k);if(el.type==='checkbox')el.checked=o[k];else el.value=o[k];}draw();},choisir};draw();
+})();
+</script></body></html>

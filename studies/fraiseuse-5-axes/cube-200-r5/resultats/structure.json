@@ -1,0 +1,307 @@
+{
+ "statut": "CALCUL sur HYPOTHÈSES : contacts collés, raideurs d'organes et de réducteur supposées, aucune mesure",
+ "methode": {
+  "sommets": "8 par brut ; A par 45°, C par 45° ; outil interpolé à sa vraie position",
+  "mailles_mm": {
+   "piece": 30,
+   "outil": 20
+  },
+  "organes": {
+   "patin": 150000.0,
+   "vis": 60000.0,
+   "broche": 20000.0,
+   "radA": 200000.0,
+   "bascC": 60000000.0
+  },
+  "axes_Nmm_rad": {
+   "indexe": [
+    37625829.66958841,
+    21922936.44996348
+   ],
+   "continu": [
+    33500000.0,
+    33500000.0
+   ]
+  },
+  "basculement_reducteur_Nmm_rad": 269500000.0,
+  "grille_outil": [
+   [
+    -141.42,
+    0.0,
+    141.42
+   ],
+   [
+    -235,
+    0.0,
+    235
+   ],
+   [
+    -80,
+    40.59,
+    161.17
+   ]
+  ]
+ },
+ "tailles": {
+  "50": {
+   "configurations": 96,
+   "sommets_couverts": 8,
+   "brasA_max_m": 0.13,
+   "brasC_max_m": 0.035,
+   "indexe": {
+    "um_par_N_pire": 1.574,
+    "um_par_N_median": 1.493,
+    "pire_cas": {
+     "sommet": [
+      -1,
+      -1,
+      1
+     ],
+     "A": 0,
+     "C": 135,
+     "X": 35.35533905932738,
+     "Y": -3.552713678800501e-15,
+     "Z": 20
+    },
+    "deplacement_um": {
+     "10": 16,
+     "20": 31,
+     "50": 79,
+     "100": 157
+    }
+   },
+   "continu": {
+    "um_par_N_pire": 1.605,
+    "um_par_N_median": 1.512,
+    "pire_cas": {
+     "sommet": [
+      -1,
+      -1,
+      1
+     ],
+     "A": 0,
+     "C": 135,
+     "X": 35.35533905932738,
+     "Y": -3.552713678800501e-15,
+     "Z": 20
+    },
+    "deplacement_um": {
+     "10": 16,
+     "20": 32,
+     "50": 80,
+     "100": 161
+    }
+   },
+   "pesanteur_um": {
+    "ecart_max_a_A0": 2.6,
+    "absolue_max_par_A": {
+     "-90": 1.4,
+     "-45": 1.9,
+     "0": 2.2,
+     "45": 1.9,
+     "90": 1.4
+    }
+   }
+  },
+  "100": {
+   "configurations": 100,
+   "sommets_couverts": 8,
+   "brasA_max_m": 0.175,
+   "brasC_max_m": 0.071,
+   "indexe": {
+    "um_par_N_pire": 1.994,
+    "um_par_N_median": 1.749,
+    "pire_cas": {
+     "sommet": [
+      -1,
+      -1,
+      1
+     ],
+     "A": 0,
+     "C": 135,
+     "X": 70.71067811865476,
+     "Y": -7.105427357601002e-15,
+     "Z": 55
+    },
+    "deplacement_um": {
+     "10": 20,
+     "20": 40,
+     "50": 100,
+     "100": 199
+    }
+   },
+   "continu": {
+    "um_par_N_pire": 1.999,
+    "um_par_N_median": 1.803,
+    "pire_cas": {
+     "sommet": [
+      -1,
+      -1,
+      1
+     ],
+     "A": 0,
+     "C": 135,
+     "X": 70.71067811865476,
+     "Y": -7.105427357601002e-15,
+     "Z": 55
+    },
+    "deplacement_um": {
+     "10": 20,
+     "20": 40,
+     "50": 100,
+     "100": 200
+    }
+   },
+   "pesanteur_um": {
+    "ecart_max_a_A0": 6.5,
+    "absolue_max_par_A": {
+     "-90": 5.3,
+     "-45": 4.7,
+     "0": 2.7,
+     "45": 4.7,
+     "90": 5.3
+    }
+   }
+  },
+  "200": {
+   "configurations": 112,
+   "sommets_couverts": 8,
+   "brasA_max_m": 0.274,
+   "brasC_max_m": 0.141,
+   "indexe": {
+    "um_par_N_pire": 3.524,
+    "um_par_N_median": 2.757,
+    "pire_cas": {
+     "sommet": [
+      -1,
+      -1,
+      1
+     ],
+     "A": 0,
+     "C": 135,
+     "X": 141.4213562373095,
+     "Y": -1.4210854715202004e-14,
+     "Z": 130
+    },
+    "deplacement_um": {
+     "10": 35,
+     "20": 70,
+     "50": 176,
+     "100": 352
+    }
+   },
+   "continu": {
+    "um_par_N_pire": 3.39,
+    "um_par_N_median": 2.866,
+    "pire_cas": {
+     "sommet": [
+      -1,
+      -1,
+      1
+     ],
+     "A": 0,
+     "C": 135,
+     "X": 141.4213562373095,
+     "Y": -1.4210854715202004e-14,
+     "Z": 130
+    },
+    "deplacement_um": {
+     "10": 34,
+     "20": 68,
+     "50": 169,
+     "100": 339
+    }
+   },
+   "pesanteur_um": {
+    "ecart_max_a_A0": 63.5,
+    "absolue_max_par_A": {
+     "-90": 60.2,
+     "-45": 44.9,
+     "0": 6.8,
+     "45": 45.3,
+     "90": 59.9
+    }
+   }
+  }
+ },
+ "modes_structure": {
+  "outil": {
+   "modes_Hz": [
+    56.2,
+    57.2,
+    127.6,
+    156.0
+   ],
+   "masse_kg": 110.0
+  },
+  "piece": {
+   "modes_Hz": [
+    75.0,
+    79.6,
+    197.3,
+    270.4
+   ],
+   "masse_kg": 51.9
+  }
+ },
+ "convergence": {
+  "outil": [
+   {
+    "maille": 30,
+    "noeuds": 63568,
+    "um_par_N": 1.052
+   },
+   {
+    "maille": 20,
+    "noeuds": 116090,
+    "um_par_N": 0.95
+   },
+   {
+    "maille": 14,
+    "noeuds": 210698,
+    "um_par_N": 0.966
+   },
+   {
+    "maille": 10,
+    "noeuds": 441619,
+    "um_par_N": 0.981
+   }
+  ],
+  "piece": [
+   {
+    "maille": 30,
+    "noeuds": 27554,
+    "um_par_N": 0.44
+   },
+   {
+    "maille": 20,
+    "noeuds": 51192,
+    "um_par_N": 0.445
+   },
+   {
+    "maille": 14,
+    "noeuds": 97718,
+    "um_par_N": 0.452
+   },
+   {
+    "maille": 10,
+    "noeuds": 175843,
+    "um_par_N": 0.459
+   }
+  ]
+ },
+ "sensibilite_basculement_reducteur_kNm_rad": {
+  "270": {
+   "indexe": 3.524,
+   "continu": 3.39
+  },
+  "135": {
+   "indexe": 3.733,
+   "continu": 3.604
+  },
+  "60": {
+   "indexe": 4.255,
+   "continu": 4.269
+  }
+ }
+}

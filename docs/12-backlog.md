@@ -1,5 +1,9 @@
 # Backlog priorisé
 
+## Cube 200 r5 (pivot bas) : ouvert
+
+Décision mainteneur : taille de brut courante (50–100 → r5 ; 200 → r4). Puis : [défauts r5](../studies/fraiseuse-5-axes/cube-200-r5/BUGS.md).
+
 ## Cube 200 r4 : ouvert
 
 [Défauts](../studies/fraiseuse-5-axes/cube-200-r4/BUGS.md), dans l’ordre : mesurer un réducteur (essai 1, demande un accord d’achat) ; obtenir les plans du HHT ; seconde retenue Z ; câbles et sécurité ; références vis, rails, broche.

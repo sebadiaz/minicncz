@@ -10,6 +10,10 @@ Ne pas figer la géométrie des variantes précédentes : la table XY mobile et 
 
 Le mainteneur a demandé de poursuivre après le signalement des interpénétrations de la broche. Le modèle de travail est désormais [cube-200-r2](../studies/fraiseuse-5-axes/cube-200-r2/README.md) ; la première version est conservée. Exigences inchangées.
 
+## Révision 5 à l’étude : pivot bas (31-12-2026)
+
+Demande du mainteneur : axe A sous le plateau. [cube-200-r5](../studies/fraiseuse-5-axes/cube-200-r5/README.md). Géométrie vérifiée ; sur le brut de 200, rigidité et couple moins bons qu’en r4. Choix r4 / r5 non tranché : il dépend de la taille de pièce courante.
+
 ## Révision 4 (31-12-2026)
 
 Modèle de travail : [cube-200-r4](../studies/fraiseuse-5-axes/cube-200-r4/README.md). Courroies remplacées par des réducteurs harmoniques sur A et C ; aucun objectif de précision tenu sous 50 N.

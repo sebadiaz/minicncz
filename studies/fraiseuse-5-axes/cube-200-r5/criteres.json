@@ -1,0 +1,13 @@
+{
+ "version": 1,
+ "note": "Fixés avant le dessin r4. Toute modification = nouvelle version, justifiée dans CRITERES.md. Seuils = exigences ou hypothèses, jamais des performances.",
+ "effort_reference_N": 50,
+ "efforts_etudies_N": [10, 20, 50, 100],
+ "precision_au_coin_um": {"jalon": 100, "fonctionnelle": 50, "exploratoire": 20},
+ "geometrie": {"rotation": 3240, "surfaces": 605, "parcours_coins": 855, "coordonnees": 121, "collisions_balayage": 0, "sommets": 8, "faces": 5, "jeu_tournant_fixe_min_mm": 1},
+ "transmission": {"facteur_service_sur_couple_maxi": 2, "part_du_couple_disponible_a_vitesse_reelle_max": 0.5, "mouvement_perdu_au_coin_max_um": {"jalon": 40, "fonctionnelle": 20, "exploratoire": 8}},
+ "simulation": {"convergence_maillage_max_pct": 5, "ecart_poutre_analytique_max_pct": 3, "premier_mode_min_Hz": 50},
+ "masse": {"berceau_hors_brut_max_kg": 30.4, "souplesse_totale_max_um_par_N": 3.67},
+ "montage": {"vis_accessibles": true, "course_Z_complete_sans_contact": true, "bridage_cube_modelise": true},
+ "securite": {"retenue_A_hors_energie": true, "retenue_Z_hors_energie": true}
+}
