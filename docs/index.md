@@ -83,5 +83,6 @@ Ajouter une entrée par nouveau fichier ; les détails restent dans le fichier d
 | Poupées face à face V2 : maquette paramétrique, accès et déport | [étude V2](../studies/face-a-face/v2/README.md) |
 | **Direction actuelle : fraiseuse CNC 5 axes XYZAC** | [ADR-008](../decisions/ADR-008-fraiseuse-5-axes.md), [étude](../studies/fraiseuse-5-axes/README.md) |
 | **Cas dimensionnant : cube réel 200 mm** | [ADR-009](../decisions/ADR-009-cube-200.md), [étude](../studies/fraiseuse-5-axes/cube-200/README.md) |
+| **Modèle de référence actuel : cube 200, révision 2** | [cube-200-r2](../studies/fraiseuse-5-axes/cube-200-r2/README.md) |
 | Module berceau A/C chargé : flèches, corrections, composants | [berceau-ac](../studies/fraiseuse-5-axes/modules/berceau-ac/README.md) |
 | Coulant Z : interpénétrations du concept, correction, flèche | [coulant-z](../studies/fraiseuse-5-axes/modules/coulant-z/README.md) |

@@ -1,5 +1,8 @@
 # Backlog priorisé
 
+## Référence : révision 2 (31-12-2026)
+[cube-200-r2](../studies/fraiseuse-5-axes/cube-200-r2/README.md) intègre le recul de 80 mm et le berceau corrigé ; les P0 ci-dessous restent (flèche, fiches, prise du cube, limites logicielles).
+
 ## Coulant Z : deux défauts de géométrie dans la référence (31-12-2026)
 [Module](../studies/fraiseuse-5-axes/modules/coulant-z/README.md) : broche dans le chariot X au-dessus de 430 mm et dans le coulant. P0, décision du mainteneur : reculer le portique de 80 mm (essayé, tests conservés) et l'intégrer à la référence. Puis retenue Z, portique, revue.
 

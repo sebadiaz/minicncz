@@ -5,3 +5,7 @@ Date : 2026-12-31. Statut : exigence du mainteneur clarifiée ; solution géomé
 L'objectif ne se limite pas à trois courses de 200 mm. Un brut cubique de 200 × 200 × 200 mm doit pouvoir tourner et être atteint aux extrémités. Vérifier explicitement les cinq faces accessibles, coins/arêtes compris, en conservant la sixième face de serrage comme reprise. La fraiseuse reste soustractive à 5 axes (XYZAC) selon [ADR-008](ADR-008-fraiseuse-5-axes.md) ; pas de retour à la machine tour-fraiseuse à six coordonnées.
 
 Ne pas figer la géométrie des variantes précédentes : la table XY mobile et le grand plateau ne résolvaient pas ce besoin. Étudier un portique XYZ mobile au-dessus d'un berceau AC stationnaire, la bascule passant au centre du cube et une fixation rehaussée pour dégager les coins. Les courses réelles doivent être dérivées des enveloppes balayées, pas du nombre 200. Le premier modèle numérique et les premiers tests sont dans [l'étude cube-200](../studies/fraiseuse-5-axes/cube-200/README.md). Les cotes, masse chargée, rigidité, composants, sécurité et coût ne sont pas validés. Les études comparatives précédentes sont conservées.
+
+## Révision 2 du modèle (31-12-2026)
+
+Le mainteneur a demandé de poursuivre après le signalement des interpénétrations de la broche. Le modèle de travail est désormais [cube-200-r2](../studies/fraiseuse-5-axes/cube-200-r2/README.md) ; la première version est conservée. Exigences inchangées.

@@ -1,0 +1,137 @@
+{
+  "configuration": {
+    "pivotZ": 280,
+    "tipZ": 370,
+    "limitX": 200,
+    "limitY": 200,
+    "limitZ": 150,
+    "limitA": 110,
+    "stockD": 200,
+    "stockW": 200,
+    "stockL": 200,
+    "stockKind": "box",
+    "tableD": 300,
+    "fixtureTop": -100,
+    "toolLength": 25
+  },
+  "tests": [
+    [
+      "neutre libre",
+      true
+    ],
+    [
+      "neutre raccordé",
+      true
+    ],
+    [
+      "rotation libre grille",
+      true
+    ],
+    [
+      "XY retiré grille libre",
+      true
+    ],
+    [
+      "couverture faces",
+      true
+    ],
+    [
+      "face serrage non validée",
+      true
+    ],
+    [
+      "garde coordonnée libre",
+      true
+    ]
+  ],
+  "rotation": {
+    "total": 3240,
+    "free": 3240,
+    "fail": []
+  },
+  "travel": {
+    "total": 81,
+    "free": 81,
+    "fail": []
+  },
+  "surface": [
+    {
+      "face": "dessus",
+      "total": 121,
+      "free": 121,
+      "fail": []
+    },
+    {
+      "face": "Y-",
+      "total": 121,
+      "free": 121,
+      "fail": []
+    },
+    {
+      "face": "Y+",
+      "total": 121,
+      "free": 121,
+      "fail": []
+    },
+    {
+      "face": "X+",
+      "total": 121,
+      "free": 121,
+      "fail": []
+    },
+    {
+      "face": "X-",
+      "total": 121,
+      "free": 121,
+      "fail": []
+    }
+  ],
+  "coordinated": {
+    "total": 121,
+    "free": 121,
+    "fail": []
+  },
+  "bottom": {
+    "q": {
+      "X": 0,
+      "Y": 93.96926207859084,
+      "Z": -55.797985667433124,
+      "A": 110,
+      "C": 0
+    },
+    "inside": true,
+    "free": false,
+    "approach": false,
+    "hits": [
+      "coulant Z / patte bride C",
+      "coulant Z / traverse berceau A",
+      "coulant Z / corps motorisation C",
+      "coulant Z / palier C",
+      "coulant Z / plateau C",
+      "rail Z sur coulant -1 / traverse berceau A",
+      "rail Z sur coulant -1 / corps motorisation C",
+      "rail Z sur coulant 1 / traverse berceau A",
+      "rail Z sur coulant 1 / corps motorisation C",
+      "vis Z sur coulant / traverse berceau A",
+      "vis Z sur coulant / corps motorisation C",
+      "collier broche bas / plateau C",
+      "collier broche bas / interface de fixation",
+      "collier broche bas / brut témoin",
+      "collier broche haut / plateau C",
+      "broche / patte bride C",
+      "broche / palier C",
+      "broche / plateau C",
+      "broche / interface de fixation",
+      "broche / brut témoin",
+      "nez de broche / interface de fixation",
+      "nez de broche / brut témoin",
+      "equerre broche 70 / palier C",
+      "equerre broche 70 / plateau C",
+      "equerre broche 70 / interface de fixation",
+      "equerre broche 128 / patte bride C",
+      "equerre broche 128 / plateau C",
+      "fraise / interface de fixation"
+    ],
+    "pathHits": []
+  }
+}
