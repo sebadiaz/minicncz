@@ -1,0 +1,752 @@
+{
+ "statut": "CALCUL et SIMULATION sur HYPOTHÈSES ; aucune mesure",
+ "structure_kNm_par_rad": {
+  "berceau_1_cote": 295.4,
+  "berceau_2_cotes": 428.6,
+  "support_stator": 1746.9
+ },
+ "architectures": {
+  "1 x taille 32 (r6)": {
+   "K_kNm_par_rad": 29.0,
+   "prix_reducteurs_USD_extrait": 316,
+   "bruts": {
+    "50": {
+     "5 axes": {
+      "um_par_N": 1.6729500116597475,
+      "flexion_um": {
+       "10": 17,
+       "20": 33,
+       "50": 84,
+       "100": 167
+      },
+      "mouvement_perdu_A_um": 38,
+      "pesanteur_um": 15.957226384268683,
+      "bras_A_mm": 130
+     },
+     "3+2": {
+      "um_par_N": 1.4185098378806167,
+      "flexion_um": {
+       "10": 14,
+       "20": 28,
+       "50": 71,
+       "100": 142
+      },
+      "mouvement_perdu_A_um": 38,
+      "pesanteur_um": 15.957226384268683,
+      "bras_A_mm": 130
+     },
+     "frequence_A_seule_Hz": 67.5
+    },
+    "100": {
+     "5 axes": {
+      "um_par_N": 2.1140189076535103,
+      "flexion_um": {
+       "10": 21,
+       "20": 42,
+       "50": 106,
+       "100": 211
+      },
+      "mouvement_perdu_A_um": 51,
+      "pesanteur_um": 4.730952864748258,
+      "bras_A_mm": 175
+     },
+     "3+2": {
+      "um_par_N": 1.3752966105425317,
+      "flexion_um": {
+       "10": 14,
+       "20": 28,
+       "50": 69,
+       "100": 138
+      },
+      "mouvement_perdu_A_um": 51,
+      "pesanteur_um": 4.730952864748258,
+      "bras_A_mm": 175
+     },
+     "frequence_A_seule_Hz": 61.5
+    },
+    "200": {
+     "5 axes": {
+      "um_par_N": 3.6791889131750573,
+      "flexion_um": {
+       "10": 37,
+       "20": 74,
+       "50": 184,
+       "100": 368
+      },
+      "mouvement_perdu_A_um": 80,
+      "pesanteur_um": 89.04307604059083,
+      "bras_A_mm": 274
+     },
+     "3+2": {
+      "um_par_N": 1.7734909942323345,
+      "flexion_um": {
+       "10": 18,
+       "20": 35,
+       "50": 89,
+       "100": 177
+      },
+      "mouvement_perdu_A_um": 80,
+      "pesanteur_um": 89.04307604059083,
+      "bras_A_mm": 274
+     },
+     "frequence_A_seule_Hz": 32.5
+    }
+   },
+   "mode_brut_200_Hz": 32.7
+  },
+  "2 x taille 32": {
+   "K_kNm_par_rad": 55.9,
+   "prix_reducteurs_USD_extrait": 632,
+   "bruts": {
+    "50": {
+     "5 axes": {
+      "um_par_N": 1.4307633519796625,
+      "flexion_um": {
+       "10": 14,
+       "20": 29,
+       "50": 72,
+       "100": 143
+      },
+      "mouvement_perdu_A_um": 0,
+      "pesanteur_um": 8.252422842969148,
+      "bras_A_mm": 130
+     },
+     "3+2": {
+      "um_par_N": 1.4165869764670613,
+      "flexion_um": {
+       "10": 14,
+       "20": 28,
+       "50": 71,
+       "100": 142
+      },
+      "mouvement_perdu_A_um": 0,
+      "pesanteur_um": 8.252422842969148,
+      "bras_A_mm": 130
+     },
+     "frequence_A_seule_Hz": 93.7
+    },
+    "100": {
+     "5 axes": {
+      "um_par_N": 1.6891145573002837,
+      "flexion_um": {
+       "10": 17,
+       "20": 34,
+       "50": 84,
+       "100": 169
+      },
+      "mouvement_perdu_A_um": 0,
+      "pesanteur_um": 4.224827509124767,
+      "bras_A_mm": 175
+     },
+     "3+2": {
+      "um_par_N": 1.3685304379912946,
+      "flexion_um": {
+       "10": 14,
+       "20": 27,
+       "50": 68,
+       "100": 137
+      },
+      "mouvement_perdu_A_um": 0,
+      "pesanteur_um": 4.224827509124767,
+      "bras_A_mm": 175
+     },
+     "frequence_A_seule_Hz": 85.5
+    },
+    "200": {
+     "5 axes": {
+      "um_par_N": 2.726797682472425,
+      "flexion_um": {
+       "10": 27,
+       "20": 55,
+       "50": 136,
+       "100": 273
+      },
+      "mouvement_perdu_A_um": 0,
+      "pesanteur_um": 77.23493305037323,
+      "bras_A_mm": 274
+     },
+     "3+2": {
+      "um_par_N": 1.6618425475937928,
+      "flexion_um": {
+       "10": 17,
+       "20": 33,
+       "50": 83,
+       "100": 166
+      },
+      "mouvement_perdu_A_um": 0,
+      "pesanteur_um": 77.23493305037323,
+      "bras_A_mm": 274
+     },
+     "frequence_A_seule_Hz": 45.2
+    }
+   },
+   "mode_brut_200_Hz": 42.6
+  },
+  "1 x taille 40 (pessimiste)": {
+   "K_kNm_par_rad": 49.9,
+   "prix_reducteurs_USD_extrait": null,
+   "bruts": {
+    "50": {
+     "5 axes": {
+      "um_par_N": 1.4477539977345772,
+      "flexion_um": {
+       "10": 14,
+       "20": 29,
+       "50": 72,
+       "100": 145
+      },
+      "mouvement_perdu_A_um": 38,
+      "pesanteur_um": 9.229787566722308,
+      "bras_A_mm": 130
+     },
+     "3+2": {
+      "um_par_N": 1.4169511104418353,
+      "flexion_um": {
+       "10": 14,
+       "20": 28,
+       "50": 71,
+       "100": 142
+      },
+      "mouvement_perdu_A_um": 38,
+      "pesanteur_um": 9.229787566722308,
+      "bras_A_mm": 130
+     },
+     "frequence_A_seule_Hz": 88.6
+    },
+    "100": {
+     "5 axes": {
+      "um_par_N": 1.7441816633020346,
+      "flexion_um": {
+       "10": 17,
+       "20": 35,
+       "50": 87,
+       "100": 174
+      },
+      "mouvement_perdu_A_um": 51,
+      "pesanteur_um": 3.9313702132432846,
+      "bras_A_mm": 175
+     },
+     "3+2": {
+      "um_par_N": 1.3698088865915752,
+      "flexion_um": {
+       "10": 14,
+       "20": 27,
+       "50": 68,
+       "100": 137
+      },
+      "mouvement_perdu_A_um": 51,
+      "pesanteur_um": 3.9313702132432846,
+      "bras_A_mm": 175
+     },
+     "frequence_A_seule_Hz": 80.7
+    },
+    "200": {
+     "5 axes": {
+      "um_par_N": 2.8457830508733535,
+      "flexion_um": {
+       "10": 28,
+       "20": 57,
+       "50": 142,
+       "100": 285
+      },
+      "mouvement_perdu_A_um": 80,
+      "pesanteur_um": 78.76550076256619,
+      "bras_A_mm": 274
+     },
+     "3+2": {
+      "um_par_N": 1.6830442599861708,
+      "flexion_um": {
+       "10": 17,
+       "20": 34,
+       "50": 84,
+       "100": 168
+      },
+      "mouvement_perdu_A_um": 80,
+      "pesanteur_um": 78.76550076256619,
+      "bras_A_mm": 274
+     },
+     "frequence_A_seule_Hz": 42.7
+    }
+   },
+   "mode_brut_200_Hz": 41.8
+  },
+  "1 x taille 40 (fabricant)": {
+   "K_kNm_par_rad": 80.9,
+   "prix_reducteurs_USD_extrait": null,
+   "bruts": {
+    "50": {
+     "5 axes": {
+      "um_par_N": 1.4235820331379587,
+      "flexion_um": {
+       "10": 14,
+       "20": 28,
+       "50": 71,
+       "100": 142
+      },
+      "mouvement_perdu_A_um": 38,
+      "pesanteur_um": 5.821075929408288,
+      "bras_A_mm": 130
+     },
+     "3+2": {
+      "um_par_N": 1.4153474465757643,
+      "flexion_um": {
+       "10": 14,
+       "20": 28,
+       "50": 71,
+       "100": 142
+      },
+      "mouvement_perdu_A_um": 38,
+      "pesanteur_um": 5.821075929408288,
+      "bras_A_mm": 130
+     },
+     "frequence_A_seule_Hz": 112.8
+    },
+    "100": {
+     "5 axes": {
+      "um_par_N": 1.5476187294125887,
+      "flexion_um": {
+       "10": 15,
+       "20": 31,
+       "50": 77,
+       "100": 155
+      },
+      "mouvement_perdu_A_um": 51,
+      "pesanteur_um": 5.048776212644753,
+      "bras_A_mm": 175
+     },
+     "3+2": {
+      "um_par_N": 1.3641888666782889,
+      "flexion_um": {
+       "10": 14,
+       "20": 27,
+       "50": 68,
+       "100": 136
+      },
+      "mouvement_perdu_A_um": 51,
+      "pesanteur_um": 5.048776212644753,
+      "bras_A_mm": 175
+     },
+     "frequence_A_seule_Hz": 102.8
+    },
+    "200": {
+     "5 axes": {
+      "um_par_N": 2.4210003929760697,
+      "flexion_um": {
+       "10": 24,
+       "20": 48,
+       "50": 121,
+       "100": 242
+      },
+      "mouvement_perdu_A_um": 80,
+      "pesanteur_um": 73.30161254975127,
+      "bras_A_mm": 274
+     },
+     "3+2": {
+      "um_par_N": 1.5916510081960813,
+      "flexion_um": {
+       "10": 16,
+       "20": 32,
+       "50": 80,
+       "100": 159
+      },
+      "mouvement_perdu_A_um": 80,
+      "pesanteur_um": 73.30161254975127,
+      "bras_A_mm": 274
+     },
+     "frequence_A_seule_Hz": 54.3
+    }
+   },
+   "mode_brut_200_Hz": 51.2
+  },
+  "2 x taille 40 (pessimiste)": {
+   "K_kNm_par_rad": 93.7,
+   "prix_reducteurs_USD_extrait": null,
+   "bruts": {
+    "50": {
+     "5 axes": {
+      "um_par_N": 1.421419927280766,
+      "flexion_um": {
+       "10": 14,
+       "20": 28,
+       "50": 71,
+       "100": 142
+      },
+      "mouvement_perdu_A_um": 0,
+      "pesanteur_um": 5.118596333695393,
+      "bras_A_mm": 130
+     },
+     "3+2": {
+      "um_par_N": 1.4148432415167542,
+      "flexion_um": {
+       "10": 14,
+       "20": 28,
+       "50": 71,
+       "100": 141
+      },
+      "mouvement_perdu_A_um": 0,
+      "pesanteur_um": 5.118596333695393,
+      "bras_A_mm": 130
+     },
+     "frequence_A_seule_Hz": 121.4
+    },
+    "100": {
+     "5 axes": {
+      "um_par_N": 1.5043078523769349,
+      "flexion_um": {
+       "10": 15,
+       "20": 30,
+       "50": 75,
+       "100": 150
+      },
+      "mouvement_perdu_A_um": 0,
+      "pesanteur_um": 5.309887393560555,
+      "bras_A_mm": 175
+     },
+     "3+2": {
+      "um_par_N": 1.3624274964814855,
+      "flexion_um": {
+       "10": 14,
+       "20": 27,
+       "50": 68,
+       "100": 136
+      },
+      "mouvement_perdu_A_um": 0,
+      "pesanteur_um": 5.309887393560555,
+      "bras_A_mm": 175
+     },
+     "frequence_A_seule_Hz": 110.7
+    },
+    "200": {
+     "5 axes": {
+      "um_par_N": 2.327377198748458,
+      "flexion_um": {
+       "10": 23,
+       "20": 47,
+       "50": 116,
+       "100": 233
+      },
+      "mouvement_perdu_A_um": 0,
+      "pesanteur_um": 72.0974767952972,
+      "bras_A_mm": 274
+     },
+     "3+2": {
+      "um_par_N": 1.5691933760085384,
+      "flexion_um": {
+       "10": 16,
+       "20": 31,
+       "50": 78,
+       "100": 157
+      },
+      "mouvement_perdu_A_um": 0,
+      "pesanteur_um": 72.0974767952972,
+      "bras_A_mm": 274
+     },
+     "frequence_A_seule_Hz": 58.5
+    }
+   },
+   "mode_brut_200_Hz": 51.9
+  },
+  "2 x taille 40 (fabricant)": {
+   "K_kNm_par_rad": 146.6,
+   "prix_reducteurs_USD_extrait": null,
+   "bruts": {
+    "50": {
+     "5 axes": {
+      "um_par_N": 1.4165792624332527,
+      "flexion_um": {
+       "10": 14,
+       "20": 28,
+       "50": 71,
+       "100": 142
+      },
+      "mouvement_perdu_A_um": 0,
+      "pesanteur_um": 3.6902381419282047,
+      "bras_A_mm": 130
+     },
+     "3+2": {
+      "um_par_N": 1.413350544294581,
+      "flexion_um": {
+       "10": 14,
+       "20": 28,
+       "50": 71,
+       "100": 141
+      },
+      "mouvement_perdu_A_um": 0,
+      "pesanteur_um": 3.6902381419282047,
+      "bras_A_mm": 130
+     },
+     "frequence_A_seule_Hz": 151.9
+    },
+    "100": {
+     "5 axes": {
+      "um_par_N": 1.4060761730046323,
+      "flexion_um": {
+       "10": 14,
+       "20": 28,
+       "50": 70,
+       "100": 141
+      },
+      "mouvement_perdu_A_um": 0,
+      "pesanteur_um": 5.913189539273819,
+      "bras_A_mm": 175
+     },
+     "3+2": {
+      "um_par_N": 1.3572292142988174,
+      "flexion_um": {
+       "10": 14,
+       "20": 27,
+       "50": 68,
+       "100": 136
+      },
+      "mouvement_perdu_A_um": 0,
+      "pesanteur_um": 5.913189539273819,
+      "bras_A_mm": 175
+     },
+     "frequence_A_seule_Hz": 138.4
+    },
+    "200": {
+     "5 axes": {
+      "um_par_N": 2.1149908725780513,
+      "flexion_um": {
+       "10": 21,
+       "20": 42,
+       "50": 106,
+       "100": 211
+      },
+      "mouvement_perdu_A_um": 0,
+      "pesanteur_um": 69.36604467537772,
+      "bras_A_mm": 274
+     },
+     "3+2": {
+      "um_par_N": 1.502443010664586,
+      "flexion_um": {
+       "10": 15,
+       "20": 30,
+       "50": 75,
+       "100": 150
+      },
+      "mouvement_perdu_A_um": 0,
+      "pesanteur_um": 69.36604467537772,
+      "bras_A_mm": 274
+     },
+     "frequence_A_seule_Hz": 73.2
+    }
+   },
+   "mode_brut_200_Hz": 60.1
+  },
+  "câbles sur secteur R160, tambour Ø40, NEMA34": {
+   "K_kNm_par_rad": 18.3,
+   "prix_reducteurs_USD_extrait": null,
+   "bruts": {
+    "50": {
+     "5 axes": {
+      "um_par_N": 1.9928267416547345,
+      "flexion_um": {
+       "10": 20,
+       "20": 40,
+       "50": 100,
+       "100": 199
+      },
+      "mouvement_perdu_A_um": 0,
+      "pesanteur_um": 25.50875176454815,
+      "bras_A_mm": 130
+     },
+     "3+2": {
+      "um_par_N": 1.4195442840304906,
+      "flexion_um": {
+       "10": 14,
+       "20": 28,
+       "50": 71,
+       "100": 142
+      },
+      "mouvement_perdu_A_um": 0,
+      "pesanteur_um": 25.50875176454815,
+      "bras_A_mm": 130
+     },
+     "frequence_A_seule_Hz": 53.6
+    },
+    "100": {
+     "5 axes": {
+      "um_par_N": 2.630751480576323,
+      "flexion_um": {
+       "10": 26,
+       "20": 53,
+       "50": 132,
+       "100": 263
+      },
+      "mouvement_perdu_A_um": 0,
+      "pesanteur_um": 8.299600387045,
+      "bras_A_mm": 175
+     },
+     "3+2": {
+      "um_par_N": 1.378951725450899,
+      "flexion_um": {
+       "10": 14,
+       "20": 28,
+       "50": 69,
+       "100": 138
+      },
+      "mouvement_perdu_A_um": 0,
+      "pesanteur_um": 8.299600387045,
+      "bras_A_mm": 175
+     },
+     "frequence_A_seule_Hz": 48.9
+    },
+    "200": {
+     "5 axes": {
+      "um_par_N": 5.153021927294364,
+      "flexion_um": {
+       "10": 52,
+       "20": 103,
+       "50": 258,
+       "100": 515
+      },
+      "mouvement_perdu_A_um": 0,
+      "pesanteur_um": 114.74722850817172,
+      "bras_A_mm": 274
+     },
+     "3+2": {
+      "um_par_N": 1.8332396391604284,
+      "flexion_um": {
+       "10": 18,
+       "20": 37,
+       "50": 92,
+       "100": 183
+      },
+      "mouvement_perdu_A_um": 0,
+      "pesanteur_um": 114.74722850817172,
+      "bras_A_mm": 274
+     },
+     "frequence_A_seule_Hz": 25.8
+    }
+   }
+  },
+  "taille 32 + courroie 3:1": {
+   "K_kNm_par_rad": 19.3,
+   "prix_reducteurs_USD_extrait": null,
+   "bruts": {
+    "50": {
+     "5 axes": {
+      "um_par_N": 1.9449468869550885,
+      "flexion_um": {
+       "10": 19,
+       "20": 39,
+       "50": 97,
+       "100": 194
+      },
+      "mouvement_perdu_A_um": 13,
+      "pesanteur_um": 24.08287662212412,
+      "bras_A_mm": 130
+     },
+     "3+2": {
+      "um_par_N": 1.4194323210085278,
+      "flexion_um": {
+       "10": 14,
+       "20": 28,
+       "50": 71,
+       "100": 142
+      },
+      "mouvement_perdu_A_um": 13,
+      "pesanteur_um": 24.08287662212412,
+      "bras_A_mm": 130
+     },
+     "frequence_A_seule_Hz": 55.2
+    },
+    "100": {
+     "5 axes": {
+      "um_par_N": 2.5538383042520243,
+      "flexion_um": {
+       "10": 26,
+       "20": 51,
+       "50": 128,
+       "100": 255
+      },
+      "mouvement_perdu_A_um": 17,
+      "pesanteur_um": 7.721894645347607,
+      "bras_A_mm": 175
+     },
+     "3+2": {
+      "um_par_N": 1.3785556180368643,
+      "flexion_um": {
+       "10": 14,
+       "20": 28,
+       "50": 69,
+       "100": 138
+      },
+      "mouvement_perdu_A_um": 17,
+      "pesanteur_um": 7.721894645347607,
+      "bras_A_mm": 175
+     },
+     "frequence_A_seule_Hz": 50.3
+    },
+    "200": {
+     "5 axes": {
+      "um_par_N": 4.93364348507765,
+      "flexion_um": {
+       "10": 49,
+       "20": 99,
+       "50": 247,
+       "100": 493
+      },
+      "mouvement_perdu_A_um": 27,
+      "pesanteur_um": 110.89373233399601,
+      "bras_A_mm": 274
+     },
+     "3+2": {
+      "um_par_N": 1.8267833369642934,
+      "flexion_um": {
+       "10": 18,
+       "20": 37,
+       "50": 91,
+       "100": 183
+      },
+      "mouvement_perdu_A_um": 27,
+      "pesanteur_um": 110.89373233399601,
+      "bras_A_mm": 274
+     },
+     "frequence_A_seule_Hz": 26.6
+    }
+   }
+  }
+ },
+ "decomposition_200_50N_um": {
+  "basculement du roulement de sortie (éléments finis, au coin)": 11.8,
+  "torsion du réducteur": 112.3,
+  "torsion du berceau (éléments finis)": 12.7,
+  "support du stator (éléments finis)": 2.2,
+  "moteur maintenu, ramené par le réducteur": 2.7,
+  "joints vissés du chemin de A (calcul r6)": 0.6,
+  "mouvement perdu 1 arcmin (effort alterné)": 80,
+  "pesanteur : torsion sous le couple restant": 46.5
+ },
+ "effort_rattrapage_N": 18,
+ "sensibilite_200": {
+  "réducteur x0.5": {
+   "um_par_N": 5.857042061677008,
+   "pesanteur_um": 127.11270107790789,
+   "frequence_A_Hz": 23.8
+  },
+  "réducteur x1": {
+   "um_par_N": 3.6791889131750573,
+   "pesanteur_um": 89.04307604059083,
+   "frequence_A_Hz": 32.5
+  },
+  "réducteur x2": {
+   "um_par_N": 2.8204226805256702,
+   "pesanteur_um": 78.43927256149259,
+   "frequence_A_Hz": 43.2
+  }
+ },
+ "bras_decomposition_mm": 274,
+ "sensibilite_mouvement_perdu_um": {
+  "0.33": 26,
+  "1.0": 80,
+  "2.0": 160
+ },
+ "cable_rapport": 8.0,
+ "empreintes_entrees": {
+  "structure": "29bdac8c5ee86a46",
+  "modes": "caa7f26f716834d3",
+  "equilibrage": "08f3df4ae24cf129"
+ }
+}

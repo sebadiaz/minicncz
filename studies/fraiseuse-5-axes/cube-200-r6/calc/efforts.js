@@ -23,7 +23,7 @@ function calcul(){
   bruts[c]={bras_A_max_mm:arr(rA*1000,0),couple_A_Nm:Object.fromEntries(F_ETUDE.map(F=>[F,arr(F*rA+res)])),couple_C_Nm:Object.fromEntries(F_ETUDE.map(F=>[F,arr(F*rC)])),
    serrage_A_friction_Nm:arr(bride),marge_serrage_A_a_100N:arr(bride/(100*rA+res)),
    hors_energie:{couple_a_retenir_Nm:res,frein_moteur_a_travers_reducteur_Nm:2*PR.DATA.reducteur.rapport,frein_secours_exige_Nm:EXIGE.frein_secours_Nm,
-    marge_frein_secours:arr(EXIGE.frein_secours_Nm/Math.max(res,.1)),sans_aucun_frein:'le plateau bouge : réversibilité du réducteur non mesurée'},
+    marge_frein_secours:EXIGE.frein_secours_Nm/Math.max(res,.1),sans_aucun_frein:'le plateau bouge : réversibilité du réducteur non mesurée'},
    verin:{force_N:eq.bruts[c].force_N,oublie_au_reglage_200_Nm:eq.bruts[c].avec_le_reglage_200_Nm}};}
  /* banc : effort horizontal au coin le plus haut, repris par les deux paliers distants de 457,5 mm */
  const H=(PR.GEOM.pivotZ+M.P.fixtureTop+200)/1000,banc=Object.fromEntries(F_ETUDE.map(F=>[F,{moment_au_banc_Nm:arr(F*H),
@@ -31,7 +31,7 @@ function calcul(){
  const sv=Math.max(...[-110,-90,-45,0,45,90,110].map(a=>Math.abs(E.gravite(200,a)))),cC=h.frottement*FRICTION_C.effort_N*FRICTION_C.rayon_m;
  return {statut:'CALCUL sur HYPOTHÈSES (frottement, serrage, raideur de contact) ; aucune mesure',exigences:EXIGE,
   brut_200_sans_verin:{couple_Nm:arr(sv),frein_piste_Nm:PISTE_FREIN_Nm,tenu_par_le_frein_secours_seul:PISTE_FREIN_Nm>sv,tenu_par_le_frein_moteur_si_la_chaine_est_intacte:2*PR.DATA.reducteur.rapport>sv},
-  bride_C:{couple_friction_Nm:arr(cC),couple_a_100N_Nm:bruts[200].couple_C_Nm[100],marge:arr(cC/bruts[200].couple_C_Nm[100]),effort_radial_sur_reducteur_N:FRICTION_C.effort_N,note:'capacité radiale du réducteur non vérifiée'},hypothese_raideur_contact_N_mm3:KN,
+  bride_C:{couple_friction_Nm:arr(cC),couple_a_100N_Nm:bruts[200].couple_C_Nm[100],marge:cC/bruts[200].couple_C_Nm[100],effort_radial_sur_reducteur_N:FRICTION_C.effort_N,note:'capacité radiale du réducteur non vérifiée'},hypothese_raideur_contact_N_mm3:KN,
   bruts,banc,verin_charge_sur_arbre:{effort_max_N:eq.bruts[200].force_N*(1+h.verinProgressivite),
    note:'porte-à-faux d’environ 93 mm au-delà du roulement gauche : flèche locale de quelques µm, non incluse dans la pesanteur'},
   assemblages:assemblages()};}

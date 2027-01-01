@@ -1,0 +1,181 @@
+{
+ "statut": "SIMULATION sur HYPOTHÈSES de raideur ; contacts collés ; aucune mesure",
+ "brut_200": {
+  "A rigide": {
+   "0": {
+    "mode_Hz": 71.3,
+    "um_par_N": 0.531,
+    "maille": 22
+   },
+   "-90": {
+    "mode_Hz": 71.9,
+    "um_par_N": 0.511,
+    "maille": 22
+   }
+  },
+  "1 x taille 32, hypothèse r6 (33,5)": {
+   "0": {
+    "mode_Hz": 32.7,
+    "um_par_N": 2.319,
+    "maille": 22
+   },
+   "-90": {
+    "mode_Hz": 32.8,
+    "um_par_N": 2.298,
+    "maille": 22
+   }
+  },
+  "1 x taille 32, K1 fabricant (67)": {
+   "0": {
+    "mode_Hz": 42.2,
+    "um_par_N": 1.429,
+    "maille": 22
+   },
+   "-90": {
+    "mode_Hz": 42.5,
+    "um_par_N": 1.408,
+    "maille": 22
+   }
+  },
+  "1 x taille 40, moitié du K1 (65)": {
+   "0": {
+    "mode_Hz": 41.8,
+    "um_par_N": 1.457,
+    "maille": 22
+   },
+   "-90": {
+    "mode_Hz": 42.1,
+    "um_par_N": 1.436,
+    "maille": 22
+   }
+  },
+  "1 x taille 40, K1 fabricant (130)": {
+   "0": {
+    "mode_Hz": 51.2,
+    "um_par_N": 0.996,
+    "maille": 22
+   },
+   "-90": {
+    "mode_Hz": 51.7,
+    "um_par_N": 0.975,
+    "maille": 22
+   }
+  },
+  "2 x taille 32 (33,5)": {
+   "0": {
+    "mode_Hz": 42.6,
+    "um_par_N": 1.397,
+    "maille": 22
+   },
+   "-90": {
+    "mode_Hz": 42.9,
+    "um_par_N": 1.38,
+    "maille": 22
+   }
+  },
+  "2 x taille 32 (67)": {
+   "0": {
+    "mode_Hz": 52.3,
+    "um_par_N": 0.948,
+    "maille": 22
+   },
+   "-90": {
+    "mode_Hz": 52.9,
+    "um_par_N": 0.931,
+    "maille": 22
+   }
+  },
+  "2 x taille 40 (65)": {
+   "0": {
+    "mode_Hz": 51.9,
+    "um_par_N": 0.962,
+    "maille": 22
+   },
+   "-90": {
+    "mode_Hz": 52.5,
+    "um_par_N": 0.945,
+    "maille": 22
+   }
+  },
+  "2 x taille 40 (130)": {
+   "0": {
+    "mode_Hz": 60.1,
+    "um_par_N": 0.728,
+    "maille": 22
+   },
+   "-90": {
+    "mode_Hz": 61.1,
+    "um_par_N": 0.711,
+    "maille": 22
+   }
+  }
+ },
+ "autres_bruts": {
+  "50": {
+   "1 x taille 32, hypothèse r6 (33,5)": {
+    "mode_Hz": 85.6,
+    "um_par_N": 0.665,
+    "maille": 22
+   },
+   "2 x taille 32 (33,5)": {
+    "mode_Hz": 120.1,
+    "um_par_N": 0.422,
+    "maille": 22
+   }
+  },
+  "100": {
+   "1 x taille 32, hypothèse r6 (33,5)": {
+    "mode_Hz": 74.2,
+    "um_par_N": 1.09,
+    "maille": 22
+   },
+   "2 x taille 32 (33,5)": {
+    "mode_Hz": 102.4,
+    "um_par_N": 0.68,
+    "maille": 22
+   }
+  }
+ },
+ "avec_le_defaut_r6": {
+  "A rigide": {
+   "mode_Hz": 74.4,
+   "um_par_N": 0.484,
+   "maille": 22
+  },
+  "1 x taille 32, hypothèse r6 (33,5)": {
+   "mode_Hz": 63.8,
+   "um_par_N": 0.639,
+   "maille": 22
+  }
+ },
+ "roulements_A_rigide_x100": {
+  "nominal": {
+   "mode_Hz": 71.3,
+   "um_par_N": 0.531,
+   "maille": 22
+  },
+  "palier_gauche": {
+   "mode_Hz": 71.6,
+   "um_par_N": 0.53,
+   "maille": 22
+  },
+  "basculement_sortie_reducteur": {
+   "mode_Hz": 94.0,
+   "um_par_N": 0.296,
+   "maille": 22
+  }
+ },
+ "maillage_16": {
+  "1 x taille 32, hypothèse r6 (33,5)": {
+   "mode_Hz": 32.7,
+   "um_par_N": 2.33,
+   "maille": 16
+  },
+  "2 x taille 40 (130)": {
+   "mode_Hz": 59.8,
+   "um_par_N": 0.738,
+   "maille": 16
+  }
+ },
+ "empreinte": "caa7f26f716834d3"
+}

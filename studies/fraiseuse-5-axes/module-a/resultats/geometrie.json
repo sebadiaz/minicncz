@@ -1,0 +1,36 @@
+{
+ "statut": "CONTRÔLE D’ENCOMBREMENT en boîtes ; non monté, non relu",
+ "non_places": [
+  "équilibrage (vérin ou ressort)",
+  "frein de retenue sur le berceau",
+  "passage des câbles (l’arbre gauche creux disparaît)",
+  "vis et centrages du disque en sandwich"
+ ],
+ "variantes": {
+  "taille 32": {
+   "poses": 4880,
+   "collisions": []
+  },
+  "taille 40 (encombrement supposé)": {
+   "poses": 4880,
+   "collisions": [
+    {
+     "paire": "pied portique -1 / nervure A 1 -1 G",
+     "pose": {
+      "X": -200,
+      "Y": -250,
+      "Z": 175
+     }
+    },
+    {
+     "paire": "pied portique -1 / nervure A 1 1 G",
+     "pose": {
+      "X": -200,
+      "Y": 0,
+      "Z": 175
+     }
+    }
+   ]
+  }
+ }
+}

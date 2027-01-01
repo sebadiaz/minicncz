@@ -1,0 +1,12 @@
+{
+ "statut": "HYPOTHÈSES sauf mention ; voir README pour les sources (extraits de recherche, aucune fiche Harmonic Drive ouverte)",
+ "reducteurs_kNm_par_rad": {"taille_32_hypothese_r6": 33.5, "taille_32_K1_fabricant_extrait": 67, "taille_40_moitie_K1": 65, "taille_40_K1_fabricant_extrait": 130},
+ "mouvement_perdu_arcmin": [0.33, 1.0, 2.0],
+ "moteur_maintien_Nm": {"NEMA23": 2.8, "NEMA34": 8.5},
+ "cable": {"EA_N_par_brin": 67000, "brins_par_sens": 2, "longueur_libre_mm": 100, "rayon_secteur_mm": 160, "rayon_tambour_mm": 20},
+ "courroie": {"EA_N": 75000, "brin_mm": 150, "rayon_mm": 150, "rapport": 3},
+ "ressort_longueur_nulle": {"maneton_mm": 60, "ancrage_min_mm": 60, "ancrage_max_mm": 220, "frottement_part": 0.1},
+ "contrepoids_rayon_mm": 100,
+ "frein_cradle_Nm": {"piste_r6_non_verifiee": 16, "KEB_05_fiche_ouverte_alesage_30_insuffisant": 50},
+ "masse_Z_kg": 9.2
+}

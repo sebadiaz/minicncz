@@ -11,7 +11,7 @@ function balayage(){
  const base=vus.size;
  const serres=[...vus].filter(([,d])=>d<15).sort((a,b)=>a[1]-b[1]).slice(0,200);   // raffinement près des passages serrés
  for(const [k] of serres){const [A,C]=k.split('/').map(Number);for(const dA of [-2,-1,0,1,2])for(const dC of [-4,-2,0,2,4]){const a=A+dA;if(Math.abs(a)<=110)essai(a,(C+dC+360)%360);}}
- return {grille_base_attendue:45*36,grille_base_evaluee:base,poses:n,dont_raffinage_sous_mm:15,collisions:collisions.length,exemples:collisions.slice(0,5),distance_min_mm:arr(min.d),paire:[min.a,min.b],pose:{A:min.A,C:min.C}};}
+ return {grille_base_attendue:45*36,grille_base_evaluee:base,poses:n,dont_raffinage_sous_mm:15,collisions:collisions.length,exemples:collisions.slice(0,5),distance_min_mm:min.d,poses_evaluees:[...vus.keys()],empreinte:require('../verif').empreinte(),paire:[min.a,min.b],pose:{A:min.A,C:min.C}};}
 /* accessibilité : un point est accessible si au moins une orientation A/C met sa normale vers le haut et laisse descendre l'outil */
 const AS=[0,-45,45,-90,90],CS=[0,90,180,270,45,135,225,315];
 function atteindre(pt,n,p){for(const A of AS)for(const C of (A===0?[0,45]:CS)){

@@ -1,0 +1,17 @@
+{
+ "statut": "SIMULATION : contacts collés, sans jeu ni glissement de vis ; raideurs de roulement supposées",
+ "unite": "kN.m/rad",
+ "mailles": {
+  "16": {
+   "berceau_1_cote": 305.4,
+   "berceau_2_cotes": 438.5,
+   "support_stator": 1823.5
+  },
+  "11": {
+   "berceau_1_cote": 295.4,
+   "berceau_2_cotes": 428.6,
+   "support_stator": 1746.9
+  }
+ },
+ "empreinte": "29bdac8c5ee86a46"
+}

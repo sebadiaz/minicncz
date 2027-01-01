@@ -17,7 +17,7 @@ const residuel=(c,F1,A)=>{const g=gravite(c,A),s=Math.sign(A)||1;return Math.abs
 const pire=(c,F1)=>Math.max(...ANGLES.map(A=>residuel(c,F1,A)+frottement(F1,A)));
 function calcul(){
  const bruts={};for(const c of TAILLES){let F=0,e=1e9;for(const f of h.verinForces_N){const v=pire(c,f);if(v<e){e=v;F=f;}}
-  bruts[c]={force_N:F,gravite_max_Nm:arr(Math.max(...ANGLES.map(A=>Math.abs(gravite(c,A))))),residuel_max_Nm:arr(e),
+  bruts[c]={force_N:F,gravite_max_Nm:arr(Math.max(...ANGLES.map(A=>Math.abs(gravite(c,A))))),residuel_max_Nm:e,
    /* si on laisse le réglage d'un autre brut : erreur de manipulation */
    avec_le_reglage_200_Nm:null};}
  for(const c of TAILLES)bruts[c].avec_le_reglage_200_Nm=arr(pire(c,bruts[200].force_N));

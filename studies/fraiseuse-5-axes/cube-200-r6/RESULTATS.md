@@ -19,8 +19,8 @@ r6, brut de 200 **sans le vérin** (oubli ou panne) : pesanteur 265.6 µm, coupl
 
 | Brut | 5 axes | 3+2 | pesanteur | 10 N (3+2) | 20 N | 50 N | 100 N | 50 N (5 axes) |
 |---|---|---|---|---|---|---|---|---|
-| 50 | 1.6 | 1.418 | 13.8 | 14 | 28 | 71 | 142 | 80 |
-| 100 | 1.995 | 1.374 | 4.1 | 14 | 27 | 69 | 137 | 100 |
+| 50 | 1.6 | 1.418 | 13.766 | 14 | 28 | 71 | 142 | 80 |
+| 100 | 1.995 | 1.374 | 4.12 | 14 | 27 | 69 | 137 | 100 |
 | 200 | 3.387 | 1.751 | 85.7 | 18 | 35 | 88 | 175 | 169 |
 
 ## Causes d’erreur, brut de 200 sous 50 N
@@ -62,9 +62,9 @@ r6, brut de 200 **sans le vérin** (oubli ou panne) : pesanteur 265.6 µm, coupl
 
 | Brut | 3+2 dessiné | 3+2 amélioré | 5 axes dessiné | 5 axes amélioré |
 |---|---|---|---|---|
-| 50 | 160 | 119 | 169 | 128 |
-| 100 | 160 | 128 | 191 | 159 |
-| 200 | 291 | 206 | 373 | 287 |
+| 50 | 161 | 119 | 170 | 128 |
+| 100 | 160 | 129 | 191 | 160 |
+| 200 | 292 | 206 | 373 | 288 |
 
 Cibles exploratoires : 100, 50, 20 µm. « Amélioré » suppose vis préchargées, pas compensé et pesanteur corrigée à 70 %.
 
@@ -78,13 +78,13 @@ Cibles exploratoires : 100, 50, 20 µm. « Amélioré » suppose vis préchargé
 | vérin à gaz en compression (retenu) | 4.9 | 0 | référence commerciale non vérifiée ; frottement ; oubli de réglage dangereux |
 | moteur plus gros, sans équilibrage | 24.5 | 0 | ne réduit ni la torsion ni la chute hors énergie : écarté |
 
-Vérin : ACE GS-15-150 : étendu 347, comprimé 197 (entraxe estimé), 40 à 400 N. Réglage : 50 mm → retiré (3.6 N·m) ; 100 mm → retiré (1.1 N·m) ; 200 mm → 350 N (4.9 N·m).
+Vérin : ACE GS-15-150 : étendu 347, comprimé 197 (entraxe estimé), 40 à 400 N. Réglage : 50 mm → retiré (3.559 N·m) ; 100 mm → retiré (1.107 N·m) ; 200 mm → 350 N (4.908 N·m).
 
 ## Efforts transmis et assemblages (100 N)
 
 | Brut | couple A (N·m) | couple C (N·m) | serrage A, friction (N·m) | à retenir hors énergie (N·m) |
 |---|---|---|---|---|
-| 50 | 16.6 | 3.5 | 82.3 | 3.6 |
+| 50 | 16.5 | 3.5 | 82.3 | 3.6 |
 | 100 | 18.6 | 7.1 | 82.3 | 1.1 |
 | 200 | 32.3 | 14.1 | 82.3 | 4.9 |
 
@@ -103,7 +103,7 @@ Au banc : moment 48.5 N·m, réaction verticale ±106 N par palier.
 | palier / semelle / banc (gauche) | 4 x M8 | 2.11 | 68 × |
 | palier / semelle / banc (droite) | 4 x M8 | 0.04 | 68 × |
 
-Bride C : 30 N·m de friction pour 14.1 N·m à 100 N (marge 2.1).
+Bride C : 30 N·m de friction pour 14.1 N·m à 100 N (marge 2.128).
 Raideur de contact supposée : 10000 N/mm³. Ces termes ne sont pas ajoutés aux souplesses ci-dessus.
 
 ## Maillage et modes

@@ -16,7 +16,7 @@ function calcul(ST){const bruts={};
    const pes=termes['pesanteur, torsion de A comprise'],autres={...termes};delete autres['pesanteur, torsion de A comprise'];
    const reste=rss(autres)+pes,s=S[mode].um_par_N_pire;
    o[cas+'_'+mode]={termes_um:Object.fromEntries(Object.entries(termes).map(([n,v])=>[n,arr(v,1)])),reste_um_rss:arr(reste),
-    total_um:Object.fromEntries(C.efforts_etudies_N.map(F=>[F,arr(s*F+reste)])),
+    total_um:Object.fromEntries(C.efforts_etudies_N.map(F=>[F,s*F+reste])),   // brut : comparé aux cibles
     effort_max_N:Object.fromEntries(Object.entries(C.precision_au_coin_um).map(([n,x])=>[n,x>reste?arr((x-reste)/s,1):0]))};}
   bruts[c]=o;}
  return {note:'flexion = pire configuration XYZAC atteignable ; total = flexion + pesanteur (linéaire) + somme quadratique du reste (supposé)',bruts};}

@@ -1,0 +1,118 @@
+{
+ "statut": "CALCUL sur masses supposées ; frottement de poulie supposé 10 %",
+ "raideur_ressort_N_par_mm": 2.0538720538720603,
+ "solutions": {
+  "50": {
+   "aucun_Nm": 3.558565100149959,
+   "verin_r6": {
+    "force_N": 0,
+    "residuel_Nm": 3.558565100149959
+   },
+   "ressort_longueur_nulle": {
+    "K_Nm": 0,
+    "ancrage_mm": 0,
+    "decroche": true,
+    "atteignable": true,
+    "residuel_Nm": 3.558565100149959,
+    "force_max_N": 0,
+    "allongement_max_mm": 0,
+    "course_mm": 0
+   },
+   "contrepoids": {
+    "masse_kg": 3.627487359989764,
+    "inertie_ajoutee_kg_m2": 0.03627487359989765
+   },
+   "inertie_A_kg_m2": 0.16100178323991285,
+   "sensibilite_masse_brut": {
+    "1": 3.558565100149959,
+    "0.5": 3.724108850149959,
+    "0.75": 3.6413369751499594
+   }
+  },
+  "100": {
+   "aucun_Nm": 1.1065910252682623,
+   "verin_r6": {
+    "force_N": 0,
+    "residuel_Nm": 1.1065910252682623
+   },
+   "ressort_longueur_nulle": {
+    "K_Nm": 0,
+    "ancrage_mm": 0,
+    "decroche": true,
+    "atteignable": true,
+    "residuel_Nm": 1.1065910252682623,
+    "force_max_N": 0,
+    "allongement_max_mm": 0,
+    "course_mm": 0
+   },
+   "contrepoids": {
+    "masse_kg": 1.12802347122147,
+    "inertie_ajoutee_kg_m2": 0.011280234712214702
+   },
+   "inertie_A_kg_m2": 0.19376910823991286,
+   "sensibilite_masse_brut": {
+    "1": 1.1065910252682623,
+    "0.5": 2.557832518527846,
+    "0.75": 1.832211771898054
+   }
+  },
+  "200": {
+   "aucun_Nm": 24.45308760300505,
+   "verin_r6": {
+    "force_N": 350,
+    "residuel_Nm": 4.9080351031536384
+   },
+   "ressort_longueur_nulle": {
+    "K_Nm": 24.400000000000077,
+    "ancrage_mm": 198,
+    "decroche": false,
+    "atteignable": true,
+    "residuel_Nm": 2.4935443218501328,
+    "force_max_N": 463.5130043934309,
+    "allongement_max_mm": 225.67764312270253,
+    "course_mm": 87.67764312270253
+   },
+   "contrepoids": {
+    "masse_kg": 24.92669480428649,
+    "inertie_ajoutee_kg_m2": 0.24926694804286495
+   },
+   "inertie_A_kg_m2": 0.6935655078671413,
+   "sensibilite_masse_brut": {
+    "1": 2.4935443218501328,
+    "0.5": 16.689892396995038,
+    "0.75": 9.538402396995036
+   }
+  }
+ },
+ "pannes": {
+  "équilibrage réglé, brut 200": 2.4935443218501328,
+  "équilibrage absent, brut 200": 24.45308760300505,
+  "un des deux demi-ressorts rompu, brut 200": 13.473087603005014,
+  "réglage 200 resté avec le brut de 50": 30.398565100150044,
+  "réglage 50 resté avec le brut de 200": 24.45308760300505,
+  "vérin r6 absent, brut 200": 24.45308760300505,
+  "vérin r6 réglé 200 avec le brut de 50": 30.2
+ },
+ "retenue_A": {
+  "couple_max_Nm": 30.398565100150044,
+  "frein_exige_facteur_2_Nm": 60.79713020030009,
+  "si_le_mauvais_reglage_etait_rendu_impossible_Nm": 48.9061752060101,
+  "chute_libre_115deg": {
+   "energie_J": 34.891253227255504,
+   "vitesse_rad_s": 10.030660669987896
+  },
+  "pion_a_trous_tous_les_15_deg": {
+   "saut_max_deg": 15,
+   "energie_J": 6.4018033642656915,
+   "couple_de_choc_pour_30_kNm_rad_Nm": 619.7646342410492
+  }
+ },
+ "retenue_Z": {
+  "masse_kg": 9.2,
+  "poids_N": 90.252,
+  "deux_ressorts_force_constante_N": 100,
+  "si_un_seul_reste_N": -40.251999999999995,
+  "conclusion": "un ressort seul ne retient pas : écrou de sécurité sous l’écrou de la vis Z ET frein sur la vis (pas seulement sur le moteur)"
+ },
+ "empreinte": "08f3df4ae24cf129"
+}

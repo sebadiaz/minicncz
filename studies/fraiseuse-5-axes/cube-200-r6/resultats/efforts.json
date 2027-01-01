@@ -13,7 +13,7 @@
  "bride_C": {
   "couple_friction_Nm": 30,
   "couple_a_100N_Nm": 14.1,
-  "marge": 2.1,
+  "marge": 2.127659574468085,
   "effort_radial_sur_reducteur_N": 2000,
   "note": "capacité radiale du réducteur non vérifiée"
  },
@@ -25,7 +25,7 @@
     "10": 4.9,
     "20": 6.2,
     "50": 10.1,
-    "100": 16.6
+    "100": 16.5
    },
    "couple_C_Nm": {
     "10": 0.4,
@@ -36,10 +36,10 @@
    "serrage_A_friction_Nm": 82.3,
    "marge_serrage_A_a_100N": 5,
    "hors_energie": {
-    "couple_a_retenir_Nm": 3.6,
+    "couple_a_retenir_Nm": 3.558565100149959,
     "frein_moteur_a_travers_reducteur_Nm": 200,
     "frein_secours_exige_Nm": 12,
-    "marge_frein_secours": 3.3,
+    "marge_frein_secours": 3.3721456998199404,
     "sans_aucun_frein": "le plateau bouge : réversibilité du réducteur non mesurée"
    },
    "verin": {
@@ -50,9 +50,9 @@
   "100": {
    "bras_A_max_mm": 175,
    "couple_A_Nm": {
-    "10": 2.8,
+    "10": 2.9,
     "20": 4.6,
-    "50": 9.8,
+    "50": 9.9,
     "100": 18.6
    },
    "couple_C_Nm": {
@@ -64,10 +64,10 @@
    "serrage_A_friction_Nm": 82.3,
    "marge_serrage_A_a_100N": 4.4,
    "hors_energie": {
-    "couple_a_retenir_Nm": 1.1,
+    "couple_a_retenir_Nm": 1.1065910252682623,
     "frein_moteur_a_travers_reducteur_Nm": 200,
     "frein_secours_exige_Nm": 12,
-    "marge_frein_secours": 10.9,
+    "marge_frein_secours": 10.844114696385626,
     "sans_aucun_frein": "le plateau bouge : réversibilité du réducteur non mesurée"
    },
    "verin": {
@@ -78,7 +78,7 @@
   "200": {
    "bras_A_max_mm": 274,
    "couple_A_Nm": {
-    "10": 7.6,
+    "10": 7.7,
     "20": 10.4,
     "50": 18.6,
     "100": 32.3
@@ -92,10 +92,10 @@
    "serrage_A_friction_Nm": 82.3,
    "marge_serrage_A_a_100N": 2.5,
    "hors_energie": {
-    "couple_a_retenir_Nm": 4.9,
+    "couple_a_retenir_Nm": 4.9080351031536384,
     "frein_moteur_a_travers_reducteur_Nm": 200,
     "frein_secours_exige_Nm": 12,
-    "marge_frein_secours": 2.4,
+    "marge_frein_secours": 2.4449702880668984,
     "sans_aucun_frein": "le plateau bouge : réversibilité du réducteur non mesurée"
    },
    "verin": {
@@ -402,5 +402,5 @@
    }
   }
  ],
- "empreinte": "f24e96d170b3b341"
+ "empreinte": "c6d7397a1fed2ea5"
 }

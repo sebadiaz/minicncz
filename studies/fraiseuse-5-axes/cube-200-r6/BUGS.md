@@ -1,5 +1,11 @@
 # Défauts ouverts r6
 
+## Trouvés le 01-01-2027 ([module A](../module-a/README.md))
+
+- **bloquant** : éléments finis, le palier gauche est un bloc plein ; l'arbre y est soudé et le berceau tenu des deux côtés (r4 et r5 aussi). « Structure côté pièce » et premier mode (74 Hz) optimistes ; les résultats r6 n'ont **pas** été recalculés.
+- **majeur** : A à 33 Hz avec le brut de 200 (éléments finis corrigés), pas 35.
+- corrigé : balayage accepté sans ses poses de raffinement ; distances et plusieurs grandeurs arrondies avant comparaison au seuil.
+
 ## Revue indépendante du 01-01-2027 : **FAIL** sur la première version r6
 | Constat | Suite |
 |---|---|

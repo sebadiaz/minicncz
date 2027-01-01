@@ -165,14 +165,14 @@ def pesanteur(donnees, rev, c, kd_fact=1.0, cle=None):
             torsion = rot(A, C).T @ (theta*np.cross((1, 0, 0), p-pivot))*1000
             U[A, C, i] = (struct[i], torsion)
     ecart = lambda k: max(float(np.linalg.norm(k(A, C, i)-k(0, C, i))) for A, C, i in U)
-    return dict(structure_seule_um=round(ecart(lambda *k: U[k][0]), 1), torsion_A_seule_um=round(ecart(lambda *k: U[k][1]), 1),
-                total_um=round(ecart(lambda *k: U[k][0]+U[k][1]), 1),
-                couple_A_restant_max_Nm=round(max(abs(v) for v in couples[cle or rev][str(c)].values()), 1))
+    return dict(structure_seule_um=ecart(lambda *k: U[k][0]), torsion_A_seule_um=ecart(lambda *k: U[k][1]),
+                total_um=ecart(lambda *k: U[k][0]+U[k][1]),
+                couple_A_restant_max_Nm=max(abs(v) for v in couples[cle or rev][str(c)].values()))
 
 
 def resume(l):
     p = max(l, key=lambda x: norme(x["T"]))
-    return dict(um_par_N_pire=round(norme(p["T"]), 3), um_par_N_median=round(float(np.median([norme(x["T"]) for x in l])), 3),
+    return dict(um_par_N_pire=norme(p["T"]), um_par_N_median=round(float(np.median([norme(x["T"]) for x in l])), 3),
                 pire_cas={k: p[k] for k in ("sommet", "A", "C", "X", "Y", "Z")},
                 deplacement_um={F: round(norme(p["T"])*F) for F in EFFORTS})
 
@@ -201,7 +201,7 @@ def main():
     modes = ("continu", "indexe", "indexe_bride_seule")
     out = dict(statut="CALCUL sur HYPOTHÈSES : contacts collés, raideurs d'organes, de réducteur et de serrage supposées",
                convention=dict(K_t_N_par_mm=round(KT), entrainement_Nmm_rad={r: v["kd"] for r, v in REVS.items()},
-                               axes_Nmm_rad={r: {m: [float(f"{k:.3g}") for k in axes(r, m)] for m in modes} for r in REVS}),
+                               axes_Nmm_rad={r: {m: [float(k) for k in axes(r, m)] for m in modes} for r in REVS}),
                comparaison_brut_200={}, r6_par_brut={})
     for rev in REVS:
         out["comparaison_brut_200"][rev] = dict(**{m: resume(lignes(donnees, rev, 200, m)) for m in modes},
