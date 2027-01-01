@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 700" font-family="sans-serif" font-size="14">
+<rect width="1100" height="700" fill="white"/>
+<text x="400" y="30" text-anchor="middle">VUE DE FACE (axe du réducteur horizontal, vers l'observateur)</text>
+<rect x="270" y="140" width="260" height="400" fill="#e8d5a8" stroke="black"/>
+<rect x="150" y="540" width="500" height="36" fill="#d9c08c" stroke="black"/>
+<rect x="20" y="576" width="760" height="14" fill="#888" stroke="black"/>
+<circle cx="400" cy="270" r="71" fill="#aab4bd" stroke="black"/>
+<circle cx="400" cy="270" r="50" fill="#cfd6dc" stroke="black"/>
+<rect x="45" y="255" width="710" height="30" fill="#6d8fb3" stroke="black"/>
+<circle cx="100" cy="270" r="5" fill="white" stroke="black"/>
+<path d="M100 275V470" stroke="black"/>
+<rect x="72" y="470" width="56" height="45" fill="#555" stroke="black"/>
+<rect x="50" y="295" width="20" height="281" fill="#d9c08c" stroke="black"/>
+<circle cx="700" cy="270" r="5" fill="white" stroke="black"/>
+<path d="M700 275V470" stroke="black"/>
+<rect x="672" y="470" width="56" height="45" fill="#555" stroke="black"/>
+<rect x="730" y="295" width="20" height="281" fill="#d9c08c" stroke="black"/>
+<rect x="392" y="285" width="16" height="230" fill="#7aa36f" stroke="black"/>
+<circle cx="400" cy="520" r="4" fill="black" stroke="black"/>
+<rect x="408" y="505" width="60" height="26" fill="#ffd75e" stroke="black"/>
+<text x="440" y="548" text-anchor="middle">comparateur</text>
+<path d="M468 518H500V345H455" stroke="#a33" stroke-width="6" fill="none"/>
+<text x="510" y="345" text-anchor="start">support fixé sous les vis du STATOR</text>
+<path d="M100 210L400 210" stroke="#c00" fill="none"/>
+<circle cx="100" cy="210" r="2.5" fill="#c00" stroke="black"/>
+<circle cx="400" cy="210" r="2.5" fill="#c00" stroke="black"/>
+<text x="250.0" y="204.0" text-anchor="middle">300</text>
+<path d="M400 210L700 210" stroke="#c00" fill="none"/>
+<circle cx="400" cy="210" r="2.5" fill="#c00" stroke="black"/>
+<circle cx="700" cy="210" r="2.5" fill="#c00" stroke="black"/>
+<text x="550.0" y="204.0" text-anchor="middle">300</text>
+<path d="M372 270L372 520" stroke="#c00" fill="none"/>
+<circle cx="372" cy="270" r="2.5" fill="#c00" stroke="black"/>
+<circle cx="372" cy="520" r="2.5" fill="#c00" stroke="black"/>
+<text x="372.0" y="395.0" text-anchor="middle">250</text>
+<path d="M60 285L60 295" stroke="#c00" fill="none"/>
+<circle cx="60" cy="285" r="2.5" fill="#c00" stroke="black"/>
+<circle cx="60" cy="295" r="2.5" fill="#c00" stroke="black"/>
+<text x="60.0" y="278.0" text-anchor="middle">≤ 10</text>
+<path d="M580 270L580 576" stroke="#c00" fill="none"/>
+<circle cx="580" cy="270" r="2.5" fill="#c00" stroke="black"/>
+<circle cx="580" cy="576" r="2.5" fill="#c00" stroke="black"/>
+<text x="580.0" y="423.0" text-anchor="middle">306</text>
+<text x="100" y="465" text-anchor="middle">masse 0 à 13,6 kg</text>
+<text x="700" y="465" text-anchor="middle">côté + ou −</text>
+<text x="400" y="185" text-anchor="middle">Ø142</text>
+<text x="950" y="30" text-anchor="middle">VUE DE CÔTÉ</text>
+<rect x="900" y="140" width="36" height="400" fill="#e8d5a8" stroke="black"/>
+<rect x="840" y="540" width="220" height="36" fill="#d9c08c" stroke="black"/>
+<rect x="790" y="576" width="300" height="14" fill="#888" stroke="black"/>
+<rect x="936" y="199" width="42" height="142" fill="#aab4bd" stroke="black"/>
+<rect x="978" y="220" width="16" height="100" fill="#cfd6dc" stroke="black"/>
+<rect x="994" y="255" width="16" height="30" fill="#6d8fb3" stroke="black"/>
+<rect x="864" y="245" width="36" height="50" fill="#b55" stroke="black"/>
+<text x="850" y="235" text-anchor="middle">blocage d'entrée</text>
+<path d="M936 180L978 180" stroke="#c00" fill="none"/>
+<circle cx="936" cy="180" r="2.5" fill="#c00" stroke="black"/>
+<circle cx="978" cy="180" r="2.5" fill="#c00" stroke="black"/>
+<text x="957.0" y="174.0" text-anchor="middle">42</text>
+<text x="918" y="130" text-anchor="middle">36</text>
+<text x="550" y="625" text-anchor="middle">Aucune alimentation, aucun moteur. Charge uniquement par masses. Perçages d'entrée et de sortie : à relever sur la pièce reçue.</text>
+<text x="550" y="650" text-anchor="middle">La mesure compare la SORTIE au STATOR : la flexion de la joue, de la semelle et de la table n'entre pas dans le résultat.</text>
+</svg>

@@ -1,7 +1,7 @@
 # Backlog priorisé
 
 ## Module A : prioritaire, revue FAIL
-[Étude](../studies/fraiseuse-5-axes/module-a/README.md). Rien n'est intégré à la machine. Dans l'ordre : 1) mesurer la raideur et le mouvement perdu d'un réducteur (banc, accord requis) ; 2) fiches ouvertes des réducteurs ; 3) choisir un ou deux côtés ; 4) dessiner équilibrage redondant, frein ≥ 61 N·m ou détrompeur, retenue Z ; 5) recalculer la machine complète avec le palier gauche corrigé ; 6) revue.
+[Étude](../studies/fraiseuse-5-axes/module-a/README.md). Rien n'est intégré à la machine. Dans l'ordre : 1) mesurer la raideur et le mouvement perdu d'un réducteur ([banc](../studies/fraiseuse-5-axes/banc-reducteur/README.md) : dossier à relire, accord requis) ; 2) fiches ouvertes des réducteurs ; 3) choisir un ou deux côtés ; 4) dessiner équilibrage redondant, frein ≥ 61 N·m ou détrompeur, retenue Z ; 5) recalculer la machine complète avec le palier gauche corrigé ; 6) revue.
 
 ## r7 : côté outil (criblage)
 [Étude](../studies/fraiseuse-5-axes/cube-200-r7/README.md). À faire : revue indépendante, collisions et fixation des jambes, puis intégration à une machine complète ; ressort Z.

@@ -91,6 +91,7 @@ Ajouter une entrée par nouveau fichier ; les détails restent dans le fichier d
 | r6 : résultats, conception, défauts, validation | [résultats](../studies/fraiseuse-5-axes/cube-200-r6/RESULTATS.md), [conception](../studies/fraiseuse-5-axes/cube-200-r6/CONCEPTION.md), [défauts](../studies/fraiseuse-5-axes/cube-200-r6/BUGS.md), [validation](../studies/fraiseuse-5-axes/cube-200-r6/VALIDATION.md) |
 | r7 : raideur côté outil (étude de module) | [cube-200-r7](../studies/fraiseuse-5-axes/cube-200-r7/README.md) |
 | **Module A : axe de basculement** | [module-a](../studies/fraiseuse-5-axes/module-a/README.md), [résultats](../studies/fraiseuse-5-axes/module-a/RESULTATS.md) |
+| **Banc réducteur (mesure avant choix de A)** | [banc](../studies/fraiseuse-5-axes/banc-reducteur/README.md), [protocole](../studies/fraiseuse-5-axes/banc-reducteur/PROTOCOLE.md) |
 | Révision 4 (réducteurs harmoniques, éléments finis) | [cube-200-r4](../studies/fraiseuse-5-axes/cube-200-r4/README.md) |
 | r4 : précision, structure, essais | [budget](../studies/fraiseuse-5-axes/cube-200-r4/ACCURACY_BUDGET.md), [structure](../studies/fraiseuse-5-axes/cube-200-r4/STRUCTURAL_ANALYSIS.md), [essais](../studies/fraiseuse-5-axes/cube-200-r4/ESSAIS.md) |
 | Cube 200, révision 2 (historique) | [cube-200-r2](../studies/fraiseuse-5-axes/cube-200-r2/README.md) |
