@@ -1,0 +1,406 @@
+{
+ "statut": "CALCUL sur HYPOTHÈSES (frottement, serrage, raideur de contact) ; aucune mesure",
+ "exigences": {
+  "frein_secours_Nm": 12,
+  "marge_min": 2
+ },
+ "brut_200_sans_verin": {
+  "couple_Nm": 24.5,
+  "frein_piste_Nm": 16,
+  "tenu_par_le_frein_secours_seul": false,
+  "tenu_par_le_frein_moteur_si_la_chaine_est_intacte": true
+ },
+ "bride_C": {
+  "couple_friction_Nm": 30,
+  "couple_a_100N_Nm": 14.1,
+  "marge": 2.1,
+  "effort_radial_sur_reducteur_N": 2000,
+  "note": "capacité radiale du réducteur non vérifiée"
+ },
+ "hypothese_raideur_contact_N_mm3": 10000,
+ "bruts": {
+  "50": {
+   "bras_A_max_mm": 130,
+   "couple_A_Nm": {
+    "10": 4.9,
+    "20": 6.2,
+    "50": 10.1,
+    "100": 16.6
+   },
+   "couple_C_Nm": {
+    "10": 0.4,
+    "20": 0.7,
+    "50": 1.8,
+    "100": 3.5
+   },
+   "serrage_A_friction_Nm": 82.3,
+   "marge_serrage_A_a_100N": 5,
+   "hors_energie": {
+    "couple_a_retenir_Nm": 3.6,
+    "frein_moteur_a_travers_reducteur_Nm": 200,
+    "frein_secours_exige_Nm": 12,
+    "marge_frein_secours": 3.3,
+    "sans_aucun_frein": "le plateau bouge : réversibilité du réducteur non mesurée"
+   },
+   "verin": {
+    "force_N": 0,
+    "oublie_au_reglage_200_Nm": 30.2
+   }
+  },
+  "100": {
+   "bras_A_max_mm": 175,
+   "couple_A_Nm": {
+    "10": 2.8,
+    "20": 4.6,
+    "50": 9.8,
+    "100": 18.6
+   },
+   "couple_C_Nm": {
+    "10": 0.7,
+    "20": 1.4,
+    "50": 3.5,
+    "100": 7.1
+   },
+   "serrage_A_friction_Nm": 82.3,
+   "marge_serrage_A_a_100N": 4.4,
+   "hors_energie": {
+    "couple_a_retenir_Nm": 1.1,
+    "frein_moteur_a_travers_reducteur_Nm": 200,
+    "frein_secours_exige_Nm": 12,
+    "marge_frein_secours": 10.9,
+    "sans_aucun_frein": "le plateau bouge : réversibilité du réducteur non mesurée"
+   },
+   "verin": {
+    "force_N": 0,
+    "oublie_au_reglage_200_Nm": 27.9
+   }
+  },
+  "200": {
+   "bras_A_max_mm": 274,
+   "couple_A_Nm": {
+    "10": 7.6,
+    "20": 10.4,
+    "50": 18.6,
+    "100": 32.3
+   },
+   "couple_C_Nm": {
+    "10": 1.4,
+    "20": 2.8,
+    "50": 7.1,
+    "100": 14.1
+   },
+   "serrage_A_friction_Nm": 82.3,
+   "marge_serrage_A_a_100N": 2.5,
+   "hors_energie": {
+    "couple_a_retenir_Nm": 4.9,
+    "frein_moteur_a_travers_reducteur_Nm": 200,
+    "frein_secours_exige_Nm": 12,
+    "marge_frein_secours": 2.4,
+    "sans_aucun_frein": "le plateau bouge : réversibilité du réducteur non mesurée"
+   },
+   "verin": {
+    "force_N": 350,
+    "oublie_au_reglage_200_Nm": 4.9
+   }
+  }
+ },
+ "banc": {
+  "10": {
+   "moment_au_banc_Nm": 4.8,
+   "reaction_verticale_par_palier_N": 11,
+   "effort_horizontal_par_palier_N": 5
+  },
+  "20": {
+   "moment_au_banc_Nm": 9.7,
+   "reaction_verticale_par_palier_N": 21,
+   "effort_horizontal_par_palier_N": 10
+  },
+  "50": {
+   "moment_au_banc_Nm": 24.3,
+   "reaction_verticale_par_palier_N": 53,
+   "effort_horizontal_par_palier_N": 25
+  },
+  "100": {
+   "moment_au_banc_Nm": 48.5,
+   "reaction_verticale_par_palier_N": 106,
+   "effort_horizontal_par_palier_N": 50
+  }
+ },
+ "verin_charge_sur_arbre": {
+  "effort_max_N": 444.5,
+  "note": "porte-à-faux d’environ 93 mm au-delà du roulement gauche : flèche locale de quelques µm, non incluse dans la pesanteur"
+ },
+ "assemblages": [
+  {
+   "nom": "brut / palette",
+   "vis": "4 x M8",
+   "raideur_Nm_rad": 238008333,
+   "efforts": {
+    "10": {
+     "rotation_um_au_coin": 0,
+     "traction_vis_N": 3,
+     "marge_decollement": 4225
+    },
+    "20": {
+     "rotation_um_au_coin": 0,
+     "traction_vis_N": 6,
+     "marge_decollement": 2113
+    },
+    "50": {
+     "rotation_um_au_coin": 0.01,
+     "traction_vis_N": 15,
+     "marge_decollement": 845
+    },
+    "100": {
+     "rotation_um_au_coin": 0.01,
+     "traction_vis_N": 31,
+     "marge_decollement": 423
+    }
+   }
+  },
+  {
+   "nom": "palette / plateau",
+   "vis": "4 x M6",
+   "raideur_Nm_rad": 238008333,
+   "efforts": {
+    "10": {
+     "rotation_um_au_coin": 0,
+     "traction_vis_N": 4,
+     "marge_decollement": 1621
+    },
+    "20": {
+     "rotation_um_au_coin": 0,
+     "traction_vis_N": 9,
+     "marge_decollement": 811
+    },
+    "50": {
+     "rotation_um_au_coin": 0.01,
+     "traction_vis_N": 22,
+     "marge_decollement": 324
+    },
+    "100": {
+     "rotation_um_au_coin": 0.02,
+     "traction_vis_N": 43,
+     "marge_decollement": 162
+    }
+   }
+  },
+  {
+   "nom": "plateau / réducteur C",
+   "vis": "8 x M5",
+   "raideur_Nm_rad": 46019424,
+   "efforts": {
+    "10": {
+     "rotation_um_au_coin": 0.01,
+     "traction_vis_N": 4,
+     "marge_decollement": 1333
+    },
+    "20": {
+     "rotation_um_au_coin": 0.02,
+     "traction_vis_N": 8,
+     "marge_decollement": 667
+    },
+    "50": {
+     "rotation_um_au_coin": 0.05,
+     "traction_vis_N": 19,
+     "marge_decollement": 267
+    },
+    "100": {
+     "rotation_um_au_coin": 0.1,
+     "traction_vis_N": 38,
+     "marge_decollement": 133
+    }
+   }
+  },
+  {
+   "nom": "réducteur C / pont",
+   "vis": "8 x M6",
+   "raideur_Nm_rad": 193221151,
+   "efforts": {
+    "10": {
+     "rotation_um_au_coin": 0,
+     "traction_vis_N": 3,
+     "marge_decollement": 2147
+    },
+    "20": {
+     "rotation_um_au_coin": 0.01,
+     "traction_vis_N": 7,
+     "marge_decollement": 1073
+    },
+    "50": {
+     "rotation_um_au_coin": 0.01,
+     "traction_vis_N": 16,
+     "marge_decollement": 429
+    },
+    "100": {
+     "rotation_um_au_coin": 0.03,
+     "traction_vis_N": 33,
+     "marge_decollement": 215
+    }
+   }
+  },
+  {
+   "nom": "pont + ailes + fond / joue",
+   "vis": "6 x M6",
+   "raideur_Nm_rad": 21000000,
+   "efforts": {
+    "10": {
+     "rotation_um_au_coin": 0.05,
+     "traction_vis_N": 17,
+     "marge_decollement": 404
+    },
+    "20": {
+     "rotation_um_au_coin": 0.1,
+     "traction_vis_N": 35,
+     "marge_decollement": 202
+    },
+    "50": {
+     "rotation_um_au_coin": 0.24,
+     "traction_vis_N": 87,
+     "marge_decollement": 81
+    },
+    "100": {
+     "rotation_um_au_coin": 0.48,
+     "traction_vis_N": 173,
+     "marge_decollement": 40
+    }
+   }
+  },
+  {
+   "nom": "joue gauche / moyeu / disque",
+   "vis": "4 x M6",
+   "raideur_Nm_rad": 30949596,
+   "efforts": {
+    "10": {
+     "rotation_um_au_coin": 0.03,
+     "traction_vis_N": 21,
+     "marge_decollement": 337
+    },
+    "20": {
+     "rotation_um_au_coin": 0.07,
+     "traction_vis_N": 42,
+     "marge_decollement": 169
+    },
+    "50": {
+     "rotation_um_au_coin": 0.17,
+     "traction_vis_N": 104,
+     "marge_decollement": 67
+    },
+    "100": {
+     "rotation_um_au_coin": 0.34,
+     "traction_vis_N": 208,
+     "marge_decollement": 34
+    }
+   }
+  },
+  {
+   "nom": "joue droite / sortie réducteur A",
+   "vis": "8 x M5",
+   "raideur_Nm_rad": 46019424,
+   "efforts": {
+    "10": {
+     "rotation_um_au_coin": 0.02,
+     "traction_vis_N": 8,
+     "marge_decollement": 593
+    },
+    "20": {
+     "rotation_um_au_coin": 0.05,
+     "traction_vis_N": 17,
+     "marge_decollement": 296
+    },
+    "50": {
+     "rotation_um_au_coin": 0.11,
+     "traction_vis_N": 42,
+     "marge_decollement": 119
+    },
+    "100": {
+     "rotation_um_au_coin": 0.23,
+     "traction_vis_N": 84,
+     "marge_decollement": 59
+    }
+   }
+  },
+  {
+   "nom": "stator A / palier droit",
+   "vis": "8 x M6",
+   "raideur_Nm_rad": 179476683,
+   "efforts": {
+    "10": {
+     "rotation_um_au_coin": 0.01,
+     "traction_vis_N": 6,
+     "marge_decollement": 1244
+    },
+    "20": {
+     "rotation_um_au_coin": 0.01,
+     "traction_vis_N": 11,
+     "marge_decollement": 622
+    },
+    "50": {
+     "rotation_um_au_coin": 0.03,
+     "traction_vis_N": 28,
+     "marge_decollement": 249
+    },
+    "100": {
+     "rotation_um_au_coin": 0.06,
+     "traction_vis_N": 56,
+     "marge_decollement": 124
+    }
+   }
+  },
+  {
+   "nom": "palier / semelle / banc (gauche)",
+   "vis": "4 x M8",
+   "raideur_Nm_rad": 7040000,
+   "efforts": {
+    "10": {
+     "rotation_um_au_coin": 0.21,
+     "traction_vis_N": 19,
+     "marge_decollement": 675
+    },
+    "20": {
+     "rotation_um_au_coin": 0.42,
+     "traction_vis_N": 39,
+     "marge_decollement": 338
+    },
+    "50": {
+     "rotation_um_au_coin": 1.05,
+     "traction_vis_N": 96,
+     "marge_decollement": 135
+    },
+    "100": {
+     "rotation_um_au_coin": 2.11,
+     "traction_vis_N": 193,
+     "marge_decollement": 68
+    }
+   }
+  },
+  {
+   "nom": "palier / semelle / banc (droite)",
+   "vis": "4 x M8",
+   "raideur_Nm_rad": 347858333,
+   "efforts": {
+    "10": {
+     "rotation_um_au_coin": 0,
+     "traction_vis_N": 19,
+     "marge_decollement": 675
+    },
+    "20": {
+     "rotation_um_au_coin": 0.01,
+     "traction_vis_N": 39,
+     "marge_decollement": 338
+    },
+    "50": {
+     "rotation_um_au_coin": 0.02,
+     "traction_vis_N": 96,
+     "marge_decollement": 135
+    },
+    "100": {
+     "rotation_um_au_coin": 0.04,
+     "traction_vis_N": 193,
+     "marge_decollement": 68
+    }
+   }
+  }
+ ],
+ "empreinte": "f24e96d170b3b341"
+}

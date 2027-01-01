@@ -1,0 +1,778 @@
+{
+ "statut": "CALCUL sur HYPOTHÈSES : contacts collés, raideurs d'organes, de réducteur et de serrage supposées",
+ "convention": {
+  "K_t_N_par_mm": 13007,
+  "entrainement_Nmm_rad": {
+   "r3": [
+    7854000,
+    11566000
+   ],
+   "r4": [
+    33500000.0,
+    33500000.0
+   ],
+   "r5": [
+    33500000.0,
+    33500000.0
+   ],
+   "r6": [
+    33500000.0,
+    33500000.0
+   ]
+  },
+  "axes_Nmm_rad": {
+   "r3": {
+    "continu": [
+     7850000.0,
+     11600000.0
+    ],
+    "indexe": [
+     41500000.0,
+     61600000.0
+    ],
+    "indexe_bride_seule": [
+     33700000.0,
+     50000000.0
+    ]
+   },
+   "r4": {
+    "continu": [
+     33500000.0,
+     33500000.0
+    ],
+    "indexe": [
+     67200000.0,
+     83500000.0
+    ],
+    "indexe_bride_seule": [
+     33700000.0,
+     50000000.0
+    ]
+   },
+   "r5": {
+    "continu": [
+     33500000.0,
+     33500000.0
+    ],
+    "indexe": [
+     71100000.0,
+     158000000.0
+    ],
+    "indexe_bride_seule": [
+     37600000.0,
+     125000000.0
+    ]
+   },
+   "r6": {
+    "continu": [
+     33500000.0,
+     33500000.0
+    ],
+    "indexe": [
+     124000000.0,
+     156000000.0
+    ],
+    "indexe_bride_seule": [
+     90600000.0,
+     122000000.0
+    ]
+   }
+  }
+ },
+ "comparaison_brut_200": {
+  "r3": {
+   "continu": {
+    "um_par_N_pire": 6.132,
+    "um_par_N_median": 4.539,
+    "pire_cas": {
+     "sommet": [
+      -1,
+      -1,
+      1
+     ],
+     "A": -45,
+     "C": 45,
+     "X": -1.4210854715202004e-14,
+     "Y": -29.289321881345273,
+     "Z": 80.71067811865476
+    },
+    "deplacement_um": {
+     "10": 61,
+     "20": 123,
+     "50": 307,
+     "100": 613
+    }
+   },
+   "indexe": {
+    "um_par_N_pire": 3.143,
+    "um_par_N_median": 2.822,
+    "pire_cas": {
+     "sommet": [
+      -1,
+      -1,
+      1
+     ],
+     "A": -45,
+     "C": 45,
+     "X": -1.4210854715202004e-14,
+     "Y": -29.289321881345273,
+     "Z": 80.71067811865476
+    },
+    "deplacement_um": {
+     "10": 31,
+     "20": 63,
+     "50": 157,
+     "100": 314
+    }
+   },
+   "indexe_bride_seule": {
+    "um_par_N_pire": 3.303,
+    "um_par_N_median": 2.868,
+    "pire_cas": {
+     "sommet": [
+      -1,
+      -1,
+      1
+     ],
+     "A": -45,
+     "C": 45,
+     "X": -1.4210854715202004e-14,
+     "Y": -29.289321881345273,
+     "Z": 80.71067811865476
+    },
+    "deplacement_um": {
+     "10": 33,
+     "20": 66,
+     "50": 165,
+     "100": 330
+    }
+   },
+   "pesanteur": {
+    "structure_seule_um": 217.3,
+    "torsion_A_seule_um": 127.7,
+    "total_um": 272.7,
+    "couple_A_restant_max_Nm": 5.9
+   },
+   "configurations": 144,
+   "sommets_couverts": 8
+  },
+  "r4": {
+   "continu": {
+    "um_par_N_pire": 2.464,
+    "um_par_N_median": 2.084,
+    "pire_cas": {
+     "sommet": [
+      -1,
+      -1,
+      1
+     ],
+     "A": 0,
+     "C": 135,
+     "X": 141.4213562373095,
+     "Y": -1.4210854715202004e-14,
+     "Z": 10
+    },
+    "deplacement_um": {
+     "10": 25,
+     "20": 49,
+     "50": 123,
+     "100": 246
+    }
+   },
+   "indexe": {
+    "um_par_N_pire": 1.958,
+    "um_par_N_median": 1.802,
+    "pire_cas": {
+     "sommet": [
+      -1,
+      -1,
+      1
+     ],
+     "A": 0,
+     "C": 135,
+     "X": 141.4213562373095,
+     "Y": -1.4210854715202004e-14,
+     "Z": 10
+    },
+    "deplacement_um": {
+     "10": 20,
+     "20": 39,
+     "50": 98,
+     "100": 196
+    }
+   },
+   "indexe_bride_seule": {
+    "um_par_N_pire": 2.285,
+    "um_par_N_median": 1.963,
+    "pire_cas": {
+     "sommet": [
+      1,
+      -1,
+      1
+     ],
+     "A": 45,
+     "C": 135,
+     "X": 1.4210854715202004e-14,
+     "Y": 29.289321881345273,
+     "Z": 80.71067811865476
+    },
+    "deplacement_um": {
+     "10": 23,
+     "20": 46,
+     "50": 114,
+     "100": 228
+    }
+   },
+   "pesanteur": {
+    "structure_seule_um": 87.1,
+    "torsion_A_seule_um": 23.5,
+    "total_um": 78.5,
+    "couple_A_restant_max_Nm": 4.8
+   },
+   "configurations": 136,
+   "sommets_couverts": 8
+  },
+  "r5": {
+   "continu": {
+    "um_par_N_pire": 3.39,
+    "um_par_N_median": 2.866,
+    "pire_cas": {
+     "sommet": [
+      -1,
+      -1,
+      1
+     ],
+     "A": 0,
+     "C": 135,
+     "X": 141.4213562373095,
+     "Y": -1.4210854715202004e-14,
+     "Z": 130
+    },
+    "deplacement_um": {
+     "10": 34,
+     "20": 68,
+     "50": 169,
+     "100": 339
+    }
+   },
+   "indexe": {
+    "um_par_N_pire": 2.187,
+    "um_par_N_median": 1.86,
+    "pire_cas": {
+     "sommet": [
+      -1,
+      -1,
+      1
+     ],
+     "A": 45,
+     "C": 225,
+     "X": 2.842170943040401e-14,
+     "Y": -66.17009357883863,
+     "Z": 161.17009357883865
+    },
+    "deplacement_um": {
+     "10": 22,
+     "20": 44,
+     "50": 109,
+     "100": 219
+    }
+   },
+   "indexe_bride_seule": {
+    "um_par_N_pire": 3.099,
+    "um_par_N_median": 2.558,
+    "pire_cas": {
+     "sommet": [
+      -1,
+      -1,
+      1
+     ],
+     "A": 45,
+     "C": 225,
+     "X": 2.842170943040401e-14,
+     "Y": -66.17009357883863,
+     "Z": 161.17009357883865
+    },
+    "deplacement_um": {
+     "10": 31,
+     "20": 62,
+     "50": 155,
+     "100": 310
+    }
+   },
+   "pesanteur": {
+    "structure_seule_um": 63.5,
+    "torsion_A_seule_um": 131.7,
+    "total_um": 195.2,
+    "couple_A_restant_max_Nm": 16.1
+   },
+   "configurations": 112,
+   "sommets_couverts": 8
+  },
+  "r6": {
+   "continu": {
+    "um_par_N_pire": 3.387,
+    "um_par_N_median": 2.867,
+    "pire_cas": {
+     "sommet": [
+      -1,
+      -1,
+      1
+     ],
+     "A": 0,
+     "C": 135,
+     "X": 141.4213562373095,
+     "Y": -1.4210854715202004e-14,
+     "Z": 130
+    },
+    "deplacement_um": {
+     "10": 34,
+     "20": 68,
+     "50": 169,
+     "100": 339
+    }
+   },
+   "indexe": {
+    "um_par_N_pire": 1.751,
+    "um_par_N_median": 1.563,
+    "pire_cas": {
+     "sommet": [
+      -1,
+      -1,
+      1
+     ],
+     "A": 45,
+     "C": 225,
+     "X": 2.842170943040401e-14,
+     "Y": -66.17009357883863,
+     "Z": 161.17009357883865
+    },
+    "deplacement_um": {
+     "10": 18,
+     "20": 35,
+     "50": 88,
+     "100": 175
+    }
+   },
+   "indexe_bride_seule": {
+    "um_par_N_pire": 1.968,
+    "um_par_N_median": 1.721,
+    "pire_cas": {
+     "sommet": [
+      -1,
+      -1,
+      1
+     ],
+     "A": 45,
+     "C": 225,
+     "X": 2.842170943040401e-14,
+     "Y": -66.17009357883863,
+     "Z": 161.17009357883865
+    },
+    "deplacement_um": {
+     "10": 20,
+     "20": 39,
+     "50": 98,
+     "100": 197
+    }
+   },
+   "pesanteur": {
+    "structure_seule_um": 64.5,
+    "torsion_A_seule_um": 38.3,
+    "total_um": 85.7,
+    "couple_A_restant_max_Nm": 4.7
+   },
+   "configurations": 112,
+   "sommets_couverts": 8
+  }
+ },
+ "r6_par_brut": {
+  "50": {
+   "continu": {
+    "um_par_N_pire": 1.6,
+    "um_par_N_median": 1.508,
+    "pire_cas": {
+     "sommet": [
+      -1,
+      -1,
+      1
+     ],
+     "A": 0,
+     "C": 135,
+     "X": 35.35533905932738,
+     "Y": -3.552713678800501e-15,
+     "Z": 20
+    },
+    "deplacement_um": {
+     "10": 16,
+     "20": 32,
+     "50": 80,
+     "100": 160
+    }
+   },
+   "indexe": {
+    "um_par_N_pire": 1.418,
+    "um_par_N_median": 1.246,
+    "pire_cas": {
+     "sommet": [
+      -1,
+      -1,
+      1
+     ],
+     "A": -90,
+     "C": 0,
+     "X": -25,
+     "Y": 125,
+     "Z": -80
+    },
+    "deplacement_um": {
+     "10": 14,
+     "20": 28,
+     "50": 71,
+     "100": 142
+    }
+   },
+   "indexe_bride_seule": {
+    "um_par_N_pire": 1.422,
+    "um_par_N_median": 1.282,
+    "pire_cas": {
+     "sommet": [
+      -1,
+      -1,
+      1
+     ],
+     "A": -90,
+     "C": 0,
+     "X": -25,
+     "Y": 125,
+     "Z": -80
+    },
+    "deplacement_um": {
+     "10": 14,
+     "20": 28,
+     "50": 71,
+     "100": 142
+    }
+   },
+   "pesanteur": {
+    "structure_seule_um": 3.1,
+    "torsion_A_seule_um": 14.2,
+    "total_um": 13.8,
+    "couple_A_restant_max_Nm": 3.6
+   },
+   "configurations": 96,
+   "sommets_couverts": 8
+  },
+  "100": {
+   "continu": {
+    "um_par_N_pire": 1.995,
+    "um_par_N_median": 1.8,
+    "pire_cas": {
+     "sommet": [
+      -1,
+      -1,
+      1
+     ],
+     "A": 0,
+     "C": 135,
+     "X": 70.71067811865476,
+     "Y": -7.105427357601002e-15,
+     "Z": 55
+    },
+    "deplacement_um": {
+     "10": 20,
+     "20": 40,
+     "50": 100,
+     "100": 199
+    }
+   },
+   "indexe": {
+    "um_par_N_pire": 1.374,
+    "um_par_N_median": 1.306,
+    "pire_cas": {
+     "sommet": [
+      -1,
+      -1,
+      1
+     ],
+     "A": -90,
+     "C": 0,
+     "X": -50,
+     "Y": 160,
+     "Z": -55
+    },
+    "deplacement_um": {
+     "10": 14,
+     "20": 27,
+     "50": 69,
+     "100": 137
+    }
+   },
+   "indexe_bride_seule": {
+    "um_par_N_pire": 1.406,
+    "um_par_N_median": 1.362,
+    "pire_cas": {
+     "sommet": [
+      -1,
+      -1,
+      1
+     ],
+     "A": 0,
+     "C": 135,
+     "X": 70.71067811865476,
+     "Y": -7.105427357601002e-15,
+     "Z": 55
+    },
+    "deplacement_um": {
+     "10": 14,
+     "20": 28,
+     "50": 70,
+     "100": 141
+    }
+   },
+   "pesanteur": {
+    "structure_seule_um": 7.0,
+    "torsion_A_seule_um": 6.3,
+    "total_um": 4.1,
+    "couple_A_restant_max_Nm": 1.1
+   },
+   "configurations": 104,
+   "sommets_couverts": 8
+  },
+  "200": {
+   "continu": {
+    "um_par_N_pire": 3.387,
+    "um_par_N_median": 2.867,
+    "pire_cas": {
+     "sommet": [
+      -1,
+      -1,
+      1
+     ],
+     "A": 0,
+     "C": 135,
+     "X": 141.4213562373095,
+     "Y": -1.4210854715202004e-14,
+     "Z": 130
+    },
+    "deplacement_um": {
+     "10": 34,
+     "20": 68,
+     "50": 169,
+     "100": 339
+    }
+   },
+   "indexe": {
+    "um_par_N_pire": 1.751,
+    "um_par_N_median": 1.563,
+    "pire_cas": {
+     "sommet": [
+      -1,
+      -1,
+      1
+     ],
+     "A": 45,
+     "C": 225,
+     "X": 2.842170943040401e-14,
+     "Y": -66.17009357883863,
+     "Z": 161.17009357883865
+    },
+    "deplacement_um": {
+     "10": 18,
+     "20": 35,
+     "50": 88,
+     "100": 175
+    }
+   },
+   "indexe_bride_seule": {
+    "um_par_N_pire": 1.968,
+    "um_par_N_median": 1.721,
+    "pire_cas": {
+     "sommet": [
+      -1,
+      -1,
+      1
+     ],
+     "A": 45,
+     "C": 225,
+     "X": 2.842170943040401e-14,
+     "Y": -66.17009357883863,
+     "Z": 161.17009357883865
+    },
+    "deplacement_um": {
+     "10": 20,
+     "20": 39,
+     "50": 98,
+     "100": 197
+    }
+   },
+   "pesanteur": {
+    "structure_seule_um": 64.5,
+    "torsion_A_seule_um": 38.3,
+    "total_um": 85.7,
+    "couple_A_restant_max_Nm": 4.7
+   },
+   "configurations": 112,
+   "sommets_couverts": 8
+  }
+ },
+ "classement_causes": {
+  "continu": {
+   "effort_N": 50.0,
+   "deplacement_um": 169,
+   "parts_um": {
+    "structure_piece": 21.1,
+    "axe_A": 82.4,
+    "axe_C": 29.8,
+    "structure_outil": 32.7,
+    "vis_broche": 3.3
+   },
+   "gain_um_si_raideur_doublee": {
+    "axe_A": 41.2,
+    "structure_outil": 16.3,
+    "structure_piece": 10.5,
+    "axe_C": 2.4,
+    "vis_broche": 1.7
+   }
+  },
+  "indexe": {
+   "effort_N": 50.0,
+   "deplacement_um": 88,
+   "parts_um": {
+    "structure_piece": 25.6,
+    "axe_A": 29.3,
+    "axe_C": 0.0,
+    "structure_outil": 29.4,
+    "vis_broche": 3.3
+   },
+   "gain_um_si_raideur_doublee": {
+    "structure_outil": 14.7,
+    "axe_A": 13.0,
+    "structure_piece": 12.4,
+    "vis_broche": 1.6,
+    "axe_C": 0.0
+   }
+  }
+ },
+ "r6_200_sans_verin": {
+  "structure_seule_um": 64.5,
+  "torsion_A_seule_um": 201.1,
+  "total_um": 265.6,
+  "couple_A_restant_max_Nm": 24.5
+ },
+ "sensibilite_r6_200_um_par_N": {
+  "reference": {
+   "continu": 3.387,
+   "indexe": 1.751,
+   "pesanteur_um": 85.7
+  },
+  "reducteur_x0.5": {
+   "continu": 5.632,
+   "indexe": 1.843,
+   "pesanteur_um": 121.1
+  },
+  "reducteur_x2": {
+   "continu": 2.264,
+   "indexe": 1.627,
+   "pesanteur_um": 75.1
+  },
+  "serrage_x0.5": {
+   "continu": 3.387,
+   "indexe": 1.907,
+   "pesanteur_um": 85.7
+  },
+  "serrage_x2": {
+   "continu": 3.387,
+   "indexe": 1.668,
+   "pesanteur_um": 85.7
+  },
+  "basculement_reducteur_135": {
+   "continu": 3.605,
+   "indexe": 2.017
+  },
+  "basculement_reducteur_60": {
+   "continu": 4.27,
+   "indexe": 2.681
+  },
+  "serrage_au_rayon_62_de_r4_r5": {
+   "continu": 3.387,
+   "indexe": 2.563,
+   "pesanteur_um": 85.7
+  }
+ },
+ "empreinte": "f24e96d170b3b341",
+ "inertie_A_kg_m2": {
+  "50": 0.16100178323991285,
+  "100": 0.19376910823991286,
+  "200": 0.6935655078671413
+ },
+ "empreintes_fem": {
+  "outil": "bf8172195d98",
+  "piece": "471574ae795b"
+ },
+ "modes_structure": {
+  "outil": {
+   "modes_Hz": [
+    56.2,
+    57.2,
+    127.1,
+    155.9
+   ],
+   "masse_kg": 110.0
+  },
+  "piece": {
+   "modes_Hz": [
+    74.4,
+    77.9,
+    175.3,
+    216.2
+   ],
+   "masse_kg": 50.0
+  }
+ },
+ "convergence": {
+  "outil": [
+   {
+    "maille": 30,
+    "noeuds": 63580,
+    "um_par_N": 1.045
+   },
+   {
+    "maille": 20,
+    "noeuds": 116076,
+    "um_par_N": 0.944
+   },
+   {
+    "maille": 14,
+    "noeuds": 210611,
+    "um_par_N": 0.959
+   },
+   {
+    "maille": 10,
+    "noeuds": 441420,
+    "um_par_N": 0.971
+   }
+  ],
+  "piece": [
+   {
+    "maille": 30,
+    "noeuds": 33869,
+    "um_par_N": 0.444
+   },
+   {
+    "maille": 20,
+    "noeuds": 58402,
+    "um_par_N": 0.447
+   },
+   {
+    "maille": 14,
+    "noeuds": 107180,
+    "um_par_N": 0.455
+   },
+   {
+    "maille": 10,
+    "noeuds": 186126,
+    "um_par_N": 0.46
+   }
+  ]
+ }
+}

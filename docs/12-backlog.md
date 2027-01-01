@@ -1,6 +1,9 @@
 # Backlog priorisé
 
-## Cube 200 r5 (pivot bas) : ouvert
+## Cube 200 r6 (pivot bas) : ouvert
+Dans l'ordre, [défauts r6](../studies/fraiseuse-5-axes/cube-200-r6/BUGS.md) : 1) précision (portique et berceau plus raides, réducteur mesuré) ; 2) sources d'acier et d'aluminium, usinages au tour ; 3) retenue Z ; 4) retenue de A sans vérin ; 5) étrier, vérin et frein détaillés et référencés ; 6) câbles, porte-outil, sécurité.
+
+## Cube 200 r5 (pivot bas) : remplacée par la r6
 
 Décision mainteneur : taille de brut courante (50–100 → r5 ; 200 → r4). Puis : [défauts r5](../studies/fraiseuse-5-axes/cube-200-r5/BUGS.md).
 

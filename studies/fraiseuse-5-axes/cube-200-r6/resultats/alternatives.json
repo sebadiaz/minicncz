@@ -1,0 +1,44 @@
+{
+ "statut": "CALCUL",
+ "inertie_A_brut_200_kg_m2": 0.69,
+ "solutions": [
+  {
+   "solution": "aucun équilibrage",
+   "couple_restant_Nm": 24.5,
+   "inertie_ajoutee_kg_m2": 0,
+   "reglage_par_brut": "sans objet",
+   "remarque": "tout le couple tord le réducteur"
+  },
+  {
+   "solution": "contrepoids à 100 mm sous l’axe",
+   "couple_restant_Nm": 0.2,
+   "masse_ajoutee_kg": 25,
+   "inertie_ajoutee_kg_m2": 0.25,
+   "reglage_par_brut": "masses à ajouter ou retirer",
+   "remarque": "exact et sans énergie, mais masse et volume qui ne tiennent pas sous le berceau"
+  },
+  {
+   "solution": "ressort de torsion linéaire",
+   "couple_restant_Nm": 5.8,
+   "raideur_Nm_rad": 14.9,
+   "inertie_ajoutee_kg_m2": 0,
+   "reglage_par_brut": "ressort à changer",
+   "remarque": "loi linéaire contre loi en sinus ; ressort sur mesure"
+  },
+  {
+   "solution": "vérin à gaz en compression (retenu)",
+   "couple_restant_Nm": 4.9,
+   "force_N": 350,
+   "inertie_ajoutee_kg_m2": 0,
+   "reglage_par_brut": "posé pour 200, retiré pour 50 et 100",
+   "remarque": "référence commerciale non vérifiée ; frottement ; oubli de réglage dangereux"
+  },
+  {
+   "solution": "moteur plus gros, sans équilibrage",
+   "couple_restant_Nm": 24.5,
+   "inertie_ajoutee_kg_m2": 0,
+   "reglage_par_brut": "sans objet",
+   "remarque": "ne réduit ni la torsion ni la chute hors énergie : écarté"
+  }
+ ]
+}

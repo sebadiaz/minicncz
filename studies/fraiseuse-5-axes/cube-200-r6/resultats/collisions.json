@@ -1,0 +1,174 @@
+{
+ "balayage": {
+  "grille_base_attendue": 1620,
+  "grille_base_evaluee": 1620,
+  "poses": 6060,
+  "dont_raffinage_sous_mm": 15,
+  "collisions": 0,
+  "exemples": [],
+  "distance_min_mm": 5,
+  "paire": [
+   "disque A -1",
+   "patte etrier -1 1"
+  ],
+  "pose": {
+   "A": -110,
+   "C": 0
+  }
+ },
+ "faces": {
+  "dessus": {
+   "points": 81,
+   "accessibles": 81
+  },
+  "dessous": {
+   "points": 81,
+   "accessibles": 0
+  },
+  "X+": {
+   "points": 81,
+   "accessibles": 81
+  },
+  "X-": {
+   "points": 81,
+   "accessibles": 81
+  },
+  "Y+": {
+   "points": 81,
+   "accessibles": 81
+  },
+  "Y-": {
+   "points": 81,
+   "accessibles": 81
+  }
+ },
+ "sommets": [
+  {
+   "sommet": [
+    -1,
+    -1,
+    -1
+   ],
+   "accessible": true
+  },
+  {
+   "sommet": [
+    -1,
+    -1,
+    1
+   ],
+   "accessible": true
+  },
+  {
+   "sommet": [
+    -1,
+    1,
+    -1
+   ],
+   "accessible": true
+  },
+  {
+   "sommet": [
+    -1,
+    1,
+    1
+   ],
+   "accessible": true
+  },
+  {
+   "sommet": [
+    1,
+    -1,
+    -1
+   ],
+   "accessible": true
+  },
+  {
+   "sommet": [
+    1,
+    -1,
+    1
+   ],
+   "accessible": true
+  },
+  {
+   "sommet": [
+    1,
+    1,
+    -1
+   ],
+   "accessible": true
+  },
+  {
+   "sommet": [
+    1,
+    1,
+    1
+   ],
+   "accessible": true
+  }
+ ],
+ "courses_utilisees_mm": {
+  "X": [
+   -100,
+   100
+  ],
+  "Y": [
+   -100,
+   210
+  ],
+  "Z": [
+   -5,
+   132
+  ]
+ },
+ "tailles": [
+  {
+   "cote_mm": 50,
+   "rehausse_mm": 40,
+   "rotation_libre": "552/552",
+   "approches_5_faces": "245/245",
+   "faces_carte": "125/125",
+   "sommets": "8/8",
+   "admis": true
+  },
+  {
+   "cote_mm": 100,
+   "rehausse_mm": 25,
+   "rotation_libre": "552/552",
+   "approches_5_faces": "245/245",
+   "faces_carte": "125/125",
+   "sommets": "8/8",
+   "admis": true
+  },
+  {
+   "cote_mm": 200,
+   "rehausse_mm": 0,
+   "rotation_libre": "552/552",
+   "approches_5_faces": "245/245",
+   "faces_carte": "125/125",
+   "sommets": "8/8",
+   "admis": true
+  }
+ ],
+ "outils": [
+  {
+   "longueur_mm": 15,
+   "approches": "45/45"
+  },
+  {
+   "longueur_mm": 25,
+   "approches": "45/45"
+  },
+  {
+   "longueur_mm": 40,
+   "approches": "45/45"
+  },
+  {
+   "longueur_mm": 60,
+   "approches": "45/45"
+  }
+ ],
+ "pointe_au_dessus_de_tout_a_Z_max_et_A0_mm": 45,
+ "idem_sur_toute_la_course_A_mm": 5.8
+}
