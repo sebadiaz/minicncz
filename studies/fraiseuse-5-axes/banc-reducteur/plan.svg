@@ -19,7 +19,7 @@
 <circle cx="400" cy="520" r="4" fill="black" stroke="black"/>
 <rect x="408" y="505" width="60" height="26" fill="#ffd75e" stroke="black"/>
 <text x="440" y="548" text-anchor="middle">comparateur</text>
-<path d="M468 518H500V345H455" stroke="#a33" stroke-width="6" fill="none"/>
+<path d="M468 518H500V312H438" stroke="#a33" stroke-width="6" fill="none"/>
 <text x="510" y="345" text-anchor="start">support fixé sous les vis du STATOR</text>
 <path d="M100 210L400 210" stroke="#c00" fill="none"/>
 <circle cx="100" cy="210" r="2.5" fill="#c00" stroke="black"/>

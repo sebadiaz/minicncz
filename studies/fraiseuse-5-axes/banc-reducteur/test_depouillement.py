@@ -49,7 +49,7 @@ if __name__ == "__main__":
            "zéro final manquant": bon[:2*n-1]+bon[2*n:],
            "60 N.m": [dict(x, m=x["m"]*1.5, T=x["T"]*1.5) for x in bon],
            "comparateur à l'envers": [dict(x, y=-x["y"]) for x in bon],
-           "zéros recalés": [dict(x, y=0.0) if x["m"] == 0 else x for x in bon],
+           "zéros recalés": [dict(x, y=0.0) if x["m"] == 0 else x for x in serie(45, 1.0, 3.0)],
            "saut de zéro au milieu du cycle 1": [dict(x, y=x["y"]-.05) if 11 <= i < n else x for i, x in enumerate(bon)],
            "jeu différent d'un cycle à l'autre": [dict(x, y=x["y"]+(.03 if x["m"] > 0 else -.03 if x["m"] < 0 else 0)) if x["cycle"] == 2 else x for x in bon],
            "glissement": glisse, "raideurs dispersées": mou,
