@@ -21,14 +21,14 @@ Bras : 274 mm. Sous environ 18 N d'effort, la pesanteur non équilibrée maintie
 
 | Architecture | K, kN·m/rad | 1ᵉʳ mode côté pièce, Hz (éléments finis) | 5 axes µm/N | 3+2 µm/N | jeu A µm | pesanteur µm | 50 N 5 axes µm |
 |---|---|---|---|---|---|---|---|
-| 1 x taille 32 (r6) | 29.0 | 32.7 | 3.6791889131750573 | 1.7734909942323345 | 80 | 89.04307604059083 | 184 |
-| 2 x taille 32 | 55.9 | 42.6 | 2.726797682472425 | 1.6618425475937928 | 0 | 77.23493305037323 | 136 |
-| 1 x taille 40 (pessimiste) | 49.9 | 41.8 | 2.8457830508733535 | 1.6830442599861708 | 80 | 78.76550076256619 | 142 |
-| 1 x taille 40 (fabricant) | 80.9 | 51.2 | 2.4210003929760697 | 1.5916510081960813 | 80 | 73.30161254975127 | 121 |
-| 2 x taille 40 (pessimiste) | 93.7 | 51.9 | 2.327377198748458 | 1.5691933760085384 | 0 | 72.0974767952972 | 116 |
-| 2 x taille 40 (fabricant) | 146.6 | 60.1 | 2.1149908725780513 | 1.502443010664586 | 0 | 69.36604467537772 | 106 |
-| câbles sur secteur R160, tambour Ø40, NEMA34 | 18.3 | non calculé | 5.153021927294364 | 1.8332396391604284 | 0 | 114.74722850817172 | 258 |
-| taille 32 + courroie 3:1 | 19.3 | non calculé | 4.93364348507765 | 1.8267833369642934 | 27 | 110.89373233399601 | 247 |
+| 1 x taille 32 (r6) | 29.0 | 32.7 | 3.68 | 1.77 | 80 | 89 | 184 |
+| 2 x taille 32 | 55.9 | 42.6 | 2.73 | 1.66 | 0 | 77 | 136 |
+| 1 x taille 40 (pessimiste) | 49.9 | 41.8 | 2.85 | 1.68 | 80 | 79 | 142 |
+| 1 x taille 40 (fabricant) | 80.9 | 51.2 | 2.42 | 1.59 | 80 | 73 | 121 |
+| 2 x taille 40 (pessimiste) | 93.7 | 51.9 | 2.33 | 1.57 | 0 | 72 | 116 |
+| 2 x taille 40 (fabricant) | 146.6 | 60.1 | 2.11 | 1.5 | 0 | 69 | 106 |
+| câbles sur secteur R160, tambour Ø40, NEMA34 | 18.3 | non calculé | 5.15 | 1.83 | 0 | 115 | 258 |
+| taille 32 + courroie 3:1 | 19.3 | non calculé | 4.93 | 1.83 | 27 | 111 | 247 |
 
 **Les colonnes µm/N, µm et pesanteur reposent sur la structure r6, palier gauche soudé** (optimiste : 0,48 au lieu de 0,53 µm/N au point testé, torsion du berceau en partie comptée deux fois). Seuls les modes et le tableau d’éléments finis plus bas sont corrigés.
 
@@ -72,9 +72,9 @@ Deux réducteurs : jeu supposé **nul** s'ils sont préchargés l'un contre l'au
 
 | Cas | 5 axes µm/N | pesanteur µm | fréquence de A seule, Hz |
 |---|---|---|---|
-| réducteur x0.5 | 5.857042061677008 | 127.11270107790789 | 23.8 |
-| réducteur x1 | 3.6791889131750573 | 89.04307604059083 | 32.5 |
-| réducteur x2 | 2.8204226805256702 | 78.43927256149259 | 43.2 |
+| réducteur x0.5 | 5.86 | 127 | 23.8 |
+| réducteur x1 | 3.68 | 89 | 32.5 |
+| réducteur x2 | 2.82 | 78 | 43.2 |
 
 Mouvement perdu au bras de la décomposition : 0.33′ → 26 µm, 1.0′ → 80 µm, 2.0′ → 160 µm.
 
