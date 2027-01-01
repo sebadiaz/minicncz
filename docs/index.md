@@ -87,6 +87,8 @@ Ajouter une entrée par nouveau fichier ; les détails restent dans le fichier d
 | r3 : validation, précision, collisions, nomenclature, sécurité | [VALIDATION](../studies/fraiseuse-5-axes/cube-200-r3/VALIDATION.md), [précision](../studies/fraiseuse-5-axes/cube-200-r3/ACCURACY_BUDGET.md), [collisions](../studies/fraiseuse-5-axes/cube-200-r3/COLLISIONS.md), [BOM](../studies/fraiseuse-5-axes/cube-200-r3/BOM.md), [sécurité](../studies/fraiseuse-5-axes/cube-200-r3/SAFETY.md) |
 | **Révision 5 : pivot bas sous le plateau** | [cube-200-r5](../studies/fraiseuse-5-axes/cube-200-r5/README.md) |
 | r5 : comparaison, cinématique, couples | [comparaison](../studies/fraiseuse-5-axes/cube-200-r5/COMPARAISON.md), [cinématique](../studies/fraiseuse-5-axes/cube-200-r5/CINEMATIQUE.md), [couples](../studies/fraiseuse-5-axes/cube-200-r5/COUPLES.md) |
+| **Révision 6 : pivot bas, mécanique revue** | [cube-200-r6](../studies/fraiseuse-5-axes/cube-200-r6/README.md) |
+| r6 : résultats, conception, défauts, validation | [résultats](../studies/fraiseuse-5-axes/cube-200-r6/RESULTATS.md), [conception](../studies/fraiseuse-5-axes/cube-200-r6/CONCEPTION.md), [défauts](../studies/fraiseuse-5-axes/cube-200-r6/BUGS.md), [validation](../studies/fraiseuse-5-axes/cube-200-r6/VALIDATION.md) |
 | Révision 4 (réducteurs harmoniques, éléments finis) | [cube-200-r4](../studies/fraiseuse-5-axes/cube-200-r4/README.md) |
 | r4 : précision, structure, essais | [budget](../studies/fraiseuse-5-axes/cube-200-r4/ACCURACY_BUDGET.md), [structure](../studies/fraiseuse-5-axes/cube-200-r4/STRUCTURAL_ANALYSIS.md), [essais](../studies/fraiseuse-5-axes/cube-200-r4/ESSAIS.md) |
 | Cube 200, révision 2 (historique) | [cube-200-r2](../studies/fraiseuse-5-axes/cube-200-r2/README.md) |

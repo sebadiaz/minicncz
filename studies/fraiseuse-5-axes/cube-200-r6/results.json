@@ -1,0 +1,152 @@
+{
+  "configuration": {
+    "pivotZ": 250,
+    "tipZ": 355,
+    "limitX": 200,
+    "limitY": 250,
+    "limitZ": 175,
+    "limitA": 110,
+    "stockD": 200,
+    "stockW": 200,
+    "stockL": 200,
+    "stockKind": "box",
+    "tableD": 200,
+    "fixtureTop": 35,
+    "toolLength": 25
+  },
+  "tests": [
+    [
+      "neutre libre",
+      true
+    ],
+    [
+      "neutre raccordé",
+      true
+    ],
+    [
+      "rotation libre grille",
+      true
+    ],
+    [
+      "XY retiré grille libre",
+      true
+    ],
+    [
+      "couverture faces",
+      true
+    ],
+    [
+      "face serrage non validée",
+      true
+    ],
+    [
+      "garde coordonnée libre",
+      true
+    ]
+  ],
+  "rotation": {
+    "total": 3240,
+    "free": 3240,
+    "fail": []
+  },
+  "travel": {
+    "total": 117,
+    "free": 117,
+    "fail": []
+  },
+  "surface": [
+    {
+      "face": "dessus",
+      "total": 121,
+      "free": 121,
+      "fail": []
+    },
+    {
+      "face": "Y-",
+      "total": 121,
+      "free": 121,
+      "fail": []
+    },
+    {
+      "face": "Y+",
+      "total": 121,
+      "free": 121,
+      "fail": []
+    },
+    {
+      "face": "X+",
+      "total": 121,
+      "free": 121,
+      "fail": []
+    },
+    {
+      "face": "X-",
+      "total": 121,
+      "free": 121,
+      "fail": []
+    }
+  ],
+  "coordinated": {
+    "total": 121,
+    "free": 121,
+    "fail": []
+  },
+  "bottom": {
+    "q": {
+      "X": 0,
+      "Y": -32.88924172750679,
+      "Z": -116.9707050163984,
+      "A": 110,
+      "C": 0
+    },
+    "inside": true,
+    "free": false,
+    "approach": false,
+    "hits": [
+      "coulant Z / reducteur C sortie",
+      "coulant Z / reducteur C stator",
+      "coulant Z / flasque moteur C a",
+      "coulant Z / flasque moteur C b",
+      "coulant Z / flasque moteur C d",
+      "coulant Z / adaptateur C",
+      "coulant Z / moteur C",
+      "coulant Z / pont berceau A a",
+      "coulant Z / pont berceau A b",
+      "coulant Z / pont berceau A d",
+      "coulant Z / aile berceau A 1",
+      "rail Z sur coulant -1 / pont berceau A a",
+      "rail Z sur coulant -1 / aile berceau A 1",
+      "rail Z sur coulant -1 / fond berceau A rive 1",
+      "rail Z sur coulant 1 / pont berceau A b",
+      "rail Z sur coulant 1 / aile berceau A 1",
+      "rail Z sur coulant 1 / fond berceau A rive 1",
+      "vis Z sur coulant / adaptateur C",
+      "vis Z sur coulant / moteur C",
+      "vis Z sur coulant / aile berceau A 1",
+      "vis Z sur coulant / fond berceau A rive 1",
+      "collier broche bas / plateau C",
+      "collier broche bas / reducteur C sortie",
+      "collier broche bas / reducteur C stator",
+      "collier broche bas / palette",
+      "collier broche bas / brut témoin",
+      "broche / plateau C",
+      "broche / reducteur C sortie",
+      "broche / reducteur C stator",
+      "broche / pont berceau A a",
+      "broche / pont berceau A b",
+      "broche / pont berceau A d",
+      "broche / palette",
+      "broche / brut témoin",
+      "nez de broche / plateau C",
+      "nez de broche / palette",
+      "nez de broche / brut témoin",
+      "equerre broche 70 / reducteur C sortie",
+      "equerre broche 70 / reducteur C stator",
+      "equerre broche 128 / pont berceau A a",
+      "equerre broche 128 / pont berceau A b",
+      "equerre broche 128 / pont berceau A d",
+      "fraise / palette"
+    ],
+    "pathHits": []
+  }
+}
