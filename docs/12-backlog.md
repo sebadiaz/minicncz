@@ -1,5 +1,8 @@
 # Backlog priorisé
 
+## r7 : côté outil (criblage)
+[Étude](../studies/fraiseuse-5-axes/cube-200-r7/README.md). À faire : revue indépendante, collisions et fixation des jambes, puis intégration à une machine complète ; ressort Z.
+
 ## Cube 200 r6 (pivot bas) : ouvert
 Dans l'ordre, [défauts r6](../studies/fraiseuse-5-axes/cube-200-r6/BUGS.md) : 1) précision (portique et berceau plus raides, réducteur mesuré) ; 2) sources d'acier et d'aluminium, usinages au tour ; 3) retenue Z ; 4) retenue de A sans vérin ; 5) étrier, vérin et frein détaillés et référencés ; 6) câbles, porte-outil, sécurité.
 

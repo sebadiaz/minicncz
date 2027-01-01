@@ -1,0 +1,14 @@
+{
+ "référence": 0.944,
+ "part_pct_par_groupe_raidi_100_fois": {
+  "patins Y": 1,
+  "patins X": 14,
+  "patins Z": 16,
+  "montants": 4,
+  "traverses et plaque": 9,
+  "chariot X": 11,
+  "coulant et rails Z": 21,
+  "fixation de broche": 1,
+  "banc": 3
+ }
+}
