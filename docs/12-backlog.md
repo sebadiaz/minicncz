@@ -1,6 +1,9 @@
 # Backlog priorisé
 
-## Révision économique (cad/eco) : prioritaire
+## Version bois (cad/bois) : prioritaire
+[Chariot Y](../cad/bois/README.md) : à relire, puis fabriquer et mesurer après accord. Ensuite poutres, Z et table en tasseaux.
+
+## Révision économique (cad/eco)
 [Dossier](../cad/eco/README.md). Dans l'ordre : 1) corriger les constats de revue ; 2) imprimer la pièce de réglage et un chariot, mesurer la raideur d'un galet ([essais](../cad/eco/ESSAIS.md) 1 et 2) ; 3) retenues indépendantes de A et de Z ; 4) vérifier à la main les prix Amazon ; 5) dessiner supports moteurs et carter (V2).
 Les lots ci-dessous (réducteurs harmoniques) sont en attente.
 

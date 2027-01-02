@@ -14,3 +14,6 @@ Les axes A et C à réducteurs harmoniques coûtent à eux seuls plus de 630 $. 
 - Courses XYZ et plage de A réduites ; le cube géométrique de 200 mm est conservé.
 
 Les études précédentes restent en référence pour les renforts.
+
+## Suite (2027-01-02)
+Sur remarque du mainteneur, la structure passe en tasseaux et boulons : [cad/bois](../cad/bois/README.md). Le tube acier 25 est abandonné comme structure ; la cinématique de cad/eco reste la référence.

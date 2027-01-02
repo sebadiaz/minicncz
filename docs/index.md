@@ -100,3 +100,4 @@ Ajouter une entrée par nouveau fichier ; les détails restent dans le fichier d
 | Transmissions A et C, retenue Z : couples et encombrements | [transmissions](../studies/fraiseuse-5-axes/modules/transmissions/README.md) |
 | **Machine économique (voie proposée) : pièces, coûts, montage, essais** | [cad/eco](../cad/eco/README.md) |
 | Décision : révision économique | [ADR-010](../decisions/ADR-010-revision-economique.md) |
+| Version bois : tasseaux et boulons, chariot Y | [cad/bois](../cad/bois/README.md) |
