@@ -1,5 +1,9 @@
 # Backlog priorisé
 
+## Révision économique (cad/eco) : prioritaire
+[Dossier](../cad/eco/README.md). Dans l'ordre : 1) corriger les constats de revue ; 2) imprimer la pièce de réglage et un chariot, mesurer la raideur d'un galet ([essais](../cad/eco/ESSAIS.md) 1 et 2) ; 3) retenues indépendantes de A et de Z ; 4) vérifier à la main les prix Amazon ; 5) dessiner supports moteurs et carter (V2).
+Les lots ci-dessous (réducteurs harmoniques) sont en attente.
+
 ## Module A : prioritaire, revue FAIL
 [Étude](../studies/fraiseuse-5-axes/module-a/README.md). Rien n'est intégré à la machine. Dans l'ordre : 1) mesurer la raideur et le mouvement perdu d'un réducteur ([banc](../studies/fraiseuse-5-axes/banc-reducteur/README.md) : dossier à relire, accord requis) ; 2) fiches ouvertes des réducteurs ; 3) choisir un ou deux côtés ; 4) dessiner équilibrage redondant, frein ≥ 61 N·m ou détrompeur, retenue Z ; 5) recalculer la machine complète avec le palier gauche corrigé ; 6) revue.
 

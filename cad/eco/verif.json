@@ -1,0 +1,96 @@
+{
+ "pieces": 60,
+ "modeles": 24,
+ "defauts_pieces": [],
+ "montage": [],
+ "mobiles": [],
+ "nb_poses": 135,
+ "acces": [
+  {
+   "cas": "dessus",
+   "A": 0,
+   "C": 0,
+   "points": 25,
+   "hors_course": 0,
+   "collisions": []
+  },
+  {
+   "cas": "côté +y",
+   "A": 90,
+   "C": 0,
+   "points": 25,
+   "hors_course": 0,
+   "collisions": []
+  },
+  {
+   "cas": "arête 45° +y",
+   "A": 45,
+   "C": 0,
+   "points": 5,
+   "hors_course": 0,
+   "collisions": []
+  },
+  {
+   "cas": "côté +x",
+   "A": 90,
+   "C": 90,
+   "points": 25,
+   "hors_course": 0,
+   "collisions": []
+  },
+  {
+   "cas": "arête 45° +x",
+   "A": 45,
+   "C": 90,
+   "points": 5,
+   "hors_course": 0,
+   "collisions": []
+  },
+  {
+   "cas": "côté -y",
+   "A": 90,
+   "C": 180,
+   "points": 25,
+   "hors_course": 0,
+   "collisions": []
+  },
+  {
+   "cas": "arête 45° -y",
+   "A": 45,
+   "C": 180,
+   "points": 5,
+   "hors_course": 0,
+   "collisions": []
+  },
+  {
+   "cas": "côté -x",
+   "A": 90,
+   "C": 270,
+   "points": 25,
+   "hors_course": 0,
+   "collisions": []
+  },
+  {
+   "cas": "arête 45° -x",
+   "A": 45,
+   "C": 270,
+   "points": 5,
+   "hors_course": 0,
+   "collisions": []
+  }
+ ],
+ "crans_bloques": [],
+ "indexation": {
+  "-282": [
+   "broche+outil"
+  ],
+  "-200": [
+   "broche+outil"
+  ],
+  "-110": [
+   "broche+outil"
+  ],
+  "0": [],
+  "62": []
+ }
+}

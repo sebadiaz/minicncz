@@ -1,0 +1,27 @@
+piece,exemple,quantite,x,y,z,appui_cm2,supports,g_unite,h_unite
+latte_rail,latte g1,10,28.0,104.8,26.0,13.5,SUPPORT,22.8,1.86
+chariot_Y,chariot Y gav,4,76.0,88.0,50.0,17.2,SUPPORT,92.3,7.01
+palier_vis_Y,palier vis Y 0,2,44.0,18.0,55.0,7.5,non,30.3,2.97
+bloc_ecrou_Y,bloc écrou Y,1,59.0,46.0,138.0,3.2,SUPPORT,116.5,8.52
+pied_poteau,pied poteau g,2,36.0,138.0,50.0,38.9,non,60.1,4.86
+palier_A,palier A g,2,24.0,40.0,69.0,9.6,non,35.3,2.8
+bras_berceau,bras berceau g,2,117.0,124.0,16.0,55.3,non,66.9,5.53
+platine_quart,platine C 1,4,110.0,110.0,12.0,119.9,non,94.2,8.09
+plateau_quart,plateau C 1,4,120.0,120.0,15.0,106.6,SUPPORT,99.6,8.76
+moyeu_plateau,moyeu plateau,1,110.0,110.0,8.0,91.3,non,55.3,5.27
+ancrage_bielle,ancrage bielle g,2,33.0,28.0,18.0,8.4,non,8.1,0.79
+pied_montant,pied montant g,2,55.0,90.0,63.0,35.9,SUPPORT,75.0,5.9
+collier_poutre,collier g1,4,40.0,83.5,40.0,27.2,non,68.3,5.47
+tete_montant,tête montant g,2,40.0,40.0,53.0,16.0,non,51.4,3.94
+ancrage_hauban,ancrage hauban arrière g,2,28.0,28.0,22.0,7.4,non,14.2,1.42
+ancrage_hauban_v2,ancrage hauban latéral g,2,28.0,28.0,22.0,7.4,non,14.2,1.43
+flasque_X_avant,flasque X avant,1,135.0,140.0,14.0,177.0,non,117.5,11.24
+flasque_X_arriere,flasque X arrière,1,135.0,140.0,14.0,174.5,non,116.6,11.11
+entretoise_X,entretoise X 1,2,28.0,18.0,46.0,4.6,non,19.6,1.95
+cage_Z,cage guide Z 1,1,138.0,64.0,49.0,50.9,non,129.9,10.19
+cage_Z_v2,cage guide Z 2,1,138.0,64.0,73.0,9.3,SUPPORT,170.8,12.7
+porte_broche,porte-broche,1,124.0,118.0,42.0,69.5,non,200.9,15.09
+tete_Z,tête coulant Z,1,124.0,50.0,30.0,46.9,SUPPORT,102.5,7.83
+bloc_ecrou_X,bloc écrou X,1,26.0,46.0,85.8,11.0,non,69.2,5.44
+palier_vis_X,palier vis X g,2,95.0,40.0,24.0,26.6,non,43.8,3.65
+molette,molette Y,3,40.0,40.0,14.0,11.2,non,12.2,1.02

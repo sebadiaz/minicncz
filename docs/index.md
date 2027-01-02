@@ -98,3 +98,5 @@ Ajouter une entrée par nouveau fichier ; les détails restent dans le fichier d
 | Module berceau A/C chargé : flèches, corrections, composants | [berceau-ac](../studies/fraiseuse-5-axes/modules/berceau-ac/README.md) |
 | Coulant Z : interpénétrations du concept, correction, flèche | [coulant-z](../studies/fraiseuse-5-axes/modules/coulant-z/README.md) |
 | Transmissions A et C, retenue Z : couples et encombrements | [transmissions](../studies/fraiseuse-5-axes/modules/transmissions/README.md) |
+| **Machine économique (voie proposée) : pièces, coûts, montage, essais** | [cad/eco](../cad/eco/README.md) |
+| Décision : révision économique | [ADR-010](../decisions/ADR-010-revision-economique.md) |
