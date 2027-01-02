@@ -19,7 +19,7 @@ Le bois bouge avec l'humidité, flue sous charge et se marque sous un galet.
 ## Chariot Y
 | Pièce | Quantité | Découpe |
 |---|---:|---|
-| [Tasseau sapin contrecollé 36 × 36, 2,40 m](https://www.castorama.fr/) (12,90 €, prix donné par le mainteneur) | 1 | rails 2 × 600, joues 2 × 200 |
+| Tasseau sapin contrecollé 36 × 36, 2,40 m (12,90 €, prix donné par le mainteneur) | 1 | rails 2 × 600, joues 2 × 200 |
 | Contreplaqué 18, 81 × 40,5 cm (23,90 €) | 1 | base 340 × 600, plateau 300 × 200 |
 | Boulons M8 × 80 | 8 | axes des galets |
 | Boulons M8 × 70 | 4 | joues |
